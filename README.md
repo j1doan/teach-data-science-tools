@@ -50,6 +50,7 @@ Details are in `syllabus/syllabus.tex` and `syllabus/project.tex`. See [REQUIREM
 |----|----|
 | `syllabus/` | Syllabus and course project |
 | `slides/` | 20 decks with speaker notes and the shared preamble |
+| `starter/` | Starter code from the worksheets and slides, and the supplied scripts |
 | `handouts/week_N/` | Student worksheets |
 | `instructor/week_N/` | Instructor notes and answer keys |
 | `instructor/data/` | Synthetic practice data generator |

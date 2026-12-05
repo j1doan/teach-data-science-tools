@@ -12,6 +12,8 @@
 *.toc
 *.vrb
 *.xdv
+*.bcf
+*.run.xml
 
 # Source templates, everything below
 .agents

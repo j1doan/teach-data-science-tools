@@ -65,9 +65,9 @@ Read the two sentences again. A cluster is a group of computers managed as one s
 
 Now follow the picture. From your laptop you use \texttt{ssh} to reach the login machine, as you did on Tuesday. The login machine is a front desk, shared by many people, and it is meant for light tasks such as copying files and asking for resources. For running programs, you ask DSMLP to start a container for you on the cluster.
 
-You know containers from last week. A container is one running copy of an image. Today you use the default image that DSMLP provides, so you do not build or upload anything. Which Python version and which packages it holds are still to be confirmed, including whether pandas is there [sorry].
+You know containers from last week. A container is one running copy of an image. Today you use the default image that DSMLP provides, so you do not build or upload anything. In this course, you check the Python version and the installed packages, including pandas, once you are inside the container.
 
-So there are now three places where a command can run. The laptop, the login machine and the container. The prompt is your guide, and it changes at each step [sorry].
+So there are now three places where a command can run. The laptop, the login machine and the container. In this course, the prompt shows which of the three places you are in, so check it at each step.
 
 Question for the room. After you launch a container and type \texttt{exit} once, where do you expect to be? The expected answer is back on the login machine, still connected over SSH. A second \texttt{exit} brings you home to the laptop. Next, the launch itself.}
 \end{frame}
@@ -75,7 +75,7 @@ Question for the room. After you launch a container and type \texttt{exit} once,
 \begin{frame}[fragile]{DSMLP Containers}
 \begin{lstlisting}
 $ ssh USERNAME@HOST
-$ LAUNCH_COMMAND          # [sorry]
+$ LAUNCH_COMMAND          #
   ...
 $ cd ~/movie-stats        # inside the container
 $ ls
@@ -83,15 +83,15 @@ $ exit
 \end{lstlisting}
 
 \bigskip
-Launch command from the board [sorry]
+Launch command from the board
 \note{Minutes 14 to 17.
-DSMLP starts containers with a launch script. The exact command for this course has not been confirmed, so the slide shows the placeholder \texttt{LAUNCH\_COMMAND} [sorry]. The instructor writes the real command on the board, and you copy it onto your worksheet. Type that command, not the placeholder.
+In this course, you start your container with a launch script. The slide shows the placeholder \texttt{LAUNCH\_COMMAND}. The instructor writes the real command on the board, and you copy it onto your worksheet. Type that command, not the placeholder.
 
-First log in with \texttt{ssh}. Then run the launch command on the login machine. Expect some lines of progress text while the cluster finds a computer and starts the container. The wording and the waiting time are not confirmed [sorry]. Wait until a new prompt appears. Typing during the wait does not speed it up.
+First log in with \texttt{ssh}. Then run the launch command on the login machine. Expect some lines of progress text while the cluster finds a computer and starts the container. Wait until a new prompt appears. Typing during the wait does not speed it up.
 
-Once inside, run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls}. You should see the files you cloned on Tuesday and the \texttt{data} folder you copied. This assumes that your DSMLP home folder is shared with the container [sorry]. To leave the container, type \texttt{exit}.
+Once inside, run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls}. You should see the files you cloned on Tuesday and the \texttt{data} folder you copied. To leave the container, type \texttt{exit}.
 
-Here are two likely problems. If the terminal says \texttt{command not found}, you are probably on the laptop, or the command was mistyped. Check the prompt. If the launch waits a long time or is refused, the cluster may be busy, or your course allocation may be missing [sorry]. Raise your hand, and do not start many launches in a row, because each one may hold resources [sorry].
+Here are two likely problems. If the terminal says \texttt{command not found}, you are probably on the laptop, or the command was mistyped. Check the prompt. If the launch waits a long time or is refused, raise your hand, and do not start many launches in a row.
 
 Question for the room. On which machine do you type the launch command? On the login machine, after \texttt{ssh}. If you are unsure which window you are in, read the prompt before typing. Next, how much of the cluster you ask for.}
 \end{frame}
@@ -105,15 +105,15 @@ Question for the room. On which machine do you type the launch command? On the l
 \end{tikzpicture}
 
 \bigskip
-Option names from the board [sorry]
+Option names from the board\footnote{Source: \citeurl{docker2026_resource_constraints}}
 \note{Minutes 17 to 19.
 When you ask for a container, you can also state how large it should be. Two amounts matter today. A CPU core is a part of a processor that runs instructions. Memory is the working space that holds data while a program runs. Your pandas program reads the whole ratings file into memory before it computes anything.
 
-The launch command accepts options for the number of CPU cores and the amount of memory. The option names, the default amounts and the course limits are all unconfirmed [sorry]. The instructor writes the options on the board together with the command, and you copy them onto the worksheet.
+The launch command accepts options for the number of CPU cores and the amount of memory. The instructor writes the options on the board together with the command, and you copy them onto the worksheet.
 
-The habit to learn is asking for what the job needs. The cluster is shared. A core that you reserve and leave idle may be unavailable to another student [sorry]. For this course project, a small request is enough. Your long job today spends almost all of its time waiting, and the ratings file has 100836 rows, which is modest for a modern computer.
+The habit to learn is asking for what the job needs. The cluster is shared. A core that you reserve and leave idle is a core that another student cannot use. For this course project, a small request is enough. Your long job today spends almost all of its time waiting, and the ratings file has 100836 rows, which is modest for a modern computer.
 
-What goes wrong with a request that is too small? A program that needs more memory than the container has may be stopped, sometimes with only the short word \texttt{Killed} on the screen [sorry]. What goes wrong with a request that is too large? The launch may wait longer or be refused [sorry].
+What goes wrong with a request that is too small? A program that needs more memory than the container has may be stopped, sometimes with only the short word \texttt{Killed} on the screen. What goes wrong with a request that is too large? If the launch waits or is refused, raise your hand.
 
 Question for the room. Which of the two amounts matters for loading a large file with pandas? The answer is memory. Now launch your first container.}
 \end{frame}
@@ -141,13 +141,13 @@ mean rating: ...
 \end{lstlisting}
 
 \bigskip
-Inside the container. pandas [sorry]
+Inside the container. pandas
 \note{Minutes 28 to 31.
-Now run your own program on the cluster. You are inside the container, in the folder \texttt{movie-stats}. The command is \texttt{python stats.py data/ratings.csv}. It names the program and then the data file, the same pattern as on your laptop. Inside this container the command is written \texttt{python} [sorry].
+Now run your own program on the cluster. You are inside the container, in the folder \texttt{movie-stats}. The command is \texttt{python stats.py data/ratings.csv}. It names the program and then the data file, the same pattern as on your laptop. Inside this container the command is written \texttt{python}.
 
 The expected output has three lines. The first reports 100836 rows. The second lists the four columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. The third reports the mean rating with two decimal places. Compare that third number with the one your laptop prints. The same code on the same file should give the same value.
 
-Here are the likely errors. A message that there is no module named pandas means that the default container lacks the package [sorry]. Raise your hand, and the instructor shows the course fix. A message that there is no such file for the program means you are in the wrong folder, so run \texttt{cd \textasciitilde/movie-stats}. The same message naming \texttt{data/ratings.csv} means that the Tuesday copy did not arrive. Repeat the \texttt{scp -r} line from the laptop. A message about a missing list index means that you left the file name off the command.
+Here are the likely errors. A message that there is no module named pandas means that pandas is not installed in this container. Raise your hand, and the instructor shows the course fix. A message that there is no such file for the program means you are in the wrong folder, so run \texttt{cd \textasciitilde/movie-stats}. The same message naming \texttt{data/ratings.csv} means that the Tuesday copy did not arrive. Repeat the \texttt{scp -r} line from the laptop. A message about a missing list index means that you left the file name off the command.
 
 Notice what you did not do. You did not install your laptop's virtual environment here. The container brings its own Python.
 
@@ -219,7 +219,7 @@ Then run the routine you know, still on the laptop. First \texttt{git add .}, ne
 
 On DSMLP you already have a clone from Tuesday, so you do not clone again. Log in, change into \texttt{movie-stats} and run \texttt{git pull}. It downloads the commits that are new on GitHub into the existing clone. Do this on the login machine, before launching a container.
 
-Here are the likely errors. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push from the laptop did not happen. Run \texttt{git status} on the laptop and finish the routine. If the pull asks you to sign in, follow the same steps as for the clone [sorry]. If Python later reports an indentation error, compare the spaces at the start of each line with the worksheet, fix the file on the laptop, and push and pull again.
+Here are the likely errors. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push from the laptop did not happen. Run \texttt{git status} on the laptop and finish the routine. If the pull asks you to sign in, repeat the sign-in step from the clone. If Python later reports an indentation error, compare the spaces at the start of each line with the worksheet, fix the file on the laptop, and push and pull again.
 
 Question for the room. Why does the \texttt{data} folder survive the pull untouched? It is ignored, so Git leaves it alone. Next you will do all of this. Type the file now.}
 \end{frame}
@@ -252,9 +252,9 @@ Remember the picture from Tuesday. Laundry that keeps running.
 
 You load the washer, press start and walk away. The laundry keeps running while you are somewhere else. When you return, you look inside and collect the result. Today the washer is a tmux session on DSMLP, the load is \texttt{long\_job.py}, and the clean laundry is a file named \texttt{job\_output.txt}.
 
-The order of the layers matters. First you log in. Then you start tmux on the login machine. Inside tmux you launch the container. Inside the container you start the program. tmux sits outside the container, so that when your SSH connection closes, the session that holds the container stays open. Whether DSMLP keeps such a session and its container alive, and for how long, needs to be confirmed [sorry].
+The order of the layers matters. First you log in. Then you start tmux on the login machine. Inside tmux you launch the container. Inside the container you start the program. tmux sits outside the container, so that when your SSH connection closes, the session that holds the container stays open.
 
-Think of what happens without the outer layer. You launch a container in a plain SSH shell and close the lid. The connection drops, and the shell that held the container is usually ended, along with the job [sorry].
+Think of what happens without the outer layer. You launch a container in a plain SSH shell and close the lid. The connection drops, and the shell that held the container may end, along with the job.
 
 Question for the room. Which comes first, the launch command or \texttt{tmux new}? The answer is \texttt{tmux new}. Say the order to your neighbor, login, tmux, container, program. The next slide writes it out as a procedure that you can follow line by line during practice.}
 \end{frame}

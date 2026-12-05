@@ -178,16 +178,17 @@ start debugging with the file name\;
 \While{values match expectations}{step over (F10) or step into (F11)\;}
 note the line and value\;
 \end{algorithm}
+F9 sets a breakpoint, F10 steps over, F11 steps into, F5 continues.\footnote{Source: \citeurl{microsoft2026_vscode_python_debug}}
 \note{Minutes 27 to 30.
 This is the procedure. Your input is a program with a wrong result. Your output is the faulty line and the wrong value.
 
 First, say what you expect. For \texttt{top\_movies}, the first row should hold the largest count.
 
-Second, set a breakpoint by clicking just left of a line number, or press F9 with the cursor on the line. A red dot appears [sorry].
+Second, set a breakpoint by clicking just left of a line number, or press F9 with the cursor on the line. A red dot appears.
 
-Third, start debugging with the file name. Open the Run and Debug view, choose the Python debugger, pick the option for a Python file with arguments, and type \texttt{data/ratings.csv} when asked [sorry]. The ordinary run button passes no file name, and the program then stops with \texttt{IndexError}.
+Third, start debugging with the file name. Open the Run and Debug view, choose the Python debugger, pick the option for a Python file with arguments, and type \texttt{data/ratings.csv} when asked. The ordinary run button passes no file name, and the program then stops with \texttt{IndexError}.
 
-Then step. Step Over, F10, runs the whole current line and pauses on the next one. Step Into, F11, enters the function called on the line. Continue, F5, runs to the next breakpoint [sorry]. Some laptops need the Fn key with these.
+Then step. Step Over, F10, runs the whole current line and pauses on the next one. Step Into, F11, enters the function called on the line. Continue, F5, runs to the next breakpoint. Some laptops need the Fn key with these.
 
 While paused, read the Variables panel on the left. You can also point the mouse at a name in the code. After each step, compare what you see with what you expected. The first mismatch marks the place.
 
@@ -205,16 +206,18 @@ Two errors are common. If the program never pauses, the breakpoint sits on a lin
   \draw[arr] (c)--node[above,sloped]{into} (i);
   \draw[arr] (c)--node[below,sloped]{over} (o);
 \end{tikzpicture}
+
+Shift-F11 steps out. The Call Stack panel lists the active calls.\footnote{Source: \citeurl{microsoft2026_vscode_debugging}}
 \note{Minutes 30 to 32.
 The last line of \texttt{top\_movies.py} calls the function \texttt{top\_movies} and prints the result. Put a breakpoint there and start debugging.
 
 Now you have a choice. Step Into takes you inside \texttt{top\_movies}. The highlight jumps to its first line, and the Variables panel shows its arguments, the table \texttt{ratings} and the number \texttt{n}. Step Over runs the whole call at once. You land after it and never see the inside.
 
-Use Step Into for functions you wrote and want to check. Use Step Over for lines you trust, including calls into pandas. If you step into a library file by accident, press Shift-F11 to step out [sorry].
+Use Step Into for functions you wrote and want to check. Use Step Over for lines you trust, including calls into pandas. If you step into a library file by accident, press Shift-F11 to step out.
 
 Inside the function, one line builds \texttt{counts}, the number of ratings for each movie. After you step over that line, \texttt{counts} appears in the panel. The next line builds \texttt{ordered}. Step over it too, then open \texttt{ordered} and read its first few values.
 
-The Call Stack panel also lists which function you are in, much like the pairs in a traceback [sorry].
+The Call Stack panel also lists which function you are in, much like the pairs in a traceback.
 
 Do not shout out the bug. Everyone needs the chance to see the value appear.
 
@@ -345,11 +348,11 @@ A kernel is the Python process that runs the cells of a Jupyter notebook. The ke
 
 That memory can fool you. Suppose one cell creates a variable and a later cell uses it. You delete the first cell. The notebook still works today, because the kernel remembers. Tomorrow, or on another person's computer, it fails with \texttt{NameError}.
 
-The test is the button labeled Restart, followed by Run All [sorry]. Restarting empties the memory. Running all executes every cell from the top. A notebook that passes this works from a clean start. Do it before you submit any notebook.
+The test is to restart the kernel, then run all cells. Restarting empties the memory. Running all executes every cell from the top. A notebook that passes this works from a clean start. Do it before you submit any notebook.
 
 A restart also matters after you edit \texttt{stats.py}. The kernel keeps the version it imported first. Restart, and the import reads the new file.
 
-The expected result is that every cell finishes and the numbers beside the cells count upward from one in order [sorry]. If a cell fails, the report appears under that cell, and you read it from the last line, as before.
+In this course, every cell should finish, and the numbers beside the cells should count upward from one in order. If a cell fails, the report appears under that cell, and you read it from the last line, as before.
 
 Restarting changes nothing in your files, so it is always safe to try.
 
@@ -357,7 +360,7 @@ Question for the room. Your notebook works, and after a restart the second cell 
 \end{frame}
 
 \begin{frame}[fragile]{Notebooks}
-File \texttt{explore.ipynb}, one box per cell
+File \texttt{explore.ipynb}, one box per cell\footnote{Source: \citeurl{microsoft2026_vscode_python_envs}}\footnote{Source: \citeurl{microsoft2026_vscode_jupyter_kernels}}\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}
 \begin{lstlisting}[language=Python,frame=single]
 from stats import load_ratings, mean_rating
 \end{lstlisting}
@@ -370,13 +373,13 @@ mean_rating(ratings)
 \note{Minutes 67 to 70.
 This is the whole notebook for the project. In VS Code, with \texttt{movie-stats} open, create a file named \texttt{explore.ipynb}. Add three cells with these lines.
 
-Next choose the kernel. Click Select Kernel at the top right and pick the Python inside \texttt{.venv} [sorry]. The first time, VS Code may ask to install a package named \texttt{ipykernel} [sorry]. Accept, or run \texttt{pip install ipykernel} in the activated terminal. Since you installed something, run \texttt{pip freeze > requirements.txt} again.
+Next choose the kernel. Click Select Kernel at the top right and pick the Python inside \texttt{.venv}. The first time, VS Code may ask to install a package named \texttt{ipykernel}. Accept, or run \texttt{pip install ipykernel} in the activated terminal. Since you installed something, run \texttt{pip freeze > requirements.txt} again.
 
 The first cell imports your two functions, so the notebook reuses \texttt{stats.py} instead of copying code. The second loads the file. The third shows the mean, because a notebook displays the value of the last line in a cell.
 
-You can set a breakpoint inside a cell too. Click left of the line number in the cell, then open the menu beside the run button and choose Debug Cell [sorry].
+You can set a breakpoint inside a cell too. Click left of the line number in the cell, then open the menu beside the run button and choose Debug Cell.
 
-To hand in a PDF on Gradescope, use the export command in the notebook toolbar and choose PDF [sorry]. If that fails for a missing tool, export to HTML, open it in a browser and print to PDF [sorry]. Open the PDF and check every cell before uploading.
+To hand in a PDF on Gradescope, use the export command in the notebook toolbar and choose PDF. If that fails for a missing tool, export to HTML instead. Open the PDF and check every cell before uploading.
 
 Save the notebook after the run, so that the file holds the same outputs you checked on screen. The mean value is your own result to read.
 

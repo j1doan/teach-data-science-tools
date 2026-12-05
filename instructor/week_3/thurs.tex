@@ -24,9 +24,9 @@ By the end of the meeting each student can
 \begin{itemize}[nosep]
 \item Project the deck \texttt{slides/06\_github\_push.pdf}.
 \item Print the worksheet \texttt{handouts/week\_3/thurs.pdf}, one per student.
-\item Create the course organization, give students access and permission to create repositories, and have the link ready [sorry].
+\item Create the course organization, give students access and permission to create repositories, and have the link ready.
 \item Students need a GitHub account and the commits from Tuesday. Anyone without an account creates one during the Warm Up, after answering.
-\item Rehearse \texttt{gh auth login} on WSL2 and macOS. Git for Windows outside WSL may sign in through a browser window at the first push [sorry].
+\item Rehearse \texttt{gh auth login} on WSL2 and macOS. Git for Windows outside WSL may sign in through a browser window at the first push \footnote{Source: \citeurl{gitecosystem2026_gcm}}.
 \item Check that the room network reaches \texttt{github.com}.
 \item Prepare the conflict demonstration with an empty practice repository \texttt{conflict-demo}. Run the lines below before class, with its address in place of \texttt{URL}.
 \end{itemize}
@@ -149,7 +149,7 @@ The nickname is \texttt{origin}, followed by the student's repository address, l
 \begin{pitfall}
 \begin{itemize}[nosep]
 \item For \texttt{gh: command not found}, install the GitHub command line program as in Part 2.
-\item A password prompt during a push means Git has no stored sign-in. Press Ctrl-C, run \texttt{gh auth login} and accept the Git sign-in question [sorry].
+\item A password prompt during a push means Git has no stored sign-in. Press Ctrl-C, run \texttt{gh auth login} and accept the Git sign-in question\footnote{Source: \citeurl{github2021_password_auth}}.
 \item For \texttt{remote origin already exists}, run \texttt{git remote set-url origin URL} with the correct address.
 \item For \texttt{Repository not found}, check the address and the signed-in account.
 \item For \texttt{src refspec main does not match any}, check for a commit with \texttt{git log --oneline}. A branch named \texttt{master} is renamed with \texttt{git branch -m main}.

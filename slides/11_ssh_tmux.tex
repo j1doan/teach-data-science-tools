@@ -63,15 +63,15 @@ The next slide names the particular remote machine for this course, and the kind
 A cluster is a group of computers managed as one system.
 
 \smallskip
-DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
+DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.\footnote{Source: \citeurl{ucsd_dsmlp_blink}}
 \note{Minutes 4 to 6.
 Two more sentences complete the vocabulary for today. A cluster is a group of computers managed as one system. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
 
 Follow the picture from left to right. Your laptop is on the left. In the middle is a DSMLP machine that accepts your login. On the right are other computers in the cluster that do heavier work. Today you stay in the middle box. On Thursday you will ask DSMLP for a container, which runs on the cluster side. You met containers last week, as running copies of an image.
 
-You need two things to reach the middle box. One is your account name, and the other is the name of the login machine. The instructor writes the machine name on the board. The slides and the worksheet write it as the word \texttt{HOST}, and the real name is marked as unconfirmed until it is checked [sorry]. Your account name is written as \texttt{USERNAME}. Replace both words with the real values each time, and copy the real values onto your worksheet now.
+You need two things to reach the middle box. One is your account name, and the other is the name of the login machine. The instructor writes the machine name on the board. The slides and the worksheet write it as the word \texttt{HOST}, and the real name is marked as unconfirmed until it is checked. Your account name is written as \texttt{USERNAME}. Replace both words with the real values each time, and copy the real values onto your worksheet now.
 
-Access for this course depends on a course allocation on DSMLP [sorry]. If your login is refused today, you will still follow every step beside a neighbor.
+Enrolled students get DSMLP access through the course setup. If your login is refused today, you will still follow every step beside a neighbor.
 
 Question for the room. Why would a course use a shared cluster instead of asking every student to run long jobs on a laptop? Think about the closed lid. Next comes the picture for SSH.}
 \end{frame}
@@ -109,13 +109,13 @@ $ exit
 \end{lstlisting}
 
 \bigskip
-\texttt{HOST} name [sorry]
+\texttt{HOST} name\footnote{Source: \citeurl{openbsd2026_ssh_man}}
 \note{Minutes 8 to 11.
 One command logs you in. Type \texttt{ssh}, a space, your account name, the at sign, and the machine name. The words \texttt{USERNAME} and \texttt{HOST} are placeholders, so replace both. Type this on your laptop.
 
-The first time you connect to a machine, SSH asks whether you want to continue connecting and shows a long code called a fingerprint, which identifies that machine. Compare it with the one the instructor shows if one is provided [sorry], then type the full word \texttt{yes} and press Enter. SSH remembers the machine afterward.
+The first time you connect to a machine, SSH asks whether you want to continue connecting and shows a long code called a fingerprint, which identifies that machine. Compare it with the one the instructor shows if one is provided, then type the full word \texttt{yes} and press Enter. SSH remembers the machine afterward.
 
-Next comes the password prompt. While you type a password, nothing appears, no dots and no stars. That is expected. Type it and press Enter. DSMLP may also ask for a second confirmation on your phone [sorry].
+Next comes the password prompt. While you type a password, nothing appears, no dots and no stars. That is expected. Type it and press Enter. If DSMLP asks for a second confirmation on your phone, approve it.
 
 Once you are in, the prompt changes. Run \texttt{pwd}. It prints your home folder on the remote machine, which differs from the laptop. Run \texttt{ls} to look around. To leave, type \texttt{exit}. The prompt returns to your laptop.
 
@@ -167,18 +167,18 @@ Cloning into 'movie-stats'...
  ...
 $ cd movie-stats
 $ ls
-\end{lstlisting}
+\end{lstlisting}\footnote{Source: \citeurl{github2026_git_clone}}
 
 \bigskip
-GitHub sign-in on DSMLP [sorry]
+GitHub sign-in on DSMLP\footnote{Source: \citeurl{github2021_password_auth}}
 \note{Minutes 20 to 22.
 Run these lines after logging in, so that they execute on the remote machine. The two lines that begin with \texttt{git clone} are one command, and the backslash at the end of the first means that it continues. It starts with \texttt{git clone}, then the address of your repository, then the folder name \texttt{movie-stats}. Replace \texttt{ORG} with the course organization name from the board, and \texttt{USERNAME} with your GitHub user name. Your GitHub name may differ from your campus account name.
 
-The easiest way to get the address right is to open your repository on GitHub in the browser and copy it from the page [sorry].
+The easiest way to get the address right is to open your repository on GitHub in the browser and copy it from the page.
 
 The folder name at the end matters. Without it, the folder would be called \texttt{movie-stats-USERNAME}, and the later copy commands expect the shorter name.
 
-Because the repository belongs to a course organization, GitHub may ask you to sign in from the remote machine. The exact sign-in steps on DSMLP are still to be confirmed [sorry], and the instructor will demonstrate them. A GitHub account password typed at a Git prompt is generally rejected [sorry].
+Because the repository belongs to a course organization, GitHub may ask you to sign in from the remote machine. The exact sign-in steps on DSMLP are still to be confirmed, and the instructor will demonstrate them. A GitHub account password typed at a Git prompt is generally rejected.
 
 Then run \texttt{cd movie-stats} and \texttt{ls}. You should see \texttt{stats.py} and your other committed files, and no \texttt{data} folder.
 
@@ -288,7 +288,7 @@ Here is the sentence that goes with the picture. tmux is a program that keeps a 
 
 Two actions have names. Detaching means stepping away from the session while it keeps running. Attaching means looking into it again.
 
-The picture also has limits, just as real laundry does. If the building loses power, the washer stops. If the remote machine restarts, or if the system ends your session, the job stops too. Time limits on DSMLP are still to be confirmed [sorry]. And tmux has to run on the remote machine. Starting it on your laptop would protect nothing from the closed lid, because the laptop still goes to sleep.
+The picture also has limits, just as real laundry does. If the building loses power, the washer stops. If the remote machine restarts, or if the system ends your session, the job stops too. Time limits on DSMLP are still to be confirmed. And tmux has to run on the remote machine. Starting it on your laptop would protect nothing from the closed lid, because the laptop still goes to sleep.
 
 Question for the room. In the example story, where should the two-hour job have been started? The answer is inside tmux on a remote machine. The commands come next.}
 \end{frame}
@@ -311,7 +311,7 @@ To return, type \texttt{tmux attach -t job}. Everything is where you left it, in
 
 When you are completely finished with a session, type \texttt{exit} inside it. That ends the session and its shell. Compare the two ways of leaving. Detach keeps the session. Exit ends it.
 
-Here are the likely errors. A message about a duplicate session means that \texttt{job} already exists, so attach to it instead. A message that there are no sessions, or that the session cannot be found, means it ended or you are on a different machine. DSMLP may have more than one login machine [sorry]. If typing d just prints a letter d, the Control and b step did not register. Try again slowly.
+Here are the likely errors. A message about a duplicate session means that \texttt{job} already exists, so attach to it instead. A message that there are no sessions, or that the session cannot be found, means it ended or you are on a different machine. If typing d just prints a letter d, the Control and b step did not register. Try again slowly.
 
 To see which sessions exist, \texttt{tmux ls} lists them. Next, the whole routine for a long job.}
 \end{frame}

@@ -47,7 +47,7 @@ The second sentence names the tool. Everything you type today starts with the wo
 \end{frame}
 
 \begin{frame}[fragile]{Docker Install}
-Docker Desktop, one time per laptop
+Docker Desktop, one time per laptop\footnote{Source: \citeurl{docker2026_desktop_windows}; \citeurl{docker2026_desktop_mac}; \citeurl{docker2026_desktop_wsl}; \citeurl{docker2026_engine_install}}
 
 \bigskip
 \begin{lstlisting}
@@ -55,13 +55,13 @@ docker --version
 docker run hello-world
 \end{lstlisting}
 \note{Minutes 4 to 6.
-Installation happens once per laptop. On Windows and macOS you install the application called Docker Desktop from the official Docker website and open it [sorry]. On a Mac, pick the download that matches your processor, Apple chip or Intel [sorry]. On Windows, keep the WSL2 option turned on, then in the settings of Docker Desktop turn on integration for your Ubuntu distribution [sorry]. Linux students follow the official instructions for their distribution [sorry].
+Installation happens once per laptop. On Windows and macOS you install the application called Docker Desktop from the official Docker website and open it. On a Mac, pick the download that matches your processor, Apple chip or Intel. On Windows, keep the WSL2 option turned on, then in the settings of Docker Desktop turn on integration for your Ubuntu distribution. Linux students follow the official instructions for their distribution.
 
 After the application is open and running, go to your terminal. The first command, \texttt{docker --version}, prints one line that starts with the words \texttt{Docker version} followed by numbers. It shows that the command is installed.
 
 The second command, \texttt{docker run hello-world}, is the real test. Docker looks for an image named \texttt{hello-world} on your laptop. The first time, it says it is unable to find the image locally, downloads it, and runs it. The output contains the line \texttt{Hello from Docker!} followed by a short explanation.
 
-Two errors are common. A message that Docker cannot connect to the daemon means the Docker Desktop application is not running, so open it and wait until it reports that it has started. A message that the command is not found in Ubuntu on Windows points to the integration setting [sorry]. You have ten minutes to do this now.}
+Two errors are common. A message that Docker cannot connect to the daemon means the Docker Desktop application is not running, so open it and wait until it reports that it has started. A message that the command is not found in Ubuntu on Windows points to the integration setting. You have ten minutes to do this now.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -74,7 +74,7 @@ Two errors are common. A message that Docker cannot connect to the daemon means 
 \note{Minutes 6 to 16.
 Work through Part 1 of the worksheet. Install Docker Desktop if it is missing, open it, run \texttt{docker --version}, then \texttt{docker run hello-world}, and copy the requested lines onto the sheet.
 
-While circulating, look first for laptops where the application was installed but never opened. On Windows, check that the commands are typed in the Ubuntu terminal and that integration is on. Slow downloads are likely when the whole room installs at once, so pair a waiting student with a finished one. Move any laptop that cannot run Docker to the Codespaces fallback by minute 14 [sorry].}
+While circulating, look first for laptops where the application was installed but never opened. On Windows, check that the commands are typed in the Ubuntu terminal and that integration is on. Slow downloads are likely when the whole room installs at once, so pair a waiting student with a finished one. Move any laptop that cannot run Docker to the Codespaces fallback by minute 14.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -153,7 +153,7 @@ docker images
   \draw[arr] (r)--node[above]{\ttfamily pull} (l);
 \end{tikzpicture}
 \note{Minutes 25 to 28.
-The command \texttt{docker images} lists the images stored on your laptop. You should see one entry for \texttt{hello-world}, with a name, a short identifier and a size. The exact column names depend on your Docker version, so read the entry for the name \texttt{hello-world} [sorry]. The command only looks and changes nothing.
+The command \texttt{docker images} lists the images stored on your laptop. You should see one entry for \texttt{hello-world}, with a name, a short identifier and a size. Read the entry for the name \texttt{hello-world}. The command only looks and changes nothing.
 
 Images arrive on your laptop by download. When you type \texttt{docker run} with an image you do not have, Docker downloads it first. There is also a command that downloads without running, and that is a demonstration from the front of the room.
 
@@ -232,7 +232,7 @@ docker ps -a
 \end{lstlisting}
 
 \bigskip
-Running containers, then all containers
+Running containers, then all containers\footnote{Source: \citeurl{docker2026_container_ls}; \citeurl{docker2026_container_run}}
 
 \bigskip
 \centering
@@ -242,7 +242,7 @@ Running containers, then all containers
   \draw[arr] (r)--node[above]{program ends} (s);
 \end{tikzpicture}
 \note{Minutes 43 to 45.
-The command \texttt{docker ps} lists containers that are running right now. Add \texttt{-a}, for all, and the list also includes stopped ones. Each entry shows an identifier, the image it came from, the command, a status and a name that Docker invents when you give none [sorry].
+The command \texttt{docker ps} lists containers that are running right now. Add \texttt{-a}, for all, and the list also includes stopped ones. Each entry shows an identifier, the image it came from, the command, a status and a name that Docker invents when you give none.
 
 To see a running Python container, you need two terminal windows. In the first, run \texttt{docker run -it python} and stay at the Python prompt. In the second, run \texttt{docker ps}. One entry appears with the image \texttt{python}. Go back to the first window and type \texttt{exit()}. Run \texttt{docker ps} again in the second window, and the list holds only its header line. Then run \texttt{docker ps -a}, and the entry is back with a status that says it exited.
 
@@ -267,7 +267,7 @@ While circulating, look for \texttt{docker} commands typed at the Python prompt,
 \end{frame}
 
 \begin{frame}{Container Cleanup}
-Instructor demonstration
+Instructor demonstration\footnote{Source: \citeurl{docker2026_container_logs}}
 
 \bigskip
 \centering
@@ -283,7 +283,7 @@ Instructor demonstration
 \note{Minutes 55 to 58.
 This part is a demonstration from the front, so watch the screen. Some programs run for a long time without a keyboard. A small web server is one example. The first line typed here is \texttt{docker run -d --name web python python -u -m http.server}. The option \texttt{-d} runs the container in the background, and \texttt{--name web} gives it a name. The word \texttt{python} appears twice, first as the image and then as the program inside it. The option \texttt{-u} makes Python print without delay.
 
-Now \texttt{docker ps} shows a running container named \texttt{web}. The command \texttt{docker logs web} shows what the program has printed, which is a line saying that it is serving HTTP [sorry]. The command \texttt{docker stop web} stops it. The container can take a few seconds to stop. Now \texttt{docker ps} no longer lists it, and \texttt{docker ps -a} still lists \texttt{web}. Last, \texttt{docker rm web} removes it, and the list under \texttt{-a} no longer shows it.
+Now \texttt{docker ps} shows a running container named \texttt{web}. The command \texttt{docker logs web} shows what the program has printed, which is a line saying that it is serving HTTP. The command \texttt{docker stop web} stops it. The container can take a few seconds to stop. Now \texttt{docker ps} no longer lists it, and \texttt{docker ps -a} still lists \texttt{web}. Last, \texttt{docker rm web} removes it, and the list under \texttt{-a} no longer shows it.
 
 In recipe terms, the stopped container is a pot left on the stove, and \texttt{rm} clears it away. The image \texttt{python} remains, ready for another run.
 

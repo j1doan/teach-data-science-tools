@@ -54,7 +54,7 @@ Line that failed \hrulefill\ \ Line that supplied the bad value \hrulefill
 \texttt{top\_movies.py} should list the ten movies with the most ratings. It holds one planted bug. Do not change the file in this part.
 \begin{enumerate}
 \item Expected order of the counts, first row to last \hrulefill
-\item Set a breakpoint on the line that starts with \texttt{print}. Start the Python debugger with the option for a file with arguments and enter \texttt{data/ratings.csv} [sorry].
+\item Set a breakpoint on the line that starts with \texttt{print}. Start the Python debugger with the option for a file with arguments and enter \texttt{data/ratings.csv} \footnote{Source: \citeurl{microsoft2026_vscode_python_debug}}.
 \item Press Step Into (F11). Name of the function now running \hrulefill
 \item Value of \texttt{n} \hrulefill
 \item Press Step Over (F10) once. What does \texttt{counts} hold for each \texttt{movieId}?\wl
@@ -122,10 +122,10 @@ ratings = load_ratings("data/ratings.csv")
 \begin{lstlisting}[language=Python,frame=single]
 mean_rating(ratings)
 \end{lstlisting}
-\item Select the \texttt{.venv} kernel [sorry]. Install \texttt{ipykernel} if asked [sorry], then run \texttt{pip freeze > requirements.txt}.
-\item Set a breakpoint in the third cell and choose Debug Cell [sorry]. One variable and its type \wl
-\item Choose Restart, then Run All [sorry]. Numbers beside the cells \wl
-\item Export the notebook to PDF for Gradescope [sorry]. If the export fails, export to HTML and print to PDF [sorry]. Open the PDF and check all three cells.
+\item Select the \texttt{.venv} kernel \footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}. Install \texttt{ipykernel} if asked\footnote{Source: \citeurl{microsoft2026_vscode_jupyter_kernels}}, then run \texttt{pip freeze > requirements.txt}.
+\item Set a breakpoint in the third cell and choose Debug Cell \footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}. One variable and its type \wl
+\item Choose Restart, then Run All. Numbers beside the cells \wl
+\item Export the notebook to PDF for Gradescope. If the export fails, export to HTML instead\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}. Open the PDF and check all three cells.
 \end{enumerate}
 
 \section*{8. Checkpoint (4 min)}

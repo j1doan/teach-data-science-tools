@@ -72,7 +72,7 @@ Each course sets a separate rule.
 \note{Minutes 12 to 14.
 Read the sentence on the screen. An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request. The picture shows the whole exchange. You type, the assistant produces text, and the text may hold code.
 
-The product used in this course, its sign-in steps, the location of its chat panel and the student price are on the worksheet or announced by the instructor [sorry].
+The product used in this course, its sign-in steps, the location of its chat panel and the student price are on the worksheet or announced by the instructor.
 
 Here is a course policy note, and it matters for your other classes. Each UC San Diego course sets a separate rule on AI-written submissions. Students read the syllabus of each course before using an AI coding assistant on graded work. In this seminar the assistant is permitted in your project from today. That permission does not carry over to any other class. A rule can allow explanations and forbid generated code, or forbid both. When a syllabus is unclear, ask that instructor before you use the tool.
 
@@ -137,7 +137,7 @@ Question for the room. The assistant says \texttt{RATINGS.head(1)} holds one col
 \bigskip
 Send code and made-up rows.
 \note{Minutes 18 to 20.
-Assume that anything you type into an assistant leaves your laptop and may be stored by the company that runs it [sorry]. Assistants inside an editor may also read open files by themselves [sorry].
+In this course, treat anything you type into an assistant as leaving your laptop. Treat any file open in an editor as readable by its assistant.
 
 So keep these out of every request. Passwords and API keys, including the content of \texttt{.env}. Rows from the \texttt{data} folder. Names, email addresses and other details about people. Work from a class or a job that you have no permission to share.
 
@@ -337,7 +337,7 @@ ratings is the DataFrame from load_ratings.
 Return a pandas Series with the number of
 ratings for each movieId, indexed by movieId.
 Change no other code.
-\end{lstlisting}
+\end{lstlisting}\footnote{Source: \citeurl{openai2026_advanced_usage}}
 
 \centering
 \begin{tikzpicture}
@@ -356,7 +356,7 @@ Keep the request in a note while you work, so that a second attempt can start fr
 
 Nothing private appears in the request. It contains names of functions and columns, and no rows.
 
-A likely surprise is that two students get different code from the same words. That is normal for these tools [sorry]. Both versions face the same tests.
+A likely surprise is that two students get different code from the same words. That is normal for these tools. Both versions face the same tests.
 
 Question for the room. Suppose the answer returns a dictionary in place of a Series. Which test would fail? The second one, because a plain dictionary has no \texttt{sum} method. Next, the routine around the request.}
 \end{frame}

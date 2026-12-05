@@ -6,6 +6,8 @@
 \usepackage{titletoc}
 \usepackage[most]{tcolorbox}
 \usepackage{hyperref}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\IfFileExists{../../references.bib}{\addbibresource{../../references.bib}}{\addbibresource{../references.bib}}
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
 
 \definecolor{lnblue}{HTML}{1F5FBF}  \definecolor{lnbluebg}{HTML}{F2F5FC}

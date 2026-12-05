@@ -94,7 +94,7 @@ mean rating: <mean of the rating column>
 \item \texttt{week6/long\_job.py} uses only the standard library and prints the time every 30 seconds, 20 times.
 \item \texttt{python3 long\_job.py > job\_output.txt} is started inside \texttt{tmux}, followed by detaching, logging out and logging in after the job ends. The sign \texttt{>} sends the printed text into a file.
 \item \texttt{week6/job\_output.txt} holds 20 lines, with 9 minutes 30 seconds between the first and last times.
-\item In the default DSMLP container, \texttt{python stats.py data/ratings.csv} prints the three lines, saved to \texttt{week6/stats\_output.txt}. [sorry] pandas in the default container.
+\item In the default DSMLP container, \texttt{python stats.py data/ratings.csv} prints the three lines, saved to \texttt{week6/stats\_output.txt}. \footnote{Source: \citeurl{ucsd_dsmlp_blink}} pandas in the default container.
 \item Both output files are copied to the laptop with \texttt{scp} and pushed.
 \end{enumerate}
 

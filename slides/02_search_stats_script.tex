@@ -192,7 +192,7 @@ Start with \texttt{--help}. Run \texttt{grep --help} on Ubuntu. It prints a usag
 
 The first line, which starts with the word \texttt{Usage}, shows the order of the parts. Square brackets around a part mean it is optional. Words in capitals are placeholders that you replace with your own text.
 
-On macOS, some commands do not accept \texttt{--help} and print a short usage message or a complaint instead [sorry]. That is fine. Use the manual page, which comes on the next slide.
+On macOS, if a command rejects \texttt{--help}, that is fine. Use the manual page, which comes on the next slide.
 
 A likely error is a single dash, as in \texttt{-help}. Long option names take two dashes. The error reply then complains about an option, so read it and add the second dash.
 
@@ -208,7 +208,7 @@ python3
 \end{lstlisting}
 
 \bigskip
-Official Python website, \texttt{docs.python.org}
+Official Python website, \texttt{docs.python.org}\footnote{Source: \citeurl{python2026_csv}}
 \note{Minutes 30 to 33.
 The command \texttt{man} opens the manual page of a command. Run \texttt{man head}. A page fills the terminal. The arrow keys scroll. Press the letter \texttt{q} to leave. Forgetting \texttt{q} is the most common way to feel stuck here.
 
@@ -216,7 +216,7 @@ Inside Python there is a different tool. Run \texttt{python3} with nothing after
 
 Keep the two prompts apart. Shell commands such as \texttt{ls} typed after the three signs give a Python error. Python lines typed at the shell prompt give a shell error. Look at the prompt before typing.
 
-The third source is the official Python documentation at \texttt{docs.python.org}. Use its search box to look up the \texttt{csv} module [sorry]. The page has explanations and examples that are longer than what \texttt{help} prints.
+The third source is the official Python documentation at \texttt{docs.python.org}. Use its search box to look up the \texttt{csv} module. The page has explanations and examples that are longer than what \texttt{help} prints.
 
 Question for the room. You want to know what \texttt{len} does while you are already in Python. What do you type? The answer is \texttt{help(len)}. Now try each source yourself. Pick whichever source answers your question the fastest. Most questions in this course need only one of them, and a minute of reading often saves ten minutes of guessing.}
 \end{frame}

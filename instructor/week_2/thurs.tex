@@ -24,8 +24,8 @@ By the end of the meeting each student can
 \item Project the deck \texttt{slides/04\_debugging\_notebooks.pdf}.
 \item Print the worksheet \texttt{handouts/week\_2/thurs.pdf}, one per student.
 \item Prepare the student copy of \texttt{instructor/movie-stats/top\_movies.py}. Delete the first line, a comment, before sharing, so that line numbers match the answer key. Share the copy on the course page or a USB drive. Windows students copy a download into \texttt{movie-stats} with \texttt{cp}, as in Week 1. In the student copy the faulty line is line 8 and the \texttt{print} line is line 13.
-\item Rehearse starting the VS Code debugger with the argument \texttt{data/ratings.csv}, Debug Cell, kernel selection, the \texttt{ipykernel} prompt and PDF export [sorry].
-\item Confirm the current Gradescope upload steps [sorry].
+\item Rehearse starting the VS Code debugger with the argument \texttt{data/ratings.csv}, Debug Cell, kernel selection, the \texttt{ipykernel} prompt and PDF export.
+\item Confirm the current Gradescope upload steps.
 \item Students need \texttt{movie-stats} with \texttt{.venv}, \texttt{data} and the Tuesday \texttt{stats.py}. Offer the worksheet version to a student without it.
 \item Traceback layout and marker lines differ between Python versions.
 \end{itemize}
@@ -128,7 +128,7 @@ print(ratings["Rating"])
 \item No written answer.
 \item No written answer. The kernel is the one in \texttt{.venv}.
 \item One example is \texttt{ratings}, a DataFrame.
-\item 1, 2 and 3 in order [sorry].
+\item 1, 2 and 3 in order.
 \item No written answer. The PDF shows all three cells.
 \end{enumerate}
 
@@ -143,12 +143,12 @@ print(ratings["Rating"])
 \section{Common errors}
 \begin{pitfall}
 \begin{itemize}[nosep]
-\item \texttt{IndexError} in the debugger means no argument was passed. Start with the arguments option [sorry].
+\item If the debugger stops with \texttt{IndexError}, start with the arguments option.
 \item A run that never pauses has its breakpoint on a blank line or a line that does not run.
 \item \texttt{No module named 'pandas'} means the interpreter or kernel is outside \texttt{.venv}.
 \item \texttt{No module named 'stats'} or \texttt{FileNotFoundError} in a notebook means the notebook is outside \texttt{movie-stats}.
 \item After an edit to \texttt{stats.py}, restart the kernel.
-\item For a failed PDF export, use the HTML route [sorry].
+\item For a failed PDF export, use the HTML route\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}.
 \end{itemize}
 \end{pitfall}
 

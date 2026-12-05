@@ -24,9 +24,9 @@ By the end of the meeting each student can
 \item Project the deck \texttt{slides/03\_venv\_scripts.pdf}.
 \item Print the worksheet \texttt{handouts/week\_2/tues.pdf}, one per student.
 \item Students need VS Code, Python 3, a network connection for \texttt{pip install} and the Week 1 folder \texttt{movie-stats} with \texttt{stats.py} and \texttt{data}.
-\item On Windows, rehearse \texttt{code .} from the WSL2 terminal with the WSL extension [sorry].
-\item On Ubuntu inside WSL2, \texttt{python3 -m venv} may need \texttt{sudo apt install python3-venv} [sorry].
-\item Rehearse the VS Code extension install and \texttt{Python: Select Interpreter} [sorry].
+\item On Windows, rehearse \texttt{code .} from the WSL2 terminal with the WSL extension.
+\item On Ubuntu inside WSL2, \texttt{python3 -m venv} may need \texttt{sudo apt install python3-venv}\footnote{Source: \citeurl{ubuntu2026_python3_venv}}.
+\item Rehearse the VS Code extension install and \texttt{Python: Select Interpreter}.
 \item Have the Week 1 program, \texttt{stats\_week1.py} in the reference project, ready for a student without one.
 \item The reference \texttt{stats.py} also holds docstrings, an empty-input check and \texttt{ratings\_per\_movie}. Those belong to Week 4. Show only the version on the worksheet.
 \end{itemize}
@@ -123,7 +123,7 @@ ratings["rating"].mean()
 
 \subsection*{Part 7}
 \begin{enumerate}[nosep]
-\item \texttt{mean rating:} followed by the mean with two decimal places. The value is the student's own output [sorry].
+\item \texttt{mean rating:} followed by the mean with two decimal places. The value is the student's own output.
 \item \texttt{3}, then \texttt{4.0}.
 \end{enumerate}
 
@@ -134,8 +134,8 @@ It installs every package listed in the file into the active environment.
 \begin{pitfall}
 \begin{itemize}[nosep]
 \item For \texttt{No module named 'pandas'}, run \texttt{source .venv/bin/activate}.
-\item An error naming \texttt{ensurepip} calls for \texttt{sudo apt install python3-venv} [sorry].
-\item An \texttt{externally managed environment} message means \texttt{pip} ran outside the environment [sorry]. Activate and repeat.
+\item An error naming \texttt{ensurepip} calls for \texttt{sudo apt install python3-venv}\footnote{Source: \citeurl{ubuntu2026_python3_venv}}.
+\item An \texttt{externally managed environment} message means \texttt{pip} ran outside the environment \footnote{Source: \citeurl{python2026_pep668}}. Activate and repeat.
 \item An environment made in the wrong folder can be left unused. Move to \texttt{movie-stats} and create it again.
 \item For \texttt{IndexError}, add the file name to the command.
 \item If nothing prints, check the last two lines of \texttt{stats.py} and save the file.

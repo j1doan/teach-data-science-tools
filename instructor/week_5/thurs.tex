@@ -24,7 +24,7 @@ By the end of the meeting each student can
 \item Project the deck \texttt{slides/10\_docker\_images.pdf}.
 \item Print the worksheet \texttt{handouts/week\_5/thurs.pdf}, one per student.
 \item Build the reference project in \texttt{instructor/movie-stats/} beforehand, so that the \texttt{python:3.12-slim} download and the package install are rehearsed. The instructor run needs a \texttt{data} folder with the course dataset.
-\item Rehearse the quoted \texttt{-v} path on WSL2 and macOS [sorry].
+\item Rehearse the quoted \texttt{-v} path on WSL2 and macOS.
 \item Prepare a starter folder with \texttt{stats.py}, \texttt{requirements.txt} and \texttt{.gitignore} from the reference project for students without a working copy. Each student supplies the \texttt{data} folder from earlier weeks.
 \item Remind students to open Docker Desktop on arrival.
 \end{itemize}
@@ -92,12 +92,12 @@ The \texttt{Dockerfile} is the written page from which Docker produces the image
 \end{enumerate}
 \subsection*{Part 4}
 \begin{enumerate}[nosep]
-\item An entry with \texttt{movie-stats} and \texttt{week5}. The identifier, size and column layout vary [sorry].
+\item An entry with \texttt{movie-stats} and \texttt{week5}.
 \end{enumerate}
 \subsection*{Part 5}
 \begin{enumerate}[nosep]
 \item A \texttt{FileNotFoundError} naming \texttt{data/ratings.csv}.
-\item \texttt{rows: 100836}, then \texttt{columns: userId, movieId, rating, timestamp}, then \texttt{mean rating:} with a two-decimal value [sorry].
+\item \texttt{rows: 100836}, then \texttt{columns: userId, movieId, rating, timestamp}, then \texttt{mean rating:} with a two-decimal value.
 \item The two outputs agree.
 \item The laptop path is the \texttt{data} folder in \texttt{movie-stats}. The container path is \texttt{/app/data}.
 \end{enumerate}
@@ -134,12 +134,12 @@ The folder holds \texttt{requirements.txt} and \texttt{stats.py}.
 \item Options such as \texttt{-v} go before the image name.
 \item Unchanged output after an edit means the file was not saved or the image was not rebuilt.
 \item For \texttt{ModuleNotFoundError} naming a student file, add the file to the \texttt{COPY} line. For a package, add it to \texttt{requirements.txt}. Build again.
-\item For a rejected push, run \texttt{git pull}, then \texttt{git push} [sorry].
+\item For a rejected push, run \texttt{git pull}, then \texttt{git push} \footnote{Source: \citeurl{git2026_push}}.
 \end{itemize}
 \end{pitfall}
 
 \subsection*{Tooling fallback}
 \begin{notebox}
-A student whose laptop cannot run Docker uses GitHub Codespaces [sorry] with a copy of the data, or works beside a partner and writes the \texttt{Dockerfile} on the student's own laptop.
+A student whose laptop cannot run Docker uses GitHub Codespaces\footnote{Source: \citeurl{github2026_codespaces}} with a copy of the data, or works beside a partner and writes the \texttt{Dockerfile} on the student's own laptop.
 \end{notebox}
 \end{document}

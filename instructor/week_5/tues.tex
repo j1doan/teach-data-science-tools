@@ -23,12 +23,12 @@ By the end of the meeting each student can
 \begin{itemize}[nosep]
 \item Project the deck \texttt{slides/09\_docker\_containers.pdf}.
 \item Print the worksheet \texttt{handouts/week\_5/tues.pdf}, one per student.
-\item Ask students beforehand to install Docker Desktop, since the download in class competes for the wireless network. Check the installation steps for macOS, Windows with WSL2 and Linux [sorry].
+\item Ask students beforehand to install Docker Desktop, since the download in class competes for the wireless network. Check the installation steps for macOS, Windows with WSL2 and Linux \footnote{Source: \citeurl{docker2026_desktop_windows}; \citeurl{docker2026_desktop_mac}; \citeurl{docker2026_engine_install}}.
 \item On the instructor machine, run \texttt{docker run hello-world} and \texttt{docker run -it python} once.
 \item Before the meeting, remove the instructor copy of the \texttt{python} image with \texttt{docker rmi python} if the \texttt{pull} demonstration should show a download. Remove containers made from it first.
 \item Prepare a practice folder that holds only \texttt{hello.txt} for the mount demonstration.
 \item Remove any old container named \texttt{web} with \texttt{docker rm -f web}.
-\item Set up GitHub Codespaces for laptops that cannot run Docker [sorry].
+\item Set up GitHub Codespaces for laptops that cannot run Docker\footnote{Source: \citeurl{github2026_codespaces}}.
 \end{itemize}
 
 \section{Timing}
@@ -132,8 +132,8 @@ The mount command prints \texttt{hello.txt} and any other file in the folder. Af
 \begin{pitfall}
 \begin{itemize}[nosep]
 \item For a message that Docker cannot connect to the daemon, open Docker Desktop and wait until it is running.
-\item For \texttt{docker} not found in Ubuntu on Windows, turn on WSL integration in the Docker Desktop settings [sorry].
-\item For a permission error on Linux, follow the official instructions for running Docker as a regular user [sorry].
+\item For \texttt{docker} not found in Ubuntu on Windows, turn on WSL integration in the Docker Desktop settings \footnote{Source: \citeurl{docker2026_desktop_wsl}}.
+\item For a permission error on Linux, follow the official instructions for running Docker as a regular user \footnote{Source: \citeurl{docker2026_linux_postinstall}}.
 \item A \texttt{SyntaxError} at the Python prompt after a \texttt{docker} command calls for \texttt{exit()} first.
 \item \texttt{docker run python} without \texttt{-it} returns at once. Add the option.
 \item A name conflict for \texttt{web} calls for \texttt{docker rm -f web}.
@@ -142,6 +142,6 @@ The mount command prints \texttt{hello.txt} and any other file in the folder. Af
 
 \subsection*{Tooling fallback}
 \begin{notebox}
-A student whose laptop cannot run Docker uses GitHub Codespaces [sorry] or works beside a partner and alternates typing.
+A student whose laptop cannot run Docker uses GitHub Codespaces\footnote{Source: \citeurl{github2026_codespaces}} or works beside a partner and alternates typing.
 \end{notebox}
 \end{document}

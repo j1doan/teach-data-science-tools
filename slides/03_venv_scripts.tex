@@ -58,17 +58,17 @@ Question for the room. Which of the two reads your file and carries out its line
 \end{tikzpicture}
 
 \bigskip
-Open the folder, add the Python extension, select the interpreter.
+Open the folder, add the Python extension, select the interpreter.\footnote{Source: \citeurl{microsoft2026_vscode_wsl}}\footnote{Source: \citeurl{visualstudio2026_mac_setup}}\footnote{Source: \citeurl{microsoft2026_vscode_python}}\footnote{Source: \citeurl{microsoft2026_vscode_python_envs}}\footnote{Source: \citeurl{microsoft2026_vscode_terminal}}
 \note{Minutes 4 to 7.
 Here are the three areas you will use. On the left is the file list. In the middle is the editor. At the bottom is the built-in terminal.
 
-Step one is opening the folder. In your terminal, run \texttt{cd \textasciitilde/movie-stats} and then \texttt{code .} with a space before the dot. VS Code opens with that folder. Windows students run this from the WSL2 terminal, with the WSL extension installed [sorry]. If the terminal says \texttt{command not found}, open VS Code from its icon and choose Open Folder in the File menu [sorry]. On macOS, the Command Palette has an entry that installs the \texttt{code} command [sorry].
+Step one is opening the folder. In your terminal, run \texttt{cd \textasciitilde/movie-stats} and then \texttt{code .} with a space before the dot. VS Code opens with that folder. Windows students run this from the WSL2 terminal, with the WSL extension installed. If the terminal says \texttt{command not found}, open VS Code from its icon and choose Open Folder in the File menu. On macOS, the Command Palette has an entry that installs the \texttt{code} command.
 
-Step two is the Python extension. Open the Extensions view on the left edge, search for Python, and install the one published by Microsoft [sorry]. An extension is an add-on that teaches the editor a new skill.
+Step two is the Python extension. Open the Extensions view on the left edge, search for Python, and install the one published by Microsoft. An extension is an add-on that teaches the editor a new skill.
 
-Step three is selecting the interpreter. Open the Command Palette with Ctrl-Shift-P, or Cmd-Shift-P on macOS, type \texttt{Python: Select Interpreter}, and pick a Python 3 entry [sorry].
+Step three is selecting the interpreter. Open the Command Palette with Ctrl-Shift-P, or Cmd-Shift-P on macOS, type \texttt{Python: Select Interpreter}, and pick a Python 3 entry.
 
-To get a terminal inside the window, choose New Terminal from the Terminal menu [sorry]. Run \texttt{pwd} there. The answer should end in \texttt{movie-stats}. If it ends somewhere else, you opened a different folder, so open \texttt{movie-stats} again.
+To get a terminal inside the window, choose New Terminal from the Terminal menu. Run \texttt{pwd} there. The answer should end in \texttt{movie-stats}. If it ends somewhere else, you opened a different folder, so open \texttt{movie-stats} again.
 
 If the file list is empty, you have not opened a folder yet.
 
@@ -152,11 +152,11 @@ Question for the room. Which of these two would you send to a classmate, the \te
 \texttt{pip install pandas}\;
 \texttt{pip freeze > requirements.txt}\;
 \end{algorithm}
-A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.
+A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.\footnote{Source: \citeurl{ubuntu2026_python3_venv}}\footnote{Source: \citeurl{python2026_pep668}}
 \note{Minutes 24 to 27.
 These four commands are the whole routine. Your input is a terminal in \texttt{movie-stats}. Your output is a folder \texttt{.venv} and a file \texttt{requirements.txt}.
 
-Line one, \texttt{python3 -m venv .venv}, creates the virtual environment. It may take a few seconds and prints nothing when it works. On Ubuntu inside WSL2, an error that mentions \texttt{ensurepip} usually means a missing system package, fixed with \texttt{sudo apt install python3-venv} [sorry]. Then run line one again.
+Line one, \texttt{python3 -m venv .venv}, creates the virtual environment. It may take a few seconds and prints nothing when it works. On Ubuntu inside WSL2, an error that mentions \texttt{ensurepip} usually means a missing system package, fixed with \texttt{sudo apt install python3-venv}. Then run line one again.
 
 Line two, \texttt{source .venv/bin/activate}, activates the environment in this terminal. Your prompt now starts with \texttt{(.venv)}. Activation lasts only for this terminal. A new terminal needs line two again.
 
@@ -166,7 +166,7 @@ Line four, \texttt{pip freeze > requirements.txt}, writes the list. The sign \te
 
 Run line four again after every new install, so that the list stays current. Use the commands in this order each time you set up a project.
 
-A likely error is running line three before line two. pip then installs somewhere else, or refuses with a message about an externally managed environment [sorry]. Activate and install again.}
+A likely error is running line three before line two. pip then installs somewhere else, or refuses with a message about an externally managed environment. Activate and install again.}
 \end{frame}
 
 \begin{frame}{Virtual Environments}
@@ -180,7 +180,7 @@ A likely error is running line three before line two. pip then installs somewher
 \end{tikzpicture}
 
 \bigskip
-\texttt{which python3} shows the interpreter in use.
+\texttt{which python3} shows the interpreter in use.\footnote{Source: \citeurl{microsoft2026_vscode_python_envs}}
 \note{Minutes 27 to 29.
 The same word, \texttt{python3}, can start different interpreters. Activation decides which one this terminal finds first.
 
@@ -188,7 +188,7 @@ To check, run \texttt{which python3}. With the environment active, the printed p
 
 Now return to the example story. The new terminal had no active environment, so the system interpreter ran and could not find pandas. The fix is one line, the activate command. Installing pandas a second time was never needed.
 
-VS Code keeps its own choice of interpreter. Open \texttt{Python: Select Interpreter} again and pick the entry that mentions \texttt{.venv} [sorry]. Then open a new terminal in VS Code and check with \texttt{which python3}. If the path still points elsewhere, run the activate command yourself.
+VS Code keeps its own choice of interpreter. Open \texttt{Python: Select Interpreter} again and pick the entry that mentions \texttt{.venv}. Then open a new terminal in VS Code and check with \texttt{which python3}. If the path still points elsewhere, run the activate command yourself.
 
 The choice in VS Code and the activation in a terminal are separate settings, so check both.
 

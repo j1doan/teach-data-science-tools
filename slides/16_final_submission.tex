@@ -145,7 +145,7 @@ Run \texttt{git status} and read the list of changed files. Nothing from \texttt
 
 The push prints several lines. The final one shows two short codes, then \texttt{main}, an arrow and \texttt{main}. Your codes differ from the slide. That line means GitHub accepted the commits.
 
-Two errors are common. A push that says \texttt{rejected} usually means GitHub has a commit that your laptop lacks, for example after editing a file in the browser. Run \texttt{git pull --no-rebase}, save and close the editor if one opens, then push again. If Git reports a conflict, stop and raise your hand. A sign-in failure means the terminal lost access to your account. Repeat the sign-in step from Week 3 [sorry].
+Two errors are common. A push that says \texttt{rejected} usually means GitHub has a commit that your laptop lacks, for example after editing a file in the browser. Run \texttt{git pull --no-rebase}, save and close the editor if one opens, then push again. If Git reports a conflict, stop and raise your hand. A sign-in failure means the terminal lost access to your account. Repeat the sign-in step from Week 3.
 
 Question for the room. What does \texttt{Everything up-to-date} tell you after you expected an upload? There was no new commit. Check whether the commit step ran.
 
@@ -370,11 +370,11 @@ Compare names letter by letter, including capital letters, because the terminal 
 \end{tikzpicture}
 
 \bigskip
-Clear \texttt{explore.ipynb} outputs before the last commit.
+Clear \texttt{explore.ipynb} outputs before the last commit.\footnote{Source: \citeurl{jupyter2026_notebook}}
 \note{Minutes 75 to 77.
 Four things stay off GitHub. The \texttt{data} folder holds the dataset. The \texttt{.venv} folder holds installed packages. The \texttt{.env} file is the common place for secret keys. The file \texttt{movies.db} is built again by your script. Your \texttt{.gitignore} lists all four.
 
-Your notebook needs one check too. Outputs under cells are saved inside the notebook file, and they can carry rows of data. Before the last commit, run Restart and Run All to confirm the notebook still works, then clear all outputs and save [sorry].
+Your notebook needs one check too. Outputs under cells are saved inside the notebook file, and they can carry rows of data. Before the last commit, run Restart and Run All to confirm the notebook still works, then clear all outputs and save.
 
 Check the page on GitHub for the four names. If one of them is there, raise your hand before doing anything else. Deleting a file in a new commit leaves the old copy in the history. For a real key, the key has to be cancelled and replaced.
 

@@ -23,12 +23,12 @@ By the end of the meeting each student can
 \begin{itemize}[nosep]
 \item Project the deck \texttt{slides/12\_dsmlp\_jobs.pdf}.
 \item Print the worksheet \texttt{handouts/week\_6/thurs.pdf}, one per student.
-\item Confirm the DSMLP host name, the launch command and the CPU and memory options, and write them on the board [sorry].
-\item Confirm the default container image, its Python version, that both \texttt{python} and \texttt{python3} run, and that pandas is installed [sorry]. Prepare and test a fix if pandas is missing [sorry].
-\item Confirm that the DSMLP home folder is visible inside the container [sorry].
-\item Rehearse the full order of \texttt{ssh}, \texttt{tmux}, launch, run, detach, log out and attach. Confirm that the container survives the disconnect, and note idle and time limits [sorry].
-\item Confirm limits on simultaneous containers per student [sorry].
-\item Rehearse \texttt{git pull} with GitHub sign-in from DSMLP [sorry].
+\item Confirm the DSMLP host name, the launch command and the CPU and memory options, and write them on the board.
+\item Confirm the default container image, its Python version, that both \texttt{python} and \texttt{python3} run, and that pandas is installed. Prepare and test a fix if pandas is missing.
+\item Confirm that the DSMLP home folder is visible inside the container.
+\item Rehearse the full order of \texttt{ssh}, \texttt{tmux}, launch, run, detach, log out and attach. Confirm that the container survives the disconnect, and note idle and time limits.
+\item Confirm limits on simultaneous containers per student.
+\item Rehearse \texttt{git pull} with GitHub sign-in from DSMLP.
 \item Keep a finished \texttt{job\_output.txt} from the rehearsal for demonstration.
 \end{itemize}
 
@@ -84,8 +84,8 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \subsection*{Part 2}
 \begin{enumerate}[nosep]
 \item No written answer.
-\item Yes, if the Tuesday copy finished [sorry].
-\item The values from the board [sorry].
+\item Yes, if the Tuesday copy finished.
+\item The values from the board.
 \item The login machine.
 \end{enumerate}
 
@@ -122,7 +122,7 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \item No written answer.
 \item No written answer. \texttt{README.md} holds both commands.
 \item It sends printed text into a file and replaces an existing file of that name.
-\item tmux keeps the session that holds the container and the job after the SSH connection closes [sorry].
+\item tmux keeps the session that holds the container and the job after the SSH connection closes \footnote{Source: \citeurl{tmux2026_getting_started}}.
 \item No written answer.
 \end{enumerate}
 
@@ -148,19 +148,19 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \begin{pitfall}
 \begin{itemize}[nosep]
 \item \texttt{command not found} for the launch command usually means it was typed on the laptop or misspelled.
-\item A refused or long-waiting launch points to a busy cluster, a missing allocation or earlier containers left running [sorry].
-\item \texttt{No module named pandas} means the default container lacks pandas [sorry]. Demonstrate the rehearsed fix.
+\item A refused or long-waiting launch: report the message to the instructor.
+\item \texttt{No module named pandas} means Python could not locate pandas\footnote{Source: \citeurl{python2026_module_not_found}}. Demonstrate the rehearsed fix.
 \item A missing \texttt{data/ratings.csv} means the wrong folder or an unfinished copy.
 \item \texttt{Already up to date} with no \texttt{week6} folder means the laptop push is missing.
 \item Ctrl-c on the waiting screen stops the job. Run the last command again.
 \item An empty or short output file with a returned prompt means an interrupted job or an ended session.
-\item \texttt{no sessions} after reconnecting can mean another login machine [sorry].
+\item \texttt{no sessions} after reconnecting can mean another login machine\footnote{Source: \citeurl{tmux2026_getting_started}}.
 \item A rejected \texttt{git push} on the laptop means GitHub holds newer commits. Run \texttt{git pull}, then push again.
 \end{itemize}
 \end{pitfall}
 
 \subsection*{Tooling fallback}
 \begin{notebox}
-If launches fail for the whole room, demonstrate the container steps once, or show the rehearsal output. Students can still run \texttt{long\_job.py} in \texttt{tmux} on the login machine if DSMLP rules allow it [sorry], and repeat the container run later.
+If launches fail for the whole room, demonstrate the container steps once, or show the rehearsal output. Students can still run \texttt{long\_job.py} in \texttt{tmux} on the login machine if DSMLP rules allow it, and repeat the container run later.
 \end{notebox}
 \end{document}

@@ -331,8 +331,7 @@ Your tests record how a function behaves. A docstring says it in words, right in
 
 Look at the example. The first line inside the function opens three double quotes and gives the purpose in a few words. After a blank line, one line names the argument and says what kind of thing it is. The next line describes the return value. The last line records the error you added a few minutes ago, because a caller needs to know about it. Three more quotes close the text. The rest of the function follows unchanged.
 
-The words inside do not run. Python stores them with the function, and \texttt{help} can show them. VS Code may also show them when the pointer rests on a function name [sorry].
-
+The words inside do not run. Python stores them with the function, and \texttt{help} can show them.
 A comment that starts with \texttt{\#} is a note for someone reading that line of code. A docstring is for someone who wants to call the function without reading its body.
 
 A likely error is placing the text above the \texttt{def} line. Then it is no longer the docstring. It belongs on the first line under \texttt{def}, indented four spaces. Another is forgetting the closing quotes, which produces a \texttt{SyntaxError}.
@@ -407,7 +406,7 @@ test_mean_rating_empty    failed
 \note{Minutes 72 to 75.
 Some of your classes may check programming work with software. Here are the sentences for it. An autograder is a program that runs a set of tests against a student submission and reports a score. Gradescope is the website UC San Diego courses use to run autograders.
 
-The list on the screen is an example written for this course. It is not a copy of a Gradescope page, and the layout of a real report differs [sorry].
+The list on the screen is an example written for this course. It is not a copy of a Gradescope page.
 
 Read such a report as a list of failed tests. You already know how to do that. Find each test that failed. Read its name, which often says what input was tried. Here the failed one ends in \texttt{empty}, so a good guess is that the function was called with no data. Read any message shown with it.
 

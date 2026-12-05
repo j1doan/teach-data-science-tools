@@ -185,15 +185,15 @@ Read that list carefully. It should show \texttt{.gitignore}, \texttt{stats.py} 
 \end{tikzpicture}
 
 \bigskip
-Clear \texttt{explore.ipynb} outputs before each commit
+Clear \texttt{explore.ipynb} outputs before each commit\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}\footnote{Source: \citeurl{microsoft2026_vscode_ui}}
 \note{Minutes 23 to 25.
 Your project has a notebook named \texttt{explore.ipynb}. A notebook file stores your code cells and also the outputs under them. If a cell displayed rows of the dataset, those rows are saved inside the notebook file. That would carry data into the history even though the \texttt{data} folder is ignored. Outputs also make a diff long and difficult to read.
 
-So the habit is to clear outputs before a commit. Open \texttt{explore.ipynb} in VS Code. Choose the button labeled Clear All Outputs at the top of the notebook [sorry]. Then save the file. Both steps matter, because Git reads the saved file on disk. A cleared notebook that was never saved still has its old outputs on disk.
+So the habit is to clear outputs before a commit. Open \texttt{explore.ipynb} in VS Code. Choose the button labeled Clear All Outputs at the top of the notebook. Then save the file. Both steps matter, because Git reads the saved file on disk. A cleared notebook that was never saved still has its old outputs on disk.
 
 The expected result is a notebook that shows your code cells with nothing printed below them. Your code is unchanged. Only the printed results and figures under the cells are removed, and your saved code stays exactly as you wrote it. Running the cells again brings the outputs back whenever you want to see them, and then you clear and save again before the next commit.
 
-If you cannot find the button, open the command list with Ctrl-Shift-P, or Cmd-Shift-P on macOS, and search for the word clear [sorry].
+If you cannot find the button, open the command list with Ctrl-Shift-P, or Cmd-Shift-P on macOS, and search for the word clear.
 
 Question for the room. What could appear in an output that you would not want to share? Think of data rows, file locations or a printed key. With the notebook clean, you are ready to pack and seal.}
 \end{frame}

@@ -181,7 +181,7 @@ docker build -t movie-stats:week5 .
 \note{Minutes 29 to 32.
 The build command is \texttt{docker build -t movie-stats:week5 .} and it has four pieces. First, \texttt{docker build} asks for a build. Second, \texttt{-t} gives the result a name. Third, \texttt{movie-stats:week5} is that name, with the tag \texttt{week5} after the colon. Last comes a single dot, separated by a space. The dot means the current folder, where Docker looks for the \texttt{Dockerfile} and the files to copy.
 
-Run it from inside \texttt{movie-stats}. Check with \texttt{pwd} first. The output is a series of numbered steps that follow your lines, and the install step takes a while. The first build also downloads the starting image. When the build succeeds, the final lines mention the name you gave, and you get your prompt back without an error message [sorry].
+Run it from inside \texttt{movie-stats}. Check with \texttt{pwd} first. The output is a series of numbered steps that follow your lines, and the install step takes a while. The first build also downloads the starting image. When the build succeeds, the final lines mention the name you gave.
 
 Three errors are likely. A message saying that the command requires one argument means the dot is missing. A message that Docker failed to read the Dockerfile means the terminal is in the wrong folder or the file has a different name. A message that it cannot connect to the daemon means Docker Desktop is closed.
 
@@ -228,7 +228,7 @@ Question for the room. The build stops at the \texttt{RUN} line. Which two files
 \note{Minutes 34 to 44.
 Work through Part 3 of the worksheet. Run \texttt{pwd}, then the build command, and repair errors one at a time with the routine from the previous slide. Copy the requested lines.
 
-While circulating, read the first error with the student instead of the last screenful. Look for a missing dot, a wrong folder, a closed Docker Desktop and pinned package versions that the Python in the \texttt{FROM} line cannot install. Shared wireless can slow the download, so a pair may watch one build while the second one continues. Move laptops without Docker to the fallback [sorry].}
+While circulating, read the first error with the student instead of the last screenful. Look for a missing dot, a wrong folder, a closed Docker Desktop and pinned package versions that the Python in the \texttt{FROM} line cannot install. Shared wireless can slow the download, so a pair may watch one build while the second one continues. Move laptops without Docker to the fallback.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -237,7 +237,7 @@ $ docker images
 ... movie-stats ... week5 ...
 \end{lstlisting}
 \note{Minutes 44 to 48.
-Pause and run \texttt{docker images}. Silent work time. Students should see an entry for \texttt{movie-stats} with the tag \texttt{week5}. The slide shortens the entry, and the layout of the columns depends on the Docker version [sorry].
+Pause and run \texttt{docker images}. Silent work time. Students should see an entry for \texttt{movie-stats} with the tag \texttt{week5}. The slide shortens the entry.
 
 The most common failure is a missing entry because the build ended in an error that scrolled past. The fix is to run the build command again from \texttt{movie-stats}, find the first line marked as an error, repair that line and build once more. A student still building keeps waiting and checks afterward.}
 \end{frame}
@@ -280,12 +280,12 @@ docker run -v "$(pwd)/data:/app/data" \
 \begin{lstlisting}
 rows: 100836
 columns: userId, movieId, rating, timestamp
-mean rating: [sorry]
+mean rating: MEAN
 \end{lstlisting}
 \note{Minutes 50 to 53.
 Here is the run command. On the slide it is split over two lines with a backslash, and you may type it on one line without the backslash. It starts with \texttt{docker run}. Then \texttt{-v} introduces the mount. Inside the quotation marks, \texttt{\$(pwd)/data} is your data folder on the laptop, since the shell replaces \texttt{\$(pwd)} with the current folder. After the colon comes \texttt{/app/data}. The final word is the image name with its tag.
 
-The program prints three lines. The first says \texttt{rows: 100836}. The second lists the columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. The third gives the mean rating with two decimal places. The slide writes \texttt{[sorry]} in place of that number, and your screen shows the value.
+The program prints three lines. The first says \texttt{rows: 100836}. The second lists the columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. The third gives the mean rating with two decimal places. The slide writes \texttt{MEAN} in place of that number, and your screen shows the value.
 
 Then the container stops, because the program ended.
 
@@ -317,10 +317,10 @@ $ docker run -v "$(pwd)/data:/app/data" \
   movie-stats:week5
 rows: 100836
 columns: userId, movieId, rating, timestamp
-mean rating: [sorry]
+mean rating: MEAN
 \end{lstlisting}
 \note{Minutes 65 to 69.
-Pause and run the mounted command once more. Silent work time. Students should see three lines, with \texttt{rows: 100836}, the four column names and a mean rating with two decimal places. The slide marks the mean as \texttt{[sorry]}, and the screen shows the number.
+Pause and run the mounted command once more. Silent work time. Students should see three lines, with \texttt{rows: 100836}, the four column names and a mean rating with two decimal places. The slide marks the mean as \texttt{MEAN}, and the screen shows the number.
 
 The most common failure is \texttt{FileNotFoundError} for \texttt{data/ratings.csv}. The fix is to run \texttt{cd \textasciitilde/movie-stats}, confirm that \texttt{ls data} lists \texttt{ratings.csv}, check the text \texttt{/app/data} in the command and run it again.}
 \end{frame}
@@ -381,17 +381,17 @@ git push
 \node[box] (l) {laptop\\repository};
   \node[hot,right=30mm of l] (g) {GitHub};
   \draw[arr] (l)--node[above]{\ttfamily push} (g);
-\end{tikzpicture}
+\end{tikzpicture}\footnote{Source: \citeurl{git2026_push}}
 \note{Minutes 79 to 81.
 The Dockerfile is part of your project, so it belongs in the history and on GitHub. These are the commands from Week 3, with one look first.
 
 Before them, open \texttt{README.md} and add the build command and the run command, so that a reader knows how to run this part. Save the file.
 
-Run \texttt{git status}. The list should show \texttt{Dockerfile} as a new file and \texttt{README.md} as changed. It should show nothing from \texttt{data}, which your \texttt{.gitignore} leaves out. If \texttt{stats.py} appears as changed, check with \texttt{git diff} that the label is back to its old text. Then run \texttt{git add .}, then the commit with the message \texttt{Add Dockerfile}, then \texttt{git push}. Refresh the repository page on GitHub, and the file appears in the list [sorry].
+Run \texttt{git status}. The list should show \texttt{Dockerfile} as a new file and \texttt{README.md} as changed. It should show nothing from \texttt{data}, which your \texttt{.gitignore} leaves out. If \texttt{stats.py} appears as changed, check with \texttt{git diff} that the label is back to its old text. Then run \texttt{git add .}, then the commit with the message \texttt{Add Dockerfile}, then \texttt{git push}. Refresh the repository page on GitHub, and look for the file in the list.
 
 Return to the story. A friend who clones your repository gets the written recipe. With Docker and a copy of the data in a \texttt{data} folder, the friend can type your two commands and cook the same dish.
 
-A likely error is a rejected push because GitHub has a newer commit, for instance after an edit on the website. Run \texttt{git pull}, then \texttt{git push} again [sorry]. Ask for help if Git opens an editor.
+A likely error is a rejected push because GitHub has a newer commit, for instance after an edit on the website. Run \texttt{git pull}, then \texttt{git push} again. Ask for help if Git opens an editor.
 
 Question for the room. Why is the image itself absent from this list? Git records the files in your folder, and the image is stored by Docker elsewhere. It can be rebuilt from those files. Now finish the part.}
 \end{frame}

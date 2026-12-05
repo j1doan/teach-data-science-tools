@@ -109,29 +109,29 @@ Question for the room. Which of the three kinds of laptop do you have? The next 
 WSL2 is Windows Subsystem for Linux version 2. WSL2 runs a Linux operating system inside Windows, so Windows students type the same commands as macOS and Linux students.
 
 \medskip
-Windows only, in PowerShell run as administrator [sorry]
+Windows only, in PowerShell run as administrator \footnote{Source: \citeurl{microsoft2026_wsl_install}}
 
 \begin{lstlisting}
 wsl --install
 \end{lstlisting}
 
-Restart, then open Ubuntu
+Restart, then open Ubuntu\footnote{Source: \citeurl{microsoft2026_wsl_troubleshooting}}
 \note{Minutes 8 to 11.
 This slide is for Windows laptops. Everyone else can read along, because a neighbor may need a second pair of eyes.
 
-First, open PowerShell as an administrator. Search for PowerShell in the Start menu, right-click it and choose Run as administrator [sorry]. Then type \texttt{wsl --install} and press Enter. The command downloads Linux, so it takes a while and needs the network. When it finishes, restart the laptop.
+First, open PowerShell as an administrator. Search for PowerShell in the Start menu, right-click it and choose Run as administrator. Then type \texttt{wsl --install} and press Enter. The command downloads Linux, so it takes a while and needs the network. When it finishes, restart the laptop.
 
-After the restart, open the app named Ubuntu from the Start menu [sorry]. The first time, it asks you to create a user name and a password for Linux. Choose a short user name in lowercase letters. This name will appear in the path of your Linux home folder. When you type the password, nothing appears on the screen, and no dots show. The keys are still being read. Type it, press Enter, and type it again when asked. Remember it, because installing software asks for it later.
+After the restart, open the app named Ubuntu from the Start menu. The first time, it asks you to create a user name and a password for Linux. Choose a short user name in lowercase letters. This name will appear in the path of your Linux home folder. When you type the password, nothing appears on the screen, and no dots show. The keys are still being read. Type it, press Enter, and type it again when asked. Remember it, because installing software asks for it later.
 
 To check the result, go back to PowerShell and run \texttt{wsl -l -v}. The list should show Ubuntu with the number 2 in the version column.
 
-One likely error mentions virtualization. That points to a setting in the laptop firmware that is switched off [sorry]. Raise your hand and the instructor will help. If WSL2 is already installed, skip the install and open Ubuntu.
+One likely error mentions virtualization. That points to a setting in the laptop firmware that is switched off. Raise your hand and the instructor will help. If WSL2 is already installed, skip the install and open Ubuntu.
 
 From now on, Windows students type every course command in the Ubuntu window. PowerShell is only for this setup. Next is the check that every laptop runs, Windows laptops included.}
 \end{frame}
 
 \begin{frame}[fragile]{Python Install}
-All laptops, in the terminal
+All laptops, in the terminal\footnote{Source: \citeurl{apple2026_command_line_tools}}\footnote{Source: \citeurl{python2026_downloads}}
 
 \bigskip
 \begin{lstlisting}
@@ -145,7 +145,7 @@ A working laptop prints the word \texttt{Python} followed by a version number th
 
 On Ubuntu inside WSL2, Python 3 is normally present already. If the shell answers \texttt{command not found}, run \texttt{sudo apt update} and then \texttt{sudo apt install python3}. The word \texttt{sudo} means run as the administrator, and it asks for your Linux password.
 
-On macOS, the command may open a window offering to install developer tools [sorry]. Accept it and run the check again when it finishes. Another route is the installer from python.org [sorry].
+On macOS, the command may open a window offering to install developer tools. Accept it and run the check again when it finishes. Another route is the installer from python.org.
 
 A common error is typing \texttt{python} without the 3. On many laptops that name is missing or points somewhere else, so use \texttt{python3}. Another is a capital P. The shell cares about letter case, so type the command in lowercase. If the check works, there is nothing else to install for Python today.
 
@@ -364,9 +364,9 @@ While circulating, look for students stuck inside nano (Ctrl-X leaves), a missin
 \end{tikzpicture}
 
 \bigskip
-Windows files appear under \texttt{/mnt/c} in Ubuntu.
+Windows files appear under \texttt{/mnt/c} in Ubuntu.\footnote{Source: \citeurl{grouplens2026_movielens}}
 \note{Minutes 70 to 72.
-Time to build the real project folder. First get the dataset. Download \texttt{ml-latest-small.zip} from the GroupLens MovieLens page [sorry] and unzip it in your Downloads folder [sorry]. The instructor has a copy if the network is slow. The archive holds several files, and the project needs only two of them.
+Time to build the real project folder. First get the dataset. Download \texttt{ml-latest-small.zip} from the GroupLens MovieLens page and unzip it in your Downloads folder. The instructor has a copy if the network is slow. The archive holds several files, and the project needs only two of them.
 
 Then you work in the terminal. Make \texttt{movie-stats} in your home folder. Move into it. Make a folder named \texttt{data}. Copy \texttt{ratings.csv} and \texttt{movies.csv} into \texttt{data}.
 

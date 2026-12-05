@@ -87,18 +87,18 @@ gh auth login
 \bigskip
 \begin{itemize}
   \item One time per laptop
-  \item Choose GitHub.com, HTTPS and browser [sorry]
+  \item Choose GitHub.com, HTTPS and browser \footnote{Source: \citeurl{github2026_gh_auth}}\footnote{Source: \citeurl{github2021_password_auth}}\footnote{Source: \citeurl{gitecosystem2026_gcm}}
 \end{itemize}
 \note{Minutes 14 to 17.
-Your laptop has to prove to GitHub who you are, and you set that up one time. The tool is the GitHub command line program, typed as \texttt{gh}. First run \texttt{gh --version}. A version number means it is installed. If the terminal says \texttt{command not found}, install it. On Ubuntu inside WSL2, run \texttt{sudo apt update} and then \texttt{sudo apt install gh}. On macOS, download the installer from \texttt{cli.github.com} [sorry].
+Your laptop has to prove to GitHub who you are, and you set that up one time. The tool is the GitHub command line program, typed as \texttt{gh}. First run \texttt{gh --version}. A version number means it is installed. If the terminal says \texttt{command not found}, install it. On Ubuntu inside WSL2, run \texttt{sudo apt update} and then \texttt{sudo apt install gh}. On macOS, follow the installation steps on \texttt{cli.github.com}.
 
-Next run \texttt{gh auth login}. It asks several questions, and you answer with the arrow keys and Enter. Choose GitHub.com as the site and HTTPS as the protocol. Answer yes when it offers to set up Git with your sign-in. Then choose the web browser option [sorry]. The terminal shows a short code. Copy it, open the page it names, paste the code and approve [sorry]. The terminal then reports that you are logged in [sorry].
+Next run \texttt{gh auth login}. It asks several questions, and you answer with the arrow keys and Enter. Choose GitHub.com as the site and HTTPS as the protocol. Answer yes when it offers to set up Git with your sign-in. Then choose the web browser option. The terminal shows a short code. Copy it, open the page it names, paste the code and approve. Follow the prompts until the sign-in finishes.
 
 One likely problem in WSL2 is that no browser opens by itself. Open the browser in Windows, type the address printed in the terminal, and enter the code there.
 
-Another surprise comes when Git asks for a username and password during a push. GitHub does not accept your account password at that prompt [sorry]. Press Ctrl-C, run \texttt{gh auth login} again, and say yes to the Git question.
+Another surprise comes when Git asks for a username and password during a push. GitHub does not accept your account password at that prompt. Press Ctrl-C, run \texttt{gh auth login} again, and say yes to the Git question.
 
-Students using Git for Windows outside WSL may see a browser sign-in window at the first push instead [sorry].
+Students using Git for Windows outside WSL may see a browser sign-in window at the first push instead.
 
 Question for the room. Do you need to do this before every push? No, the laptop remembers it. Next, you need an empty place on GitHub to receive the copy.}
 \end{frame}
@@ -106,24 +106,24 @@ Question for the room. Do you need to do this before every push? No, the laptop 
 \begin{frame}{GitHub Setup}
 \centering
 \begin{tikzpicture}
-  \node[box] (o) {course\\organization [sorry]};
+  \node[box] (o) {course\\organization};
   \node[hot,right=24mm of o] (r) {\ttfamily movie-stats-USERNAME\\empty repository};
   \draw[arr] (o)--node[above]{holds} (r);
 \end{tikzpicture}
 
 \bigskip
 \begin{itemize}
-  \item Your GitHub name replaces \texttt{USERNAME}
-  \item No README, \texttt{.gitignore} or license
+  \item Your GitHub name replaces \texttt{USERNAME}\footnote{Source: \citeurl{github2026_new_repo}}
+  \item No README, \texttt{.gitignore} or license\footnote{Source: \citeurl{github2026_new_repo}}
 \end{itemize}
 \note{Minutes 17 to 19.
-Now create the place that receives your commits. In the browser, go to the course organization on GitHub. An organization is a shared account that holds many repositories. The instructor gives the link in class [sorry]. Choose the button for a new repository [sorry].
+Now create the place that receives your commits. In the browser, go to the course organization on GitHub. An organization is a shared account that holds many repositories. The instructor gives the link in class. Choose the button for a new repository.
 
-The name matters. Type \texttt{movie-stats-} followed by your own GitHub username. A student whose username is \texttt{mlopez} types \texttt{movie-stats-mlopez}. Choose private visibility [sorry].
+The name matters. Type \texttt{movie-stats-} followed by your own GitHub username. A student whose username is \texttt{mlopez} types \texttt{movie-stats-mlopez}. Choose private visibility.
 
-Leave the repository empty. Do not add a README file, a \texttt{.gitignore} file or a license on that page [sorry]. Each of those creates a commit on GitHub that your laptop has never seen, and your first push is then rejected. You already have a \texttt{.gitignore}, and you will write the README file yourself in a few minutes.
+Leave the repository empty. Do not add a README file, a \texttt{.gitignore} file or a license on that page. Each of those creates a commit on GitHub that your laptop has never seen, and your first push is then rejected. You already have a \texttt{.gitignore}, and you will write the README file yourself in a few minutes.
 
-After you create it, the page shows an address that begins with \texttt{https} and ends with the repository name, usually followed by \texttt{.git} [sorry]. Copy the HTTPS form. The other form begins with \texttt{git@} and needs a different kind of sign-in. The slides write \texttt{URL} wherever your address goes.
+After you create it, the page shows an address that begins with \texttt{https} and ends with the repository name. Copy the HTTPS form. The other form begins with \texttt{git@} and needs a different kind of sign-in. The slides write \texttt{URL} wherever your address goes.
 
 A likely error is creating the repository under your personal account. Check the owner name shown beside the repository name before you press the create button.
 
@@ -237,11 +237,11 @@ Question for the room. Where did \texttt{git remote add} go? It was setup, and t
 \begin{tikzpicture}
   \node[box] (f) {\ttfamily README.md};
   \node[hot,right=30mm of f] (p) {repository\\front page};
-  \draw[arr] (f)--node[above]{shown on [sorry]} (p);
+  \draw[arr] (f)--node[above]{shown to visitors} (p);
 \end{tikzpicture}
 
 \bigskip
-A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.
+A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.\footnote{Source: \citeurl{github2026_readme}}
 \note{Minutes 45 to 47.
 Read the definition on the screen. A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.
 
@@ -276,7 +276,7 @@ HASH (HEAD -> main, origin/main) Add README
  ...
 \end{lstlisting}
 \note{Minutes 57 to 60.
-Pause and run the log. Silent work time. Students should see \texttt{Add README} on the top line, with both \texttt{HEAD -> main} and \texttt{origin/main} beside it. The code at the start differs on every laptop. If a long list fills the screen, press \texttt{q}. Then reload the repository page. The text of the README file should appear below the file list [sorry].
+Pause and run the log. Silent work time. Students should see \texttt{Add README} on the top line, with both \texttt{HEAD -> main} and \texttt{origin/main} beside it. The code at the start differs on every laptop. If a long list fills the screen, press \texttt{q}. Then reload the repository page and look for the text of the README file below the file list.
 
 The most common failure is that \texttt{origin/main} sits on a lower line than \texttt{HEAD -> main}. The commit exists on the laptop and was never pushed. The fix is to run \texttt{git push} and then the log again. If the top line is an older message, the README file was not committed. Save it, then run \texttt{git add .}, the commit command and \texttt{git push}.}
 \end{frame}
@@ -384,7 +384,7 @@ Movie ratings
 \end{lstlisting}
 
 \bigskip
-Top is this folder. Bottom came from GitHub.
+Top is this folder. Bottom came from GitHub.\footnote{Source: \citeurl{microsoft2026_vscode_merge}}
 \note{Minutes 82 to 85.
 This is the content of \texttt{README.md} after the conflict. Git wrote both versions into the file and added three marker lines around them.
 
@@ -394,7 +394,7 @@ Resolving means editing the file until it reads the way you want. You may keep t
 
 A common mistake is leaving a marker line in the file. Git will accept the commit anyway, and the strange rows then appear in the project for every reader. In a Python file, a leftover marker causes a syntax error. Search the file for a row of equals signs before saving.
 
-VS Code may show buttons above the conflict for keeping one side [sorry]. They edit the same text, and you should still read the result.
+VS Code may show buttons above the conflict for keeping one side. They edit the same text, and you should still read the result.
 
 Question for the room. Which lines have to disappear? All three markers. Then the usual commands finish the job.}
 \end{frame}
@@ -413,7 +413,7 @@ The file is edited and saved. Now come three commands that you already know.
 
 First, \texttt{git add .} packs the resolved file. This is also how Git learns that the conflict in that file has been settled. Second, \texttt{git commit -m} with the message \texttt{Resolve title conflict} records the result. This commit joins the two lines of history, the one from this folder and the one from GitHub. The message tells a later reader why that join happened. Third, \texttt{git push} sends it, and this time GitHub accepts, because the folder now contains everything GitHub had.
 
-Reload the practice repository page and the combined title appears [sorry]. Then \texttt{git status} in \texttt{demo-b} reports a clean working tree.
+Reload the practice repository page and look for the combined title. Then \texttt{git status} in \texttt{demo-b} reports a clean working tree.
 
 For your own project, you will rarely meet a conflict while you work alone on one laptop. It can happen if you edit a file on the GitHub website and edit the same line on your laptop before pulling. A useful habit is to run \texttt{git pull} before you start working, whenever the GitHub copy may have changed.
 

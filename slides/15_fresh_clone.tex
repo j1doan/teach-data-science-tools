@@ -67,15 +67,15 @@ Question for the room. On your first day with an unfamiliar project, what is the
 \end{tikzpicture}
 
 \bigskip
-Setup step before any clone [sorry]
+Setup step before any clone\footnote{Source: \citeurl{github2026_invite}}\footnote{Source: \citeurl{github2026_git_clone}}\footnote{Source: \citeurl{github2026_troubleshooting_cloning}}
 \note{Minutes 4 to 6.
 Your repository on GitHub is stored in the course organization, and your partner may not be able to see it yet. Granting access is a setup step. You do it once for this partner, before any command.
 
-You are the owner of your own repository. Open its page on GitHub in a browser. Choose Settings, then the page for collaborators, then the button that adds people [sorry]. Type the GitHub user name of your partner, check the spelling, and send the invitation. Your partner then opens the invitation from email or from GitHub notifications and accepts it [sorry]. After that, send your partner the address of your repository. The green Code button on the repository page shows the address for HTTPS [sorry].
+You are the owner of your own repository. Open its page on GitHub in a browser. Choose Settings, then the page for collaborators, then the button that adds people. Type the GitHub user name of your partner, check the spelling, and send the invitation. Your partner then opens the invitation from email or from GitHub notifications and accepts it. After that, send your partner the address of your repository. The green Code button on the repository page shows the address for HTTPS.
 
 Give access only to the partner assigned to you. Never share a password or a token. Your partner signs in with a separate account.
 
-Two errors are common. The first is an invitation sent to a wrong user name that looks almost right. The second is a partner who never accepts, and in that case the later download reports that the repository is not found [sorry]. If your settings page has no way to add people, raise your hand, because the instructor can grant access instead.
+Two errors are common. The first is an invitation sent to a wrong user name that looks almost right. The second is a partner who never accepts, and in that case the later download reports that the repository is not found. If your settings page has no way to add people, raise your hand, because the instructor can grant access instead.
 
 During this step, your partner also has to be signed in to GitHub from the terminal, as set up in Week 3. Now do both directions of the invitation.}
 \end{frame}
@@ -84,7 +84,7 @@ During this step, your partner also has to be signed in to GitHub from the termi
 \begin{itemize}
   \item Worksheet Part 1
   \item Exchange GitHub user names
-  \item Invite and accept [sorry]
+  \item Invite and accept
   \item Send the repository address
 \end{itemize}
 \note{Minutes 6 to 12.
@@ -126,13 +126,13 @@ cat README.md
 \end{lstlisting}
 
 \bigskip
-Replace \texttt{URL} and \texttt{USERNAME} with your partner's.
+Replace \texttt{URL} and \texttt{USERNAME} with your partner's.\footnote{Source: \citeurl{github2026_troubleshooting_cloning}}
 \note{Minutes 14 to 17.
 These five commands are the whole workflow before the README takes over. Open a new terminal window first. If your prompt starts with \texttt{(.venv)}, your own environment is active, and it would hide missing packages. Type \texttt{deactivate} or use the new window.
 
 Line one makes a folder named \texttt{partner} in your home folder, and \texttt{-p} avoids an error if the folder exists, so the work of your partner stays apart from yours. Line two moves into it. Line three downloads the repository. Replace the word \texttt{URL} with the address on your sheet. Git prints a line that starts \texttt{Cloning into} and names the new folder. Line four moves into that folder. Replace \texttt{USERNAME} with the GitHub user name of your partner. Line five prints the README in the terminal. You can also open the folder in VS Code and read it there.
 
-One likely error says the repository is not found [sorry]. Check the address, then check that you accepted the invitation and signed in with the invited account. Another says the destination path already exists. That means a clone with this name is already in the folder. Raise your hand before changing anything.
+One likely error says the repository is not found. Check the address, then check that you accepted the invitation and signed in with the invited account. Another says the destination path already exists. That means a clone with this name is already in the folder. Raise your hand before changing anything.
 
 Run \texttt{ls} after line four. You should see files such as \texttt{README.md}, \texttt{stats.py} and \texttt{requirements.txt}. You should see no \texttt{data} folder.
 

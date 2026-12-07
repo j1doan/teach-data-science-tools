@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Welcome to Data Science Tools and Skills. This course teaches the software tools that Data Science classes at UC San Diego expect you to use. Python is the only thing you need coming in. Every meeting runs the same way. We start with a short explanation, then you try it on your own laptop with a worksheet. We meet Tuesday and Thursday from 3:30 to 5:00 for ten weeks. Today is all about files and folders.
+
+If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -25,16 +31,12 @@
 
 \bigskip
 Tools used in Data Science classes
-\note{Minutes 0 to 2.
-Welcome to Data Science Tools and Skills. This course is about the software tools that Data Science classes at UC San Diego ask you to use. The only thing you need to know already is Python programming. You do not need any experience with a terminal, with Git or with anything else on this screen.
+\note{Minutes 1 to 2.
+You don't need any experience with a terminal, Git, or anything else on this screen. Read the row from left to right. The terminal is the window where you type commands. Next come Python tools such as virtual environments, debuggers and tests. Then Git and GitHub keep a history of your work. Docker and DSMLP let your program run on other computers. At the far right, you store data in a database and ask it questions in SQL.
 
-The picture shows the order. Today starts with the terminal, which is a window where you type commands. After that come Python tools such as a virtual environment, a debugger and tests. Next are Git and GitHub, which save the history of your work. Then come Docker and DSMLP, which help your program run on other computers. After those you store data in a database and ask questions with SQL.
+Some of those names probably mean nothing yet, and that's fine. Each one gets explained in the week it first shows up.
 
-Some of those names may mean nothing to you yet. That is expected. Each one is explained in the week where it first appears.
-
-Every meeting follows the same pattern. You hear a short explanation, and then you try it on your own laptop with a worksheet. Meetings are on Tuesday and Thursday from 3:30 to 5:00 for ten weeks.
-
-Question for the room. Who has typed a command into a terminal before? Raise a hand. If your hand stayed down, you are in the right place, because today begins at the first command. Next, here is the project that ties the tools together.}
+Who has typed a command into a terminal before? Raise your hand. If your hand stays down, you're in the right place, because today starts at the very first command. Next comes the project that ties all of this together.}
 \end{frame}
 
 \begin{frame}{Course Overview}
@@ -49,15 +51,15 @@ Question for the room. Who has typed a command into a terminal before? Raise a h
 \bigskip
 One project folder that grows each week
 \note{Minutes 2 to 4.
-You will build one project during the course. It lives in a folder named \texttt{movie-stats}. The project computes statistics on a set of movie ratings called MovieLens ml-latest-small. Two files from that set matter. The file \texttt{ratings.csv} holds 100836 ratings, and the file \texttt{movies.csv} holds 9742 movies. A CSV file is a plain text file in which commas separate the values on each line.
+You'll build one project across the course, and it lives in a folder named \texttt{movie-stats}. The left box in the picture holds the movie ratings, which come from a set called MovieLens ml-latest-small. Two files from that set matter today. \texttt{ratings.csv} holds 100836 ratings, and \texttt{movies.csv} holds 9742 movies. A CSV file is a plain text file where commas separate the values on each line.
 
-Each week adds to the same folder. This week the part is a short Python program that reads the ratings and prints three facts about them. Later weeks add a history of your changes, tests, a way to run the program on other computers and a database.
+Where does the project sit? The middle box is \texttt{movie-stats}, your project. Each week adds to that same folder. This week's part is a short Python program that reads the ratings and prints three facts about them. Moving right along the arrow, you reach statistics about movies, which is where the project ends up. Later weeks add a history of your changes, tests, a way to run the program on other computers, and a database.
 
-Today has a modest goal. By the end you will have Python working in a terminal, a folder named \texttt{movie-stats} in your home folder, and the two data files inside it. On Thursday you write the program.
+Today's goal is modest. By the end you'll have Python working in a terminal, a \texttt{movie-stats} folder in your home folder, and the two data files inside it. On Thursday you write the program.
 
-Keep that folder. Later meetings start from it, so avoid deleting it or moving it around.
+Keep that folder. Later meetings start from it, so try not to delete it or move it around.
 
-Question for the room. Suppose you had 100836 ratings. What is one thing you would want to know about them? Take ten seconds and tell the person beside you. Many answers, such as the average rating, are things a short program can compute. First, here is an example story about why a terminal is worth learning.}
+Suppose you had 100836 ratings. What is one thing you'd want to know about them? Take ten seconds and tell the person beside you. Many answers, like the average rating, are things a short program can compute.}
 \end{frame}
 
 \begin{frame}{Terminal Basics}
@@ -72,13 +74,13 @@ Question for the room. Suppose you had 100836 ratings. What is one thing you wou
 \bigskip
 An example story about a vanishing window
 \note{Minutes 4 to 6.
-Here is an example story. A student writes a small Python program in a file named \texttt{hello.py}. The program has one line that prints a greeting. The student wants to see it run, so the student double-clicks the file, the same way one opens a photo. A black window flashes on the screen and closes. The student tries again and watches closely. The same flash happens. Did the program run? Did it fail? Was there an error message? The student cannot tell, because the window is gone before anyone can read it.
+Imagine you've just written your first Python program. It's one line that says hello, in a file called \texttt{hello.py}. You want to see it work, so you double-click it, like you would a photo. A black window pops up and it's gone. You try again, staring this time. Same thing. So did it run? Did it break? You've got no idea, because you never got to read anything.
 
-In the story, the program was fine. The window belonged to the program, and when the program finished, the window closed with it. Not every laptop behaves this way when you double-click a Python file, but the confusion in the story is common to many first programs.
+Watch the sequence in the picture. Left is the double-click. Middle is the window opening. Right is the window closing, with the flash in between. The program itself was fine. The window belonged to the program, and it closed the moment the program finished. Some laptops behave differently when you double-click a Python file, but this confusion is common with first programs.
 
-The way out is to open a window first and keep it open. Then you type a command that runs the program inside that window. The printed greeting stays on the screen. An error message also stays on the screen, so you can read it and act on it.
+The fix is to open a window first and keep it open. Then you type a command that runs the program inside that window. The greeting stays on the screen, and so does any error message, so you can read it and act on it.
 
-Question for the room. If a program fails, which is more useful, a window that vanishes or a window that keeps the error message? The second one, because the message is your main clue. That window is called a terminal, and the next slide defines it along with two related words.}
+If a program fails, which window would you rather have, one that vanishes or one that keeps the error message? The second one, since the message is your main clue. That window is called a terminal.}
 \end{frame}
 
 \begin{frame}{Terminal Basics}
@@ -94,15 +96,13 @@ Question for the room. If a program fails, which is more useful, a window that v
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 \note{Minutes 6 to 8.
-Two terms on the screen come first. A terminal is a program that accepts typed commands and prints the results as text. A shell is the program inside the terminal that reads each typed command and runs the command. The shells used in this course are bash and zsh.
+Picture one window on your screen. That window is the terminal. It takes typed commands and prints the results as text. Inside it sits the shell, which waits for your line, runs it and prints the answer. The shells in this course are \texttt{bash} and \texttt{zsh}.
 
-In practice you see one window. The terminal is the window. The shell is the part inside that waits for your line, reads it when you press Enter, runs it and prints what came back. Then it shows a prompt again. A prompt is the short text at the start of the line that means the shell is ready. It often ends in a dollar sign or a percent sign.
+If you follow the diagram from left to right, you type a line, press Enter, the shell runs it, and the result comes back. Then you get a fresh prompt. The prompt is the short text at the start of the line that tells you the shell is ready. It often ends in a dollar sign or a percent sign.
 
-A third term matters for Windows laptops. WSL2 is Windows Subsystem for Linux version 2. WSL2 runs a Linux operating system inside Windows, so Windows students type the same commands as macOS and Linux students.
+If you're on Windows, there's one more term, WSL2. It stands for Windows Subsystem for Linux version 2. It runs a Linux operating system inside Windows, so Windows students type the same commands as macOS and Linux students. That is why the Windows install step exists. After it, everyone in the room follows the same instructions.
 
-That is the reason for the Windows install step. After it, everyone in the room can follow the same instructions. On macOS the terminal is an app named Terminal, and its usual shell is zsh. On Linux you already have a terminal. On Windows you will install WSL2 with Ubuntu, which is one kind of Linux, and its shell is bash.
-
-Question for the room. Which of the three kinds of laptop do you have? The next two slides give the steps, so listen for yours.}
+On a Mac, the terminal is an app named Terminal, and its usual shell is \texttt{zsh}. On Linux you already have a terminal. On Windows you'll install WSL2 with Ubuntu, which is one kind of Linux, and its shell is \texttt{bash}. Which of the three kinds of laptop do you have? The next two slides give the steps, so listen for yours.}
 \end{frame}
 
 \begin{frame}[fragile]{Python Install}
@@ -117,17 +117,16 @@ wsl --install
 
 Restart, then open Ubuntu\footnote{Source: \citeurl{microsoft2026_wsl_troubleshooting}}
 \note{Minutes 8 to 11.
-This slide is for Windows laptops. Everyone else can read along, because a neighbor may need a second pair of eyes.
+This slide is for Windows laptops. Everyone else can read along, since a neighbor may need a second pair of eyes.
 
-First, open PowerShell as an administrator. Search for PowerShell in the Start menu, right-click it and choose Run as administrator. Then type \texttt{wsl --install} and press Enter. The command downloads Linux, so it takes a while and needs the network. When it finishes, restart the laptop.
+The first line is marked Windows only. Open PowerShell as an administrator. Search for PowerShell in the Start menu, right-click it and choose Run as administrator. Then type \texttt{wsl --install} and press Enter. The command downloads Linux, which takes a while and needs the network. Once it finishes, restart the laptop.
 
-After the restart, open the app named Ubuntu from the Start menu. The first time, it asks you to create a user name and a password for Linux. Choose a short user name in lowercase letters. This name will appear in the path of your Linux home folder. When you type the password, nothing appears on the screen, and no dots show. The keys are still being read. Type it, press Enter, and type it again when asked. Remember it, because installing software asks for it later.
+Once you're back, open the app named Ubuntu from the Start menu. On first launch, it asks for a user name and a password for Linux. Pick a short user name in lowercase letters, since it shows up in the path of your Linux home folder. When you type the password, no dots appear, but the keys are still being read. Type it, press Enter, then type it again when asked. Remember it, because installing software asks for it later.
 
-To check the result, go back to PowerShell and run \texttt{wsl -l -v}. The list should show Ubuntu with the number 2 in the version column.
+Go back to PowerShell and run \texttt{wsl -l -v}. The list should show Ubuntu with the number 2 in the version column.
+If you see an error about virtualization, a setting in the laptop firmware is usually switched off. Raise your hand and the instructor will help. If WSL2 is already installed, skip the install and just open Ubuntu.
 
-One likely error mentions virtualization. That points to a setting in the laptop firmware that is switched off. Raise your hand and the instructor will help. If WSL2 is already installed, skip the install and open Ubuntu.
-
-From now on, Windows students type every course command in the Ubuntu window. PowerShell is only for this setup. Next is the check that every laptop runs, Windows laptops included.}
+From here on, type every course command in the Ubuntu window. PowerShell is only for this setup. Everyone, Windows laptops included, runs the next check.}
 \end{frame}
 
 \begin{frame}[fragile]{Python Install}
@@ -139,17 +138,17 @@ $ python3 --version
 Python 3. ...
 \end{lstlisting}
 \note{Minutes 11 to 13.
-Now the check for all laptops. In your terminal, type \texttt{python3 --version} and press Enter. There is a space before the two dashes and no space between them. The dollar sign on the slide stands for the prompt, so do not type it.
+This one is for every laptop. In your terminal, type \texttt{python3 --version}, the line you see in the code box, and press Enter. Put one space before the two dashes and none between them. The dollar sign in the box stands for the prompt, so leave it out when you type.
 
-A working laptop prints the word \texttt{Python} followed by a version number that starts with 3. The slide writes three dots for the rest, because your number may differ from your neighbor's.
+Look at the output below the command. A working laptop prints the word \texttt{Python} followed by a version number that starts with 3. The slide writes three dots where your number goes, since it may differ from your neighbor's.
 
-On Ubuntu inside WSL2, Python 3 is normally present already. If the shell answers \texttt{command not found}, run \texttt{sudo apt update} and then \texttt{sudo apt install python3}. The word \texttt{sudo} means run as the administrator, and it asks for your Linux password.
+On Ubuntu inside WSL2, Python 3 is usually there already. If the shell says \texttt{command not found}, run \texttt{sudo apt update} and then \texttt{sudo apt install python3}. The word \texttt{sudo} means run as the administrator, and it asks for your Linux password.
 
-On macOS, the command may open a window offering to install developer tools. Accept it and run the check again when it finishes. Another route is the installer from python.org.
+On a Mac, the check may open a window offering to install developer tools. Accept it, then run the check again when the install finishes. You can also use the installer from python.org.
 
-A common error is typing \texttt{python} without the 3. On many laptops that name is missing or points somewhere else, so use \texttt{python3}. Another is a capital P. The shell cares about letter case, so type the command in lowercase. If the check works, there is nothing else to install for Python today.
+Two errors show up a lot. Typing \texttt{python} without the 3 fails on many laptops, so use \texttt{python3}. A capital P fails too, because the shell cares about letter case. Keep the command lowercase. When the check works, nothing else needs installing for Python today.
 
-The next block is fourteen minutes of guided practice. Install what you need, run the check, and then help someone nearby. Start now.}
+Okay, so the next block is fourteen minutes of guided practice. Install what you need, run the check, then help someone nearby. Start now.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -160,9 +159,9 @@ The next block is fourteen minutes of guided practice. Install what you need, ru
   \item Run the version check
 \end{itemize}
 \note{Minutes 13 to 27.
-Work through Part 1 of the worksheet. Windows students start the WSL2 install first, since the download and restart take the longest. macOS and Linux students open a terminal and run \texttt{python3 --version}. After your own check works, help a neighbor and let the neighbor do the typing.
+Grab your worksheet and turn to Part 1. You'll open a terminal and run the version check. Windows students start the install first, since the download and restart take the longest. macOS and Linux students open a terminal and run \texttt{python3 --version}. Once your check works, help a neighbor, and let the neighbor do the typing.
 
-While circulating, handle Windows laptops first. Look for commands typed in PowerShell after the install, confusion at the invisible password, and a firmware virtualization message. A laptop that cannot finish today pairs with a working one. Note the exact message on its screen for follow-up.}
+As you circulate, handle Windows laptops first. Look for commands typed in PowerShell after the install, confusion over the invisible password, and a firmware virtualization message. A laptop that can't finish today should pair with a working one. Note the exact message on its screen for follow-up.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -171,9 +170,9 @@ $ python3 --version
 Python 3. ...
 \end{lstlisting}
 \note{Minutes 27 to 30.
-Pause here and run the check once more. Silent work time. Students should see the word \texttt{Python} and a version number starting with 3, followed by a fresh prompt. On Windows the command must run in the Ubuntu window.
+Pause here and run the check once more. This is silent work time, so take it slowly. You should see the word \texttt{Python} with a version number starting with 3, then a fresh prompt. On Windows, the command has to run in the Ubuntu window.
 
-The most common failure is a command typed in PowerShell instead of Ubuntu. The prompt then starts with \texttt{PS}. The fix is to open the Ubuntu app and run the same command there. A student whose install is still running continues beside a partner.}
+The most common failure is a command typed in PowerShell, where the prompt starts with \texttt{PS}. Open the Ubuntu app and run the same command there. A student whose install is still running can keep going beside a partner.}
 \end{frame}
 
 \begin{frame}{File Paths}
@@ -189,17 +188,15 @@ The most common failure is a command typed in PowerShell instead of Ubuntu. The 
 \medskip
 A path is the text that gives the location of a file or folder, such as \texttt{/home/maria/project/stats.py}.
 \note{Minutes 30 to 32.
-Your files sit inside folders, and folders sit inside other folders. The picture shows an example for a student named maria. The box at the top is maria's home folder. Inside it is \texttt{movie-stats}. Inside that is a folder named \texttt{data}, and inside that is the file \texttt{ratings.csv}.
+Now that Python is running, we can talk about where things live on your laptop. Files sit inside folders, and folders sit inside other folders. The tree on the slide grows downward. At the top is \texttt{/home/maria}, the home folder of a student named maria. One level down, the shaded box is \texttt{movie-stats}. Below it is \texttt{data}, and at the bottom is the file \texttt{ratings.csv}.
 
-A path is the text that gives the location of a file or folder. Read a path from left to right, the way you read a sentence. Each slash steps one level down. For the file at the bottom of the picture, the path is \texttt{/home/maria/movie-stats/data/ratings.csv}.
+So what's a path? It's the text that gives the location of a file or folder. Read it from left to right, the way you read a sentence. Each slash steps one level down. Follow the tree from top to bottom and you get \texttt{/home/maria/movie-stats/data/ratings.csv}.
 
-The very first slash stands for the top of the whole file system, called the root. The word folder and the word directory mean the same thing, and error messages usually say directory.
+Take the very first slash. It stands for the top of the whole file system, which is called the root. Folder and directory mean the same thing. Error messages usually say directory.
 
-Your home folder has a different path from maria's. On Ubuntu and Linux it usually begins with \texttt{/home/} followed by your user name. On macOS it begins with \texttt{/Users/}. The shell has a short name for it, the tilde character, which sits near the top left of many keyboards.
+Your own home folder has a different path. On Ubuntu and Linux it usually begins with \texttt{/home/} followed by your user name. On a Mac it begins with \texttt{/Users/}. The shell also has a short name for it, the tilde character, which sits near the top left of many keyboards.
 
-Question for the room. In the picture, which folder directly holds \texttt{ratings.csv}? It is \texttt{data}. And which folder holds \texttt{data}? It is \texttt{movie-stats}. Keep this picture nearby, because your own project will look like it by the end of today.
-
-Next, there are two ways to write the same location.}
+Which folder directly holds \texttt{ratings.csv} in the picture? It's \texttt{data}. And what holds \texttt{data}? That one is \texttt{movie-stats}. By the end of today your own project will look like this tree.}
 \end{frame}
 
 \begin{frame}{File Paths}
@@ -212,17 +209,15 @@ Next, there are two ways to write the same location.}
 \bigskip
 A path is a home address, a relative path is ``two doors down''.
 \note{Minutes 32 to 35.
-Here is the picture to keep in your head. A path is a home address, a relative path is ``two doors down''.
+A path is a home address, a relative path is ``two doors down''.
 
-A full home address works for anyone. A letter with a full address arrives no matter where it was mailed from. In the same way, an absolute path starts with a slash and names the whole route from the root. It points to the same place no matter where you are standing. A path that starts with the tilde for your home folder behaves the same way for you.
+The top box is the absolute path, \texttt{/home/maria/movie-stats/data}. A full home address works for anyone. A letter with a full address arrives wherever it was mailed from. An absolute path behaves the same way. It starts with a slash and spells out the whole route from the root, so it points to the same place no matter where you're standing. Any path that starts with the tilde for your home folder works the same way for you.
 
-The phrase ``two doors down'' is short and handy, and it only makes sense if the listener knows where you are standing. Say it on a different street and it leads to a different house. A relative path starts from your current folder. The current folder is the folder the shell is in right now.
+The box below it holds the relative path, the single word \texttt{data}, which the slide marks as relative from \texttt{movie-stats}. ``Two doors down'' only makes sense if the listener knows where you're standing. Say it on another street and it leads to a different house. A relative path starts from your current folder, the one the shell is in right now.
 
-Look at the picture. The top box is an absolute path to the \texttt{data} folder. The bottom box is the single word \texttt{data}. It works only when the current folder is \texttt{movie-stats}. From the home folder, the same word points to a place that does not exist, and the shell reports \texttt{No such file or directory}.
+What if you're standing in the home folder? The same bottom word points to a place that doesn't exist, and the shell reports \texttt{No such file or directory}. When you see that message, ask two questions. Where is the shell standing, and where is the thing you named?
 
-When you see that message, ask two questions. Where is the shell standing, and where is the thing you named?
-
-Question for the room. The current folder is maria's home folder. What relative path leads to \texttt{data}? The answer is \texttt{movie-stats/data}. Next come the commands that show where you are standing.}
+Maria is standing in her home folder. What relative path leads to \texttt{data}? It's \texttt{movie-stats/data}.}
 \end{frame}
 
 \begin{frame}[fragile]{File Commands}
@@ -236,17 +231,17 @@ movie-stats
 \bigskip
 \texttt{pwd} shows the current folder. \texttt{ls} lists its contents.
 \note{Minutes 35 to 37.
-Two commands answer the question of where you are. The first is \texttt{pwd}, short for print working directory. It prints the absolute path of your current folder. The second is \texttt{ls}, short for list. It prints the names of the files and folders inside the current folder.
+So how do we know where we are? Two commands answer the question of where you are. The first is \texttt{pwd}, short for print working directory. It prints the absolute path of your current folder. The second is \texttt{ls}, short for list. It prints the names of the files and folders inside the current folder.
 
-The slide shows an example for maria. After \texttt{pwd}, the shell prints \texttt{/home/maria}. After \texttt{ls}, it prints one name. Your laptop prints your own path and your own names. On macOS the path begins with \texttt{/Users/}. A new Ubuntu home folder may look empty, and then \texttt{ls} prints nothing at all. Silence from \texttt{ls} means there is nothing visible to list.
+Maria's example sits in the code box. We run \texttt{pwd} first, and the shell prints \texttt{/home/maria}. Then \texttt{ls} prints one name. Your laptop prints your own path and your own names, so don't worry if yours look different. On macOS the path begins with \texttt{/Users/}. A new Ubuntu home folder may look empty, and then \texttt{ls} prints nothing at all. Silence from \texttt{ls} only means nothing is visible to list.
 
-Both commands only look. They never change or delete anything, so you can run them whenever you are unsure. Make that a habit. Many confusing errors clear up once you check \texttt{pwd} and \texttt{ls}.
+Both commands only look. They never change or delete anything, so run them whenever you're unsure. Make it a habit. Many confusing errors clear up once you've checked \texttt{pwd} and \texttt{ls}.
 
-You can also give \texttt{ls} a path. The command \texttt{ls movie-stats} lists what is inside that folder without moving there.
+You can also give \texttt{ls} a path, such as \texttt{ls movie-stats}, which lists what's inside that folder without moving you there.
 
-A likely error is typing \texttt{PWD} in capital letters. Letter case matters in the shell, so use lowercase. Another is typing \texttt{1s} with the digit one instead of the letter l.
+Two likely errors. Typing \texttt{PWD} in capital letters fails, because the shell cares about letter case, so use lowercase. Writing \texttt{1s} with the digit one instead of the letter l also fails.
 
-Question for the room. You run \texttt{ls} and do not see the file you expected. What do you run next? Run \texttt{pwd}, to check where you are standing. Next, here is how to move.}
+Quick question. You run \texttt{ls} and don't see the file you expected. What do you run next? Run \texttt{pwd} first, to check where you're standing. Once we know that, we can start moving.}
 \end{frame}
 
 \begin{frame}{File Commands}
@@ -263,17 +258,17 @@ Question for the room. You run \texttt{ls} and do not see the file you expected.
 \bigskip
 \texttt{cd} changes the current folder.
 \note{Minutes 37 to 40.
-The command that moves you is \texttt{cd}, short for change directory. You type \texttt{cd}, a space, and a path. Follow the picture from the left. Starting in the home folder, \texttt{cd movie-stats} moves into the project folder. From there, \texttt{cd data} moves one level deeper. The command \texttt{cd ..} with two dots moves back up to the folder that holds the current one, called the parent folder. The picture is an example, and your own \texttt{movie-stats} folder gets made later today.
+\texttt{cd}, short for change directory, is the command that moves you. You type \texttt{cd}, a space, and a path. Read the boxes from left to right. Starting in the home folder on the left, the arrow on top labeled \texttt{cd movie-stats} moves you into the project folder. From there, the next arrow on top, \texttt{cd data}, moves one level deeper, to the box on the right. The picture is only an example, since your own \texttt{movie-stats} folder gets made later today.
 
-Two more forms are worth knowing. Typing \texttt{cd} alone returns you to your home folder from anywhere. So does \texttt{cd \textasciitilde}.
+The bottom arrow points back to the left. That's \texttt{cd ..}, with two dots. It moves you back up to the folder that holds the current one, called the parent folder. Two more forms are worth knowing. A bare \texttt{cd} takes you home from anywhere, and so does \texttt{cd \textasciitilde}.
 
 A successful \texttt{cd} prints nothing. The prompt may change to show the new folder. To be sure, run \texttt{pwd}.
 
-Here are two likely errors. The message \texttt{No such file or directory} means the name is misspelled, the capital letters differ, or you are standing somewhere else. Run \texttt{ls} and compare. The second error is a missing space, as in \texttt{cd..} typed as one word. Put the space after \texttt{cd}.
+Two likely errors. The message \texttt{No such file or directory} means the name is misspelled, the capital letters differ, or you're standing somewhere else. Compare with \texttt{ls}. A missing space is the other error, as in \texttt{cd..} typed as one word. Put a space after \texttt{cd}.
 
-There is also a helper that is worth practicing during the next block. Type the first few letters of a folder name and press the Tab key. The shell completes the name when only one name fits. It saves typing and avoids spelling mistakes.
+Tab finishes a name for you. Type the first few letters of a folder name and press Tab. The shell fills in the rest if only one name fits. It saves typing and avoids spelling mistakes.
 
-Question for the room. You are in \texttt{data} and run \texttt{cd ..} twice. Where do you end up? In the home folder, one level above \texttt{movie-stats}. Now try moving around on your own laptop.}
+One more check. You're in \texttt{data} and run \texttt{cd ..} twice. Where do you end up? You end up in the home folder, one level above \texttt{movie-stats}. Try moving around on your own laptop.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -284,9 +279,9 @@ Question for the room. You are in \texttt{data} and run \texttt{cd ..} twice. Wh
   \item Return home
 \end{itemize}
 \note{Minutes 40 to 47.
-Work through Part 3 of the worksheet. Run \texttt{pwd} and \texttt{ls}, move up with \texttt{cd ..}, and come home again with \texttt{cd}. Write down what each command prints. Predict the output of \texttt{pwd} before you run it.
+Over to Part 3 of the worksheet. You'll print your location, move between folders and find your way home. Try \texttt{pwd} and \texttt{ls}, move up with \texttt{cd ..}, and come home again with \texttt{cd}. Write down what each command prints. Predict the output of \texttt{pwd} before you run it.
 
-While circulating, look for capital letters in commands, a missing space after \texttt{cd}, and Windows students standing in a folder under \texttt{/mnt/c}. Running \texttt{cd} alone brings them back to the Linux home folder. Ask students to say the difference between an absolute path and a relative path.}
+As you circulate, look for capital letters in commands, a missing space after \texttt{cd}, and Windows students standing in a folder under \texttt{/mnt/c}. Running \texttt{cd} alone brings them back to the Linux home folder. Ask a few students to explain the difference between an absolute path and a relative path.}
 \end{frame}
 
 \begin{frame}[fragile]{File Commands}
@@ -301,15 +296,15 @@ ls
 \bigskip
 \texttt{mkdir} makes a new folder.
 \note{Minutes 47 to 49.
-Now you create things. The command \texttt{mkdir}, short for make directory, creates a new empty folder. On the slide, \texttt{cd} returns home, \texttt{mkdir practice} creates a folder named \texttt{practice}, and \texttt{cd practice} moves into it. Success is silent.
+Now we get to create things. \texttt{mkdir}, short for make directory, creates a new empty folder. The code box shows the order. First \texttt{cd} returns you home, then \texttt{mkdir practice} creates a folder named \texttt{practice}, and \texttt{cd practice} moves you into it. Success is silent.
 
-You also need a file to practice on. The line \texttt{nano note.txt} opens a small text editor inside the terminal. Type any short sentence. To save, press Ctrl-O and then Enter. To leave, press Ctrl-X. These keys are listed at the bottom of the editor, where the hat symbol stands for the Ctrl key. After you leave, \texttt{ls} shows \texttt{note.txt}.
+Now you need a file to practice on. The line \texttt{nano note.txt} opens a small text editor inside the terminal. Type any short sentence. To save, press Ctrl-O and then Enter. To leave, press Ctrl-X. The keys are listed at the bottom of the editor, where the hat symbol stands for the Ctrl key. After you leave, \texttt{ls} shows \texttt{note.txt}.
 
-If \texttt{mkdir} answers \texttt{File exists}, a folder or file with that name is already there. Use \texttt{ls} to look, and either use the existing folder or pick another name. Neither choice damages anything on your laptop.
+If \texttt{mkdir} answers \texttt{File exists}, a folder or file with that name is already there. Use \texttt{ls} to look, then either use the existing one or pick another name. Neither choice damages anything on your laptop.
 
-Avoid spaces in folder names. The command \texttt{mkdir movie stats} creates two folders, one named \texttt{movie} and one named \texttt{stats}, because a space separates the parts of a command. That is why the project name uses a hyphen.
+Avoid spaces in folder names. Trying \texttt{mkdir movie stats} gives two folders, one named \texttt{movie} and one named \texttt{stats}, because a space separates the parts of a command. That's why the project name uses a hyphen.
 
-Question for the room. You think you ran \texttt{mkdir practice} while standing in the wrong folder. How do you find out where you are? Run \texttt{pwd}, and then \texttt{ls} to see what is there. Next comes the last command for today, which copies files.}
+Say you ran \texttt{mkdir practice} while standing in the wrong folder. How would you find out where you are? Type \texttt{pwd}, then \texttt{ls} to see what's there.}
 \end{frame}
 
 \begin{frame}{File Commands}
@@ -327,19 +322,17 @@ Question for the room. You think you ran \texttt{mkdir practice} while standing 
 
 \texttt{cp copy.txt backup/}
 \note{Minutes 49 to 52.
-The command \texttt{cp}, short for copy, takes two things here. First comes the source, which is the file you have. Second comes the destination, which is where the copy goes. The original stays where it was, with the same name and the same content.
+Copying uses \texttt{cp}, short for copy, which takes two things. First comes the source, the file you already have. Second comes the destination, where the copy goes. The original stays where it was, with the same name and the same content.
 
-The first line on the slide, \texttt{cp note.txt copy.txt}, makes a second file with the same content under a new name. The picture shows both files present afterward. The next line, \texttt{mkdir backup}, makes a folder. The last line, \texttt{cp copy.txt backup/}, puts a copy inside that folder and keeps the same file name. The slash at the end says that you mean a folder. If the folder is missing, you get an error instead of a surprise file.
+In the picture, \texttt{note.txt} sits on the left. The arrow labeled \texttt{cp} points to the right, where both \texttt{note.txt} and \texttt{copy.txt} appear. That's the first line on the slide, \texttt{cp note.txt copy.txt}, which makes a second file with the same content under a new name. After that, \texttt{mkdir backup} makes a folder. Then comes \texttt{cp copy.txt backup/}, which puts a copy inside that folder and keeps the same file name. The slash at the end tells the shell you mean a folder. If the folder isn't there, you get an error instead of a surprise file.
 
 Like \texttt{mkdir}, \texttt{cp} prints nothing when it works. Check with \texttt{ls} and \texttt{ls backup}.
 
-One warning matters a lot. If the destination file already exists, \texttt{cp} replaces its content without asking. Read the destination twice before pressing Enter. There is no undo command for a replaced file.
+One warning matters a lot. If the destination file already exists, \texttt{cp} replaces it without asking. Read the destination twice before you press Enter. There's no undo for a replaced file.
 
-A likely error says \texttt{missing destination file operand} on Ubuntu, or shows a usage line on macOS. Only one name was given, so add the second.
+A likely error says \texttt{missing destination file operand} on Ubuntu, or shows a usage line on macOS. It means only one name was given, so add the second.
 
-Question for the room. After \texttt{cp note.txt copy.txt}, you edit \texttt{copy.txt}. Does \texttt{note.txt} change? No, they are two separate files.
-
-You now have all five commands, which are \texttt{pwd}, \texttt{ls}, \texttt{cd}, \texttt{mkdir} and \texttt{cp}. Practice them next on files that are safe to lose, because the practice folder holds nothing important.}
+After \texttt{cp note.txt copy.txt}, you edit \texttt{copy.txt}. Does \texttt{note.txt} change? No, they're two separate files. So far you know five commands, \texttt{pwd}, \texttt{ls}, \texttt{cd}, \texttt{mkdir} and \texttt{cp}. Practice them on files that are safe to lose, since the practice folder holds nothing important.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -350,9 +343,9 @@ You now have all five commands, which are \texttt{pwd}, \texttt{ls}, \texttt{cd}
   \item Use both path kinds
 \end{itemize}
 \note{Minutes 52 to 70.
-Work through Part 4 of the worksheet. Create the \texttt{practice} folder, write \texttt{note.txt} in nano, copy it twice, and then reach a copy with a relative path and with an absolute path. Finish the written questions before the stretch item.
+Your turn again, with Part 4 of the worksheet. Create the \texttt{practice} folder, write \texttt{note.txt} in nano, copy it twice, then reach a copy with a relative path and again with an absolute path. Finish the written questions before the stretch item.
 
-While circulating, look for students stuck inside nano (Ctrl-X leaves), a missing \texttt{backup} folder before the second copy, and spaces in names. Ask each student to point to the source and the destination in one \texttt{cp} command. Warn the room at minute 67.}
+As you circulate, look for students stuck inside nano, since Ctrl-X leaves it. Also check for a missing \texttt{backup} folder before the second copy, and for spaces in names. Ask each student to point to the source and the destination in one \texttt{cp} command. Give the room a heads-up at minute 67.}
 \end{frame}
 
 \begin{frame}{Dataset Copy}
@@ -366,17 +359,15 @@ While circulating, look for students stuck inside nano (Ctrl-X leaves), a missin
 \bigskip
 Windows files appear under \texttt{/mnt/c} in Ubuntu.\footnote{Source: \citeurl{grouplens2026_movielens}}
 \note{Minutes 70 to 72.
-Time to build the real project folder. First get the dataset. Download \texttt{ml-latest-small.zip} from the GroupLens MovieLens page and unzip it in your Downloads folder. The instructor has a copy if the network is slow. The archive holds several files, and the project needs only two of them.
+Time to build the real project folder. Begin with the dataset. Download \texttt{ml-latest-small.zip} from the GroupLens MovieLens page and unzip it in your Downloads folder. If your network is crawling, the instructor has a copy. The archive holds several files, and the project needs only two of them.
 
-Then you work in the terminal. Make \texttt{movie-stats} in your home folder. Move into it. Make a folder named \texttt{data}. Copy \texttt{ratings.csv} and \texttt{movies.csv} into \texttt{data}.
+Downloads sits on the left of the picture. The \texttt{cp} arrow carries the two CSV files over to the right, into \texttt{movie-stats} and its \texttt{data} folder. In the terminal, make \texttt{movie-stats} in your home folder. Move into it. Make a folder named \texttt{data}. Copy \texttt{ratings.csv} and \texttt{movies.csv} into \texttt{data}.
 
-Where is Downloads? On macOS and Linux it is usually \texttt{\textasciitilde/Downloads}. Windows students have a twist. The browser saved the file on the Windows side, and Ubuntu sees the Windows drive under \texttt{/mnt/c}. So the path looks like \texttt{/mnt/c/Users/NAME/Downloads}, with your Windows user folder in place of \texttt{NAME}. Run \texttt{ls /mnt/c/Users} to find it.
+Where is Downloads? On macOS and Linux it's usually \texttt{\textasciitilde/Downloads}. Windows students have a twist. The browser saved the file on the Windows side, and Ubuntu sees the Windows drive under \texttt{/mnt/c}. So the path looks like \texttt{/mnt/c/Users/NAME/Downloads}, with your Windows user folder in place of \texttt{NAME}. Use \texttt{ls /mnt/c/Users} to find it.
 
-Unzipping can leave one folder inside another with the same name. Use \texttt{ls} on each level until you see \texttt{ratings.csv}. Press Tab to complete long names.
+Unzipping can leave one folder inside another with the same name. Run \texttt{ls} on each level until you see \texttt{ratings.csv}, and press Tab to complete long names. If you get \texttt{No such file or directory}, some part of the source path differs from what's on disk. List one level at a time and compare.
 
-The error \texttt{No such file or directory} means some part of the source path differs from what is on disk. List one level at a time and compare.
-
-The worksheet has each command with a blank for your path. Type one line at a time and read the response before the next line. Go ahead.}
+The worksheet has each command with a blank for your path. Type one line at a time, and read the response before the next line.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -387,9 +378,9 @@ The worksheet has each command with a blank for your path. Type one line at a ti
   \item Copy both CSV files
 \end{itemize}
 \note{Minutes 72 to 84.
-Work through Part 5 of the worksheet. Download and unzip the dataset, create \texttt{movie-stats} and \texttt{data}, and copy \texttt{ratings.csv} and \texttt{movies.csv}. Leave the data files unchanged.
+Part 5 of the worksheet covers the whole job in four bullets. Download and unzip the dataset, create \texttt{movie-stats} at home, create the \texttt{data} folder, and copy both CSV files. Leave the data files unchanged.
 
-While circulating, check that \texttt{movie-stats} sits in the home folder and not inside \texttt{practice} or under \texttt{/mnt/c}. Help Windows students find their Windows user folder. Look for a doubled \texttt{ml-latest-small} folder after unzipping. Ask each finished student to say the relative path of the ratings file. Hand out the offline copy to anyone still downloading at minute 76.}
+As you circulate, check that \texttt{movie-stats} sits directly in the home folder, and that it isn't inside \texttt{practice} or under \texttt{/mnt/c}. Help Windows students find their Windows user folder. Look for a doubled \texttt{ml-latest-small} folder after unzipping. Ask each finished student to say the relative path of the ratings file. Hand the offline copy to anyone still downloading at minute 76.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -401,9 +392,9 @@ $ ls data
 movies.csv  ratings.csv
 \end{lstlisting}
 \note{Minutes 84 to 87.
-Pause and run the three commands. Silent work time. Students should see \texttt{data} from the first listing, and the names \texttt{movies.csv} and \texttt{ratings.csv} from the second.
+Pause and run the three commands. Same as before, work quietly and don't rush. We start with \texttt{cd \textasciitilde/movie-stats}. Then the first listing, from \texttt{ls}, should show \texttt{data}. Last, \texttt{ls data} should show \texttt{movies.csv} and \texttt{ratings.csv}.
 
-The most common failure is an empty \texttt{data} folder because the source path was wrong and the copy printed an error. The fix is to list the Downloads folder one level at a time, then run \texttt{cp} again with the path that \texttt{ls} confirms. A missing \texttt{data} folder is fixed with \texttt{mkdir data}.}
+A common failure leaves the \texttt{data} folder empty. That happens when the source path was wrong, and the copy printed an error. List the Downloads folder one level at a time, then run \texttt{cp} again with the path that \texttt{ls} confirms. When the \texttt{data} folder is missing altogether, run \texttt{mkdir data}.}
 \end{frame}
 
 \begin{frame}{File Paths}
@@ -420,15 +411,15 @@ The most common failure is an empty \texttt{data} folder because the source path
 \bigskip
 A path is a home address, a relative path is ``two doors down''.
 \note{Minutes 87 to 90.
-Here is everything from today in a few sentences. The command \texttt{pwd} says where you are. The command \texttt{ls} shows what is there. The command \texttt{cd} moves you. The command \texttt{mkdir} makes a folder. The command \texttt{cp} copies a file from a source to a destination.
+Let's wrap up. The row on the slide lists five commands, from left to right. \texttt{pwd} says where you are, \texttt{ls} shows what's there, \texttt{cd} moves you, \texttt{mkdir} makes a folder, and \texttt{cp} copies a file from a source to a destination.
 
 Remember the picture. A path is a home address, a relative path is ``two doors down''.
 
-Think back to the student in the example story, whose window flashed and closed. You now have a window that stays open, and in it you can see where you are and what is around you. On Thursday you run a Python program in that window and read its output at your own pace.
+Think back to that hello program that flashed and vanished. You now have a window that stays open, and in it you can see where you are and what's around you. On Thursday you run a Python program in that window and read its output at your own pace.
 
-Answer one question in your head before you pack up. You are in the home folder. What relative path leads to the ratings file? The answer is \texttt{movie-stats/data/ratings.csv}. From inside \texttt{movie-stats}, the shorter path \texttt{data/ratings.csv} works.
+Before you pack up, answer one question in your head. You're in the home folder. What relative path leads to the ratings file? The answer is \texttt{movie-stats/data/ratings.csv}. From inside \texttt{movie-stats}, the shorter path \texttt{data/ratings.csv} works. Say that second path once more, since Thursday's command uses it. Relative and absolute paths show up in nearly every later meeting.
 
-Say that second path once more to yourself, because Thursday's command uses it. Relative and absolute paths will appear in nearly every later meeting, so the habit of asking where the shell is standing will keep paying off. Keep your \texttt{movie-stats} folder as it is and bring the same laptop. If any install step is still unfinished, write down the exact message on your screen before closing the laptop, so that it can be fixed at the start of the next meeting. Thank you for the work today, and see you Thursday.}
+Keep your \texttt{movie-stats} folder as it is and bring the same laptop. If an install step is still unfinished, write down the exact message on your screen before you close the laptop, so it can be fixed at the start of the next meeting. Thank you for the work today, and see you Thursday.}
 \end{frame}
 
 \end{document}

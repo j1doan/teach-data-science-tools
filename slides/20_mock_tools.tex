@@ -6,7 +6,15 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Welcome to Mock Interviews on Tools. This is our second mock meeting. Remember Tuesday, when the questions were all about functions? Today we're asking about the tools around those functions.
+
+Take some pressure off right away. Nothing's scored, and there's nothing new to install.
+
+If you'd like to sign in, scan the code on the screen while everyone grabs a seat. It's totally optional. We've got a few announcements first, and then we'll jump into a story about an answer that went sideways.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -22,16 +30,14 @@
 
 \bigskip
 An example story about Docker
-\note{Minutes 0 to 3.
-Here is an example story. A candidate in a practice interview is asked, ``What is Docker?'' The candidate has used it in a class project. The answer comes out as a pile of words. ``It is containers, and images, and a Dockerfile, and you build it, and it runs anywhere.'' The listener nods politely and still cannot tell how those words relate to one another.
+\note{Minutes 1 to 3.
+Imagine you're in a practice interview, and you get asked, ``What is Docker?'' You've used it in a class project, so you start talking. Out comes a pile of words. It's containers, and images, and a Dockerfile, and you build it, and it runs anywhere. The listener nods politely and still can't tell how any of those words relate to each other.
 
-The candidate tries again. ``An image is a recipe, and a container is the cooked meal. I wrote a Dockerfile for a movie rating program and built an image from it. Each time I run the image, I get a container, which is one running copy.'' Now the listener has a picture and can ask a real question, such as how the program in the container reads the data files.
+So you try again. This time you open with ``An image is a recipe, a container is the cooked meal.'' You add that you wrote a Dockerfile for a movie rating program and built an image from it, and that each time you run the image, you get a container, which is one running copy. Now the listener has a picture and can ask a real question, like how the program in the container reads the data files.
 
-In the second answer, the candidate chose one comparison, tied it to a file that exists in the project and then stopped talking. The listener got to decide where to go next.
+What changed? You picked one comparison, tied it to a file that actually exists in your project, and then you stopped talking. The listener got to decide where to go.
 
-Question for the room. Take a short moment before the first practice round. Which tool from this course would you find most difficult to explain in two sentences today? Name it silently, and watch for it during the meeting.
-
-Today is the second mock meeting. On Tuesday the questions were about functions. Today they are about the tools around those functions. Nothing is scored, and nothing new needs to be installed. The next slide returns to the rehearsal picture.}
+Here's something to chew on before the first practice round. Which tool from this course would be hardest for you to explain in two sentences today? Don't say it out loud. Just name it in your head and watch for it during the meeting.}
 \end{frame}
 
 \begin{frame}{Dress Rehearsal}
@@ -46,17 +52,15 @@ Today is the second mock meeting. On Tuesday the questions were about functions.
 \bigskip
 A mock interview is a dress rehearsal.
 \note{Minutes 3 to 5.
-The analogy is the same as on Tuesday. A mock interview is a dress rehearsal.
+Look at the three boxes, left to right. You answer aloud, you hear the gap, and you fix it before opening night. It's the same analogy as Tuesday. A mock interview is a dress rehearsal.
 
-At a dress rehearsal the whole show runs in costume, and every missed line is found while there is still time to fix it. With tool questions, the missed line is usually a sentence you thought you knew. You understand a commit while typing the command, and then the words disappear when someone asks you what it is. Saying the answer to a real listener is how you find that out early, while it is cheap.
+At a dress rehearsal, the whole show runs in costume, and every missed line turns up while there's still time to fix it. With tool questions, the missed line is usually a sentence you thought you knew. You understand a commit just fine while you're typing the command, and then someone asks what it is and the words vanish. Saying your answer to a real listener is how you find that out early, while it's cheap.
 
-Play it fully today. Answer in complete sentences, as you would with a stranger. Avoid pointing at your screen and saying ``this thing.'' If you cannot find a word, keep going with plainer ones.
+So play it all the way today. Answer in complete sentences, like you're talking to a stranger. Try not to point at your screen and say ``this thing.'' If a word won't come, keep going with plainer ones.
 
-Only claim what is true for you. If you used a tool once in a guided step, say that. A listener can ask a follow-up about any claim, and a true small claim is much easier to support than a large one you cannot describe. This applies to every tool on the worksheet.
+And only claim what's true for you. If you used a tool once in a guided step, say exactly that. A listener can ask a follow-up about any claim, and a small true claim is way easier to back up than a big one you can't describe. That goes for every tool on the worksheet.
 
-Question for the room. What is the difference between knowing a command and explaining it? One answer is that explaining needs a purpose, meaning why anyone would run it.
-
-Next comes a short shape that works for almost every tool question.}
+What do you think the difference is between knowing a command and explaining it? One answer is that explaining needs a purpose, as in why anyone would run it at all.}
 \end{frame}
 
 \begin{frame}{Answer Shape}
@@ -71,21 +75,19 @@ Next comes a short shape that works for almost every tool question.}
 \bigskip
 Under one minute per answer
 \note{Minutes 5 to 7.
-A tool answer has three parts, and the whole thing fits in under a minute.
+So what goes into a good answer? Three parts, and the whole thing fits in under a minute. Follow the boxes across.
 
-First, say what the tool does in one sentence. Start with the purpose. For pytest, ``pytest finds the tests in a project, runs each one and reports which ones failed.''
+On the left, say what the tool does, in one sentence, starting with its purpose. For pytest, that's ``pytest finds the tests in a project, runs each one and reports which ones failed.''
 
-Second, give one command or one file. ``The tests live in \texttt{tests/test\_stats.py}, and \texttt{python -m pytest} runs them.'' A concrete name shows that you have touched the tool.
+In the middle, give one command or one file, like ``The tests live in \texttt{tests/test\_stats.py}, and \texttt{python -m pytest} runs them.'' A concrete name shows you've actually touched the thing.
 
-Third, tell one time it helped, if there is a true one. ``A test for an empty table checks that \texttt{mean\_rating} raises an error.'' If no true moment exists, stop after the second part. Inventing a story creates a problem at the first follow-up question.
+On the right, tell one time it helped, if you've got a true one. Something like ``A test for an empty table checks that \texttt{mean\_rating} raises an error.'' No true moment? Stop after part two. A made-up story gets you in trouble at the very first follow-up.
 
-Then stop. Silence after a complete answer is fine. It gives the listener room to choose what to ask next.
+Then stop. A bit of silence after a complete answer is fine. It lets the listener choose what to ask.
 
-Two slips are common. One is opening with a long history of the tool before saying what it does. The other is continuing until the listener interrupts. If you notice either, end the sentence and wait.
+Watch out for two common slips. One is opening with a long history of the tool before you've said what it does. The other is rolling on until the listener cuts you off. If you catch yourself doing either, finish the sentence and wait.
 
-Question for the room. Try the first part for Git. What does it do in one sentence? A good answer is that Git is a program that records snapshots of a project folder.
-
-The next slide writes the shape as a procedure, including the case where the tool is unfamiliar.}
+Let's try part one for Git. In one sentence, what does it do? A good answer is that Git is a program that records snapshots of a project folder.}
 \end{frame}
 
 \begin{frame}{Answer Shape}
@@ -104,21 +106,19 @@ The next slide writes the shape as a procedure, including the case where the too
 stop and wait for a follow-up\;
 \end{algorithm}
 \note{Minutes 7 to 9.
-This procedure has two branches, and both end the same way.
+Here's that same shape written out as a procedure. It has two branches, and both finish the same way.
 
-The input is a question about one tool. The output is a short answer that is true for you.
+At the top, the input is a question about one tool, and the output is a short answer that's true for you.
 
-If the tool is familiar, follow the three parts. Say what it does, name one command or file, and describe a real time it helped when there is one. The condition in that last line matters. It lets you skip the third part without any apology.
+If you know the tool, run through the three parts. Say what it does, name one command or file, and describe a real time it helped, if there was one. That ``if'' matters, because it lets you skip the third part with no apology at all.
 
-If the tool is unfamiliar, say so plainly. Then name the closest thing you do know, and say how you would find out more. For example, a next check can be reading the output of a command with \texttt{--help}, reading the official documentation or trying a tiny example.
+If you don't know the tool, just say so. Then name the closest thing you do know, and say how you'd find out more. Your next check could be reading a command's \texttt{--help} output, reading the official documentation or trying a tiny example.
 
-Both branches end by stopping. The listener now has a turn.
+Either way, the last line says to stop. Now it's the listener's turn.
 
-Your worksheet gives you room to draft answers in exactly this order, with one line for each part. Drafts are notes, so write a few words. A full script read from paper sounds flat, and it falls apart when the question is worded differently.
+Your worksheet has room to draft answers in this exact order, one line per part. Keep drafts as notes, just a few words. A full script read off paper sounds flat, and it falls apart as soon as the question is worded differently.
 
-Question for the room. Which branch would you take for a tool you saw in a demonstration and never ran yourself? The honest choice is to say you have seen it demonstrated and have not used it.
-
-Next, apply the shape to the tool from the opening story.}
+Suppose you saw a tool in a demonstration but never ran it yourself. Which branch do you take? The honest move is to say you've seen it demonstrated and haven't used it.}
 \end{frame}
 
 \begin{frame}{Docker Answer}
@@ -134,17 +134,17 @@ Next, apply the shape to the tool from the opening story.}
 \bigskip
 An image is a recipe, a container is the cooked meal.
 \note{Minutes 9 to 11.
-Here is the comparison from the Docker week. An image is a recipe, a container is the cooked meal.
+Remember the Docker story? Let's give that tool the full treatment. An image is a recipe, a container is the cooked meal.
 
-Now the course definitions. An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images. A container is one running copy of an image. A Dockerfile is a text file that lists the steps Docker follows to build an image.
+Here are the course definitions. An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images. A container is one running copy of an image. And a Dockerfile is a text file listing the steps Docker follows to build an image.
 
-Put them on the arrows. You write the Dockerfile. The command \texttt{docker build -t movie-stats:week5 .} builds the image from it. The command \texttt{docker run} starts a container from that image. One recipe can be cooked many times, and one image can start many containers.
+Now trace the arrows from the left. You write the Dockerfile. The build arrow is \texttt{docker build -t movie-stats:week5 .}, which builds the image from it. The run arrow is \texttt{docker run}, which starts a container from that image. You can cook one recipe many times, and one image can start many containers.
 
-The data stays outside the image. The run command for the project uses \texttt{-v} to mount the laptop folder. A mount makes a folder on the laptop appear as a folder inside a container. So the same image works with whatever data folder you give it.
+Your data stays outside the image. The project's run command uses \texttt{-v} to mount the laptop folder. A mount makes a folder on your laptop show up as a folder inside the container, so the same image works with whatever data folder you hand it.
 
-A frequent error in spoken answers is swapping the two words, such as saying that you build a container. Check yourself against the arrows. Build makes an image, and run makes a container.
+People often swap the two words out loud, like saying they build a container. Check yourself against the picture. Build makes an image, run makes a container.
 
-Question for the room. If you change \texttt{stats.py}, which step has to happen again before a container shows the change? The image has to be built again, because the file was copied into it.}
+Say you change \texttt{stats.py}. Which step has to happen again before a container shows the change? You have to build the image again, because the file was copied into it.}
 \end{frame}
 
 \begin{frame}{Docker Answer}
@@ -155,21 +155,17 @@ Docker is containers and images and it runs anywhere.
 An image is a recipe, a container the cooked meal. A Dockerfile in \texttt{movie-stats} builds the image.
 \end{exampleblock}
 \note{Minutes 11 to 13.
-Compare these two answers. Both are invented examples.
+You've got two answers on the screen, and both are invented examples. Read the top one first. It names a handful of words and connects none of them. A listener can't tell which comes first, or whether the speaker has ever built anything, so there's nothing for a follow-up to grab.
 
-The thin answer names several words and connects none of them. The listener cannot tell which comes first or whether the speaker has ever built anything. A follow-up has nothing to hold.
+The bottom one follows our shape. It explains the two main things with one comparison, and it names a file in a real folder. A listener could now ask, ``What's in that Dockerfile?''
 
-The fuller answer follows the shape. It says what the two main things are with one comparison, and it names a file in a real folder. A listener could now ask what is in that Dockerfile.
+You can handle that one too. The project Dockerfile has five instructions. \texttt{FROM} picks an official Python image with a version number. \texttt{WORKDIR} sets the folder inside the image. \texttt{COPY} brings in \texttt{requirements.txt} and \texttt{stats.py}. \texttt{RUN} installs the packages. And \texttt{CMD} says what runs when a container starts.
 
-You can answer that too. The project Dockerfile has five instructions. \texttt{FROM} picks an official Python image with a version number. \texttt{WORKDIR} sets the folder inside the image. \texttt{COPY} brings in \texttt{requirements.txt} and \texttt{stats.py}. \texttt{RUN} installs the packages. \texttt{CMD} says what runs when a container starts.
+No need to recite all five. If you say it starts from a Python image, installs the requirements and runs \texttt{stats.py}, that's plenty for a first follow-up.
 
-You do not need to recite all five. Saying that it starts from a Python image, installs the requirements and runs \texttt{stats.py} is enough for a first follow-up.
+Only use the fuller answer if it's true for you. Did your image never build? Then say you wrote the Dockerfile and describe where the build stopped. That's a good debugging story.
 
-Use the fuller answer only if it is true for you. If your image never built, say that you wrote the Dockerfile and describe where the build stopped. That is a good debugging story.
-
-Question for the room. What follow-up would you ask after the fuller answer? Examples include why the data folder is left out, or how a friend would run it.
-
-Next come the other tools, in four quick groups.}
+What follow-up would you ask after hearing the bottom answer? You might ask why the data folder is left out, or how a friend would run it.}
 \end{frame}
 
 \begin{frame}{Tool Cards}
@@ -182,19 +178,19 @@ Next come the other tools, in four quick groups.}
   \draw[arr] (a)--(x); \draw[arr] (b)--(y);
 \end{tikzpicture}
 \note{Minutes 13 to 15.
-The first group covers the start of the course. Each box on the left is a tool, and each box on the right is a concrete name you can mention.
+Now we'll run through the other tools in four quick groups, starting with the beginning of the course. Each box on the left is a tool, and the box beside it on the right is a concrete name you can drop.
 
-A terminal is a program that accepts typed commands and prints the results as text. For a command or example, \texttt{pwd} prints where you are, \texttt{ls} lists the files and \texttt{cd} moves to another folder. A comparison from the course also works here. A terminal is texting the computer.
+A terminal is a program that accepts typed commands and prints the results as text. For your example, \texttt{pwd} prints where you are, \texttt{ls} lists the files and \texttt{cd} moves you to another folder. The comparison from the course works here too. A terminal is texting the computer.
 
-A virtual environment is a folder that holds the packages for one project, separate from the packages of every other project. A requirements file is a text file named \texttt{requirements.txt} that lists every package the project needs, one package per line. The comparison is one backpack per class, with the requirements as the packing list.
+A virtual environment is a folder holding the packages for one project, separate from every other project's packages. A requirements file is a text file named \texttt{requirements.txt} that lists every package the project needs, one per line. Think one backpack per class, with the requirements as the packing list.
 
-A time it helped could be the moment a package was missing because the wrong interpreter ran, and activating \texttt{.venv} fixed it. Tell that only if it happened to you.
+Your ``time it helped'' might be when a package went missing because the wrong interpreter ran, and activating \texttt{.venv} fixed it. Only tell that one if it happened to you.
 
-A likely follow-up is how someone else gets the same packages. The answer is that they create their own environment, activate it and install from the requirements file.
+Expect to be asked how someone else gets the same packages. They create their own environment, activate it and install from the requirements file.
 
-A common slip is saying that the environment folder is shared through Git. It stays out of the repository, and the requirements file is what travels.
+A common slip is saying the environment folder gets shared through Git. It stays out of the repository. The requirements file is what travels.
 
-Question for the room. Why have a separate environment for each project? One reason is that two projects can need different package versions.}
+So why bother with a separate environment for each project? One reason is that two projects can need different versions of a package.}
 \end{frame}
 
 \begin{frame}{Tool Cards}
@@ -207,17 +203,17 @@ Question for the room. Why have a separate environment for each project? One rea
   \draw[arr] (b)--node[above]{check}(c);
 \end{tikzpicture}
 \note{Minutes 15 to 17.
-The second group is about saving and checking work.
+Group two is about saving your work and checking it.
 
-Git is a program that records snapshots of a project folder. Each snapshot is called a commit. GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes. Keep the two names apart, since mixing them up is the most common slip. Git works on your laptop. GitHub is the website.
+Git is a program that records snapshots of a project folder, and each snapshot is called a commit. GitHub is a website that stores a copy of a repository so other people can download it and send changes. Mixing up those two names is the most common slip, so keep them apart. Git works on your laptop. GitHub is the website.
 
-The commands are \texttt{git add .}, then \texttt{git commit -m} with a message, then \texttt{git push}. The comparisons are packing a box, sealing and labeling it like a game save point, and uploading the backup. A time it helped could be reading \texttt{git diff} before a commit and catching a change you did not mean to keep.
+The commands are \texttt{git add .}, then \texttt{git commit -m} with a message, then \texttt{git push}. They're like packing a box, sealing and labeling it like a game save point, and uploading the backup. A time it helped could be reading \texttt{git diff} before a commit and catching a change you didn't mean to keep.
 
-A test is a Python function that calls another function with a known input and checks the output with an assert statement. pytest is a Python package that finds every test in a project, runs each test, and reports which tests failed and why. The command is \texttt{python -m pytest}, and the comparison is tasting food before serving it. A concrete example is the test showing that \texttt{mean\_rating} raises an error on an empty table.
+Over on the right is testing. A test is a Python function that calls another function with a known input and checks the output with an assert statement. pytest is a Python package that finds every test in a project, runs each one, and reports which failed and why. You run it with \texttt{python -m pytest}, and it's like tasting food before serving it. For a concrete example, use the test showing that \texttt{mean\_rating} raises an error on an empty table.
 
-A likely follow-up is what a passing test proves. It shows that the function gave the expected result for that input. Other inputs can still fail.
+A likely follow-up asks what a passing test proves. It shows the function gave the expected result for that input. Other inputs can still fail.
 
-Question for the room. After a push, what protects you if the laptop breaks? The copy on GitHub holds the commits that were pushed.}
+Here's one for you. After a push, what protects you if your laptop breaks? The copy on GitHub holds the commits you pushed.}
 \end{frame}
 
 \begin{frame}{Tool Cards}
@@ -232,21 +228,21 @@ Question for the room. After a push, what protects you if the laptop breaks? The
 \bigskip
 \texttt{ratings\_per\_movie}
 \note{Minutes 17 to 19.
-The third card is the AI coding assistant. An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request.
+Third card, the AI coding assistant. That's a program inside VS Code that writes or explains code when you type a request.
 
 The comparison from that week says the assistant is a fast, confident classmate, and the tests are the answer key.
 
-For the command or file part, point to \texttt{ratings\_per\_movie}. The project order was to write two tests first, ask the assistant for the function, run \texttt{python -m pytest}, and read the change with \texttt{git diff}. If the change was wrong, \texttt{git restore} on the file put back the last committed version.
+For your command or file, point to \texttt{ratings\_per\_movie}. Follow the picture across. The project had you write two tests first, ask the assistant for the function, run \texttt{python -m pytest}, and read the change with \texttt{git diff}. If the change was wrong, \texttt{git restore} on the file put back the last committed version.
 
-A time it helped, or a time it needed checking, makes a strong answer. If the assistant once suggested something that did not exist and a test caught it, say so. If everything passed on the first try, say how you checked it anyway.
+A time it helped, or a time you had to check it, makes a strong answer. Did it once suggest something that didn't exist, and a test caught it? Say so. If everything passed on the first try, say how you checked it anyway.
 
-A likely follow-up is how you know the code is right. ``It looked right'' is a weak answer. Name the tests and one line of the diff that you checked by hand.
+You'll likely get asked how you know the code is right. ``It looked right'' is a weak answer. Name the tests, plus one line of the diff you checked by hand.
 
-Be clear about what you wrote and what the assistant wrote. A listener can ask you to explain any line you present.
+Be clear about what you wrote and what the assistant wrote, since a listener can ask you to explain any line you present.
 
-Courses at UC San Diego set their own rules on AI-written submissions, so read the syllabus of each course before using an assistant on graded work.
+Also, UC San Diego courses set their own rules on AI-written submissions. Read each course's syllabus before using an assistant on graded work.
 
-Question for the room. Why write the tests before asking for the function? Then the expected behavior is decided by you and does not follow whatever code arrives.}
+Why do you think we write the tests before asking for the function? That way you decide the expected behavior, and it doesn't just follow whatever code shows up.}
 \end{frame}
 
 \begin{frame}{Tool Cards}
@@ -259,15 +255,15 @@ Question for the room. Why write the tests before asking for the function? Then 
   \draw[arr] (l)--node[right]{SQL}(d);
 \end{tikzpicture}
 \note{Minutes 19 to 21.
-The last cards cover the remote machine and the database.
+Last group, the remote machine and the database. Start at the laptop. One arrow goes right to the remote machine, and the other goes down to \texttt{movies.db}.
 
-SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection. tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments. The comparisons are a remote control for SSH and laundry that keeps running for tmux. The commands are \texttt{ssh}, \texttt{scp} and \texttt{tmux}.
+SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection. tmux is a program that keeps a terminal session running on the remote machine after your laptop disconnects. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments. SSH is like a remote control, and tmux is like laundry that keeps running. Your commands are \texttt{ssh}, \texttt{scp} and \texttt{tmux}.
 
-A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record. SQL is Structured Query Language, the language used to create tables and to request rows from tables. A join is a query that combines rows from two tables by matching a foreign key to a primary key. The project used SQLite, with \texttt{python3 run\_sql.py sql/queries.sql}. For comparisons, \texttt{GROUP BY} sorts cards into piles and counts each pile, and a join matches ticket stubs to seats by \texttt{movieId}.
+A relational database is a program that stores data in tables. A table has named columns, and each row is one record. SQL is Structured Query Language, used to create tables and to request rows from them. A join is a query that combines rows from two tables by matching a foreign key to a primary key. The project used SQLite, with \texttt{python3 run\_sql.py sql/queries.sql}. \texttt{GROUP BY} sorts cards into piles and counts each pile, and a join matches ticket stubs to seats by \texttt{movieId}.
 
-A likely follow-up on tmux is what happens when the laptop lid closes. The connection drops and the session on the remote machine keeps going. On the database, expect a question about why titles need a join. The ratings table holds only the movie number, and the titles sit in the other table.
+What happens to tmux when you close the laptop lid? That's a likely follow-up. The connection drops, and the session on the remote machine keeps going. For the database, expect to be asked why titles need a join. The ratings table holds only the movie number, and the titles sit in the other table.
 
-Question for the room. Which card is your weakest? Draft that one first.}
+Which card is your weakest? Draft that one first.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -277,9 +273,9 @@ Question for the room. Which card is your weakest? Draft that one first.}
   \item Run two project commands
 \end{itemize}
 \note{Minutes 21 to 31.
-Work through Part 1 of the worksheet in pairs. In \texttt{movie-stats}, activate the environment with \texttt{source .venv/bin/activate}, then run \texttt{git log --oneline} and \texttt{python -m pytest}. Use what appears as true material for your answers. Draft three tool cards in note form, then say each one aloud to your partner.
+Time to put pen to paper. Find a partner and open Part 1 of the worksheet. In \texttt{movie-stats}, activate the environment with \texttt{source .venv/bin/activate}, then run \texttt{git log --oneline} and \texttt{python -m pytest}. Whatever shows up is true material for your answers. Draft three tool cards in note form, then say each one out loud to your partner.
 
-While circulating, look for full paragraphs being written and redirect to a few words per line. Ask each student which claim could survive a follow-up. A student without a working project drafts from the guided steps actually completed and says so. Remind pairs to speak at least once before the block ends.}
+As you circulate, look for full paragraphs being written and steer students to a few words per line. Ask each student which claim could survive a follow-up. A student without a working project drafts from the guided steps they actually completed, and says so. Remind pairs to speak at least once before the block ends.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
@@ -289,11 +285,11 @@ While circulating, look for full paragraphs being written and redirect to a few 
   \item Run \texttt{python -m pytest}
 \end{itemize}
 \note{Minutes 31 to 34.
-Pause in silence. Each student runs both commands in \texttt{movie-stats} and completes Part 2.
+Let's pause, and keep it quiet for this one. Run both commands in \texttt{movie-stats}, then fill in Part 2.
 
-The screen should show a list of commits, one per line, newest first, and a pytest summary line that reports passed tests and no failures. A project with the eight required tests reports 8 passed, and a student's count can differ.
+You should see a list of commits, one per line, newest first. After that, a pytest summary line should report passed tests and no failures. A project with the eight required tests says 8 passed, though your count can differ.
 
-The most common failure is \texttt{No module named pytest}, which usually means the environment is inactive. Run \texttt{source .venv/bin/activate} inside \texttt{movie-stats} and repeat. For \texttt{not a git repository}, check the folder with \texttt{pwd}.}
+The most common failure is \texttt{No module named pytest}. If you see it, your environment is probably inactive. Run \texttt{source .venv/bin/activate} inside \texttt{movie-stats} and try again. If you get \texttt{not a git repository}, check which folder you're in with \texttt{pwd}.}
 \end{frame}
 
 \begin{frame}{Unknown Answers}
@@ -304,21 +300,19 @@ Say the tool is unfamiliar. Name the closest known tool. Name a next check.
 \bigskip
 A sample question about Kubernetes
 \note{Minutes 34 to 36.
-Sooner or later someone asks about a tool you have never used. Suppose the question is, ``Have you worked with Kubernetes?'' This course does not teach it.
+Sooner or later, someone's going to ask about a tool you've never used. Imagine hearing, ``Have you worked with Kubernetes?'' This course doesn't teach it, so what do you say?
 
-A good answer has three short parts. First, say it is unfamiliar. ``No, that one is new to me.'' Second, name the closest thing you know. ``I have built a Docker image and run it as a container.'' Third, offer a next check. ``I would start with the official introduction and try a very small example.''
+A good answer has three short parts. First, admit it's unfamiliar. ``No, that one is new to me.'' Second, name the closest thing you know, which could be that you've built a Docker image and run it as a container. Third, offer a next check, such as starting with the official introduction and trying a very small example.
 
-Say each sentence only if it is true for you. If your image never ran, change the second sentence to what you did do.
+Only say each sentence if it's true for you. If your image never ran, swap the second sentence for what you did do.
 
-Avoid two other responses. One is guessing with confident words, which tends to fall apart at the first follow-up. The other is stopping at ``no,'' which ends the conversation and shows nothing about how you learn.
+Two other responses are worth avoiding. Guessing in a confident voice tends to fall apart at the first follow-up. Stopping at ``no'' ends the conversation and shows nothing about how you learn.
 
-If you have only heard the name, you can ask a question in return. ``What does your team use it for?'' That keeps the conversation going without claiming anything.
+If you've only heard the name, you can ask a question back, like ``What does your team use it for?'' That keeps things going without claiming anything.
 
 Practice this once on purpose today. In the first round, each interviewer set ends with a question about a tool outside the course, so every candidate meets one.
 
-Question for the room. What is the closest tool you know to a spreadsheet database? Think about the tables in SQLite, with named columns and rows.
-
-Next comes what happens after your first answer.}
+Quick one for the room. What's the closest tool you know to a spreadsheet database? Think about the tables in SQLite, with their named columns and rows.}
 \end{frame}
 
 \begin{frame}{Follow-up Questions}
@@ -331,19 +325,19 @@ Next comes what happens after your first answer.}
   \node[below=8mm of f,align=center] {What did you type?\\How did you know it worked?\\What went wrong?};
 \end{tikzpicture}
 \note{Minutes 36 to 39.
-After each answer, the interviewer asks one follow-up. There are three standard ones on the slide. What did you type? How did you know it worked? What went wrong?
+What happens after your first answer? The interviewer asks one follow-up. Look underneath the follow-up box for the three standard ones. What did you type? How did you know it worked? What went wrong?
 
-All three ask for detail that comes from doing the thing. For Git, you can say that you typed \texttt{git commit -m} with a message, that \texttt{git log --oneline} showed the new line, and that one time a file you meant to ignore appeared in \texttt{git status}. Use only the parts that happened.
+All three dig for detail you only get from doing the thing. For Git, you could say you typed \texttt{git commit -m} with a message, that \texttt{git log --oneline} showed the new line, and that one time a file you meant to ignore appeared in \texttt{git status}. Use only the parts that happened.
 
-If you do not remember a detail, say what you would check. ``The exact flag escapes me, so I would look at the output of \texttt{--help}.'' That is a complete and honest reply.
+Blanking on a detail? Say what you'd check, like ``The exact flag escapes me, so checking the \texttt{--help} output comes first.'' That's a complete, honest reply.
 
-The observer in each group writes short notes during the answer and reads them back right after. Four questions guide the notes. Did the answer address the question asked? Was it clear what the speaker personally did? Did the claim survive the follow-up? What is one thing to keep and one to change?
+In your group, the observer jots short notes during the answer and reads them back right after. Four questions guide those notes. Did the answer address the question asked? Was it clear what the speaker personally did? Did the claim survive the follow-up? What's one thing to keep and one to change?
 
-Comments are about the answer. ``You said build where you meant run'' is useful, because the candidate can fix it in the next turn.
+Keep comments about the answer. ``You said build where you meant run'' is useful, because the candidate can fix it next turn.
 
-A turn lasts four minutes, with about three minutes of questions and follow-ups, then a minute of notes. Three turns make one round, so everyone is candidate once in every round.
+Each turn is four minutes, about three of questions and follow-ups, then one of notes. Three turns make a round, so everyone's the candidate once per round.
 
-Question for the room. Which of the three follow-ups would you least like to get? Prepare an answer for that one during the first round.}
+Which of those three follow-ups would you least like to get? Prepare an answer for it during the first round.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -353,9 +347,9 @@ Question for the room. Which of the three follow-ups would you least like to get
   \item Four minutes per candidate
 \end{itemize}
 \note{Minutes 39 to 51.
-Groups of three run Round 1 from Part 3. Each turn is four minutes, split into about three minutes of questions and follow-ups and one minute of observer notes. Rotate at minutes 43 and 47.
+Get into groups of three for Round 1, on Part 3 of the worksheet. Each turn is four minutes, about three for questions and follow-ups and one for the observer's notes. Rotate at minutes 43 and 47.
 
-While circulating, listen for Git and GitHub being swapped and for answers longer than a minute. Interviewers should ask the follow-up and then wait. Check that the outside question at the end of each set gets asked. A group of four uses three-minute turns.}
+As you circulate, listen for Git and GitHub getting swapped and for answers running longer than a minute. Interviewers should ask the follow-up and then wait. Check that the outside question at the end of each set gets asked. A group of four uses three-minute turns.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -365,9 +359,9 @@ While circulating, listen for Git and GitHub being swapped and for answers longe
   \item Rotate every four minutes
 \end{itemize}
 \note{Minutes 51 to 63.
-Round 2 covers Docker and the remote machine, from Part 4. Rotate at minutes 55 and 59.
+On to Round 2, which is Docker and the remote machine, from Part 4. Switch roles at minutes 55 and 59.
 
-While circulating, listen for build and run being swapped, and for the claim that tmux keeps the laptop connection open. The session keeps running on the remote machine after the connection drops. Nobody anywhere in the room needs to run Docker or log in anywhere, since this round is entirely spoken. Remind observers to name one thing to keep.}
+As you circulate, listen for build and run getting swapped, and for the claim that tmux keeps the laptop connection open. The session keeps running on the remote machine after the connection drops. Nobody needs to run Docker or log in anywhere, since this round is all spoken. Remind observers to name one thing to keep.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
@@ -377,9 +371,9 @@ While circulating, listen for build and run being swapped, and for the claim tha
   \item Keep the three parts
 \end{itemize}
 \note{Minutes 63 to 66.
-Pause in silence. Each student reads the observer notes and rewrites one answer on Part 5, using what it does, a command or file, and a true time it helped.
+Quiet time again. Read through your observer's notes, then rewrite one answer on Part 5. Include what the tool does, a command or file, and a true time it helped.
 
-No screen output is needed. The paper should show three short lines. The most common failure is a rewrite that grows into a long paragraph. The fix is to cut it to one sentence for the first part and a few words for each of the other two.}
+You don't need anything on screen. Your paper should end up with three short lines. The usual trap is a rewrite that swells into a long paragraph. If that's yours, cut the first part to one sentence and the other two to a few words each.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -389,9 +383,9 @@ No screen output is needed. The paper should show three short lines. The most co
   \item Use your rewritten answer
 \end{itemize}
 \note{Minutes 66 to 78.
-Round 3 covers virtual environments, SQL and the AI assistant, from Part 6. Rotate at minutes 70 and 74. Each candidate should also work in the rewritten answer when a related question allows.
+Last round! Round 3 covers virtual environments, SQL and the AI assistant, from Part 6. Rotate at minutes 70 and 74. When you're the candidate and a related question comes up, work in the answer you just rewrote.
 
-While circulating, listen for the claim that the environment folder is committed, and for AI answers that name no check. Also ask observers whether the follow-up got a concrete detail. Praise any short, plain statement that a tool or a detail is unfamiliar.}
+As you circulate, listen for the claim that the environment folder gets committed, and for AI answers that name no check. Ask observers whether the follow-up got a concrete detail. Praise any short, plain admission that a tool or a detail is unfamiliar.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -401,9 +395,9 @@ While circulating, listen for the claim that the environment folder is committed
   \item One date, one person
 \end{itemize}
 \note{Minutes 78 to 87.
-Each student fills the next-step card in Part 7 with one skill, one small action, one date and one person to tell, then says it to a partner. After that come the exit questions.
+Your next-step card is waiting in Part 7. Write down one skill, one small action, one date and one person you'll tell. Then say it to a partner. The exit questions come after that.
 
-While circulating, push vague actions toward something that fits in an hour, such as saying the Docker answer aloud to a friend or writing two queries on invented tables. A student with spare time takes the stretch item. Nothing on the card is collected unless the student offers it.}
+As you circulate, nudge vague actions toward something that fits in an hour, such as saying the Docker answer aloud to a friend or writing two queries on invented tables. A student with spare time takes the stretch item. Nothing on the card gets collected unless the student offers it.}
 \end{frame}
 
 \begin{frame}{Dress Rehearsal}
@@ -415,17 +409,17 @@ While circulating, push vague actions toward something that fits in an hour, suc
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 \note{Minutes 87 to 90.
-Think about the candidate in the Docker story one last time. The knowledge was there in the first attempt. The second attempt arranged it around one comparison and one real file, and then left room for a question. You have now done the same for the tools in your own project.
+Think back one last time to that Docker answer. You knew the material on the first try. The second try arranged it around one comparison and one real file, then left room for a question. Today you've done that with the tools in your own project.
 
 A mock interview is a dress rehearsal. The gaps you heard today are yours to fix before it counts, and your card names the first one.
 
-You started by finding where you were with \texttt{pwd}. Your project now has a program, tests, a history on GitHub, a Dockerfile, a job that ran on a remote machine and a database with queries, to the extent that you completed each part. If a part is unfinished, it stays available for you to finish, and an honest description of where it stopped is still something you can talk about.
+You started this course by finding where you were with \texttt{pwd}. Now your project has a program, tests, a history on GitHub, a Dockerfile, a job that ran on a remote machine and a database with queries, as far as you completed each part. Got an unfinished part? It's still there for you to finish, and an honest account of where it stopped is something you can talk about.
 
-Some options from here. Keep the repository and its README current. Rehearse one answer aloud before any real interview. Run another mock with a friend, swapping roles. Ask a person for help early when a tool resists you. A separate spring course has a project that uses AI, and nothing today depends on it.
+So where could you go from here? Keep your repository and its README current. Rehearse one answer aloud before any real interview. Run another mock with a friend and swap roles. When a tool fights you, ask a person for help early. There's also a separate spring course with a project that uses AI, though nothing today depends on it.
 
-Question for the room. What is the first thing written on your card? Volunteers can share it.
+What's the first thing written on your card? If you'd like to share, go ahead.
 
-Thank you for building the project and for rehearsing out loud. Good luck with your next steps, whichever one of these options you choose to try first of all.}
+Thank you for building the project and for rehearsing out loud. Good luck with whatever you try first.}
 \end{frame}
 
 \end{document}

@@ -6,7 +6,11 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hi everyone, welcome back. Today's all about virtual environments and scripts. First we'll set up an editor called VS Code and find where it shows which Python it's using. Then \texttt{movie-stats} gets its own place for packages. After that you'll rewrite last week's \texttt{stats.py} as pandas functions, and reuse one of them from a second file. By the end, you'll be able to say which Python runs your program, and how someone else can install the same packages. Keep your \texttt{stats.py} handy. If you'd like to sign in, scan the code. It's optional. Announcements first.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -22,14 +26,14 @@
 
 \bigskip
 An example story about two Pythons
-\note{Minutes 0 to 2.
-Here is an example story. A student installs pandas, writes a short program and runs it. The program works. The next day the student opens a new terminal, types the same command and reads ``ModuleNotFoundError: No module named 'pandas'''. The file did not change. The laptop did not change. The student installs pandas again, somewhere else, and now has two copies and no clear idea which one the program uses.
+\note{Minutes 1 to 2.
+Imagine you've installed pandas, written a short program and run it. It works. The next day you open a new terminal, type the same command, and get \texttt{ModuleNotFoundError: No module named 'pandas'}. You didn't change the file. You didn't change the laptop. So you install pandas again, somewhere else, and now you've got two copies and no clear idea which one your program uses.
 
-The cause is that a laptop can hold more than one Python. The program that runs your file is called the interpreter. Yesterday one interpreter ran, and it could find pandas. Today a different interpreter ran, and it could not.
+Look at the picture. Yesterday on the left, today on the right, and only a new terminal in between. What happened? A laptop can hold more than one Python. The program that runs your file is called the interpreter. Yesterday's interpreter could find pandas. Today a different one ran, and it couldn't.
 
-Question for the room. Have you ever seen an import fail for a package that you were sure you had installed? Think about it for a few seconds.
+Have you ever had an import fail for a package you were sure you'd installed? Think about it for a few seconds.
 
-Today you will fix this for your project. First you set up an editor called VS Code and learn where it shows the interpreter. Then you give \texttt{movie-stats} its own place for packages. After that you rewrite \texttt{stats.py} from last week as pandas functions, and you reuse one of those functions from a second file. By the end, you can say which Python runs your program and how another person can install the same packages. The first stop is the editor, along with two definitions that you will use all week.}
+We're going to fix that for your project, starting with the editor and two definitions you'll use all week.}
 \end{frame}
 
 \begin{frame}{VS Code}
@@ -38,15 +42,15 @@ Today you will fix this for your project. First you set up an editor called VS C
   \item A script is a Python program stored in a .py file and run from the terminal.
 \end{itemize}
 \note{Minutes 2 to 4.
-Two definitions start the week, and both are on the screen. The first reads, VS Code is Visual Studio Code, a free code editor from Microsoft. A code editor is a program for writing text files that contain code. It colors the words, points out some mistakes while you type, and shows all the files of a folder in a list on the side.
+Both definitions are up on the screen. The top one says VS Code is Visual Studio Code, a free code editor from Microsoft. A code editor is just a program for writing text files with code in them. It colors the words, points out some mistakes while you type, and lists all the files in a folder along the side.
 
-The second reads, a script is a Python program stored in a .py file and run from the terminal. Your \texttt{stats.py} from Week 1 is a script. You ran it by typing \texttt{python3 stats.py data/ratings.csv}. The word \texttt{python3} names the interpreter, \texttt{stats.py} names the script, and \texttt{data/ratings.csv} is the argument that the script reads.
+Below that, a script is a Python program stored in a .py file and run from the terminal. You've already got one, your \texttt{stats.py} from Week 1. You ran it with \texttt{python3 stats.py data/ratings.csv}. In that line, \texttt{python3} names the interpreter, \texttt{stats.py} names the script, and \texttt{data/ratings.csv} is the argument the script reads.
 
-VS Code does not replace the terminal. It places a terminal inside the same window, below your code, so you can edit a file and run it without switching programs. The commands you type there are the same commands you typed last week.
+VS Code doesn't replace the terminal. It puts one inside the same window, below your code, so you can edit and run without switching programs. You'll type the same commands there as last week.
 
-A common confusion is between the editor and the interpreter. The editor shows and saves text. The interpreter, which is Python, runs it. If you close VS Code, Python is still on your laptop.
+People often mix up the editor and the interpreter. The editor shows and saves text. The interpreter, which is Python, runs it. If you close VS Code, Python's still on your laptop.
 
-Question for the room. Which of the two reads your file and carries out its lines? The answer is the interpreter. Next, here is how the project folder looks once it is open in the editor.}
+So which of the two reads your file and carries out its lines? The interpreter. Here's what your project looks like once it's open in the editor.}
 \end{frame}
 
 \begin{frame}{VS Code}
@@ -60,19 +64,17 @@ Question for the room. Which of the two reads your file and carries out its line
 \bigskip
 Open the folder, add the Python extension, select the interpreter.\footnote{Source: \citeurl{microsoft2026_vscode_wsl}}\footnote{Source: \citeurl{visualstudio2026_mac_setup}}\footnote{Source: \citeurl{microsoft2026_vscode_python}}\footnote{Source: \citeurl{microsoft2026_vscode_python_envs}}\footnote{Source: \citeurl{microsoft2026_vscode_terminal}}
 \note{Minutes 4 to 7.
-Here are the three areas you will use. On the left is the file list. In the middle is the editor. At the bottom is the built-in terminal.
+You'll use three areas. The file list is on the left, the editor sits to its right, and underneath the editor is the built-in terminal.
 
-Step one is opening the folder. In your terminal, run \texttt{cd \textasciitilde/movie-stats} and then \texttt{code .} with a space before the dot. VS Code opens with that folder. Windows students run this from the WSL2 terminal, with the WSL extension installed. If the terminal says \texttt{command not found}, open VS Code from its icon and choose Open Folder in the File menu. On macOS, the Command Palette has an entry that installs the \texttt{code} command.
+First, open the folder. In your terminal, run \texttt{cd \textasciitilde/movie-stats} and then \texttt{code .} with a space before the dot. VS Code opens with that folder. On Windows, run this from your WSL2 terminal, with the WSL extension installed. If you get \texttt{command not found}, open VS Code from its icon and choose Open Folder in the File menu. On macOS, the Command Palette has an entry that installs the \texttt{code} command.
 
-Step two is the Python extension. Open the Extensions view on the left edge, search for Python, and install the one published by Microsoft. An extension is an add-on that teaches the editor a new skill.
+Second, add the Python extension. An extension is an add-on that teaches the editor a new skill. Open the Extensions view on the left edge, search for Python, and install the one published by Microsoft.
 
-Step three is selecting the interpreter. Open the Command Palette with Ctrl-Shift-P, or Cmd-Shift-P on macOS, type \texttt{Python: Select Interpreter}, and pick a Python 3 entry.
+Third, pick the interpreter. Open the Command Palette with Ctrl-Shift-P, or Cmd-Shift-P on a Mac, type \texttt{Python: Select Interpreter}, and choose a Python 3 entry.
 
-To get a terminal inside the window, choose New Terminal from the Terminal menu. Run \texttt{pwd} there. The answer should end in \texttt{movie-stats}. If it ends somewhere else, you opened a different folder, so open \texttt{movie-stats} again.
+To get the terminal, choose New Terminal from the Terminal menu and run \texttt{pwd}. The answer should end in \texttt{movie-stats}. If it doesn't, you've opened a different folder, so open \texttt{movie-stats} again. And an empty file list means no folder is open yet.
 
-If the file list is empty, you have not opened a folder yet.
-
-Question for the room. Why open the folder instead of the single file? The terminal then starts where your files and your \texttt{data} folder are. Now do these steps yourself.}
+Why open the folder instead of just the one file? That way the terminal starts where your files and your \texttt{data} folder are. Your turn.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -83,9 +85,9 @@ Question for the room. Why open the folder instead of the single file? The termi
   \item Run \texttt{stats.py} inside VS Code
 \end{itemize}
 \note{Minutes 7 to 17.
-Work through Part 1 of the worksheet. Open the \texttt{movie-stats} folder in VS Code, install the Python extension, select a Python 3 interpreter, open the built-in terminal, and run \texttt{pwd}, \texttt{ls} and \texttt{python3 stats.py data/ratings.csv}.
+Grab Part 1 of the worksheet. You'll open the \texttt{movie-stats} folder in VS Code, install the Python extension, select a Python 3 interpreter and open the built-in terminal. Then run \texttt{pwd}, \texttt{ls} and \texttt{python3 stats.py data/ratings.csv}.
 
-While circulating, look for a single file opened instead of the folder, a Windows window that is not connected to WSL, and a missing extension. A student without a working \texttt{stats.py} from last week needs the Week 1 version from the instructor.}
+As you circulate, look for a single file opened instead of the folder, a Windows window that isn't connected to WSL, and a missing extension. Anyone without a working \texttt{stats.py} from last week needs the Week 1 version from the instructor.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -96,9 +98,9 @@ columns: userId, movieId, rating, timestamp
 mean rating: ...
 \end{lstlisting}
 \note{Minutes 17 to 20.
-Pause and run the program in the terminal inside VS Code. Silent work time. Students should see three lines. The first is \texttt{rows: 100836}, the second lists the four columns, and the third shows a mean rating. The slide leaves the number out.
+Let's pause and run the program in the terminal inside VS Code. This is quiet work time. You should see three lines, like the ones on the slide. First \texttt{rows: 100836}, then the four columns, then a mean rating. The slide leaves that number out.
 
-The most common failure is \texttt{No such file or directory}. The terminal is in a different folder. The fix is \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls} to confirm that \texttt{stats.py} and \texttt{data} are listed, then the same command again.}
+The usual problem is \texttt{No such file or directory}, which means your terminal is in a different folder. Run \texttt{cd \textasciitilde/movie-stats}, check with \texttt{ls} that \texttt{stats.py} and \texttt{data} are listed, and run the command again.}
 \end{frame}
 
 \begin{frame}{Virtual Environments}
@@ -115,15 +117,15 @@ A virtual environment is one backpack per class, requirements are the packing li
 \smallskip
 A virtual environment is a folder that holds the packages for one project, separate from the packages of every other project.
 \note{Minutes 20 to 22.
-Here is the picture for this part. A virtual environment is one backpack per class, requirements are the packing list.
+Here's the picture for this part. A virtual environment is one backpack per class, requirements are the packing list.
 
-Imagine carrying one huge bag for every class you take. Books for different classes get mixed, and replacing a book for one class can remove the one another class needs. With one backpack per class, each bag holds exactly what that class uses. You pick up the right bag and go.
+Imagine you carry one huge bag for every class you take. Books get mixed together, and replacing a book for one class can remove the one another class needs. With one backpack per class, each bag holds exactly what that class uses. You grab the right one and go.
 
-A project works the same way. One project may need one version of a package, and a different project may need another version. If both share one set of packages, installing for one can break the other. A virtual environment gives \texttt{movie-stats} its own set.
+Projects work the same way. One might need one version of a package while another needs a different version. If they share one set of packages, installing for one can break the other. Look at the three boxes. The shaded one in the middle is \texttt{movie-stats} with its \texttt{.venv}, keeping its own set.
 
-The packing list is the second half. If a backpack is lost, a written list lets you pack a new one with the same things. For your project, that list is a small text file. Another person who has your code and the list can install the same packages on a different laptop.
+The packing list is the other half. If you lose a backpack, a written list lets you pack a new one with the same things. For your project, that list is a small text file. Someone with your code and that file can install the same packages on a different laptop.
 
-Question for the room. In the example story, which part was missing? The student never chose a backpack. Packages went wherever the interpreter of the moment put them, and the next day a different interpreter looked in a different place. Next come the exact words for these ideas.}
+Think back to the pandas story. Which part was missing? You never chose a backpack. Packages went wherever the interpreter of the moment put them, and the next day a different interpreter looked somewhere else. Let's put proper words on these ideas.}
 \end{frame}
 
 \begin{frame}{Virtual Environments}
@@ -131,15 +133,15 @@ Question for the room. In the example story, which part was missing? The student
   \item A package is a library of Python code written by someone else, such as pandas. pip is the program that downloads and installs packages.
 \end{itemize}
 \note{Minutes 22 to 24.
-Read the first definition on the screen. A package is a library of Python code written by someone else, such as pandas. pip is the program that downloads and installs packages. You have used modules such as \texttt{csv} and \texttt{sys}, which arrive with Python. pandas does not arrive with it, so pip has to fetch it from the internet.
+Read the definition on the screen with me. A package is a library of Python code written by someone else, such as pandas. pip is the program that downloads and installs packages. You've already used modules like \texttt{csv} and \texttt{sys}, which come with Python. pandas doesn't, so pip has to fetch it from the internet.
 
-A second definition belongs with it and appears again under the commands on the next slide. A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line. This is the packing list.
+One more definition goes with it, and you'll see it again under the commands on the next slide. A requirements file is a text file named \texttt{requirements.txt} that lists every package the project needs, one package per line. That's your packing list.
 
-The virtual environment from the previous slide is where pip puts the packages. Notice what the virtual environment is not. Your code does not go inside \texttt{.venv}. Your files such as \texttt{stats.py} stay directly in \texttt{movie-stats}. The folder \texttt{.venv} holds installed packages and a link to an interpreter. You never edit anything in it, and if it breaks, you can delete that one folder and build it again from the list.
+Where do the packages go? pip puts them in the virtual environment. Your code doesn't go in there. Files like \texttt{stats.py} stay directly in \texttt{movie-stats}. The \texttt{.venv} folder holds installed packages and a link to an interpreter. You never edit anything inside it. If it breaks, delete that one folder and build it again from the list.
 
-pip downloads from a public collection of packages on the internet, so installing needs a network connection.
+pip downloads from a public collection of packages online, so you'll need a network connection to install.
 
-Question for the room. Which of these two would you send to a classmate, the \texttt{.venv} folder or the requirements file? The file, because it is small and the classmate can install from it. Next are the four commands.}
+Which would you send a classmate, the \texttt{.venv} folder or the requirements file? The file. It's small, and they can install from it. So how do you make all this? Four commands.}
 \end{frame}
 
 \begin{frame}{Virtual Environments}
@@ -154,19 +156,19 @@ Question for the room. Which of these two would you send to a classmate, the \te
 \end{algorithm}
 A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.\footnote{Source: \citeurl{ubuntu2026_python3_venv}}\footnote{Source: \citeurl{python2026_pep668}}
 \note{Minutes 24 to 27.
-These four commands are the whole routine. Your input is a terminal in \texttt{movie-stats}. Your output is a folder \texttt{.venv} and a file \texttt{requirements.txt}.
+This is the whole routine. You start with a terminal in \texttt{movie-stats}, and you end up with a \texttt{.venv} folder and a \texttt{requirements.txt} file.
 
-Line one, \texttt{python3 -m venv .venv}, creates the virtual environment. It may take a few seconds and prints nothing when it works. On Ubuntu inside WSL2, an error that mentions \texttt{ensurepip} usually means a missing system package, fixed with \texttt{sudo apt install python3-venv}. Then run line one again.
+Line one, \texttt{python3 -m venv .venv}, creates the environment. It may take a few seconds, and it prints nothing when it works. On Ubuntu in WSL2, an error mentioning \texttt{ensurepip} usually means a system package is missing. Run \texttt{sudo apt install python3-venv}, then line one again.
 
-Line two, \texttt{source .venv/bin/activate}, activates the environment in this terminal. Your prompt now starts with \texttt{(.venv)}. Activation lasts only for this terminal. A new terminal needs line two again.
+Line two, \texttt{source .venv/bin/activate}, activates the environment. Your prompt now starts with \texttt{(.venv)}. This only lasts for this terminal, so a new terminal needs line two again.
 
-Line three, \texttt{pip install pandas}, downloads pandas into \texttt{.venv}. Many lines scroll past, and a line that begins \texttt{Successfully installed} appears near the end. This step needs a network.
+Line three, \texttt{pip install pandas}, downloads pandas into \texttt{.venv}. Lots of lines scroll past, and near the end one starts with \texttt{Successfully installed}. You need the network here.
 
-Line four, \texttt{pip freeze > requirements.txt}, writes the list. The sign \texttt{>} sends the output into a file instead of the screen. Run \texttt{cat requirements.txt} to read it. You see one package per line with two equal signs and a version number. pandas is there, along with packages that pandas itself needs. The version numbers differ between laptops and dates.
+Line four, \texttt{pip freeze > requirements.txt}, writes your list. The \texttt{>} sign sends output into a file instead of the screen. Read it with \texttt{cat requirements.txt}. You'll see one package per line, with two equal signs and a version number. pandas is there, plus packages that pandas itself needs. Version numbers differ between laptops and dates.
 
-Run line four again after every new install, so that the list stays current. Use the commands in this order each time you set up a project.
+Run line four after every new install so the list stays current. Keep this order whenever you set up a project.
 
-A likely error is running line three before line two. pip then installs somewhere else, or refuses with a message about an externally managed environment. Activate and install again.}
+A likely slip is running line three before line two. pip then installs somewhere else, or refuses with a message about an externally managed environment. Just activate and install again.}
 \end{frame}
 
 \begin{frame}{Virtual Environments}
@@ -182,19 +184,17 @@ A likely error is running line three before line two. pip then installs somewher
 \bigskip
 \texttt{which python3} shows the interpreter in use.\footnote{Source: \citeurl{microsoft2026_vscode_python_envs}}
 \note{Minutes 27 to 29.
-The same word, \texttt{python3}, can start different interpreters. Activation decides which one this terminal finds first.
+Follow the two arrows out of \texttt{python3}. The same word can start different interpreters. When the environment is active, the top arrow takes you to \texttt{.venv}, which has pandas. When it isn't, you end up at the system Python. Activation decides which one this terminal finds first.
 
-To check, run \texttt{which python3}. With the environment active, the printed path ends in \texttt{movie-stats/.venv/bin/python3}. Without it, the path points somewhere else on the system. The command \texttt{deactivate} switches the environment off, and \texttt{source .venv/bin/activate} switches it on again.
+You can check with \texttt{which python3}. With the environment active, the path ends in \texttt{movie-stats/.venv/bin/python3}. Otherwise it points somewhere else on the system. \texttt{deactivate} switches the environment off, and \texttt{source .venv/bin/activate} switches it back on.
 
-Now return to the example story. The new terminal had no active environment, so the system interpreter ran and could not find pandas. The fix is one line, the activate command. Installing pandas a second time was never needed.
+Remember your new terminal in the pandas story? Nothing was active, so the system interpreter ran and couldn't find pandas. The fix was one line, the activate command. You never needed to install pandas again.
 
-VS Code keeps its own choice of interpreter. Open \texttt{Python: Select Interpreter} again and pick the entry that mentions \texttt{.venv}. Then open a new terminal in VS Code and check with \texttt{which python3}. If the path still points elsewhere, run the activate command yourself.
+VS Code keeps its own choice of interpreter. Open \texttt{Python: Select Interpreter} again and pick the entry that mentions \texttt{.venv}. Then open a new terminal in VS Code and run \texttt{which python3}. If the path still points elsewhere, run the activate command yourself. The editor's choice and the terminal's activation are separate settings, so check both.
 
-The choice in VS Code and the activation in a terminal are separate settings, so check both.
+If activating gives \texttt{No such file or directory}, either you're in a different folder or the first command never ran. \texttt{pwd} and \texttt{ls -a} will tell you which.
 
-A common error is \texttt{No such file or directory} after the activate command. The terminal is in a different folder, or the first command never ran. Run \texttt{pwd} and \texttt{ls -a} to find out.
-
-Question for the room. Your prompt does not start with \texttt{(.venv)}. What do you type before anything else? Now build your own environment.}
+Say your prompt doesn't start with \texttt{(.venv)}. What do you type before anything else? Time to build your own.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -205,9 +205,9 @@ Question for the room. Your prompt does not start with \texttt{(.venv)}. What do
   \item Select the \texttt{.venv} interpreter
 \end{itemize}
 \note{Minutes 29 to 41.
-Work through Part 3 of the worksheet. Create the environment, activate it, install pandas, write \texttt{requirements.txt}, read it with \texttt{cat}, compare \texttt{which python3} before and after \texttt{deactivate}, then activate again and select the interpreter in VS Code.
+Over to Part 3 of the worksheet. Create the environment, activate it, install pandas, write \texttt{requirements.txt} and read it with \texttt{cat}. Compare \texttt{which python3} before and after \texttt{deactivate}, then activate again and select the interpreter in VS Code.
 
-While circulating, look for a prompt without \texttt{(.venv)}, an environment created in the home folder, a missing \texttt{python3-venv} package on Ubuntu and a slow network during the install. Pair a student whose download stalls with a neighbor and let the download continue.}
+As you circulate, look for a prompt without \texttt{(.venv)}, an environment created in the home folder, a missing \texttt{python3-venv} package on Ubuntu, and a slow network during the install. If someone's download stalls, pair them with a neighbor and let it keep going.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -220,9 +220,9 @@ pandas==...
 ...
 \end{lstlisting}
 \note{Minutes 41 to 45.
-Pause here and run both commands. Silent work time. Students should see a path ending in \texttt{movie-stats/.venv/bin/python3} and a list that contains a line starting with \texttt{pandas==}. Version numbers differ.
+Time to check your setup. Run both commands, quietly, on your own. You should see a path ending in \texttt{movie-stats/.venv/bin/python3}, and then a list with a line starting \texttt{pandas==}. Your version numbers may differ.
 
-The most common failure is an empty or missing \texttt{requirements.txt}, or a list without pandas. The environment was not active during the install or the freeze. The fix is to run \texttt{source .venv/bin/activate}, then \texttt{pip install pandas}, then the freeze command again.}
+Most often, the trouble is a \texttt{requirements.txt} that's empty or missing, or has no pandas in it. That means the environment wasn't active during the install or the freeze. Run \texttt{source .venv/bin/activate}, then \texttt{pip install pandas}, then the freeze command again.}
 \end{frame}
 
 \begin{frame}{Script Functions}
@@ -236,17 +236,17 @@ The most common failure is an empty or missing \texttt{requirements.txt}, or a l
 \bigskip
 One job per function
 \note{Minutes 45 to 47.
-Many programs start as notebook cells. One cell loads a file, the next counts rows, a third computes an average. A notebook remembers variables from every cell you have run, in whatever order you ran them. That is handy while exploring, and it makes the result depend on your clicking history.
+Lots of programs start life as notebook cells, like the box on the left. One cell loads a file, another counts rows, a third computes an average. A notebook remembers variables from every cell you've run, in whatever order you ran them. That's handy while you're exploring, but it means your result depends on your clicking history.
 
-A script runs from the top every time and starts with no earlier variables. Turning cells into a script means giving each job a function with a name. The function receives what it needs as an argument and hands back a result with \texttt{return}.
+A script runs from the top every time, with no earlier variables. So to turn cells into a script, you give each job a function with a name. The function takes what it needs as an argument and hands back a result with \texttt{return}.
 
-In the picture, the loading cell becomes \texttt{load\_ratings}. The counting cell becomes \texttt{row\_count}. The averaging cell becomes \texttt{mean\_rating}. Your project also needs \texttt{column\_names}, for the line that lists the columns. A fifth function named \texttt{main} calls the others and prints.
+On the right, loading becomes \texttt{load\_ratings}, counting becomes \texttt{row\_count}, and averaging becomes \texttt{mean\_rating}. Your project also needs \texttt{column\_names}, for the line that lists the columns. A fifth function, \texttt{main}, calls the others and prints.
 
-Why take this trouble? A named function can be reused from another file, and you will do that today. It can be checked on a small input. It can also be read on its own, without remembering which cell ran first.
+Why bother? You can reuse a named function from another file, which you'll do today. You can check it on a small input. And you can read it on its own, without remembering which cell ran first.
 
-None of this changes what the program prints. The output should match last week, and that match is your check.
+What the program prints stays the same. Your output should match last week's, and that's how you check it.
 
-Question for the room. A cell uses a variable named \texttt{ratings} that another cell created. What should the function version do? It should take \texttt{ratings} as an argument. Next is the code for the four functions.}
+Say a cell uses a variable called \texttt{ratings} that another cell created. What should the function version do? Take \texttt{ratings} as an argument. Here's the code.}
 \end{frame}
 
 \begin{frame}[fragile]{Script Functions}
@@ -263,25 +263,23 @@ def mean_rating(ratings):
     return float(ratings["rating"].mean())
 \end{lstlisting}
 \note{Minutes 47 to 49.
-This is the top of the new \texttt{stats.py}. The slide removes blank lines to fit, and your file should keep two blank lines between functions.
+You're looking at the top of the new \texttt{stats.py}. Blank lines are squeezed out to fit the slide, but keep two between functions in your file.
 
-The two import lines come first. \texttt{sys} gives access to the command line. \texttt{pandas} is imported under the short name \texttt{pd}.
+First, the imports. \texttt{sys} gives you the command line, and \texttt{pandas} comes in under the short name \texttt{pd}.
 
-\texttt{load\_ratings} takes a path and returns a DataFrame, which is the pandas name for a table with named columns. It replaces the lines that opened the file with the \texttt{csv} module last week.
+\texttt{load\_ratings} takes a path and returns a DataFrame, the pandas name for a table with named columns. It replaces last week's lines that opened the file with the \texttt{csv} module.
 
-\texttt{row\_count} returns the length of the table, which is the number of rows. \texttt{column\_names} takes the columns and turns them into an ordinary list. \texttt{mean\_rating} selects the column named \texttt{rating}, asks pandas for its mean, and converts the result to a plain decimal number.
+\texttt{row\_count} returns the length of the table, meaning the number of rows. \texttt{column\_names} turns the columns into an ordinary list. \texttt{mean\_rating} picks the column named \texttt{rating}, asks pandas for its mean, and converts that to a plain decimal number.
 
-Notice that only \texttt{load\_ratings} knows about a file. The other three receive a table. You can hand them any table with the right columns, including a tiny one that you type by hand.
+Only \texttt{load\_ratings} knows about a file. The other three receive a table, so you can hand them any table with the right columns, even a tiny one you type by hand.
 
-A likely error is a capital letter in a column name. Writing \texttt{Rating} raises a \texttt{KeyError}, because the column is spelled with a small letter. Another is an indentation error, fixed by indenting each body with four spaces.
+Watch your capitals. \texttt{Rating} raises a \texttt{KeyError}, because the column is spelled with a small letter. If you get an indentation error, indent each function body with four spaces.
 
-Keeping each function this short makes a mistake easier to locate.
-
-The last point to remember is that defining a function prints nothing by itself. A call is needed.
+Short functions like these make mistakes easier to find. Also, defining a function prints nothing by itself. Something has to call it.
 
 Keep these four names exactly, since other files will ask for them.
 
-Question for the room. Which function would change if the data came from a different file format? Only the first one. Next, the part that runs the program.}
+If the data came in a different file format, which function would change? Only the first one. So what actually runs them?}
 \end{frame}
 
 \begin{frame}[fragile]{Script Functions}
@@ -297,19 +295,17 @@ if __name__ == "__main__":
     main()
 \end{lstlisting}
 \note{Minutes 49 to 52.
-This is the bottom half of the file. \texttt{main} does the job of the whole program. It reads the file name, loads the table and prints three lines.
+That's the job of the bottom half. \texttt{main} does the work of the whole program. It reads the file name, loads the table and prints three lines.
 
-The file name comes from \texttt{sys.argv}, the list of words on the command line after \texttt{python3}. When you type \texttt{python3 stats.py data/ratings.csv}, item zero is \texttt{stats.py} and item one is \texttt{data/ratings.csv}. So \texttt{sys.argv[1]} is your file name. No file name is written inside the code.
+The file name comes from \texttt{sys.argv}, the list of words on the command line after \texttt{python3}. When you type \texttt{python3 stats.py data/ratings.csv}, item zero is \texttt{stats.py} and item one is \texttt{data/ratings.csv}. So \texttt{sys.argv[1]} is your file name, and no file name is written inside the code.
 
-The first print shows the row count. The second joins the column names with a comma and a space. The third is an f-string, and the part \texttt{:.2f} rounds the mean to two decimal places.
+The first print shows the row count. The second joins the column names with a comma and a space. The third is an f-string, where \texttt{:.2f} rounds the mean to two decimal places.
 
-The last two lines are the entry point. Python sets a variable named \texttt{\_\_name\_\_} in every file. In the file that you run, it holds the text \texttt{\_\_main\_\_}. In a file that is imported, it holds the module name. So \texttt{main()} runs when you run the script and stays quiet when another file imports it. Each side of the word has two underscores.
+Those last two lines are the entry point. Python sets a variable called \texttt{\_\_name\_\_} in every file. In the file you run, it holds the text \texttt{\_\_main\_\_}. In an imported file, it holds the module name. So \texttt{main()} runs when you run the script, and stays quiet when another file imports it. That's two underscores on each side.
 
-The expected output matches last week, with \texttt{rows: 100836}, the four column names and the mean.
+You should get the same output as last week, with \texttt{rows: 100836}, the four column names and the mean. Compare each line with your Week 1 output before moving on.
 
-Compare each printed line with the line from Week 1 before moving on.
-
-Two errors are likely. \texttt{IndexError: list index out of range} means you left out the file name. \texttt{ModuleNotFoundError: No module named 'pandas'} means the environment is not active. If nothing prints at all, check that the last two lines exist. Now rewrite your file.}
+If you see \texttt{IndexError: list index out of range}, you left out the file name. \texttt{ModuleNotFoundError: No module named 'pandas'} means the environment isn't active. And if nothing prints at all, check that the last two lines are there. Now rewrite yours.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -320,9 +316,9 @@ Two errors are likely. \texttt{IndexError: list index out of range} means you le
   \item Run with the file name
 \end{itemize}
 \note{Minutes 52 to 65.
-Work through Part 5 of the worksheet. Keep a copy of the old program with \texttt{cp stats.py stats\_week1.py}. Then rewrite \texttt{stats.py} with the four functions, \texttt{main} and the entry point, save it, and run it with the file name.
+Open the worksheet to Part 5. Before changing anything, save a copy of the old program with \texttt{cp stats.py stats\_week1.py}. Then rewrite \texttt{stats.py} with the four functions, \texttt{main} and the entry point. Save it, and run it with the file name.
 
-While circulating, look for unsaved files, single underscores around \texttt{name}, a \texttt{return} replaced by \texttt{print}, a file name typed into the code and an inactive environment. Ask each student what \texttt{sys.argv[1]} holds for the command on the screen. Early finishers can run \texttt{head -n 3 data/ratings.csv} and compare the header with the second printed line.}
+As you circulate, look for unsaved files, single underscores around \texttt{name}, a \texttt{return} replaced by \texttt{print}, a file name typed into the code, and an inactive environment. Ask each student what \texttt{sys.argv[1]} holds for the command on the screen. Early finishers can run \texttt{head -n 3 data/ratings.csv} and compare the header with the second printed line.}
 \end{frame}
 
 \begin{frame}{Script Imports}
@@ -335,17 +331,17 @@ While circulating, look for unsaved files, single underscores around \texttt{nam
   \draw[arr] (r)--(y); \draw[arr] (i)--(n);
 \end{tikzpicture}
 \note{Minutes 65 to 67.
-One file, two ways of using it. In the top row, you run the file. Python sets the name variable to \texttt{\_\_main\_\_}, the test at the bottom is true, and \texttt{main} runs.
+Check out the two rows. It's one file, used two ways. Along the top, you run the file. Python sets the name variable to \texttt{\_\_main\_\_}, the test at the bottom of the file is true, and \texttt{main} runs.
 
-In the bottom row, a second file writes \texttt{from stats import mean\_rating}. Python reads \texttt{stats.py} from top to bottom so that the functions exist. This time the name variable holds \texttt{stats}. The test is false, so \texttt{main} does not run. Nothing asks for a file name, and nothing prints.
+Along the bottom, a second file says \texttt{from stats import mean\_rating}. Python reads \texttt{stats.py} from top to bottom so the functions exist. This time the name variable holds \texttt{stats}. The test is false, so \texttt{main} doesn't run. Nothing asks for a file name, and nothing prints.
 
-Without the entry point, importing the file would run the whole program. The importing file might then crash with \texttt{IndexError}, because no file name was given to it.
+Without the entry point, importing the file would run the whole program. The file doing the import might then crash with \texttt{IndexError}, because it wasn't given a file name.
 
-This is how the notebook on Thursday will use your work. It will import two functions from \texttt{stats.py} instead of copying their code. When you fix a function in one place, every file that imports it gets the fix on its next run.
+Thursday's notebook will use your work exactly like this. It'll import two functions from \texttt{stats.py} instead of copying their code. Fix a function in that one place, and every file that imports it gets the fix on its next run.
 
-The same rule protects any tool that reads your file, including a test that you will write later in the course.
+The same rule protects any tool that reads your file, including a test you'll write later in the course.
 
-Question for the room. Someone deletes the last two lines of \texttt{stats.py} and puts a bare call to \texttt{main()} in their place. What happens on import? The program runs during the import, which is rarely what the other file wanted. Next you will see a second file that does the import correctly, using a table typed by hand.}
+Suppose someone deletes the last two lines of \texttt{stats.py} and puts a bare \texttt{main()} call there instead. What happens on import? The program runs during the import, which is rarely what the other file wanted. Let's see a second file that imports properly, using a table typed by hand.}
 \end{frame}
 
 \begin{frame}[fragile]{Script Imports}
@@ -361,17 +357,17 @@ print(mean_rating(small))
 \end{lstlisting}
 Output \texttt{3}, then \texttt{4.0}
 \note{Minutes 67 to 69.
-This second file sits next to \texttt{stats.py}. The first import brings in pandas. The second line takes two functions from your own file. The word after \texttt{from} is the file name without \texttt{.py}.
+This file, \texttt{try\_import.py}, sits next to \texttt{stats.py}. The top line brings in pandas. The one starting with \texttt{from} takes two functions out of your own file, and the word after \texttt{from} is the file name without \texttt{.py}.
 
-The next line builds a tiny table with one column and three ratings that were made up for this check. Then the file prints the row count and the mean. Run it with \texttt{python3 try\_import.py}. No file name follows, because this script never reads the command line.
+Then we build a tiny table with one column and three ratings, made up just for this check, and print the row count and the mean. Run it with \texttt{python3 try\_import.py}. You don't add a file name, because this script never reads the command line.
 
-The expected output is two lines, \texttt{3} and then \texttt{4.0}. You can verify both by hand. There are three ratings, and four plus five plus three is twelve, which divided by three is four.
+You should get two lines, \texttt{3} and then \texttt{4.0}. Check them by hand. There are three ratings. Four plus five plus three is twelve, and twelve divided by three is four.
 
-Notice that the three lines of the full program do not appear. The entry point kept \texttt{main} quiet.
+See what's missing? The full program's three lines don't show up. The entry point kept \texttt{main} quiet.
 
-Two errors are likely. \texttt{ModuleNotFoundError: No module named 'stats'} means the new file is in a different folder from \texttt{stats.py}. An \texttt{ImportError} that says it cannot import a name means the function is misspelled or the file was not saved.
+If you get \texttt{ModuleNotFoundError: No module named 'stats'}, the new file is in a different folder from \texttt{stats.py}. An \texttt{ImportError} saying it can't import a name means the function is misspelled, or you didn't save the file.
 
-Question for the room. Why check on three typed numbers when the real file is available? You already know the right answer for three numbers, so a wrong result stands out at once. Now it is your turn to import and to try some arguments.}
+Why test on three typed numbers when you have the real file? You already know the right answer for three numbers, so a wrong result jumps out. Now you try importing, and play with some arguments.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -382,9 +378,9 @@ Question for the room. Why check on three typed numbers when the real file is av
   \item Rebuild from the packing list
 \end{itemize}
 \note{Minutes 69 to 84.
-Work through Part 6 of the worksheet. Write and run \texttt{try\_import.py}, run \texttt{stats.py} with no argument and with a wrong file name, read the last line of each error, run the program in a new terminal before and after activation, and answer the written questions. The stretch item builds a second environment from \texttt{requirements.txt}.
+Part 6 of the worksheet is the lab. Write and run \texttt{try\_import.py}. Run \texttt{stats.py} with no argument and then with a wrong file name, and read the last line of each error. Run the program in a new terminal before and after activation, and answer the written questions. The stretch item builds a second environment from \texttt{requirements.txt}.
 
-While circulating, ask students to predict the last line of each error before running. Anyone behind should finish the rewrite from Part 5 first, since it is the project work. Warn the room at minute 80.}
+As you circulate, ask students to predict the last line of each error before they run it. Anyone behind should finish the Part 5 rewrite first, since that's the project work. Warn the room at minute 80.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -398,9 +394,9 @@ mean rating: ...
 4.0
 \end{lstlisting}
 \note{Minutes 84 to 87.
-Pause and run both commands. Silent work time. Students should see the three program lines, with the mean shown to two decimal places, and then \texttt{3} and \texttt{4.0}.
+One last check. Run both commands and work quietly. You should see the program's three lines, with the mean to two decimal places, followed by \texttt{3} and \texttt{4.0}.
 
-The most common failure is \texttt{ModuleNotFoundError: No module named 'pandas'}. The terminal is new and the environment is inactive. The fix is \texttt{source .venv/bin/activate}, then the same command again. If \texttt{try\_import.py} prints the program lines or raises \texttt{IndexError}, the entry point test is missing from \texttt{stats.py}.}
+If you hit \texttt{ModuleNotFoundError: No module named 'pandas'}, you're in a new terminal and the environment is inactive. Run \texttt{source .venv/bin/activate} and try the same command again. If \texttt{try\_import.py} prints the program's lines or raises \texttt{IndexError}, \texttt{stats.py} is missing the entry point test.}
 \end{frame}
 
 \begin{frame}{Wrong Interpreter}
@@ -417,19 +413,19 @@ The most common failure is \texttt{ModuleNotFoundError: No module named 'pandas'
 \bigskip
 A virtual environment is one backpack per class, requirements are the packing list.
 \note{Minutes 87 to 90.
-Here is the whole workflow. Create the environment once with \texttt{python3 -m venv .venv}. Activate it in every new terminal with \texttt{source .venv/bin/activate}. Install with \texttt{pip install pandas}. Record the list with \texttt{pip freeze > requirements.txt}, and run that again whenever you install something new. Then run your script as usual.
+Let's wrap up by reading the row from left to right. Create the environment once with \texttt{python3 -m venv .venv}. Activate it in every new terminal with \texttt{source .venv/bin/activate}. Install with \texttt{pip install pandas}. Record the list with \texttt{pip freeze > requirements.txt}, and do that again whenever you install something new. Then run your script as usual.
 
 Remember the picture. A virtual environment is one backpack per class, requirements are the packing list.
 
-Go back to the example story. The student whose import failed on the second day now has a short routine. Look for \texttt{(.venv)} at the start of the prompt. If it is missing, activate. If you are still unsure, run \texttt{which python3} and read the path.
+And that import that broke on day two? You've got a short routine for it now. Look for \texttt{(.venv)} at the start of your prompt. If it's missing, activate. Still unsure? Run \texttt{which python3} and read the path.
 
-Your \texttt{movie-stats} folder gained three things today. It has a virtual environment, a requirements file, and a \texttt{stats.py} made of functions with a \texttt{main} that reads the file name from the command line.
+Your \texttt{movie-stats} folder gained three things today, a virtual environment, a requirements file, and a \texttt{stats.py} built from functions, with a \texttt{main} that reads the file name from the command line.
 
-Answer one question in your head before you pack up. You open a new terminal tonight and want to run the program. What do you type first, and what second? First \texttt{cd \textasciitilde/movie-stats}, then the activate command, and after that the run command.
+Answer this in your head before you pack up. You open a new terminal tonight and want to run the program. What do you type first, and what second? First \texttt{cd \textasciitilde/movie-stats}, then the activate command, and after that the run command.
 
-If a classmate needs the same packages, you send the requirements file along with your code, and the classmate builds a separate backpack from that list.
+If a classmate needs the same packages, send the requirements file with your code, and they can build their own backpack from that list.
 
-On Thursday the topic is finding bugs. You will read error reports, pause a running program and look inside it, and put your functions to work in a notebook. Bring the same laptop with this folder. Thank you.}
+On Thursday we're finding bugs. You'll read error reports, pause a running program to look inside it, and use your functions in a notebook. Bring this laptop and this folder. Thanks, everyone.}
 \end{frame}
 
 \end{document}

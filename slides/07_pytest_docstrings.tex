@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Welcome back to Data Science Tools and Skills. Today we're on tests and docstrings. A test tries one of your functions on an input where you already know the answer. A docstring tells a reader what that function does. With both in place, you can change code later and still trust what comes out.
+
+By the time we're done today, your \texttt{movie-stats} folder will have a test file that runs with one command. The sign-in code is up on the screen if you'd like to scan it while people settle in, and it's totally optional. A few announcements first, then we'll jump into an example.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -26,16 +32,16 @@ An example story
 
 \smallskip
 A test is tasting food before serving it.
-\note{Minutes 0 to 3.
-Here is an example story. A student writes \texttt{mean\_rating} by adding up the ratings and dividing by the number of rows. The course file works every time. One evening the student points the program at a file that holds the header line and no ratings. The number of rows is zero, the division fails, and the program stops with \texttt{ZeroDivisionError}. An empty file crashes \texttt{mean\_rating}.
+\note{Minutes 1 to 3.
+Imagine you've written \texttt{mean\_rating} for a class. It adds up the ratings and divides by the number of rows. You run it on the course file, and it works every single time. Then one evening you point it at a file that has the header line and no ratings at all. Now the number of rows is zero, the division fails, and the program stops with \texttt{ZeroDivisionError}. An empty file crashes \texttt{mean\_rating}.
 
-Nobody had tried that input. The function had only ever seen a file full of ratings, so it looked finished.
+Why didn't you catch it? Nobody had tried that input. The function had only ever seen a file full of ratings, so it looked finished. You can see it in the picture, with the empty file on the left and the crash on the right.
 
-Here is the picture for today. A test is tasting food before serving it. A cook takes a spoonful from the pot and checks it before the plates go out. A problem found at the pot is fixed in the kitchen. A problem found at the table has already reached a guest. A test tries your function on a known input before anyone else depends on the answer.
+Here's the idea to hang on to today. A test is tasting food before serving it. A cook takes a spoonful from the pot and checks it before the plates go out. A problem found at the pot gets fixed in the kitchen. A problem found at the table has already reached a guest. A test tries your function on a known input before anyone else depends on the answer.
 
-Question for the room. What other input could surprise a function that computes a mean? Think for ten seconds, then say it to the person beside you.
+So what other input could surprise a function that computes a mean? Think for ten seconds, then tell the person beside you.
 
-By the end of today, your \texttt{movie-stats} folder will hold a file of tests that runs with one command. One of those tests will cover the empty case, and your function will answer it with a clear error that you chose. You will also write a docstring, which tells a reader what the function does. The first step is installing the tool that runs the tests.}
+Today you'll end up with a file of tests in \texttt{movie-stats} that runs with one command. One of them covers the empty case, and your function will answer it with a clear error that you picked. You'll also write a docstring, which tells a reader what the function does. First we need the tool that runs the tests.}
 \end{frame}
 
 \begin{frame}[fragile]{pytest Setup}
@@ -48,15 +54,15 @@ pip install pytest
 pip freeze > requirements.txt
 \end{lstlisting}
 \note{Minutes 3 to 5.
-Read the sentence on the screen with the room. pytest is a Python package that finds every test in a project, runs each test, and reports which tests failed and why. A package is a library of code written by someone else, the same kind of thing as pandas.
+Let's read the sentence on the screen together. pytest is a Python package that finds every test in a project, runs each test, and reports which tests failed and why. A package is just a library of code someone else wrote, the same kind of thing as pandas.
 
-These three lines are one-time setup for this project. First move into the project folder with \texttt{cd \textasciitilde/movie-stats}. The first line activates your virtual environment, the backpack for this class. Your prompt then starts with \texttt{(.venv)}. The second line installs pytest into that environment. It needs a network connection and prints several lines that end with a message beginning \texttt{Successfully installed}. The third line rewrites \texttt{requirements.txt}, the packing list, so that pytest is on it.
+The three lines under it are one-time setup for this project. Before them, get into your project folder with \texttt{cd \textasciitilde/movie-stats}. Line one activates your virtual environment, the backpack for this class, and your prompt then starts with \texttt{(.venv)}. Line two installs pytest into that environment. It needs the network and prints several lines, ending with a message that begins \texttt{Successfully installed}. Line three rewrites \texttt{requirements.txt}, the packing list, so pytest is on it.
 
-You repeat only the first line later, each time you open a new terminal.
+Later on, only the first line gets repeated, each time you open a new terminal.
 
-Two errors are likely. If the terminal answers \texttt{No such file or directory} for the first line, the terminal is in the wrong folder. Run \texttt{pwd}, move into \texttt{movie-stats}, and try again. If \texttt{pip install} reports \texttt{externally-managed-environment}, the environment is not active. Run the first line, check for \texttt{(.venv)}, then install again.
+Two things tend to go wrong. If the first line gets you \texttt{No such file or directory}, you're in the wrong folder. Run \texttt{pwd}, move into \texttt{movie-stats}, and try again. If \texttt{pip install} says \texttt{externally-managed-environment}, your environment isn't active. Run the first line, check for \texttt{(.venv)}, and install again.
 
-Question for the room. Why should the third line come after the install and never before it? The list records what is installed at the moment you run it. With the tool ready, the next question is what a test looks like.}
+Why does the freeze line have to come after the install, never before it? Because the list records whatever is installed at the moment you run it. Okay, tool's ready. So what does a test actually look like?}
 \end{frame}
 
 \begin{frame}{Test Files}
@@ -71,15 +77,15 @@ Question for the room. Why should the third line come after the install and neve
 \bigskip
 A test is a Python function that calls another function with a known input and checks the output with an assert statement.
 \note{Minutes 5 to 7.
-Here is the second sentence for today. A test is a Python function that calls another function with a known input and checks the output with an assert statement. Follow the picture from left to right. You pick an input small enough to work out by hand. You pass it to your function. Then \texttt{assert} compares what came back with the answer you worked out.
+Take a look at the picture, left to right. You pick an input small enough to work out by hand, you hand it to your function, and then \texttt{assert} compares what came back with the answer you worked out. The sentence underneath says it in full. A test is a Python function that calls another function with a known input and checks the output with an assert statement.
 
-An \texttt{assert} statement is the word \texttt{assert} followed by a condition. When the condition is true, nothing happens and the program continues. When the condition is false, Python raises \texttt{AssertionError}. Silence means the check held.
+An \texttt{assert} statement is the word \texttt{assert} followed by a condition. If the condition is true, nothing happens and the program keeps going. If it's false, Python raises \texttt{AssertionError}. So silence means the check held.
 
-Take three ratings, \texttt{4.0}, \texttt{5.0} and \texttt{3.0}. Question for the room. What is the mean? It is \texttt{4.0}. You now know the expected output before running any code, and that is what makes the check useful. If you copy whatever the function prints into the assert, the test only agrees with the function, including its mistakes.
+Say you've got three ratings, \texttt{4.0}, \texttt{5.0} and \texttt{3.0}. What's the mean? It's \texttt{4.0}. Notice you know the expected output before running any code, and that's what makes the check worth something. If you just copy whatever the function prints into the \texttt{assert}, the test only agrees with the function, mistakes and all.
 
-Why three made-up rows instead of the course file? You can check three rows in your head. A test with a tiny input also runs in a moment and needs no data folder, so it works on any copy of your repository, where the data folder is absent.
+And why three made-up rows when we have the course file? Because you can check three rows in your head. A tiny input also runs in a moment and needs no data folder, so the test works on any copy of your repository, where the data folder is absent.
 
-Next, pytest has two naming rules, one for files and one for functions, and a test that breaks either rule is never run.}
+One catch before we write it. pytest has two naming rules, one for files and one for functions, and a test that breaks either one never runs.}
 \end{frame}
 
 \begin{frame}[fragile]{Test Files}
@@ -99,19 +105,19 @@ def test_mean_rating():
     assert mean_rating(RATINGS) == 4.0
 \end{lstlisting}
 \note{Minutes 7 to 10.
-This is the first version of your test file. It lives in a new folder named \texttt{tests} inside \texttt{movie-stats}. Create the folder with \texttt{mkdir tests}, then create the file in VS Code.
+Here's the first version of your test file. It goes in a new folder called \texttt{tests} inside \texttt{movie-stats}. Make the folder with \texttt{mkdir tests}, then create the file in VS Code.
 
-Read it from the top. The first line imports pandas under the short name \texttt{pd}. The next import takes two functions out of your \texttt{stats.py}. The import leaves off the \texttt{.py} ending.
+Let's read from the top. We import pandas under the short name \texttt{pd}. The other import pulls two functions out of your \texttt{stats.py}, and notice it leaves off the \texttt{.py} ending.
 
-\texttt{RATINGS} is a small table typed by hand. It has the same four column names as the course file and only three rows. The \texttt{rating} column holds \texttt{4.0}, \texttt{5.0} and \texttt{3.0}.
+\texttt{RATINGS} is a little table typed by hand. Same four column names as the course file, only three rows, and the \texttt{rating} column holds \texttt{4.0}, \texttt{5.0} and \texttt{3.0}.
 
-Then come two tests. The name of the file starts with \texttt{test\_}, and so does the name of each test function. pytest uses those names to find its work. A function named \texttt{check\_mean} is skipped without any warning, and the report just counts one test fewer than you expected.
+Below that are two tests. See how the file name starts with \texttt{test\_}? So does each test function's name. That's how pytest finds its work. If you named a function \texttt{check\_mean}, it'd be skipped without any warning, and the report would just count one test fewer than you expected.
 
-Each test has one \texttt{assert}. The first says the table has three rows. The second says the mean of the ratings is \texttt{4.0}. You never call these functions yourself. pytest calls them.
+Each test has one \texttt{assert}. One says the table has three rows, the other says the mean rating is \texttt{4.0}. You never call these functions yourself, since pytest does that for you.
 
-Importing \texttt{stats.py} does not print your three summary lines, because the \texttt{if \_\_name\_\_ == "\_\_main\_\_":} block runs \texttt{main} only when you run the file directly.
+Importing \texttt{stats.py} won't print your three summary lines, because the \texttt{if \_\_name\_\_ == "\_\_main\_\_":} block only runs \texttt{main} when you run the file directly.
 
-Type the test file exactly, including the quotation marks and braces. Question for the room. If someone changed \texttt{row\_count} to return the number of columns, which test would notice? The first one, since the table has four columns and three rows. Now run the file.}
+Type it exactly, quotation marks and braces included. Suppose someone changed \texttt{row\_count} to return the number of columns. Which test would notice? The first one, since the table has four columns and three rows. Let's run it.}
 \end{frame}
 
 \begin{frame}[fragile]{Test Files}
@@ -131,15 +137,15 @@ tests/test_stats.py ..                       [100%]
   \node[hot,right=18mm of a] (b) {\ttfamily F  failed};
 \end{tikzpicture}
 \note{Minutes 10 to 12.
-Run this command from the \texttt{movie-stats} folder with the environment active: \texttt{python -m pytest}. It means that the active Python runs the pytest package.
+From your \texttt{movie-stats} folder, with the environment active, type \texttt{python -m pytest}. That means the active Python runs the pytest package.
 
-The slide leaves out the lines about your system, shown as dots. The line \texttt{collected 2 items} says how many tests were found. Next is the file name followed by one dot for each passing test. A letter \texttt{F} in that row would mean a failure. The last line counts the results, and the time at the end differs between laptops.
+On the slide, the dots stand in for lines about your system. Then \texttt{collected 2 items} tells you how many tests it found. After that comes the file name with one dot per passing test. An \texttt{F} in that row would mean a failure. The bottom line counts the results, and the time there will differ between laptops.
 
-Check the count every time. Two tests written should mean two items collected.
+Get in the habit of checking that count. If you wrote two tests, you should see two items collected.
 
-Three errors are likely. The message \texttt{No module named pytest} means the environment is not active, or the install was skipped. The line \texttt{collected 0 items} means pytest found no test, so check the \texttt{test\_} at the start of the file name and function names, and check that the file is saved. The message \texttt{No module named 'stats'} often appears when you type only \texttt{pytest}, or run the command from a different folder. Type the full command from \texttt{movie-stats}.
+Three errors are likely. \texttt{No module named pytest} means the environment isn't active or the install got skipped. \texttt{collected 0 items} means pytest found no test, so look for \texttt{test\_} at the start of the file name and the function names, and make sure the file is saved. \texttt{No module named 'stats'} often shows up when you type only \texttt{pytest}, or run it from some other folder. Type the full command from \texttt{movie-stats}.
 
-When both tests pass, run the command a second time. Tests can be repeated as often as you like, and they change nothing in your project files. Question for the room. What would the last line say if one of the two asserts were wrong? It would report one failed and one passed. Now it is your turn to install, write and run.}
+Once both pass, run it again. You can repeat tests as often as you like, and they change nothing in your project files. What would the last line say if one of the two asserts were wrong? One failed and one passed. Your turn to install, write and run.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -150,9 +156,9 @@ When both tests pass, run the command a second time. Tests can be repeated as of
   \item Run \texttt{python -m pytest}
 \end{itemize}
 \note{Minutes 12 to 24.
-Work through Part 1 of the worksheet. Move into \texttt{movie-stats}, activate the environment, install pytest, update \texttt{requirements.txt}, create the \texttt{tests} folder, type the test file and run it. Type the code yourself. Help a neighbor after your own run shows two passing tests.
+Open your worksheet to Part 1. Move into \texttt{movie-stats}, activate the environment, install pytest, update \texttt{requirements.txt}, make the \texttt{tests} folder, then type the test file and run it. Do the typing yourself. Once your own run shows two passing tests, go help a neighbor.
 
-While circulating, look for a missing \texttt{(.venv)} in the prompt, a file saved outside the \texttt{tests} folder, an unsaved file, and a function name without \texttt{test\_}. A student whose \texttt{stats.py} lacks \texttt{row\_count} or \texttt{mean\_rating} needs the functions from the earlier project part before minute 20. Ask finished students to explain why the expected mean is \texttt{4.0}.}
+While you circulate, watch for a prompt missing \texttt{(.venv)}, a file saved outside the \texttt{tests} folder, an unsaved file, and a function name without \texttt{test\_}. Anyone whose \texttt{stats.py} lacks \texttt{row\_count} or \texttt{mean\_rating} needs those functions from the earlier project part before minute 20. Ask students who finish why the expected mean is \texttt{4.0}.}
 \end{frame}
 
 \begin{frame}{Failure Reports}
@@ -167,17 +173,17 @@ While circulating, look for a missing \texttt{(.venv)} in the prompt, a file sav
 \bigskip
 Reading order for a failed run
 \note{Minutes 24 to 26.
-Sooner or later a run ends with a failure, and that is the tool doing its job. The report can fill the screen, so read it in a fixed order. The picture shows the order.
+Sooner or later a run is going to fail, and that's fine, it's the tool doing its job. The report can fill your whole screen, though, so we read it in a set order, the one in the picture.
 
-Start at the bottom, as you did with tracebacks. Near the end, a short summary lists each failed test by file and function name, followed by a short reason. The very last line counts failures and passes. Those two places tell you how many problems exist and where to look.
+Start at the bottom, like you did with tracebacks. Near the end there's a short summary listing each failed test by file and function name, with a short reason. The very last line counts failures and passes. Those two spots tell you how many problems you have and where to look.
 
-Then scroll up to the section for the failed test. Find the lines that begin with the letter \texttt{E}. They show the values that were compared. Then find the line that begins with the sign \texttt{>}. It marks the line of your test that failed. Under the section, a file name and a number give the position.
+From there, scroll up to the section for the failed test. Look for lines starting with the letter \texttt{E}, which show the values that were compared. Then find the line starting with the \texttt{>} sign. That's the line of your test that failed. Under the section, a file name and a number tell you the position.
 
-A failure means that the test and the function disagree. It does not say which one is wrong. The function may have a bug, or the expected value in the test may be wrong. Work the small input by hand to decide.
+Keep in mind that a failure only means the test and the function disagree. It doesn't tell you which one is wrong. Maybe the function has a bug, or maybe the expected value in the test is off. Work the small input by hand to decide.
 
-Question for the room. If the same function fails five tests at once, where would you look first? Look at one failure, usually the simplest input, and fix that cause before reading the rest. Several failures often share a single cause.
+Say the same function fails five tests at once. Where would you look first? Pick one failure, usually the simplest input, and fix that cause before reading the rest. Several failures often share one cause.
 
-Next is a real report from a test with a wrong expected value, so you can practice finding the three places.}
+Let's practice finding those three places on a real report, from a test with a wrong expected value.}
 \end{frame}
 
 \begin{frame}[fragile]{Failure Reports}
@@ -191,19 +197,19 @@ FAILED tests/test_stats.py::test_mean_rating - ...
 1 failed, 1 passed in ...
 \end{lstlisting}
 \note{Minutes 26 to 29.
-In this example, the expected value in the second test was changed on purpose to \texttt{4.5}. Dots mark lines and endings left off the slide.
+For this one, the expected value in the second test was changed on purpose to \texttt{4.5}. The dots mark lines and endings that didn't fit on the slide.
 
-Read from the bottom. One test failed and one passed. The line starting with \texttt{FAILED} names the file, then two colons, then the function \texttt{test\_mean\_rating}. Now read the \texttt{E} line. It says \texttt{assert 4.0 == 4.5}. The left value is what your function returned. The right value is what the test expected, because that is the order in which the test was written. The line with the \texttt{>} sign repeats the failing check.
+Go to the bottom first. One test failed and one passed. The line starting with \texttt{FAILED} names the file, then two colons, then the function \texttt{test\_mean\_rating}. Now find the \texttt{E} line up top, which says \texttt{assert 4.0 == 4.5}. The left value is what your function returned, and the right one is what the test expected, since that's the order the test was written in. The line with the \texttt{>} sign repeats the failing check.
 
-On your screen there is also an \texttt{E} line that begins with the word \texttt{where}. It shows which call produced the \texttt{4.0}, along with the table that was passed in.
+On your own screen you'll also see an \texttt{E} line beginning with the word \texttt{where}. It shows which call produced the \texttt{4.0}, along with the table that got passed in.
 
-Question for the room. Which side is wrong here, the function or the test? Add the three ratings and divide by three. The answer is \texttt{4.0}, so the test is wrong. Change \texttt{4.5} back to \texttt{4.0}, save, and run again.
+So which side is wrong here, the function or the test? Add the three ratings and divide by three. You get \texttt{4.0}, so it's the test. Change \texttt{4.5} back to \texttt{4.0}, save, and run again.
 
-A tempting mistake is to edit the expected value until the run passes, without checking by hand. That hides real bugs. Change an expected value only after your own arithmetic says the old one was wrong.
+It's tempting to keep editing the expected value until the run passes, without checking by hand. Don't, because that hides real bugs. Only change an expected value after your own arithmetic says the old one was wrong.
 
-Fix one thing at a time and run again after each change, so that you know which edit made the difference.
+Also, fix one thing at a time and rerun after each change, so you know which edit made the difference.
 
-A passing test shows that one input gave the right answer. It says nothing about inputs you never tried. The next block is about choosing those inputs.}
+A passing test shows one input gave the right answer. It says nothing about inputs you never tried. So how do we choose those?}
 \end{frame}
 
 \begin{frame}{Edge Cases}
@@ -218,17 +224,17 @@ A passing test shows that one input gave the right answer. It says nothing about
 \bigskip
 An edge case is an input at the limit of what a function accepts, such as an empty list or a list with one value.
 \note{Minutes 29 to 31.
-Here is the next sentence. An edge case is an input at the limit of what a function accepts, such as an empty list or a list with one value.
+Here's a term for the inputs worth trying. An edge case is an input at the limit of what a function accepts, such as an empty list or a list with one value.
 
-Your functions take a table, so the sizes in the picture are zero rows, one row and many rows. Many rows is the ordinary case, and your first tests already cover it. The two boxes on the left are the limits.
+Your functions take a table, so in the picture the sizes are zero rows, one row and many rows. Many rows is the everyday case, and your first tests already cover it. The limits are the two boxes on the left.
 
-One row is easy to forget. The mean of a single rating is that rating. If a function skipped the first row, or assumed there were at least two, this input would expose it.
+One row is easy to forget. The mean of a single rating is just that rating. If a function skipped the first row, or assumed there were at least two, this input would catch it.
 
-Zero rows is stranger. How many rows does an empty table have? The answer \texttt{0} is perfectly sensible, so \texttt{row\_count} has no trouble. What is the mean of no ratings? There is no number that answers the question. Someone has to decide what the function should do.
+Zero rows is weirder. How many rows does an empty table have? \texttt{0} is a perfectly sensible answer, so \texttt{row\_count} has no trouble. But what's the mean of no ratings? No number answers that, so someone has to decide what the function should do.
 
-You can build these inputs from the table you already have. The method \texttt{head} keeps rows from the top. So \texttt{RATINGS.head(1)} is a table with one row, and \texttt{RATINGS.head(0)} is a table with the column names and no rows.
+You can build both inputs from the table you've already got. The \texttt{head} method keeps rows from the top. So \texttt{RATINGS.head(1)} is a table with one row, and \texttt{RATINGS.head(0)} is a table with the column names and no rows.
 
-Question for the room. What should your program tell a person who hands it a file with no ratings? Choose between printing a number, printing nothing, and stopping with a message. Keep your choice in mind. The next slide shows what your current function does, and it may surprise you.}
+What should your program tell someone who hands it a file with no ratings? Pick one: print a number, print nothing, or stop with a message. Hold on to your choice. You're about to see what your current function does, and it might surprise you.}
 \end{frame}
 
 \begin{frame}{Edge Cases}
@@ -243,15 +249,15 @@ Question for the room. What should your program tell a person who hands it a fil
 \bigskip
 The chosen behavior is a \texttt{ValueError}.
 \note{Minutes 31 to 33.
-Look at the two paths. The top path is the version from the example story. It divided the total by the count, the count was zero, and Python stopped with \texttt{ZeroDivisionError}. The program crashed, and the message talked about division without mentioning ratings.
+Follow the two arrows out of zero rows. The top one is the version from our story at the start. It divided the total by the count, the count was zero, and Python stopped with \texttt{ZeroDivisionError}. The program crashed, and the message talked about division without ever mentioning ratings.
 
-The bottom path is what a pandas \texttt{mean} does on an empty column. It returns \texttt{nan}, which stands for not a number. Nothing stops. The program would print \texttt{mean rating: nan} and carry on as if all were well. A quiet wrong result can travel a long way before anyone notices.
+The bottom one is what a pandas \texttt{mean} does on an empty column. It hands back \texttt{nan}, which stands for not a number. Nothing stops. Your program would print \texttt{mean rating: nan} and carry on like everything's fine. A quiet wrong result can travel a long way before anyone notices.
 
-The project makes a decision. For a table with zero rows, \texttt{mean\_rating} raises \texttt{ValueError} with the message \texttt{no ratings}. A \texttt{ValueError} is the Python error for a value that a function cannot work with. The message is yours, so it can say what actually went wrong.
+So the project makes a call. For a table with zero rows, \texttt{mean\_rating} raises \texttt{ValueError} with the message \texttt{no ratings}. A \texttt{ValueError} is Python's error for a value that a function can't work with. You write the message, so it can say what actually went wrong.
 
-Question for the room. Why is a loud error better here than a quiet \texttt{nan}? The person running the program learns about the problem at once, at the place where it happened.
+Why is a loud error better here than a quiet \texttt{nan}? Whoever's running the program finds out right away, at the spot where it happened.
 
-Order matters in the next practice. You write the test for this behavior first and run it. It fails, because the function does not raise anything yet. Then you add two lines to the function and run again. Watching the test fail first shows that the test is able to catch the problem. The next slide shows how to write a test that expects an error.}
+In the coming practice, the order matters. You write the test for this behavior first and run it. It fails, because the function doesn't raise anything yet. After that you add two lines to the function and run again. Seeing the test fail first shows that it's able to catch the problem. So how do you write a test that expects an error?}
 \end{frame}
 
 \begin{frame}[fragile]{Edge Cases}
@@ -270,19 +276,19 @@ In \texttt{mean\_rating}, before \texttt{return}
         raise ValueError("no ratings")
 \end{lstlisting}
 \note{Minutes 33 to 36.
-The top block is a test that expects an error. Add \texttt{import pytest} near the top of the test file. The line \texttt{with pytest.raises(ValueError):} starts a block. The test passes only if the code inside that block raises a \texttt{ValueError}. If the code returns normally, the test fails. If it raises a different error, the test also fails.
+Look at the top block, which is a test that expects an error. Add \texttt{import pytest} near the top of your test file. The line \texttt{with pytest.raises(ValueError):} starts a block, and the test passes only if the code inside raises a \texttt{ValueError}. If that code returns normally, the test fails. A different error fails it too.
 
-Run this test before touching \texttt{stats.py}. The report contains the line \texttt{Failed: DID NOT RAISE <class 'ValueError'>}. That is the expected failure.
+Run this before you touch \texttt{stats.py}. The report will have the line \texttt{Failed: DID NOT RAISE <class 'ValueError'>}. That's the failure we want to see.
 
-Now the bottom block. In \texttt{stats.py}, inside \texttt{mean\_rating}, add these two lines above the \texttt{return} line. Indent the first by four spaces and the second by eight. The condition asks whether the table has zero rows. If so, \texttt{raise} stops the function and sends the error to the caller. Otherwise the function continues to the \texttt{return} line as before. Save and run again, and every test passes.
+Now the bottom block. In \texttt{stats.py}, inside \texttt{mean\_rating}, add these two lines above the \texttt{return} line, the first indented four spaces and the second eight. The condition asks whether the table has zero rows. If so, \texttt{raise} stops the function and sends the error to the caller. Otherwise it carries on to \texttt{return} as before. Save, run again, and everything passes.
 
-You also add a one-row test. It calls \texttt{mean\_rating(RATINGS.head(1))} and expects \texttt{4.0}, the first rating.
+You'll add a one-row test too. It calls \texttt{mean\_rating(RATINGS.head(1))} and expects \texttt{4.0}, the first rating.
 
-The message text \texttt{no ratings} is what a person sees at the bottom of the traceback.
+That message, \texttt{no ratings}, is what a person sees at the bottom of the traceback.
 
-A likely error is \texttt{NameError} saying that \texttt{pytest} is not defined. The import line is missing. Another is writing the call outside the indented block, so that the error escapes and the test fails.
+If you get a \texttt{NameError} saying \texttt{pytest} isn't defined, the import line is missing. Another likely slip is putting the call outside the indented block, so the error escapes and the test fails.
 
-Question for the room. Why does the test not use \texttt{assert} here? No value comes back from a call that raises, so there is nothing to compare. Now write both edge case tests yourself.}
+Why no \texttt{assert} in this test? A call that raises doesn't give back a value, so there's nothing to compare. Go write both edge case tests.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -293,9 +299,9 @@ Question for the room. Why does the test not use \texttt{assert} here? No value 
   \item Add the \texttt{ValueError}
 \end{itemize}
 \note{Minutes 36 to 47.
-Work through Part 2 of the worksheet in order. Add \texttt{import pytest}, write the one-row test and the empty test, run, and copy the failing line. Then add the two lines to \texttt{mean\_rating}, save and run again.
+This is Part 2 of the worksheet, and do it in order. Add \texttt{import pytest}, write the one-row test and the empty test, run them, and copy down the failing line. Only then add the two lines to \texttt{mean\_rating}, save, and run again.
 
-While circulating, look for the \texttt{ValueError} lines added before the failing run, lines placed after \texttt{return} where they never execute, wrong indentation, and an unsaved \texttt{stats.py}. Ask each student whether the failure came from the test or from the function, and why that failure was expected.}
+While circulating, look for \texttt{ValueError} lines added before the failing run, lines placed after \texttt{return} where they never execute, wrong indentation, and an unsaved \texttt{stats.py}. Ask each student whether the failure came from the test or from the function, and why that failure was expected.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -309,9 +315,9 @@ tests/test_stats.py ....                     [100%]
 ============== 4 passed in ... ==============
 \end{lstlisting}
 \note{Minutes 47 to 51.
-Pause here and run the command. Silent work time. Students should see four items collected, four dots and \texttt{4 passed}.
+Let's pause so you can run the command. Work quietly for this stretch. You should see four items collected, four dots and \texttt{4 passed}.
 
-The most common failure is that \texttt{test\_mean\_rating\_empty} still reports \texttt{DID NOT RAISE}. Either \texttt{stats.py} was not saved, or the two new lines sit below \texttt{return}. The fix is to move them above \texttt{return}, save and run again. A count of three means one function name is missing \texttt{test\_} or two tests share one name.}
+The failure that shows up most is \texttt{test\_mean\_rating\_empty} still reporting \texttt{DID NOT RAISE}. Either \texttt{stats.py} wasn't saved, or your two new lines sit below \texttt{return}. Move them above \texttt{return}, save, and run again. If the count says three, one function name is missing \texttt{test\_}, or two tests share a name.}
 \end{frame}
 
 \begin{frame}[fragile]{Docstrings}
@@ -327,16 +333,15 @@ def mean_rating(ratings):
     """
 \end{lstlisting}
 \note{Minutes 51 to 54.
-Your tests record how a function behaves. A docstring says it in words, right inside the function. Read the sentences on the screen. A docstring is the text in triple quotes on the first line of a function. The docstring states what the function does, the arguments and the return value.
+Your tests record how a function behaves. A docstring puts that in words, right inside the function. Here's what the slide says. A docstring is the text in triple quotes on the first line of a function. The docstring states what the function does, the arguments and the return value.
 
-Look at the example. The first line inside the function opens three double quotes and gives the purpose in a few words. After a blank line, one line names the argument and says what kind of thing it is. The next line describes the return value. The last line records the error you added a few minutes ago, because a caller needs to know about it. Three more quotes close the text. The rest of the function follows unchanged.
+Now look at the code. The first line inside the function opens three double quotes and gives the purpose in a few words. After a blank line, one line names the argument and says what kind of thing it is. The one after that describes the return value. The last line records the error you added a few minutes ago, because a caller needs to know about it. Three more quotes close it off, and the rest of the function stays the same.
 
-The words inside do not run. Python stores them with the function, and \texttt{help} can show them.
-A comment that starts with \texttt{\#} is a note for someone reading that line of code. A docstring is for someone who wants to call the function without reading its body.
+Those words don't run. Python stores them with the function, and \texttt{help} can show them. A comment starting with \texttt{\#} is a note for someone reading that line of code. A docstring is for someone who wants to call your function without reading its body.
 
-A likely error is placing the text above the \texttt{def} line. Then it is no longer the docstring. It belongs on the first line under \texttt{def}, indented four spaces. Another is forgetting the closing quotes, which produces a \texttt{SyntaxError}.
+Watch out for putting the text above the \texttt{def} line, because then it isn't the docstring anymore. It goes on the first line under \texttt{def}, indented four spaces. If you forget the closing quotes, you'll get a \texttt{SyntaxError}.
 
-Question for the room. A docstring says \texttt{returns a whole number} and the function returns a decimal. Which one would mislead a reader? Update both together. Names are the other half of readable code.}
+Suppose a docstring says \texttt{returns a whole number} but the function returns a decimal. Which one would mislead a reader? Update both together. The other half of readable code is names.}
 \end{frame}
 
 \begin{frame}{Code Names}
@@ -350,15 +355,15 @@ Question for the room. A docstring says \texttt{returns a whole number} and the 
 \bigskip
 A name says what the value holds or what the function does.
 \note{Minutes 54 to 57.
-Compare the two boxes. Both compute the same thing. On the left, the function is called \texttt{f}, the input is \texttt{d} and the result is \texttt{x}. To learn what it does, you have to read the body and guess where it is used. On the right, the names answer the question before you reach the second line.
+Compare the two boxes. They compute the exact same thing. On the left, the function is \texttt{f}, the input is \texttt{d} and the result is \texttt{x}. To figure out what it does, you'd have to read the body and guess where it's used. On the right, the names answer that before you even reach the second line.
 
-Here are habits that work. Name a function after what it computes or does, such as \texttt{mean\_rating} or \texttt{load\_ratings}. Name a variable after what it holds, such as \texttt{ratings} or \texttt{count}. Use lowercase words joined by underscores, which is the usual Python style. Single letters are fine for a short loop counter and confusing almost everywhere else.
+A few habits help. Name a function after what it computes or does, like \texttt{mean\_rating} or \texttt{load\_ratings}. Name a variable after what it holds, like \texttt{ratings} or \texttt{count}. Use lowercase words joined by underscores, which is the usual Python style. Single letters are fine for a short loop counter and confusing almost everywhere else.
 
-Test names follow the same idea. The name \texttt{test\_mean\_rating\_empty} says which function is checked and with what input. When it fails, the summary line alone tells you where the trouble is. A name such as \texttt{test\_2} tells you nothing.
+Same goes for test names. \texttt{test\_mean\_rating\_empty} tells you which function is checked and with what input. When it fails, the summary line alone shows you where the trouble is. Something like \texttt{test\_2} tells you nothing.
 
-Renaming has one risk. Every place that uses the old name has to change too, including the import line in your test file. If you miss one, you see \texttt{NameError} or \texttt{ImportError}. That is a good moment to run the tests. A passing run after a rename is quick evidence that the callers still match.
+Renaming does carry one risk. Every place that uses the old name has to change too, including the import line in your test file. Miss one and you'll see \texttt{NameError} or \texttt{ImportError}. That's a great time to run your tests, since a passing run after a rename is quick evidence the callers still match.
 
-Question for the room. What would you call a function that returns the highest rating in a table? Say your name to the person beside you and see whether they can guess what it returns. Now write your docstring and practice renaming.}
+What would you call a function that returns the highest rating in a table? Tell your neighbor the name and see if they can guess what it returns. Then it's time to write your docstring and practice renaming.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -369,9 +374,9 @@ Question for the room. What would you call a function that returns the highest r
   \item Rename unclear names
 \end{itemize}
 \note{Minutes 57 to 69.
-Work through Part 4 of the worksheet. Write the docstring of \texttt{mean\_rating}, or complete it if one exists. Run the \texttt{help} command from the worksheet and read the result. Press \texttt{q} if a viewer stays open. Then do the renaming questions on paper and run the tests once more.
+Flip to Part 4 of the worksheet. Write the docstring for \texttt{mean\_rating}, or finish it if you already have one. Run the \texttt{help} command from the worksheet and read what comes back. If a viewer stays open, press \texttt{q}. After that, do the renaming questions on paper and run your tests once more.
 
-While circulating, look for a docstring above the \texttt{def} line, missing closing quotes, and a docstring that omits the \texttt{ValueError}. Ask a neighbor to read the docstring and predict the result for one row and for zero rows. Early finishers can write docstrings for \texttt{row\_count} and \texttt{column\_names}, which are due on Thursday.}
+While circulating, look for a docstring above the \texttt{def} line, missing closing quotes, and a docstring that leaves out the \texttt{ValueError}. Ask a neighbor to read the docstring and predict the result for one row and for zero rows. Early finishers can write docstrings for \texttt{row\_count} and \texttt{column\_names}, which are due on Thursday.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -387,9 +392,9 @@ $ python -m pytest
 ============== 4 passed in ... ==============
 \end{lstlisting}
 \note{Minutes 69 to 72.
-Pause here and run both commands. In the first, the option \texttt{-c} runs the Python code written in the quotation marks. Silent work time. Students should see the docstring printed under the function name, then \texttt{4 passed}.
+Pause again and run both commands. In the first one, the \texttt{-c} option runs the Python code written in the quotation marks. Keep it quiet while you work. You should see your docstring printed under the function name, then \texttt{4 passed}.
 
-Press \texttt{q} if a viewer opens. The most common failure is a \texttt{help} output with no description. The text is not on the first line under \texttt{def}, or the file was not saved. The fix is to move the triple-quoted text directly under \texttt{def}, save and run again. A \texttt{SyntaxError} usually means the closing quotes are missing.}
+Press \texttt{q} if a viewer opens. The most common problem is \texttt{help} output with no description. Either the text isn't on the first line under \texttt{def}, or the file wasn't saved. Move the triple-quoted text directly under \texttt{def}, save, and run again. A \texttt{SyntaxError} usually means the closing quotes are missing.}
 \end{frame}
 
 \begin{frame}[fragile]{Autograder Reports}
@@ -404,17 +409,17 @@ test_mean_rating          passed
 test_mean_rating_empty    failed
 \end{lstlisting}
 \note{Minutes 72 to 75.
-Some of your classes may check programming work with software. Here are the sentences for it. An autograder is a program that runs a set of tests against a student submission and reports a score. Gradescope is the website UC San Diego courses use to run autograders.
+Some of your classes may check programming work with software. The slide has two definitions. An autograder is a program that runs a set of tests against a student submission and reports a score. Gradescope is the website UC San Diego courses use to run autograders.
 
-The list on the screen is an example written for this course. It is not a copy of a Gradescope page.
+That list on the screen is an example written for this course, so don't take it as a copy of a Gradescope page.
 
-Read such a report as a list of failed tests. You already know how to do that. Find each test that failed. Read its name, which often says what input was tried. Here the failed one ends in \texttt{empty}, so a good guess is that the function was called with no data. Read any message shown with it.
+Read a report like this as a list of failed tests, which you already know how to handle. Find each one that failed and read its name, since it often says what input was tried. Here the failed one ends in \texttt{empty}, so a good guess is that the function got called with no data. Read any message shown with it.
 
-Then reproduce the failure on your own laptop. Write a small test with the input you suspect, and run it with \texttt{python -m pytest}. Once your own test fails, you have something you can fix and check as often as you like, without submitting again.
+Then reproduce the failure on your own laptop. Write a small test with the input you suspect and run it with \texttt{python -m pytest}. Once your own test fails, you've got something you can fix and check as often as you like, without submitting again.
 
-A poor habit is changing code at random and resubmitting until the report improves. It teaches nothing and often breaks a case that passed before. Your own tests warn you about that at once.
+What you want to avoid is changing code at random and resubmitting until the report looks better. You learn nothing that way, and it often breaks a case that used to pass. Your own tests would warn you about that right away.
 
-Question for the room. A report shows a failed test named \texttt{test\_one\_value}. What input would you try first? A list or table with exactly one entry. Next, you will practice on an example report and then save today's work to GitHub.}
+Say a report shows a failed test named \texttt{test\_one\_value}. What input would you try first? A list or table with exactly one entry. Now you'll practice on an example report, then save today's work to GitHub.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -425,7 +430,7 @@ Question for the room. A report shows a failed test named \texttt{test\_one\_val
   \item Commit and push
 \end{itemize}
 \note{Minutes 75 to 87.
-Work through Part 6 of the worksheet. Answer the questions about the example report, add the line \texttt{python -m pytest} to \texttt{README.md} under a sentence about tests, run the tests, read \texttt{git status} and \texttt{git diff}, then run \texttt{git add .}, \texttt{git commit -m "Add tests and docstring"} and \texttt{git push}.
+Last worksheet block is Part 6. Answer the questions about the example report, add the line \texttt{python -m pytest} to \texttt{README.md} under a sentence about tests, and run the tests. Read \texttt{git status} and \texttt{git diff}, then run \texttt{git add .}, \texttt{git commit -m "Add tests and docstring"} and \texttt{git push}.
 
 While circulating, confirm that \texttt{tests/test\_stats.py} and \texttt{requirements.txt} are listed before the commit, and that \texttt{data/} and \texttt{.venv/} are absent. A rejected push or a sign-in problem needs the GitHub steps from the earlier meeting. Warn the room at minute 83.}
 \end{frame}
@@ -445,19 +450,19 @@ write a function named \texttt{test\_...} with an expected result\;
 
 A test is tasting food before serving it.
 \note{Minutes 87 to 90.
-Here is the whole routine on one slide. Pick a behavior. Write a test with a known input and an expected result. Run \texttt{python -m pytest}. While something fails, read the report from the bottom, decide by hand whether the function or the test is wrong, fix it and run again.
+The whole routine fits on this one slide. Pick a behavior. Write a test with a known input and an expected result. Run \texttt{python -m pytest}. As long as something fails, read the report from the bottom, work out by hand whether the function or the test is wrong, fix it, and run again.
 
 Remember the picture. A test is tasting food before serving it.
 
-Go back to the example story. The student whose empty file crashed \texttt{mean\_rating} could now keep a test named \texttt{test\_mean\_rating\_empty}. The function answers that input with a clear \texttt{ValueError}, and every later run checks that it still does.
+Think back to that empty file that crashed your \texttt{mean\_rating}. Now you can keep a test named \texttt{test\_mean\_rating\_empty}. The function answers that input with a clear \texttt{ValueError}, and every later run checks that it still does.
 
-Check your own folder before you leave. It should hold \texttt{tests/test\_stats.py} with four passing tests, a docstring on \texttt{mean\_rating}, pytest listed in \texttt{requirements.txt}, and a pushed commit. If something is missing, write down which step and finish it before Thursday.
+Before you head out, check your folder. You want \texttt{tests/test\_stats.py} with four passing tests, a docstring on \texttt{mean\_rating}, pytest listed in \texttt{requirements.txt}, and a pushed commit. If something's missing, write down which step and finish it before Thursday.
 
-Question for the room. You change \texttt{mean\_rating} next week and want to know whether the old behavior survived. Which one command tells you? It is \texttt{python -m pytest}.
+Say you change \texttt{mean\_rating} next week and want to know whether the old behavior survived. Which one command tells you? It's \texttt{python -m pytest}.
 
-Say the command once to yourself, and check that your terminal is in \texttt{movie-stats} with the environment active when you type it. A run from another folder finds different tests or none at all.
+Say that command once to yourself, and when you type it, check that your terminal is in \texttt{movie-stats} with the environment active. A run from another folder finds different tests, or none at all.
 
-On Thursday an AI coding assistant joins the project. It writes code quickly, and your tests are how you check that code. The meeting opens with three short questions about today, with nothing graded. Bring the same laptop with your \texttt{movie-stats} folder.}
+On Thursday an AI coding assistant joins the project. It writes code quickly, and your tests are how you check that code. We'll open with three short questions about today, nothing graded. Bring the same laptop with your \texttt{movie-stats} folder.}
 \end{frame}
 
 \end{document}

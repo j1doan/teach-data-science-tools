@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hi everyone, good to see you. Today's topic is internships and resumes, so we'll think about how a stranger sees your work. We'll start on GitHub and finish with a resume of your own.
+
+If you'd like to sign in, the QR code on the screen is there for that, and it's totally optional. A few announcements first, then we'll dive in.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -23,14 +29,14 @@
 
 \bigskip
 An example story about one link
-\note{Minutes 0 to 2.
-Here is an example story. A student applies for a summer internship and puts a GitHub link at the top of the resume. A recruiter, a person who helps a company find applicants, clicks the link. The profile page opens. It shows one repository with a promising name. The recruiter clicks again and finds an empty repository. There is no code and no description. The student did write code that term, but all of it stayed on the laptop.
+\note{Minutes 1 to 2.
+Imagine you're applying for a summer internship with a GitHub link at the top of your resume. A recruiter, someone who helps a company find applicants, clicks it. Your profile shows one repository with a promising name, and it's empty. The code you wrote that term never left your laptop.
 
-Take ten seconds and think about the recruiter. What can that person learn from the empty page? Nothing about the student's skills. The link promised something to look at, and the page delivered nothing.
+Take ten seconds. What can that recruiter learn about your skills from the empty page?
 
-You are in a better position than the student in the story. Your \texttt{movie-stats} project already holds a program, tests, a Dockerfile and SQL queries. Today you make that work readable to a visitor, and you describe it on a resume.
+You're in much better shape, since \texttt{movie-stats} already holds a program, tests, a Dockerfile and SQL queries. Today you'll make that work readable. The first half is the GitHub page, meaning your profile and the project's front page. The second half is the resume, ending with a written bullet about \texttt{movie-stats}.
 
-The meeting has two halves. First comes the GitHub page, meaning your profile and the front page of the project. Second comes the resume, ending with a written bullet about \texttt{movie-stats}. Nothing you write today has to be sent to anyone. Before the page and the resume, it helps to see where they fit in an application. Keep your laptop open to the project folder.}
+Nothing you write today has to be sent to anyone. Keep your project folder open, and let's see where this fits in an application.}
 \end{frame}
 
 \begin{frame}{Interview Stages}
@@ -46,15 +52,15 @@ The meeting has two halves. First comes the GitHub page, meaning your profile an
 \bigskip
 One example sequence
 \note{Minutes 2 to 4.
-An internship search often moves through steps like these. Treat the picture as one example sequence, because companies differ. Some skip a step, join two steps, or add more.
+Look at the row of boxes. An internship search often moves through steps like these, but it's only one example sequence. Companies differ. Some skip a step, squish two together, or add more.
 
-The shaded box is the application. You send a resume, and often a form with a link to your project code. An online assessment is a set of timed problems that a website checks automatically. A technical interview is a conversation in which a person watches you work on a problem or asks about code you wrote. A behavioral interview is a conversation about past events, such as a time you were stuck or a disagreement on a team.
+The shaded box on the left is the application. You send a resume, and often a form with a link to your project code. Moving right, an online assessment is a set of timed problems that a website checks automatically. In a technical interview, a person watches you work on a problem or asks about code you wrote. A behavioral interview is a conversation about past events, like a time you were stuck or a disagreement on a team.
 
-Where should you confirm the real sequence for one company? Read the posting, and read the messages the company sends you. If a step is unclear, you can ask the contact person what to expect.
+So how do you find the real sequence for one company? Read the posting, and read the messages they send you. If a step is unclear, you can ask your contact person what to expect.
 
-Question for the room. Which of these boxes have you already met, perhaps for a campus job or a club? Give it a few seconds, and compare with a neighbor.
+Here's one for the room. Which of these boxes have you already met, maybe for a campus job or a club? Think for a few seconds, then compare with your neighbor.
 
-The rest of this week and next week follow the picture. Today covers the application. Thursday covers behavioral answers and technical explanations. Next week is practice interviews about your own project. A first internship applicant may have little work history, so the material comes from classes, clubs, jobs and projects. The next slide lists what each step looks at.}
+The rest of this week and next week follow this picture. Today covers the application. Thursday covers behavioral answers and technical explanations, and next week you'll do practice interviews about your own project. If this is your first internship application and you don't have much work history, that's fine. Your material comes from classes, clubs, jobs and projects. So what is each step actually looking at?}
 \end{frame}
 
 \begin{frame}{Interview Stages}
@@ -65,19 +71,19 @@ The rest of this week and next week follow the picture. Today covers the applica
   \item Behavioral interview asks about events
 \end{itemize}
 \note{Minutes 4 to 6.
-Each step looks at something different, and your preparation can match it.
+Each step looks at something different, so you can prepare to match.
 
-At the application, a reader has your resume and perhaps your links. You are not in the room to explain anything, so the page has to make sense on its own.
+With the application, a reader has your resume and maybe your links. You aren't there to explain anything, so the page has to make sense on its own.
 
-In an online assessment, the usual input is code that either passes the checks or fails them. Practice from earlier meetings helps here, including reading a traceback from the bottom and testing an empty input.
+In an online assessment, what goes in is usually code, and it either passes the checks or fails them. Your practice from earlier meetings helps here, like reading a traceback from the bottom and testing an empty input.
 
-In a technical interview, the listener follows how you think. Saying what you are about to try matters, and so does saying what you do not know. Your project gives you code that you can talk about with real detail.
+In a technical interview, the listener follows how you think. It helps to say what you're about to try, and it's just as useful to say what you don't know. Your project gives you code you can talk about in real detail.
 
-In a behavioral interview, the questions are about things that happened. You answer with a short true story, and Thursday gives you a shape for it.
+A behavioral interview asks about things that happened. You answer with a short true story, and on Thursday you'll get a shape for it.
 
-Notice what all four have in common. Each one gets easier when you have a finished piece of work that you can show and explain. You have one. It is \texttt{movie-stats}.
+What do all four have in common? Each one gets easier when you've got a finished piece of work that you can show and explain. And you do. It's \texttt{movie-stats}.
 
-Question for the room. Which of the four can happen before anyone has heard your voice? The first two, in the common sequence on the previous slide. Your writing and your code speak for you there. That is the reason today starts with what a reader sees, and the picture for the resume comes next.}
+Quick question. Which of the four can happen before anyone has heard your voice? It's the first two, in the common sequence from the last slide. Your writing and your code speak for you there. That's why we're starting with what a reader sees, and there's a handy way to picture the resume.}
 \end{frame}
 
 \begin{frame}{Resume Trailer}
@@ -91,15 +97,15 @@ Question for the room. Which of the four can happen before anyone has heard your
 \bigskip
 A resume is a movie trailer.
 \note{Minutes 6 to 8.
-Here is the picture to keep in your head. A resume is a movie trailer.
+Here's the picture to hang on to. A resume is a movie trailer.
 
-A trailer is short. It picks a few scenes, shows them clearly, and leaves most of the film out. Its job is to make a viewer want to see more. A resume works the same way. It picks a few pieces of your work, states them clearly, and leaves the details for the conversation or the repository.
+Think about a trailer. It's short. It picks a few scenes, shows them clearly and leaves most of the film out, because its job is to make you want to see more. Your resume does the same thing. It picks a few pieces of your work, states them clearly, and saves the details for the conversation or the repository.
 
-The comparison has a second side. A viewer expects the scenes in a trailer to appear in the film. If a trailer shows a scene that the film does not contain, the viewer feels cheated. Every line on your resume should match something real that you can show or explain. If your resume says you wrote tests, a reader who opens the repository should find a test file.
+There's a second side to this. You expect the scenes in a trailer to be in the film. If one isn't, you feel cheated. So every line on your resume should match something real that you can show or explain. If it says you wrote tests, a reader who opens your repository should find a test file.
 
-The repository is the full film. In the picture, the arrow is the link from the page to the code. A reader may or may not follow it, so the page has to stand on its own, and the code has to hold up if someone does look.
+On the slide, the box on the right is the repository, and that's your full film. The arrow is the link from the page to the code. A reader may or may not follow it, so the page has to stand on its own, and the code has to hold up if someone does look.
 
-Question for the room. In the example story, what did the trailer promise, and what was in the film? The link promised a project, and the repository was empty. Next, the page that the link usually reaches first, your GitHub profile.}
+Back to our empty repository story. What did the trailer promise, and what was in the film? The link promised a project, and the repository was empty. That link usually lands somewhere first, on your GitHub profile.}
 \end{frame}
 
 \begin{frame}{GitHub Profile}
@@ -113,15 +119,15 @@ Question for the room. In the example story, what did the trailer promise, and w
 \bigskip
 Page sketch\footnote{Source: \citeurl{github2026_pin_profile}}\footnote{Source: \citeurl{github2026_profile_readme}}
 \note{Minutes 8 to 10.
-This is a sketch of a profile page, and the exact layout on the website is marked unconfirmed because it can change. A profile is the public page that belongs to your GitHub account.
+A profile is the public page that belongs to your GitHub account. What you see here is just a sketch, and the exact layout on the website is unconfirmed, since it can change.
 
-Three things are worth your time. First, a username that a reader can connect to you. Second, a one-line bio, such as a data science freshman interested in movie data. Third, a clear first project. GitHub offers a way to pin chosen repositories to your profile, and a profile README, a short introduction at the top, which comes from a repository named after your username.
+Three things are worth your time. One is a username that a reader can connect to you. Another is a one-line bio, something like a data science freshman interested in movie data. The last is a clear first project. GitHub lets you pin chosen repositories to your profile. You can also add a profile README, a short introduction at the top, which comes from a repository named after your username.
 
-Share only what you are willing to make public. A photo is optional. A phone number and a home address do not belong on the page.
+Only share what you're happy to make public. A photo is optional. Your phone number and home address don't belong there.
 
-There is one catch for the course project. In Week 3 you created \texttt{movie-stats-USERNAME} as a private repository in the course organization. A recruiter outside the course cannot open a private repository. Before you publish a copy under your own account, get the instructor's OK and check the rules of any class whose code you share. The instructor will show the choices, and nobody has to publish anything today.
+Now, there's a catch with the course project. In Week 3 you created \texttt{movie-stats-USERNAME} as a private repository in the course organization, and a recruiter outside the course can't open a private repository. Before you publish a copy under your own account, get the instructor's OK and check the rules of any class whose code you share. The instructor will show you the choices, and nobody has to publish anything today.
 
-Question for the room. Which single repository would you want a stranger to open first? For most of you the answer today is \texttt{movie-stats}, so its front page comes next.}
+So which single repository would you want a stranger to open first? For most of you, today, it's \texttt{movie-stats}. Let's look at its front page.}
 \end{frame}
 
 \begin{frame}[fragile]{README Front Page}
@@ -136,15 +142,15 @@ Data: MovieLens ml-latest-small, not included.
 My part: functions and tests. ratings_per_movie is AI-written.
 \end{lstlisting}
 \note{Minutes 10 to 13.
-GitHub shows the file \texttt{README.md} on the front page of a repository. You wrote a first version in an earlier week. Now read it as a stranger would. Here is a short example for the top of the file. Keep the setup steps and the other commands that earlier weeks added.
+Whatever's in \texttt{README.md} is what GitHub shows on the front page of your repository. You wrote a first version in an earlier week, so now read it like a stranger would. The code box is a short example for the top of the file. Keep the setup steps and other commands you added in earlier weeks.
 
-The first line is the project name. The second says what the program does in one sentence. The third names the data and says that it is left out of the repository, so a visitor knows why there is no \texttt{data} folder. Then come two commands, indented so that GitHub shows them as code. The first runs the program. The second runs the tests. Both are commands you have typed many times.
+Line one is the project name. Then one sentence on what the program does. Then the data, and the fact that it isn't included, so a visitor knows why there's no \texttt{data} folder. The two indented lines show up as code on GitHub. One runs the program, the other runs the tests, and you've typed both many times.
 
-The last line states what you did. Keep it true for your own copy. If an AI coding assistant wrote a function, say so, and be ready to explain how you checked it with tests and \texttt{git diff}. Change the line to match your work, and leave out anything you did not finish.
+The bottom line says what you did, so make it true for your copy. If an AI coding assistant wrote a function, say so, and be ready to explain how you checked it with tests and \texttt{git diff}. Leave out anything you didn't finish.
 
-An example of the output helps too. For the full ratings file, the first line printed is \texttt{rows: 100836}. The next line lists the column names \texttt{userId, movieId, rating, timestamp}. Copy the lines your own program prints, and do not type numbers from memory.
+Example output helps too. For the full ratings file, the first printed line is \texttt{rows: 100836}, and the next lists the column names \texttt{userId, movieId, rating, timestamp}. Copy what your own program prints, and don't type numbers from memory.
 
-Two errors are common. One is a command that no longer works because a file was renamed. The fix is to run each command exactly as written before you commit. The other is a first line that names a class or a week. A visitor does not know your schedule, so describe the program. Before editing, a short reminder about what must never appear on a public page.}
+Two common errors. A command stops working because a file got renamed, so run each one exactly as written before you commit. Or the first line names a class or a week. Visitors don't know your schedule, so describe the program. Before you edit, one reminder about what must never be public.}
 \end{frame}
 
 \begin{frame}{Secret Recap}
@@ -159,17 +165,17 @@ Two errors are common. One is a command that no longer works because a file was 
 \bigskip
 A committed secret stays in history.
 \note{Minutes 13 to 15.
-This is a short recap of the Git local history meeting. A secret is a value that grants access, such as an API key or a password. Your \texttt{.gitignore} file lists \texttt{.env}, so Git leaves that file out of every commit.
+This is a quick recap from the Git local history meeting. A secret is a value that grants access, like an API key or a password. Your \texttt{.gitignore} lists \texttt{.env}, shown by the dashed arrow, so Git leaves that file out of every commit.
 
-Remember the reason. A secret that enters a commit stays in the history, even if a later commit deletes the file. Publishing a repository publishes its history too. If a real key was ever committed, cancel that key at the service that issued it, get a new one, and ask the instructor for help before you publish anything.
+Remember why that matters. Once a secret gets into a commit, it stays in the history, even if a later commit deletes the file. And publishing a repository publishes its history too. If a real key was ever committed, cancel it at the service that issued it, get a new one, and ask the instructor for help before you publish anything.
 
-The same care applies to personal information. A resume file with your phone number does not belong in \texttt{movie-stats}. Keep your resume in a separate folder.
+Personal information deserves the same care. A resume with your phone number doesn't belong in \texttt{movie-stats}, so keep it in a separate folder.
 
-The data folder also stays out. Open your repository page on GitHub and read the file list. You should see your code and text files. You should see no \texttt{data} folder, no \texttt{.venv} folder, no \texttt{.env} file and no \texttt{movies.db}.
+The data stays out too. On your GitHub repository page, the file list should show your code and text files. It should show no \texttt{data} folder, no \texttt{.venv} folder, no \texttt{.env} file and no \texttt{movies.db}.
 
-Question for the room. You delete a key in a new commit. Is the key gone? No, the older commit still holds it.
+Say you delete a key in a new commit. Is the key gone? Nope, because the older commit still holds it.
 
-If you are unsure whether a value is a secret, treat it as one and ask. Now you will look at your own repository the way a visitor would, and note what is missing from its front page.}
+Not sure whether something counts as a secret? Treat it like one and ask. Okay, time to visit your own repository like a stranger and see what the front page is missing.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -180,9 +186,9 @@ If you are unsure whether a value is a secret, treat it as one and ask. Now you 
   \item Note missing README facts
 \end{itemize}
 \note{Minutes 15 to 23.
-Work through Part 1 of the worksheet. Sign in to GitHub in the browser, open your \texttt{movie-stats} repository, and read the page as a stranger. Check the file list against the leave-out list, then mark which facts the README gives.
+Grab the worksheet and head to Part 1. Sign in to GitHub in your browser, open your \texttt{movie-stats} repository, and read the page as if you've never seen it. Check the file list against the leave-out list, then mark which facts your README gives.
 
-While circulating, look for sign-in trouble, a student viewing the local folder instead of the website, and any \texttt{.env} or \texttt{data} entry in the file list. Handle a committed secret privately. A student with no pushed repository can read a partner's page and fix the push during the next block.}
+While you circulate, look for sign-in trouble, anyone looking at their local folder instead of the website, and any \texttt{.env} or \texttt{data} entry in the file list. If someone committed a secret, handle it privately. A student with no pushed repository can read a partner's page and fix the push during the next block.}
 \end{frame}
 
 \begin{frame}{README Front Page}
@@ -195,17 +201,15 @@ While circulating, look for sign-in trouble, a student viewing the local folder 
   \draw[arr] (e)--(a); \draw[arr] (a)--(c); \draw[arr] (c)--(p);
 \end{tikzpicture}
 \note{Minutes 23 to 25.
-The change to your front page uses the same workflow as every earlier save. Edit \texttt{README.md} in VS Code and save the file. Then, in a terminal inside \texttt{movie-stats}, run three commands. First \texttt{git add .} packs the change. Second, \texttt{git commit -m} with a message such as \texttt{Describe project in README} seals and labels it. Third, \texttt{git push} uploads it to GitHub.
+Updating your front page works like every save you've done before. Follow the boxes from left to right. Edit \texttt{README.md} in VS Code and save it. Then, in a terminal inside \texttt{movie-stats}, run three commands. \texttt{git add .} packs the change. \texttt{git commit -m} seals and labels it, with a message such as \texttt{Describe project in README}. And \texttt{git push} uploads it to GitHub.
 
-Between saving and adding, you can run \texttt{git status} to see which files changed. Only the files you meant to change should appear.
+Before you add, you can run \texttt{git status} to see which files changed. Only the ones you meant to change should be there. After the push, reload the repository page, and your new text should be on the front.
 
-After the push, reload the repository page in the browser. The new text should show on the front page.
+The README is just ordinary text, so a mistake is cheap. Edit again and repeat the same three commands. A message that says what changed also helps you find it later in \texttt{git log --oneline}.
 
-The README is ordinary text, so a mistake costs little. You can edit it again and repeat the same three commands. A commit message that states the change helps you find it later in \texttt{git log --oneline}.
+Watch for two errors. If Git says \texttt{nothing to commit}, you probably didn't save the file, so save and repeat. The other is a rejected push because the website has changes your laptop doesn't, which can happen after you edit on the website. Run \texttt{git pull --no-rebase}, then push again. If an editor pops open during the pull, ask for help.
 
-Two errors are likely. If Git answers \texttt{nothing to commit}, the file was probably not saved. Save it and repeat. If the push is rejected because the website has changes your laptop lacks, which can happen after editing on the website, run \texttt{git pull --no-rebase} and then push again. If an editor opens during the pull, ask for help.
-
-Question for the room. Which of the three commands sends anything off your laptop? Only the push. Now write your front page.}
+Which of the three commands sends anything off your laptop? Only the push. Alright, go write that front page.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -216,9 +220,9 @@ Question for the room. Which of the three commands sends anything off your lapto
   \item Commit and push
 \end{itemize}
 \note{Minutes 25 to 37.
-Work through Part 2 of the worksheet. Write the purpose sentence, the data line, the run command, the test command and a true statement of your own part. Run both commands in the terminal before committing, then add, commit and push.
+This one's Part 2 of the worksheet. Write your purpose sentence, the data line, the run command, the test command and a true statement of your own part. Run both commands in the terminal before you commit, then add, commit and push.
 
-While circulating, ask each student to read the purpose sentence aloud. Look for an inactive virtual environment when \texttt{python -m pytest} fails to find pandas, and run \texttt{source .venv/bin/activate}. Check for claims about unfinished parts. Warn the room at minute 34 so the push happens before the checkpoint.}
+While you circulate, ask each student to read their purpose sentence aloud. If \texttt{python -m pytest} can't find pandas, check for an inactive virtual environment and run \texttt{source .venv/bin/activate}. Watch for claims about unfinished parts. Warn the room at minute 34 so the push happens before the checkpoint.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
@@ -228,9 +232,9 @@ While circulating, ask each student to read the purpose sentence aloud. Look for
   \item No secret or data
 \end{itemize}
 \note{Minutes 37 to 40.
-Pause and reload the repository page. Silent work time. Students should see the new README text on the front page, with the run command and the test command, and a file list with no \texttt{data}, \texttt{.venv} or \texttt{.env}.
+Let's pause. Reload your repository page, quietly, on your own. You should see your new README text on the front page, including the run command and the test command. The file list should have no \texttt{data}, \texttt{.venv} or \texttt{.env}.
 
-The most common failure is an old README on the website. The commit happened but the push did not, or the file was never saved. The fix is to save, run \texttt{git status}, then add, commit and push, and reload the page.}
+Still seeing the old README? That's the most common problem. Either you committed without pushing, or the file never got saved. Save it, run \texttt{git status}, then add, commit and push, and reload the page.}
 \end{frame}
 
 \begin{frame}{Resume Layout}
@@ -243,15 +247,15 @@ The most common failure is an old README on the website. The commit happened but
   \node[box,below=of d] (e) {skills};
 \end{tikzpicture}
 \note{Minutes 40 to 42.
-Now the trailer itself. This picture shows one possible order for a student with a short work history, on one page and in one column. Treat it as a starting layout, and follow the instructions in a posting if they differ.
+Time for the trailer itself. The stack on the slide is one possible order for a student with a short work history, on one page, in one column. It's a starting layout, so if a posting gives different instructions, follow those.
 
-At the top go your name, an email address you check, and your GitHub link. Education comes next, with your school, your major and your expected graduation date. The shaded box is projects. For a student early in college, this is often where the strongest evidence is. Experience follows, and it includes jobs that have nothing to do with code. A shift at a cafe shows that someone trusted you with real work. Skills come last, and they list tools you can talk about.
+At the top go your name, an email address you actually check, and your GitHub link. Education is next, with your school, major and expected graduation date. The shaded box is projects, and early in college that's often where your strongest evidence is. Below it is experience, which includes jobs with nothing to do with code. A shift at a cafe shows that someone trusted you with real work. Skills sit at the bottom, listing tools you can talk about.
 
-A student with a relevant job can move experience above projects. The order should put your strongest material where the eye reaches it early.
+If you've got a relevant job, you can move experience above projects. You want your strongest material where the eye gets to it early.
 
-Question for the room. What is one thing you have done that would fit under experience, even though it involved no programming? Think of tutoring, a club role or a summer job.
+What's one thing you've done that fits under experience, even with no programming involved? Think tutoring, a club role or a summer job.
 
-If you have never written a resume, that is expected here. A rough but true first version is the goal today, and you can improve it later. Keep the file outside \texttt{movie-stats}, so contact details never enter the repository by accident. Leave blank space between sections, because a crowded page is difficult to scan. The next slide gives the details of each section.}
+Never written a resume? That's expected here. A rough but true first version is today's goal, and you can polish it later. Keep the file outside \texttt{movie-stats}, so your contact details never slip into the repository. Leave blank space between sections too, because a crowded page is hard to scan. So what goes inside each section?}
 \end{frame}
 
 \begin{frame}{Resume Layout}
@@ -262,19 +266,19 @@ If you have never written a resume, that is expected here. A rough but true firs
   \item PDF keeps selectable text
 \end{itemize}
 \note{Minutes 42 to 44.
-Four checks help keep the whole page readable for someone new.
+Here are four checks that keep your page readable for someone new.
 
-First, each project has a name, the tools used and two or three bullets. For your project that means \texttt{movie-stats}, then tools such as Python, pandas, pytest and Git. Add Docker or SQLite only if your own copy includes those parts.
+Each project gets a name, the tools used and two or three bullets. For yours, that's \texttt{movie-stats}, then tools like Python, pandas, pytest and Git. Add Docker or SQLite only if your own copy has those parts.
 
-Second, every item under skills should survive a follow-up question. If someone asks what a commit is, or why you use a virtual environment, you should have an answer. A tool you watched once in a demonstration stays off the list.
+Everything under skills should survive a follow-up question. If someone asks what a commit is, or why you use a virtual environment, you should have an answer. A tool you watched once in a demonstration stays off.
 
-Third, use one date format and one font throughout. Mixed formats look like an unfinished draft.
+Stick to one date format and one font all the way through, since mixed formats look like an unfinished draft.
 
-Fourth, save the page as a PDF and keep the text selectable. Try to select one sentence with the mouse. If you can copy it, the file holds text. If the whole page highlights as one picture, export it again from the editor. Click your GitHub link inside the PDF and confirm that it opens the right page.
+Finally, save it as a PDF with selectable text. Try selecting one sentence with your mouse. If you can copy it, the file holds text. If the whole page lights up as one picture, export it again from your editor. Then click your GitHub link inside the PDF and make sure it opens the right page.
 
 Name the file with your own name and the word resume, so a reader can tell it apart from other files.
 
-Question for the room. Which of your skills would you most like to be asked about? Hold that thought, because the bullets you write next decide which questions you invite.}
+Which of your skills would you most like to be asked about? Hold that thought, because the bullets you're about to write decide which questions you invite.}
 \end{frame}
 
 \begin{frame}{Resume Bullets}
@@ -289,15 +293,15 @@ Question for the room. Which of your skills would you most like to be asked abou
 \bigskip
 Wrote pytest tests that check empty input
 \note{Minutes 44 to 47.
-A bullet is one line about one thing you did. The picture gives it three parts. Start with an action verb, such as wrote, built, tested, fixed or packaged. Then name the object and the method, meaning what you made and with which tool. Finish with a result or a purpose.
+So what's a bullet? It's one line about one thing you did. The picture splits it into three parts. On the left, an action verb, like wrote, built, tested, fixed or packaged. In the middle, the object and method, meaning what you made and with which tool. On the right, a result or a purpose.
 
-Read the example under the picture. The verb is wrote. The object and method are pytest tests. The purpose is checking empty input. You can defend every word of it by opening \texttt{tests/test\_stats.py} and pointing at the test that expects a \texttt{ValueError} when there are zero rows.
+Check out the example underneath. Wrote is the verb. Pytest tests are the object and method. Checking empty input is the purpose. You can back up every word by opening \texttt{tests/test\_stats.py} and pointing at the test that expects a \texttt{ValueError} when there are zero rows.
 
-The result part does not need to be impressive. A purpose is enough when you have no measured outcome. Use a number only when you can count it. The full ratings file has 100836 rows, so that count is available to anyone who ran the program on it. A statement that your code made something much faster needs a measurement, and without one it stays off the page.
+The result doesn't need to impress anyone. If you didn't measure an outcome, a purpose is enough. Use a number only when you can count it. The full ratings file has 100836 rows, and anyone who ran the program on it has that count. Saying your code made something much faster needs a measurement, and without one it stays off the page.
 
-Compare two lines. The first says worked on a data project. The second says wrote a Python program with pandas that reports the mean of 100836 movie ratings. What can a reader ask about the first one? Almost nothing. The second one invites questions about pandas, the data and the mean.
+Compare two lines. One says worked on a data project. The other says wrote a Python program with pandas that reports the mean of 100836 movie ratings. What could a reader ask about the first? Almost nothing. The second invites questions about pandas, the data and the mean.
 
-Question for the room. Which verb fits the time you found a bug with the debugger? Fixed works, and so does traced. Next, three bullets built from the project.}
+Which verb fits the time you found a bug with the debugger? Fixed works, and so does traced. Let's see some built from the project.}
 \end{frame}
 
 \begin{frame}{Resume Bullets}
@@ -308,15 +312,15 @@ Question for the room. Which verb fits the time you found a bug with the debugge
   \item Fixed sort bug using debugger
 \end{itemize}
 \note{Minutes 47 to 49.
-Here are example bullets for \texttt{movie-stats}. They are short on purpose, and yours can be a full line each.
+These are example bullets for \texttt{movie-stats}. They're short on purpose, and yours can each be a full line.
 
-The first bullet comes from \texttt{stats.py}, whose function \texttt{mean\_rating} averages the rating column. The number is the row count of the full file. The second comes from your tests, where an empty table must raise \texttt{ValueError}. The third comes from \texttt{top\_movies.py}, where the planted bug sorted the counts in the wrong direction. If someone asks about that bug, say that it was planted for an exercise. The practice with the debugger was real, and your account should say exactly that.
+The top one comes from \texttt{stats.py}, where the function \texttt{mean\_rating} averages the rating column. The number is the row count of the full file. The middle one comes from your tests, where an empty table must raise \texttt{ValueError}. The bottom one comes from \texttt{top\_movies.py}, where the planted bug sorted the counts in the wrong direction. If someone asks about that bug, say it was planted for an exercise. Your debugger practice was real, so tell it exactly that way.
 
-Other parts of the project can become bullets too. You can say that you packaged the program in a Docker image, ran a job in \texttt{tmux} on DSMLP, or answered ten questions with SQLite queries. Each one belongs on your page only if your copy does it.
+Other parts of the project can be bullets too. Maybe you packaged the program in a Docker image, ran a job in \texttt{tmux} on DSMLP, or answered ten questions with SQLite queries. Each belongs on your page only if your copy does it.
 
-Choose two or three, and leave the rest for the conversation. Put the one you can explain best at the top. Notice that each example starts with a verb in the past tense and names something a reader could ask about, such as the mean, the empty input or the debugger.
+Pick two or three and save the rest for the conversation. Put the one you explain best at the top. Notice how each example starts with a past-tense verb and names something a reader could ask about, such as the mean, the empty input or the debugger.
 
-Question for the room. Which part of your project could you explain for two minutes without notes? That part deserves a bullet. Before writing, run each candidate bullet through a short test, which is on the next slide.}
+Which part of your project could you explain for two minutes without notes? That part deserves a bullet. Before you write it down for good, there's a short test to run on it.}
 \end{frame}
 
 \begin{frame}{Resume Bullets}
@@ -331,17 +335,17 @@ Question for the room. Which part of your project could you explain for two minu
 \Return{the revised $b$}\;
 \end{algorithm}
 \note{Minutes 49 to 52.
-This procedure takes a draft bullet and either returns a version you can keep or drops it.
+Think of this as a filter. A draft bullet goes in, and you either get a version you can keep or it gets dropped.
 
-The first line asks whether the work happened. If you planned to write a Dockerfile and never did, the bullet goes. The second line is about numbers. A count that you can show stays. A guessed percentage comes out.
+Start with the top line. Did the work happen? If you planned a Dockerfile and never wrote it, the bullet goes. Then numbers. A count you can show stays, and a guessed percentage comes out.
 
-The third line concerns shared work and AI help. If a partner wrote half, name your half. In your project the function \texttt{ratings\_per\_movie} may be AI-written. An honest bullet could say that you wrote two tests first and checked an AI-written function against them. That line describes your actual work, which was deciding what correct behavior is and verifying it.
+The third line is about shared work and AI help. If a partner wrote half, name your half. In your project, \texttt{ratings\_per\_movie} may be AI-written. An honest bullet could say you wrote two tests first and checked an AI-written function against them. That's your actual work, deciding what correct behavior is and verifying it.
 
-The fourth line is about tools. Each tool named in the bullet is an invitation to ask. Keep the ones you can explain.
+Last comes tools. Every tool you name is an invitation to ask, so keep the ones you can explain.
 
-Try it on an example. The draft says built a robot learning system that improved accuracy greatly. No such work happened in this project, so the first line drops it. Another draft says tested a movie rating program with pytest. It passes all four lines for a student whose tests exist and run.
+Let's try it. One draft says built a robot learning system that improved accuracy greatly. Nothing like that happened in this project, so the first check drops it. Another says tested a movie rating program with pytest. If your tests exist and run, it passes all four.
 
-Question for the room. Which of the four checks would catch the sentence expert in Docker after two meetings? The last one, because the word expert invites questions that two meetings do not cover. Keep the draft you started with, so you can compare it with the revised line. Now write your own bullets and run the check on each.}
+Which check would catch the phrase expert in Docker after two meetings? The last one, because the word expert invites questions that two meetings don't cover. Hang on to your original draft so you can compare it with the revised line. Now write your own and run the check on each.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -352,9 +356,9 @@ Question for the room. Which of the four checks would catch the sentence expert 
   \item Pick the best one
 \end{itemize}
 \note{Minutes 52 to 64.
-Work through Part 4 of the worksheet. Write three bullets about \texttt{movie-stats}, each with an action verb, an object and method, and a result or purpose. Run the four checks on each, then mark the strongest one and name the file that proves it.
+Flip to Part 4 of the worksheet. Write three bullets about \texttt{movie-stats}, each with an action verb, an object and method, and a result or purpose. Run the four checks on each one, then mark your strongest and name the file that proves it.
 
-While circulating, ask which file shows the claim. Look for bullets that start with responsible for, numbers with no source, and tools the student cannot explain. A student who missed project parts writes bullets only about the parts that exist. Offer a verb when someone is stuck on the first word.}
+While you circulate, ask which file shows the claim. Look for bullets that start with responsible for, numbers with no source, and tools the student can't explain. If someone missed project parts, they write bullets only about the parts that exist. When someone's stuck on the first word, offer a verb.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
@@ -364,9 +368,9 @@ While circulating, ask which file shows the claim. Look for bullets that start w
   \item All four checks passed
 \end{itemize}
 \note{Minutes 64 to 67.
-Pause and reread the marked bullet. Silent work time. Students should see on their own sheet one bullet that starts with a verb, names a tool and ends with a result or purpose, with the proving file written next to it.
+Pause there and reread the bullet you marked. This is quiet time. On your own sheet, you should see one bullet that starts with a verb, names a tool and ends with a result or purpose, with the proof file written next to it.
 
-The most common failure is a bullet that lists tools and no action, such as Python, pandas, Git. The fix is to ask what was done with one of those tools and to start the line with that verb.}
+The usual slip is a list of tools with no action, like Python, pandas, Git. To fix it, ask yourself what you did with one of those tools, and start the line with that verb.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -377,9 +381,9 @@ The most common failure is a bullet that lists tools and no action, such as Pyth
   \item Revise one thing
 \end{itemize}
 \note{Minutes 67 to 87.
-Work through Part 6 of the worksheet. In a document outside \texttt{movie-stats}, build a one-page draft with the five sections and your project bullets. Then swap with a partner, who reads for one minute and says what the project is. Revise and export a PDF. Sharing the page is optional, and a student may share only the project section.
+Now put it together with Part 6 of the worksheet. In a document outside \texttt{movie-stats}, build a one-page draft with the five sections and your project bullets. Then swap with a partner, who reads it for one minute and says what the project is. After that, revise and export a PDF. Sharing your page is optional, and it's fine to share only the project section.
 
-While circulating, suggest leaving out phone numbers on shared screens, check that experience includes non-technical work, and ask partners which line they would ask about. Warn the room at minute 82.}
+While you circulate, suggest leaving phone numbers off shared screens, check that experience includes non-technical work, and ask partners which line they'd ask about. Warn the room at minute 82.}
 \end{frame}
 
 \begin{frame}{Resume Trailer}
@@ -394,17 +398,17 @@ While circulating, suggest leaving out phone numbers on shared screens, check th
 \bigskip
 A resume is a movie trailer.
 \note{Minutes 87 to 90.
-Here is what you did today. You read your repository the way a visitor would, rewrote the front page, and pushed it with \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}. Then you wrote project bullets, checked each one, and started a one-page resume.
+Look how far you got today. You read your repository like a visitor, rewrote the front page, and pushed it with \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}. Then you wrote project bullets, checked each one and started a one-page resume.
 
 Remember the picture. A resume is a movie trailer. It picks a few real scenes and shows them clearly, and the repository is the film behind it.
 
-Go back to the example story. The recruiter followed a link and found an empty repository. A visitor who follows your link can now find a description, a run command and a test command, provided the repository is visible to that visitor.
+Think back to the recruiter who clicked through to an empty repository. Someone who follows your link can now find a description, a run command and a test command, as long as the repository is visible to them.
 
-Two habits are worth keeping. Update the README when a command changes. Add a bullet only after the work exists.
+Two habits are worth keeping. When a command changes, update the README. And add a bullet only after the work exists.
 
-Answer one question in your head. If someone points at your strongest bullet and asks how you did it, what is your first sentence? Try saying it quietly now.
+Here's one to answer in your head. If someone points at your strongest bullet and asks how you did it, what's your first sentence? Try saying it quietly now.
 
-That first sentence leads into Thursday. You will answer behavioral questions with a short true story, and you will explain \texttt{movie-stats} at different lengths. Bring your laptop, your project and the bullet you marked today. It also helps to recall the debugger hunt in \texttt{top\_movies.py}, since it becomes the worked example. Keep the resume file in its own folder, and keep the repository free of it. Reload your repository page once more tonight if you changed anything after the checkpoint. Thank you, and see you Thursday.}
+That sentence leads right into Thursday, when you'll answer behavioral questions with a short true story and explain \texttt{movie-stats} at different lengths. Bring your laptop, your project and today's marked bullet. Refresh your memory of the debugger hunt in \texttt{top\_movies.py} too, since it becomes the worked example. Keep your resume in its own folder and out of the repository. If you change anything after the checkpoint, reload your repository page once more tonight. Thanks, and see you Thursday.}
 \end{frame}
 
 \end{document}

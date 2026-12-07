@@ -6,7 +6,15 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hey everyone, good afternoon, and welcome back. Today's all about debugging and notebooks. You'll learn to read that error report Python throws at you, to pause a program and peek at its values, and to build a notebook that runs from top to bottom. All of that saves you time when something breaks, and something always does.
+
+A few of today's steps take longer than what you've done so far, so don't rush. None of it is graded. Every part on the worksheet has a number, so you can always tell where we are. Keep your questions short, and if a step stops working, just put your hand up.
+
+Want to sign in? Scan the code on the screen while everybody gets settled. It's totally optional. Then we've got a few announcements.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -19,10 +27,14 @@
   \item Answer alone, laptop closed
   \item Compare with a neighbor
 \end{itemize}
-\note{Minutes 0 to 10.
-Hand out the worksheet and ask students to close their laptops and answer the three questions in Part 1 alone. The questions cover the commands that create and activate the virtual environment, the requirements file, and what an import of \texttt{stats.py} does. Nothing is collected or scored.
+\note{Minutes 1 to 10.
+Hand out the worksheet and have everyone shut their laptops. We're warming up with the three questions in Part 1, and you answer them on your own first. They're about the commands that create and activate the virtual environment, the requirements file, and what happens when you import \texttt{stats.py}. We don't collect or score any of it.
 
-After about six minutes, let neighbors compare, then read each answer aloud and take one question from the room for each. While circulating, look for a missing \texttt{source} in the activate command and for the idea that importing a file runs \texttt{main}. Close the block by asking everyone to open the laptop and activate \texttt{.venv}.}
+Give it about six minutes, then let neighbors compare. After that, read each answer out loud and take one question from the room on each one.
+
+While you circulate, watch for two things. One is a missing \texttt{source} in the activate command. The other is the idea that importing a file runs \texttt{main}.
+
+To wrap this block up, ask everyone to open their laptops and activate \texttt{.venv}.}
 \end{frame}
 
 \begin{frame}{Forum Post}
@@ -36,13 +48,13 @@ After about six minutes, let neighbors compare, then read each answer aloud and 
 \bigskip
 An example story about a missing report
 \note{Minutes 10 to 12.
-Here is an example story. A student posts on a course forum. The whole message reads ``it doesn't work''. There is no code, no error text and no description of what should have happened. A classmate who wants to help has to answer with questions. Which command did you run? What did the screen say? What did you expect to see? The student replies hours later with a part of the answer, and the exchange starts again.
+Imagine you're stuck, so you post on the course forum. Your whole message says ``it doesn't work''. That's it. No code, no error text, nothing about what should've happened. Look at the picture. A classmate wants to help, but all they can do is reply with questions. Which command did you run? What did the screen say? What did you expect to see? You get back to them hours later with part of the answer, and round you go again.
 
-The student was stuck and wanted help, and the help could not begin. Every fact the helper needed was on the student's own screen the whole time.
+You wanted help, and it couldn't even get started. And the whole time, every fact your helper needed was sitting right there on your screen.
 
-Take ten seconds. Think of the last time something broke on your laptop. Could a person who was not looking at your screen have understood the problem from your description?
+Take ten seconds. Think about the last time something broke on your laptop. Could someone who couldn't see your screen have understood the problem from how you described it?
 
-Today gives you three tools against this. First, you will read the error report that Python prints. Second, you will pause a running program and look at its values, which finds mistakes that print no error at all. Third, you will write a request for help that another person can act on right away. At the end, you will put your own functions into a notebook that runs cleanly from top to bottom. The first tool starts with a definition and a real report.}
+Today you get three tools for this. You'll read the error report Python prints. You'll pause a running program and look at its values, which catches mistakes that don't print any error at all. And you'll write a request for help that someone can act on right away. At the end, you'll put your own functions into a notebook that runs cleanly from top to bottom. Let's start with that report, a real one, and a name for it.}
 \end{frame}
 
 \begin{frame}[fragile]{Tracebacks}
@@ -57,21 +69,19 @@ Traceback (most recent call last):
 ZeroDivisionError: division by zero
 \end{lstlisting}
 \note{Minutes 12 to 14.
-This is a traceback. A traceback is the error report Python prints when a program stops. The traceback lists the chain of function calls that led to the error, with the error message on the last line.
+What you're looking at is a traceback. A traceback is the error report Python prints when a program stops. It lists the chain of function calls that led to the error, and the error message is on the last line.
 
-The slide shortens the file location and removes the marker symbols that many Python versions draw under the failing expression. Your screen shows a longer path.
+The slide's been tidied a bit. The file location is shortened, and the little marker symbols that many Python versions draw under the failing expression are gone. On your screen you'll see a longer path.
 
-The program behind it has five lines. It defines \texttt{mean}, which divides the sum of a list by its length. It defines \texttt{report}, which prints the mean. The last line calls \texttt{report} with an empty list.
+The program behind this is just five lines. It defines \texttt{mean}, which divides the sum of a list by its length. It defines \texttt{report}, which prints the mean. And the last line calls \texttt{report} with an empty list.
 
-Each pair of lines in the report is one step of the chain. The first line of a pair gives the file, the line number and the function. The second shows the code on that line.
+In the report, each pair of lines is one step in the chain. The top line of a pair gives you the file, the line number and the function. The one under it shows the code on that line.
 
-The phrase \texttt{most recent call last} tells you the order. The oldest call is at the top, and the place where Python stopped is at the bottom.
+See where it says \texttt{most recent call last}? That's telling you the order. The oldest call is at the top, and the spot where Python stopped is at the bottom. And \texttt{<module>} means code outside every function, at the top level of the file.
 
-The word \texttt{<module>} means code that is outside every function, at the top level of the file.
+Hang on to this report, because we'll keep coming back to it.
 
-Keep this report in mind, since the next few slides return to it.
-
-Question for the room. Which function was running when the program stopped? Look at the lowest pair. The answer is \texttt{mean}. The next slide gives the order for reading any report.}
+So, which function was running when the program stopped? Check the lowest pair. It's \texttt{mean}. Now, what order should you read one of these in?}
 \end{frame}
 
 \begin{frame}{Tracebacks}
@@ -86,17 +96,17 @@ Question for the room. Which function was running when the program stopped? Look
 \bigskip
 The debugger is pausing a movie, the last traceback line is the headline.
 \note{Minutes 14 to 16.
-Here is the picture for today. The debugger is pausing a movie, the last traceback line is the headline.
+Here's our picture for today. The debugger is pausing a movie, the last traceback line is the headline.
 
-A headline tells you what happened before you read the story. The last line of a traceback does the same. It names the type of error, here \texttt{ZeroDivisionError}, and gives a message, here \texttt{division by zero}. Read that line first, every time.
+A headline tells you what happened before you've read the story, and that last line does the same job. It names the type of error, here \texttt{ZeroDivisionError}, and gives a message, here \texttt{division by zero}. Read that line first, every single time. It's the box at the bottom of the slide, marked 1.
 
-Then move upward. Find the lowest pair that points into a file you wrote, and open that file at that line number. In this example it is line 2, the division. With pandas, the lowest pairs often sit inside the library. Keep moving up until you see your own file name.
+Then follow the arrows up. Find the lowest pair that points into a file you wrote, and open that file at that line number. For us it's line 2, the division. With pandas, the lowest pairs are often inside the library, so keep going up until you spot your own file name.
 
-Last, follow the callers upward to learn where the bad value came from. Line 2 divided by the length of the list. The list was empty because line 5 passed an empty list. The failure shows on line 2, and the cause starts on line 5.
+Last, follow the callers up to find where the bad value came from. Line 2 divided by the length of the list. The list was empty because line 5 passed in an empty list. So the failure shows up on line 2, but the cause starts on line 5.
 
-Common error types are worth recognizing. \texttt{NameError} means a name was not defined. \texttt{KeyError} means a key or column was not found. \texttt{IndexError} means a list position does not exist. \texttt{FileNotFoundError} means the path points at nothing.
+Some error types are worth knowing on sight. \texttt{NameError} means a name wasn't defined. \texttt{KeyError} means a key or column wasn't found. \texttt{IndexError} means a list position doesn't exist. \texttt{FileNotFoundError} means the path points at nothing.
 
-Question for the room. Which error type did a command without a file name give on Tuesday? It was \texttt{IndexError}. Next, a way to see values just before the failure.}
+Think back to Tuesday. Which error type did you get from a command without a file name? That was \texttt{IndexError}. Now, what if you want to see the values right before things fail?}
 \end{frame}
 
 \begin{frame}[fragile]{Tracebacks}
@@ -114,19 +124,19 @@ Traceback (most recent call last):
   ...
 \end{lstlisting}
 \note{Minutes 16 to 18.
-The simplest way to look inside a program is a \texttt{print} on the line just above the failure. Print the values that the failing line uses, with a short label so you can find the output.
+The simplest way to look inside a program is to put a \texttt{print} on the line just above the failure. Print whatever the failing line uses, and add a short label so you can find it in the output.
 
-Here the new line prints the word \texttt{values}, then the list, then its length. The output shows \texttt{values [] 0} and then the same traceback as before. Now the cause is visible. The length is zero, and dividing by zero fails.
+In the code up top, the new line prints the word \texttt{values}, then the list, then its length. Underneath, you can see the output, \texttt{values [] 0}, followed by the same traceback as before. And there's your cause. The length is zero, and dividing by zero fails.
 
-Three habits help. Label every print, because a bare number on the screen is hard to trace back. Print the type with \texttt{type(values)} when a value looks right and still fails, since the text \texttt{"4.0"} and the number \texttt{4.0} look alike. Remove the extra prints once the bug is fixed.
+Three habits will help you. Label every print, because a bare number on the screen is tough to trace back. If a value looks right and still fails, print its type with \texttt{type(values)}, since the text \texttt{"4.0"} and the number \texttt{4.0} look alike. And once the bug's fixed, take the extra prints out.
 
-If your label never appears, the program stopped earlier than you thought, or the file was not saved. Both are useful facts.
+What if your label never shows up? Then the program stopped earlier than you thought, or you didn't save the file. Either way, you've learned something useful.
 
-Printing has a limit. Each new question needs an edit and another run. A debugger answers many questions in one run, and that is the next block.
+Printing only gets you so far, though. Every new question means another edit and another run. A debugger can answer lots of questions in one run, and that's our next block.
 
-Run the file again after each change, so that the output on screen always matches the code you are reading.
+Also, rerun the file after each change, so what's on screen always matches the code you're reading.
 
-Question for the room. For the empty list, what should \texttt{mean} do? Several answers are reasonable, and the function has to state one. You will return to that in a later week. Now read two real reports yourself.}
+Quick one for the room. With an empty list, what should \texttt{mean} do? There are several reasonable answers, and the function has to pick one and say so. You'll come back to that in a later week. For now, go read two real reports yourself.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -137,9 +147,9 @@ Question for the room. For the empty list, what should \texttt{mean} do? Several
   \item Break \texttt{top\_movies.py} on purpose
 \end{itemize}
 \note{Minutes 18 to 25.
-Work through Part 2 of the worksheet. Type \texttt{mean.py}, run it, mark the last line, add the labeled print, and then fix the call. Next, save the supplied \texttt{top\_movies.py} in \texttt{movie-stats} and run it with no file name to get a second traceback.
+Time for Part 2 of the worksheet. Type up \texttt{mean.py}, run it, mark the last line, add your labeled print, and then fix the call. Once that's done, save the supplied \texttt{top\_movies.py} into \texttt{movie-stats} and run it without a file name. That gets you a second traceback.
 
-While circulating, ask each student to point at the headline first and the line in a personal file second. Look for an inactive environment, which produces \texttt{ModuleNotFoundError} for pandas instead of the intended \texttt{IndexError}.}
+While you circulate, ask each student to point at the headline first, and then at the line in their own file. Keep an eye out for an inactive environment. That gives \texttt{ModuleNotFoundError} for pandas, when what we're after is \texttt{IndexError}.}
 \end{frame}
 
 \begin{frame}{Debugger}
@@ -154,17 +164,17 @@ While circulating, ask each student to point at the headline first and the line 
 \bigskip
 A debugger is a tool that pauses a running program and shows the value of each variable. A breakpoint is a line marked by the student where the debugger pauses.
 \note{Minutes 25 to 27.
-Some mistakes print no error at all. The program finishes, and the answer is wrong. No traceback exists, so there is no headline to read. For these you pause the program and look.
+Here's the sneaky kind of mistake. The program runs all the way through, prints no error, and the answer's just wrong. With no traceback, you've got no headline to read. So you pause the program and look.
 
-The definitions are on the screen. A debugger is a tool that pauses a running program and shows the value of each variable. A breakpoint is a line marked by the student where the debugger pauses.
+Both definitions are on the slide. A debugger is a tool that pauses a running program and shows the value of each variable. A breakpoint is a line that you mark, and the debugger pauses there.
 
-Remember the picture. The debugger is pausing a movie, the last traceback line is the headline. When you pause a movie, the frame holds still and you can study every detail. Then you move forward a little at a time. A breakpoint is the moment you chose to press pause.
+Remember our picture. The debugger is pausing a movie, the last traceback line is the headline. Pause a movie and the frame holds still, so you can study every detail. Then you creep forward a bit at a time. A breakpoint is the moment you chose to hit pause.
 
-One detail matters. When the program pauses on a line, that line has not run yet. The variables show the state just before it.
+One detail matters a lot. When the program pauses on a line, that line hasn't run yet. The variables show you how things stood just before it.
 
-Your target today is a file named \texttt{top\_movies.py}, supplied by the instructor. It is meant to list the movies with the most ratings. It runs without complaint, and its list is wrong. It contains one planted bug. Resist the urge to read the code and guess. The goal is to learn a method that still works when the file has hundreds of lines.
+Your target today is a file called \texttt{top\_movies.py}, supplied by the instructor. It's supposed to list the movies with the most ratings. It runs without complaining, and its list is wrong. There's one planted bug in there. Try not to just read the code and guess. You're learning a method that still works when the file is hundreds of lines long.
 
-Question for the room. How could you tell that a list of most rated movies is wrong without knowing the data well? Look at the counts. Next are the controls.}
+So how could you tell a list of the most rated movies is wrong if you don't know the data well? Look at the counts. Now let's get to the controls.}
 \end{frame}
 
 \begin{frame}{Debugger}
@@ -180,21 +190,19 @@ note the line and value\;
 \end{algorithm}
 F9 sets a breakpoint, F10 steps over, F11 steps into, F5 continues.\footnote{Source: \citeurl{microsoft2026_vscode_python_debug}}
 \note{Minutes 27 to 30.
-This is the procedure. Your input is a program with a wrong result. Your output is the faulty line and the wrong value.
+The box on the slide is your bug hunt, and you can follow along on your own laptop. You go in with a program that gives a wrong result. You come out with the faulty line and the wrong value.
 
-First, say what you expect. For \texttt{top\_movies}, the first row should hold the largest count.
+First, say what you expect. For \texttt{top\_movies}, the first row should have the largest count. Jot that down before you touch the debugger.
 
-Second, set a breakpoint by clicking just left of a line number, or press F9 with the cursor on the line. A red dot appears.
+Then set a breakpoint. Click just left of a line number, or put your cursor on the line and press F9. You'll see a red dot.
 
-Third, start debugging with the file name. Open the Run and Debug view, choose the Python debugger, pick the option for a Python file with arguments, and type \texttt{data/ratings.csv} when asked. The ordinary run button passes no file name, and the program then stops with \texttt{IndexError}.
+After that, start the debugger with the file name. Open the Run and Debug view, choose the Python debugger, and pick the option for a Python file with arguments. When it asks, type \texttt{data/ratings.csv}. The ordinary run button doesn't pass a file name, so the program would stop with \texttt{IndexError}.
 
-Then step. Step Over, F10, runs the whole current line and pauses on the next one. Step Into, F11, enters the function called on the line. Continue, F5, runs to the next breakpoint. Some laptops need the Fn key with these.
+Now you step. F10 is Step Over, which runs the whole current line and pauses on the next one. F11 is Step Into, which goes inside the function that line calls. F5 is Continue, which runs to the next breakpoint. Some laptops make you hold the Fn key for these.
 
-While paused, read the Variables panel on the left. You can also point the mouse at a name in the code. After each step, compare what you see with what you expected. The first mismatch marks the place.
+While you're paused, read the Variables panel on the left. You can also hover your mouse over a name in the code. After each step, compare what you see with what you expected. The first mismatch marks the place. Writing the expected value on paper can help keep you honest.
 
-Write the expected value on paper if that helps you stay honest.
-
-Two errors are common. If the program never pauses, the breakpoint sits on a line that does not run, such as a blank line or a comment. If pandas cannot be imported, the selected interpreter is not the one in \texttt{.venv}. Next, see the two kinds of step side by side.}
+Watch out for two common errors. If it never pauses, your breakpoint is on a line that doesn't run, like a blank line or a comment. If pandas won't import, the selected interpreter isn't the one in \texttt{.venv}.}
 \end{frame}
 
 \begin{frame}{Debugger}
@@ -209,19 +217,19 @@ Two errors are common. If the program never pauses, the breakpoint sits on a lin
 
 Shift-F11 steps out. The Call Stack panel lists the active calls.\footnote{Source: \citeurl{microsoft2026_vscode_debugging}}
 \note{Minutes 30 to 32.
-The last line of \texttt{top\_movies.py} calls the function \texttt{top\_movies} and prints the result. Put a breakpoint there and start debugging.
+So what's the difference between those two kinds of step? The last line of \texttt{top\_movies.py} calls the function \texttt{top\_movies} and prints the result. Put your breakpoint there and start debugging. That's the box on the left.
 
-Now you have a choice. Step Into takes you inside \texttt{top\_movies}. The highlight jumps to its first line, and the Variables panel shows its arguments, the table \texttt{ratings} and the number \texttt{n}. Step Over runs the whole call at once. You land after it and never see the inside.
+Now you've got a choice. The top arrow, Step Into, takes you inside \texttt{top\_movies}. The highlight jumps to its first line, and the Variables panel shows its arguments, the table \texttt{ratings} and the number \texttt{n}. The bottom arrow, Step Over, runs the whole call in one go. You land after it and never see inside.
 
-Use Step Into for functions you wrote and want to check. Use Step Over for lines you trust, including calls into pandas. If you step into a library file by accident, press Shift-F11 to step out.
+Step into functions you wrote and want to check. Step over lines you trust, including calls into pandas. Wandered into a library file by accident? Press Shift-F11 to step back out.
 
-Inside the function, one line builds \texttt{counts}, the number of ratings for each movie. After you step over that line, \texttt{counts} appears in the panel. The next line builds \texttt{ordered}. Step over it too, then open \texttt{ordered} and read its first few values.
+Inside the function, one line builds \texttt{counts}, the number of ratings for each movie. Step over it, and \texttt{counts} shows up in the panel. The line after that builds \texttt{ordered}. Step over that one too, then open \texttt{ordered} and read the first few values.
 
-The Call Stack panel also lists which function you are in, much like the pairs in a traceback.
+There's also the Call Stack panel, which lists which function you're in, a lot like the pairs in a traceback.
 
-Do not shout out the bug. Everyone needs the chance to see the value appear.
+And please don't shout out the bug. Everybody deserves the chance to watch that value appear.
 
-Question for the room. Before you step over a line, what should you do? Say what value you expect. A prediction turns a surprising value into a clue. Now find the bug yourself, with a partner watching and predicting.}
+Before you step over a line, what should you do? Say what value you expect. With a prediction in hand, a surprising value turns into a clue. Go hunt it down, with a partner watching and predicting.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -232,9 +240,9 @@ Question for the room. Before you step over a line, what should you do? Say what
   \item Record values at each pause
 \end{itemize}
 \note{Minutes 32 to 47.
-Work through Part 3 of the worksheet. Set the breakpoint on the last line, start debugging with \texttt{data/ratings.csv} as the argument, step into \texttt{top\_movies}, step over the lines, and record what \texttt{counts} and \texttt{ordered} hold. Stop when you can name the wrong value. Ask students to leave the line unchanged for now.
+Over to Part 3 of the worksheet. Set your breakpoint on the last line and start debugging with \texttt{data/ratings.csv} as the argument. Step into \texttt{top\_movies}, step over the lines, and write down what \texttt{counts} and \texttt{ordered} hold. Stop once you can name the wrong value. Leave the line as it is for now.
 
-While circulating, look for a debug run started without the file name, an interpreter outside \texttt{.venv}, and Step Over used where Step Into was meant. Answer a question about the bug with a question about the value on screen, so the pair does the finding.}
+While you circulate, look for a debug run started without the file name, an interpreter outside \texttt{.venv}, and Step Over used where Step Into was meant. If someone asks you about the bug, answer with a question about the value on their screen, so the pair does the finding.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -245,9 +253,9 @@ Variables
   ordered  Series, smallest counts first
 \end{lstlisting}
 \note{Minutes 47 to 51.
-Pause with the debugger stopped on the \texttt{return} line. Silent work time. Students should see \texttt{n}, \texttt{counts} and \texttt{ordered} in the Variables panel, and the first values of \texttt{ordered} should be the smallest counts. The panel layout differs from this sketch.
+Let's pause here, with your debugger stopped on the \texttt{return} line. This is silent work time. In the Variables panel you should see \texttt{n}, \texttt{counts} and \texttt{ordered}, and the first values in \texttt{ordered} should be the smallest counts. Your panel won't be laid out quite like the sketch on the slide.
 
-The most common failure is a run that ends at once with \texttt{IndexError}. No file name was passed. The fix is to start again with the arguments option and type \texttt{data/ratings.csv}. If the run never pauses, set the breakpoint again on the last line.}
+The most common problem is a run that ends right away with \texttt{IndexError}. That means no file name got passed. Start again with the arguments option and type \texttt{data/ratings.csv}. And if your run never pauses, set the breakpoint on the last line again.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -258,9 +266,9 @@ The most common failure is a run that ends at once with \texttt{IndexError}. No 
   \item Write \texttt{NOTES.md}
 \end{itemize}
 \note{Minutes 51 to 55.
-Work through Part 5 of the worksheet now. Change the faulty line, save, run \texttt{python3 top\_movies.py data/ratings.csv} and check that the counts now go from large to small. Then record in \texttt{NOTES.md} the line number of the bug, the wrong value that the debugger showed, and the corrected line.
+Now you get to fix it, in Part 5 of the worksheet. Change the faulty line, save, and run \texttt{python3 top\_movies.py data/ratings.csv}. Check that the counts now go from large to small. Then write three things in \texttt{NOTES.md}, which are the line number of the bug, the wrong value the debugger showed you, and the corrected line.
 
-While circulating, look for unsaved files and for notes that say only fixed it. Ask each pair for the line number and the wrong value.}
+While you circulate, look for unsaved files, and for notes that just say ``fixed it''. Ask each pair for the line number and the wrong value.}
 \end{frame}
 
 \begin{frame}{Help Requests}
@@ -274,21 +282,21 @@ While circulating, look for unsaved files and for notes that say only fixed it. 
 \bigskip
 A minimal example is the shortest program that still produces the error.
 \note{Minutes 55 to 57.
-Sometimes you are still stuck, and asking is the right move. A course forum post needs three items, and they are in the picture.
+Sometimes you're still stuck, and asking is the smart move. A good forum post needs three things, stacked up in the picture.
 
-The first is a minimal example. A minimal example is the shortest program that still produces the error. A helper can run it in a minute. The second is the full traceback, copied as text from the first line to the last. The third is the expected output, which says what you wanted to happen.
+On top is a minimal example. A minimal example is the shortest program that still produces the error. Someone helping you can run it in a minute. In the middle is the full traceback, copied as text from the first line to the last. At the bottom is the expected output, meaning what you wanted to happen.
 
-Compare this with the example story. The post that said ``it doesn't work'' had none of the three.
+Remember that ``it doesn't work'' post from the start? It had none of these.
 
-To build a minimal example, copy your program into a new file. Delete one part and run it again. If the same error appears, keep the deletion. If the error vanishes or changes, put the part back, and you have learned that it matters. Replace a large file with a few values typed into the code.
+To build a minimal example, copy your program into a new file. Delete one part and run it again. Same error? Keep the deletion. If the error vanishes or changes, put that part back, and now you know it matters. Swap any big file for a few values typed right into the code.
 
-Leave out anything private, such as a secret key, a password or real personal data. Paste text instead of a photo of your screen, so the helper can copy and search it.
+Leave out anything private, like a secret key, a password or real personal data. Paste text, never a photo of your screen, so your helper can copy it and search it.
 
-Shrinking often reveals the cause before you post anything. That counts as success.
+A lot of the time, shrinking shows you the cause before you've posted anything. That totally counts as a win.
 
-Add the command you ran and what you already tried, if you can.
+If you can, also add the command you ran and what you've already tried.
 
-Question for the room. Why does the helper need the expected output? A program can run without error and still be wrong, and only you know what you wanted. Next, an example of the shrinking.}
+Why does your helper need the expected output? A program can run with no errors and still be wrong, and only you know what you wanted. Let's see what shrinking looks like.}
 \end{frame}
 
 \begin{frame}[fragile]{Help Requests}
@@ -302,21 +310,19 @@ Last line of the traceback
 KeyError: 'Rating'
 \end{lstlisting}
 \note{Minutes 57 to 59.
-Suppose a longer program loads the ratings, counts the rows and then fails while computing the mean. These three lines keep the failure and drop everything else.
+Say you've got a longer program that loads the ratings, counts the rows, and then fails while working out the mean. The three lines up top keep the failure and throw out everything else.
 
-Line one imports pandas. Line two types a table with one column and one value, so no file is needed. Line three asks for a column named \texttt{Rating} with a capital letter.
+The first line imports pandas. The second types in a table with one column and one value, so you don't need a file. The third asks for a column named \texttt{Rating}, with a capital letter.
 
-The traceback is long, because much of it passes through pandas, and it may contain two reports joined by a sentence about a direct cause. The headline is still the last line, \texttt{KeyError: 'Rating'}. The expected output was the column of ratings.
+The traceback is long, since a lot of it passes through pandas, and you might even see two reports joined by a sentence about a direct cause. The headline is still the last line, \texttt{KeyError: 'Rating'}, which is shown underneath. What you expected was the column of ratings.
 
-With the example this small, the cause stands out. The column is spelled \texttt{rating} with a small letter.
+With an example this tiny, the cause jumps out. The column is spelled \texttt{rating}, with a small letter.
 
-A post built from this would give the three lines, the whole traceback as text, and one sentence such as, expected the column holding the value 4.0. It would also say what you already tried.
+A post built from this would have the three lines, the whole traceback as text, and a sentence such as, expected the column holding the value 4.0. It'd also say what you've already tried.
 
-A likely mistake while shrinking is to change two things at once. If the error then changes, you cannot tell which change did it. Delete one part per run.
+A likely mistake while shrinking is changing two things at once. If the error changes after that, you can't tell which one did it. So delete one part per run. And keep both files, the long one and the short one.
 
-Keep both files, the long one and the short one.
-
-Question for the room. Which lines of a longer program would you delete first? Those that run after the failure are good candidates. Now shrink a program yourself and draft a post.}
+In a longer program, which lines would you delete first? The ones that run after the failure are good candidates. Your turn to shrink one and draft a post.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -327,9 +333,9 @@ Question for the room. Which lines of a longer program would you delete first? T
   \item Draft the three items
 \end{itemize}
 \note{Minutes 59 to 65.
-Work through Part 6 of the worksheet. Type \texttt{report.py}, run it, shrink it to the shortest program with the same last line, then draft a post with the three items, trade drafts with a neighbor, and then fix the original.
+Grab Part 6 of the worksheet. Type up \texttt{report.py}, run it, and shrink it to the shortest program that gives the same last line. Then draft a post with the three items, swap drafts with your neighbor, and after that fix the original.
 
-While circulating, check that the shortened program still runs on its own, imports included, and that its last line still reads \texttt{KeyError: 'Rating'}. Ask the reader of each draft to name one missing fact before the pair moves to fixing the program.}
+While you circulate, check that the shortened program still runs on its own, imports and all, and that its last line still reads \texttt{KeyError: 'Rating'}. Before a pair moves on to fixing the program, ask whoever's reading each draft to name one missing fact.}
 \end{frame}
 
 \begin{frame}{Notebooks}
@@ -344,19 +350,19 @@ While circulating, check that the shortened program still runs on its own, impor
 \bigskip
 A kernel is the Python process that runs the cells of a Jupyter notebook.
 \note{Minutes 65 to 67.
-A kernel is the Python process that runs the cells of a Jupyter notebook. The kernel remembers every variable from every cell you have run, in the order you ran them.
+Switching over to notebooks. A kernel is the Python process that runs the cells of a Jupyter notebook. It remembers every variable from every cell you've run, in the order you ran them.
 
-That memory can fool you. Suppose one cell creates a variable and a later cell uses it. You delete the first cell. The notebook still works today, because the kernel remembers. Tomorrow, or on another person's computer, it fails with \texttt{NameError}.
+That memory can fool you. Say one cell creates a variable and a later cell uses it. Then you delete the first cell. The notebook still works today, because the kernel remembers. Tomorrow, or on someone else's computer, it fails with \texttt{NameError}.
 
-The test is to restart the kernel, then run all cells. Restarting empties the memory. Running all executes every cell from the top. A notebook that passes this works from a clean start. Do it before you submit any notebook.
+So how do you catch that? Follow the picture from left to right. Restart the kernel, run all cells, and read every output. Restarting wipes the memory, and running all goes through every cell from the top. If your notebook passes, it works from a clean start. Do this before you submit any notebook.
 
-A restart also matters after you edit \texttt{stats.py}. The kernel keeps the version it imported first. Restart, and the import reads the new file.
+You'll also want a restart after you edit \texttt{stats.py}. The kernel hangs on to the version it imported first. Restart, and the import reads the new file.
 
-In this course, every cell should finish, and the numbers beside the cells should count upward from one in order. If a cell fails, the report appears under that cell, and you read it from the last line, as before.
+In this course, every cell should finish, and the numbers beside the cells should count up from one in order. If a cell fails, the report shows up under that cell, and you read it from the last line, same as before.
 
-Restarting changes nothing in your files, so it is always safe to try.
+Restarting doesn't change anything in your files, so it's always safe to try.
 
-Question for the room. Your notebook works, and after a restart the second cell raises \texttt{NameError}. What does that tell you? Something it needs is no longer created above it. Next, the setup of your own notebook.}
+Here's one. Your notebook works, but after a restart the second cell raises \texttt{NameError}. What's that telling you? Something it needs isn't being created above it anymore. Let's set up your own notebook.}
 \end{frame}
 
 \begin{frame}[fragile]{Notebooks}
@@ -371,21 +377,21 @@ ratings = load_ratings("data/ratings.csv")
 mean_rating(ratings)
 \end{lstlisting}
 \note{Minutes 67 to 70.
-This is the whole notebook for the project. In VS Code, with \texttt{movie-stats} open, create a file named \texttt{explore.ipynb}. Add three cells with these lines.
+These three boxes are the whole notebook for your project, one box per cell. In VS Code, with \texttt{movie-stats} open, create a file called \texttt{explore.ipynb} and add the three cells.
 
-Next choose the kernel. Click Select Kernel at the top right and pick the Python inside \texttt{.venv}. The first time, VS Code may ask to install a package named \texttt{ipykernel}. Accept, or run \texttt{pip install ipykernel} in the activated terminal. Since you installed something, run \texttt{pip freeze > requirements.txt} again.
+Then choose the kernel. Click Select Kernel at the top right and pick the Python inside \texttt{.venv}. The first time, VS Code might ask to install a package named \texttt{ipykernel}. Say yes, or run \texttt{pip install ipykernel} in your activated terminal. You've installed something, so run \texttt{pip freeze > requirements.txt} again.
 
-The first cell imports your two functions, so the notebook reuses \texttt{stats.py} instead of copying code. The second loads the file. The third shows the mean, because a notebook displays the value of the last line in a cell.
+The first cell imports your two functions, so the notebook reuses \texttt{stats.py} with no copied code. The second loads the file. The third shows the mean, because a notebook displays the value of a cell's last line.
 
-You can set a breakpoint inside a cell too. Click left of the line number in the cell, then open the menu beside the run button and choose Debug Cell.
+You can set a breakpoint in a cell too. Click left of the line number, then open the menu beside the run button and choose Debug Cell.
 
-To hand in a PDF on Gradescope, use the export command in the notebook toolbar and choose PDF. If that fails for a missing tool, export to HTML instead. Open the PDF and check every cell before uploading.
+To hand in a PDF on Gradescope, use the export command in the notebook toolbar and pick PDF. If that fails over a missing tool, export to HTML. Open the PDF and check every cell before you upload.
 
-Save the notebook after the run, so that the file holds the same outputs you checked on screen. The mean value is your own result to read.
+Save the notebook after the run, so the file holds the same outputs you checked on screen. The mean is your own result to read.
 
-Question for the room. Which cell would fail first if the import line were deleted? The second one, since the name \texttt{load\_ratings} would not exist.
+If you deleted the import line, which cell would fail first? The second one, since \texttt{load\_ratings} wouldn't exist.
 
-Two errors are likely. \texttt{ModuleNotFoundError} for pandas means the wrong kernel. \texttt{ModuleNotFoundError} for \texttt{stats} means the notebook sits in another folder. Now build it.}
+Two likely errors. \texttt{ModuleNotFoundError} for pandas means wrong kernel. \texttt{ModuleNotFoundError} for \texttt{stats} means the notebook is in another folder. Go build it.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -396,9 +402,9 @@ Two errors are likely. \texttt{ModuleNotFoundError} for pandas means the wrong k
   \item Restart, Run All, export
 \end{itemize}
 \note{Minutes 70 to 83.
-Work through Part 7 of the worksheet. Create the notebook with the three cells, select the \texttt{.venv} kernel, freeze the requirements again, set a breakpoint in the third cell and debug it, then choose Restart and Run All and export a PDF.
+Part 7 of the worksheet is where you put it together. Create the notebook with the three cells, select the \texttt{.venv} kernel, and freeze the requirements again. Set a breakpoint in the third cell and debug it. Then choose Restart and Run All, and export a PDF.
 
-While circulating, look for the wrong kernel, a notebook saved outside \texttt{movie-stats} and an export that fails. Send a student with a failed PDF export to the HTML route, and help finish the notebook run before worrying about the file format.}
+While you circulate, look for the wrong kernel, a notebook saved outside \texttt{movie-stats}, and an export that fails. If someone's PDF export fails, send them down the HTML route, and help them finish the notebook run before anyone worries about file format.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -409,9 +415,9 @@ While circulating, look for the wrong kernel, a notebook saved outside \texttt{m
     (the mean, a number with many decimals)
 \end{lstlisting}
 \note{Minutes 83 to 87.
-Pause after choosing Restart and then Run All. Silent work time. Students should see three cells numbered in order, no error report, and a decimal number under the third cell.
+Let's stop once you've chosen Restart and then Run All. Silent work time again. You should see three cells numbered in order, no error report, and a decimal number under the third cell.
 
-The most common failure is \texttt{ModuleNotFoundError: No module named 'pandas'}. The kernel is a different Python. The fix is to open Select Kernel, choose the one in \texttt{.venv}, and run Restart and Run All again. A \texttt{FileNotFoundError} means the notebook is outside \texttt{movie-stats}, so move it there.}
+The failure you'll hit most is \texttt{ModuleNotFoundError: No module named 'pandas'}. That means the kernel is a different Python. Open Select Kernel, choose the one in \texttt{.venv}, and do Restart and Run All again. If you get a \texttt{FileNotFoundError}, your notebook is outside \texttt{movie-stats}, so move it in there.}
 \end{frame}
 
 \begin{frame}{Forum Post}
@@ -427,19 +433,19 @@ The most common failure is \texttt{ModuleNotFoundError: No module named 'pandas'
 \bigskip
 The debugger is pausing a movie, the last traceback line is the headline.
 \note{Minutes 87 to 90.
-Here is the whole workflow. When a program stops with an error, read the traceback from the bottom, then find your own file. When a program gives a wrong answer, set a breakpoint and step through while predicting each value. When you are still stuck, post a minimal example, the full traceback and the expected output. Before you submit a notebook, choose Restart and Run All.
+Let's pull it all together, left to right across the slide. If a program stops with an error, read the traceback from the bottom, then find your own file. If it gives you a wrong answer, set a breakpoint and step through, predicting each value as you go. Still stuck? Post a minimal example, the full traceback and the expected output. And before you submit a notebook, choose Restart and Run All.
 
-Remember the picture. The debugger is pausing a movie, the last traceback line is the headline.
+Remember our picture. The debugger is pausing a movie, the last traceback line is the headline.
 
-Go back to the example story. The post that said ``it doesn't work'' could now read like this. Here are three lines that fail, here is the whole report, and here is what the output should have been. A helper can answer that on the first reply.
+Now picture that ``it doesn't work'' post again. It could say this. Here are three lines that fail, here's the whole report, and here's what the output should've been. Someone can answer that on the first reply.
 
-Your project now holds a fixed \texttt{top\_movies.py}, a \texttt{NOTES.md} that records the bug, and \texttt{explore.ipynb}. Together with Tuesday's work, that completes the Week 2 part.
+Your project now has a fixed \texttt{top\_movies.py}, a \texttt{NOTES.md} that records the bug, and \texttt{explore.ipynb}. Together with Tuesday's work, that finishes the Week 2 part.
 
-Answer one question in your head. Your notebook runs today only if you run the cells in a special order. What would reveal that? Restart and Run All would.
+Answer this one in your head. Say your notebook only runs today if you run the cells in a special order. What would expose that? Restart and Run All would.
 
-Say the four steps once more to the person beside you. Read the last line, pause and predict, ask with three items, restart and run everything. Each one replaces a guess with something you can see on the screen.
+Now say the four steps once more to the person beside you. Read the last line, pause and predict, ask with three items, restart and run everything. Each one swaps a guess for something you can actually see on screen.
 
-Next week the topic is Git, which saves the history of this folder, so keep \texttt{movie-stats} as it is and bring the same laptop. Thank you.}
+Next week is Git, which saves the history of this folder, so keep \texttt{movie-stats} just as it is and bring the same laptop. Thanks, everyone.}
 \end{frame}
 
 \end{document}

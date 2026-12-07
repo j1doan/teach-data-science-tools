@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Welcome back to Data Science Tools and Skills. Today's all about DSMLP jobs. You'll log in to a shared cluster at UC San Diego, start a container there and run your own program on it. You'll also start a long job that keeps going after you close your laptop. Then you'll bring its results home and push them to GitHub. All of it lands in your movie-stats project, the one that grows each week. Keep your laptop and worksheet handy, since you'll need both.
+
+If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -18,8 +24,8 @@
   \item Command that copies \texttt{data} there, and its computer
   \item Keys that detach, command that attaches
 \end{enumerate}
-\note{Minutes 0 to 10.
-Welcome back. Take ten minutes for three questions on Tuesday. They are ungraded. Write your own answer first, with the laptop closed, then compare with a neighbor.
+\note{Minutes 1 to 10.
+Let's warm up with three questions about Tuesday. They're on the screen, and they're ungraded. Keep the laptop closed and write your own answer first. After that, compare with a neighbor. You've got until minute ten.
 
 While circulating, look for \texttt{scp} placed inside the SSH session, a missing \texttt{-r}, a missing colon, and detaching confused with \texttt{exit}. In the last three minutes, take answers from the room. The login is \texttt{ssh USERNAME@HOST}. The copy is \texttt{scp -r data USERNAME@HOST:movie-stats/}, typed on the laptop. The keys are Control with b, then d, and the return command is \texttt{tmux attach -t job}.}
 \end{frame}
@@ -36,13 +42,13 @@ While circulating, look for \texttt{scp} placed inside the SSH session, a missin
 \bigskip
 An example story
 \note{Minutes 10 to 12.
-Here is an example story. A student has a job that takes a while. The student logs in to a remote machine, starts a tmux session, runs the program and tells it to write its results into a file. Then the student detaches, closes the laptop and leaves for dinner with friends. Nobody watches the screen. After dinner the student logs in again, attaches to the session and finds the prompt waiting. The file is there, complete from the first line to the last.
+Imagine you've got a job that's going to take a while. You log in to a remote machine, start a tmux session, run the program and tell it to write its results into a file. Then you detach, close the laptop and head out to dinner with friends. Nobody's watching the screen. After dinner you log in again, attach to the session and find the prompt waiting. And the file's there, complete from the first line to the last.
 
-Compare this with Tuesday's story about the closed lid. The work is similar and the ending is different. The change is where the job ran and what kept its session alive.
+Think back to Tuesday's story about the closed lid. The work is similar, but the ending is different. What changed is where the job ran and what kept its session alive.
 
-By the end of today you will have your own version of this story, with real files. You will ask DSMLP for a container, run \texttt{stats.py} on your dataset there, start a program called \texttt{long\_job.py} inside tmux, and copy two output files back to your laptop.
+By the end of today you'll have your own version of this, with real files. You'll ask DSMLP for a container, run \texttt{stats.py} on your dataset there, start a program called \texttt{long\_job.py} inside tmux, and copy two output files back to your laptop.
 
-Question for the room. In the dinner story, why does the student write results into a file instead of only reading them on the screen? Think about what you would want to keep, share or commit afterward. A file stays after the session ends. Screen text can scroll away. Next, where on DSMLP the program will run.}
+So here's a question for the room. In the dinner story, why write the results into a file instead of just reading them on the screen? Think about what you'd want to keep, share or commit afterward. A file stays after the session ends, while screen text can scroll away. So where on DSMLP does the program actually run?}
 \end{frame}
 
 \begin{frame}{DSMLP Containers}
@@ -61,15 +67,15 @@ A cluster is a group of computers managed as one system.
 \smallskip
 DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
 \note{Minutes 12 to 14.
-Read the two sentences again. A cluster is a group of computers managed as one system. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
+Start with the two sentences under the picture. A cluster is a group of computers managed as one system. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
 
-Now follow the picture. From your laptop you use \texttt{ssh} to reach the login machine, as you did on Tuesday. The login machine is a front desk, shared by many people, and it is meant for light tasks such as copying files and asking for resources. For running programs, you ask DSMLP to start a container for you on the cluster.
+Now trace the picture from the left. Your laptop uses \texttt{ssh} to reach the login machine in the middle, just like Tuesday. The login machine is a front desk. Lots of people share it, and it's meant for light tasks such as copying files and asking for resources. To run programs, you ask DSMLP to start a container for you on the cluster, which is the box on the right.
 
-You know containers from last week. A container is one running copy of an image. Today you use the default image that DSMLP provides, so you do not build or upload anything. In this course, you check the Python version and the installed packages, including pandas, once you are inside the container.
+You met containers last week. A container is one running copy of an image. Today you use the default image that DSMLP provides, so there's nothing to build or upload. Once you're inside the container, you check the Python version and the installed packages, including pandas.
 
-So there are now three places where a command can run. The laptop, the login machine and the container. In this course, the prompt shows which of the three places you are in, so check it at each step.
+That gives us three places where a command can run, the laptop, the login machine and the container. In this course, the prompt tells you which one you're in, so check it at each step.
 
-Question for the room. After you launch a container and type \texttt{exit} once, where do you expect to be? The expected answer is back on the login machine, still connected over SSH. A second \texttt{exit} brings you home to the laptop. Next, the launch itself.}
+You launch a container and type \texttt{exit} once. Where do you expect to be? Back on the login machine, still connected over SSH. A second \texttt{exit} takes you home to the laptop.}
 \end{frame}
 
 \begin{frame}[fragile]{DSMLP Containers}
@@ -85,15 +91,15 @@ $ exit
 \bigskip
 Launch command from the board
 \note{Minutes 14 to 17.
-In this course, you start your container with a launch script. The slide shows the placeholder \texttt{LAUNCH\_COMMAND}. The instructor writes the real command on the board, and you copy it onto your worksheet. Type that command, not the placeholder.
+So how do you actually get a container? In this course, you use a launch script. The slide says \texttt{LAUNCH\_COMMAND}, but that's only a placeholder. The instructor writes the real command on the board, and you copy it onto your worksheet. Type that one, not the placeholder.
 
-First log in with \texttt{ssh}. Then run the launch command on the login machine. Expect some lines of progress text while the cluster finds a computer and starts the container. Wait until a new prompt appears. Typing during the wait does not speed it up.
+Read the code box from the top. First you log in with \texttt{ssh}. Then you run the launch command on the login machine. You'll see some lines of progress text while the cluster finds a computer and starts the container. Wait until a new prompt appears. Typing while you wait doesn't speed anything up.
 
-Once inside, run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls}. You should see the files you cloned on Tuesday and the \texttt{data} folder you copied. To leave the container, type \texttt{exit}.
+Once you're inside, run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls}. You should see the files you cloned on Tuesday and the \texttt{data} folder you copied. When you want to leave the container, type \texttt{exit}.
 
-Here are two likely problems. If the terminal says \texttt{command not found}, you are probably on the laptop, or the command was mistyped. Check the prompt. If the launch waits a long time or is refused, raise your hand, and do not start many launches in a row.
+Two things can go wrong here. If the terminal says \texttt{command not found}, you're probably still on the laptop, or the command has a typo. Check the prompt. If the launch waits a long time or gets refused, raise your hand, and don't fire off a bunch of launches in a row.
 
-Question for the room. On which machine do you type the launch command? On the login machine, after \texttt{ssh}. If you are unsure which window you are in, read the prompt before typing. Next, how much of the cluster you ask for.}
+Quick check. Which machine do you type the launch command on? The login machine, after \texttt{ssh}. If you're not sure which window you're in, read the prompt before you type.}
 \end{frame}
 
 \begin{frame}{DSMLP Containers}
@@ -107,15 +113,15 @@ Question for the room. On which machine do you type the launch command? On the l
 \bigskip
 Option names from the board\footnote{Source: \citeurl{docker2026_resource_constraints}}
 \note{Minutes 17 to 19.
-When you ask for a container, you can also state how large it should be. Two amounts matter today. A CPU core is a part of a processor that runs instructions. Memory is the working space that holds data while a program runs. Your pandas program reads the whole ratings file into memory before it computes anything.
+You can also tell the cluster how big a container you want. Two amounts matter today. A CPU core is a part of a processor that runs instructions. Memory is the working space that holds data while a program runs. Your pandas program reads the whole ratings file into memory before it computes anything.
 
-The launch command accepts options for the number of CPU cores and the amount of memory. The instructor writes the options on the board together with the command, and you copy them onto the worksheet.
+The launch command has options for the number of CPU cores and the amount of memory. The instructor puts those on the board with the command, and you copy them onto your worksheet.
 
-The habit to learn is asking for what the job needs. The cluster is shared. A core that you reserve and leave idle is a core that another student cannot use. For this course project, a small request is enough. Your long job today spends almost all of its time waiting, and the ratings file has 100836 rows, which is modest for a modern computer.
+The habit to build is asking for what the job needs. Everyone shares this cluster. If you reserve a core and leave it idle, another student can't use it. A small request is plenty for this course project. Your long job today spends almost all its time waiting, and the ratings file has 100836 rows, which is modest for a modern computer.
 
-What goes wrong with a request that is too small? A program that needs more memory than the container has may be stopped, sometimes with only the short word \texttt{Killed} on the screen. What goes wrong with a request that is too large? If the launch waits or is refused, raise your hand.
+What if you ask for too little? A program that needs more memory than the container has may be stopped, sometimes with only the short word \texttt{Killed} on the screen. And if you ask for too much? If the launch waits or is refused, raise your hand.
 
-Question for the room. Which of the two amounts matters for loading a large file with pandas? The answer is memory. Now launch your first container.}
+Which of the two amounts matters for loading a large file with pandas? It's memory. Okay, time to launch your first container.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -126,7 +132,7 @@ Question for the room. Which of the two amounts matters for loading a large file
   \item Type \texttt{exit} twice
 \end{itemize}
 \note{Minutes 19 to 28.
-Work through Part 2 of the worksheet. Copy the launch command and options from the board, log in, launch, change into \texttt{movie-stats}, list the files and the \texttt{data} folder, then leave the container and the login machine.
+Open your worksheet to Part 2. Copy the launch command and its options from the board. Then log in, launch and change into \texttt{movie-stats}. List the files and the \texttt{data} folder. Once you've seen them, leave the container, then leave the login machine.
 
 While circulating, look for the placeholder typed literally, a launch typed on the laptop, and several launches stacked on top of one another. Check that every container that was started has been left with \texttt{exit}. A student without the clone or the data copy from Tuesday should finish those steps now, beside a neighbor.}
 \end{frame}
@@ -143,15 +149,15 @@ mean rating: ...
 \bigskip
 Inside the container. pandas
 \note{Minutes 28 to 31.
-Now run your own program on the cluster. You are inside the container, in the folder \texttt{movie-stats}. The command is \texttt{python stats.py data/ratings.csv}. It names the program and then the data file, the same pattern as on your laptop. Inside this container the command is written \texttt{python}.
+Here's the fun part, running your own program on the cluster. You're inside the container, in the \texttt{movie-stats} folder. Type \texttt{python stats.py data/ratings.csv}. You name the program, then the data file, same pattern as on your laptop. Inside this container the command is written \texttt{python}.
 
-The expected output has three lines. The first reports 100836 rows. The second lists the four columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. The third reports the mean rating with two decimal places. Compare that third number with the one your laptop prints. The same code on the same file should give the same value.
+You should get three lines. The first reports 100836 rows. The second lists the four columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. The third gives the mean rating with two decimal places. Compare that number with what your laptop prints. Same code on the same file should give the same value.
 
-Here are the likely errors. A message that there is no module named pandas means that pandas is not installed in this container. Raise your hand, and the instructor shows the course fix. A message that there is no such file for the program means you are in the wrong folder, so run \texttt{cd \textasciitilde/movie-stats}. The same message naming \texttt{data/ratings.csv} means that the Tuesday copy did not arrive. Repeat the \texttt{scp -r} line from the laptop. A message about a missing list index means that you left the file name off the command.
+Now for the errors you might hit. If it says there's no module named pandas, pandas isn't installed in this container. Raise your hand, and the instructor will show the course fix. If it says there's no such file for the program, you're in the wrong folder, so run \texttt{cd \textasciitilde/movie-stats}. The same message naming \texttt{data/ratings.csv} means Tuesday's copy didn't arrive, so repeat the \texttt{scp -r} line from the laptop. A message about a missing list index means you left the file name off the command.
 
-Notice what you did not do. You did not install your laptop's virtual environment here. The container brings its own Python.
+Notice you never installed your laptop's virtual environment here. The container brings its own Python.
 
-Question for the room. If the cluster printed a different row count from your laptop, what would you check first? The data file, since the code is the same copy that you cloned. Your turn.}
+Say the cluster printed a different row count from your laptop. What would you check first? The data file, since the code is the same copy you cloned. Your turn.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -162,7 +168,7 @@ Question for the room. If the cluster printed a different row count from your la
   \item Compare with the laptop
 \end{itemize}
 \note{Minutes 31 to 37.
-Work through Part 3 of the worksheet. Log in, launch, run the program from inside \texttt{movie-stats}, copy the three lines onto the worksheet and compare them with a run on the laptop. Then leave the container and the login machine.
+Flip to Part 3 of the worksheet. Log in, launch, and run the program from inside \texttt{movie-stats}. Copy the three lines onto the worksheet and compare them with a run on your laptop. After that, leave the container and the login machine.
 
 While circulating, look for a missing \texttt{data} folder, a program run on the login machine instead of the container, and a pandas import error. If pandas is missing for the whole room, stop and demonstrate the confirmed fix once. Check the row count on each screen.}
 \end{frame}
@@ -174,9 +180,9 @@ columns: userId, movieId, rating, timestamp
 mean rating: ...
 \end{lstlisting}
 \note{Minutes 37 to 40.
-Pause here. Look at the three lines your container printed. Silent work time. Students should see a row count of 100836, the four column names, and a mean with two decimal places that matches the laptop run. If your screen lacks them, run the program again.
+Let's pause and look at the three lines your container printed. This is quiet work time. You should see a row count of 100836, the four column names, and a mean with two decimal places that matches your laptop run. If you don't see them, run the program again.
 
-The most common failure is a message that a file does not exist. Either the terminal is outside \texttt{movie-stats} or the \texttt{data} folder was never copied. Run \texttt{pwd} and \texttt{ls data}. Fix the folder with \texttt{cd \textasciitilde/movie-stats}, or repeat the copy from the laptop.}
+The most common failure is a message saying a file doesn't exist. Either your terminal is outside \texttt{movie-stats}, or the \texttt{data} folder never got copied. Run \texttt{pwd} and \texttt{ls data}. Fix the folder with \texttt{cd \textasciitilde/movie-stats}, or repeat the copy from the laptop.}
 \end{frame}
 
 \begin{frame}[fragile]{Long Job}
@@ -192,15 +198,13 @@ for i in range(20):
 \bigskip
 File \texttt{week6/long\_job.py}
 \note{Minutes 40 to 42.
-Here is the long job. It is a stand-in for real work, such as a long computation, and it is easy to check. Read it line by line.
+Meet the long job. It stands in for real work, such as a long computation, and it's easy to check. Let's read it from the top.
 
-The first line imports \texttt{time}, a module that comes with Python, so nothing needs to be installed. The loop runs twenty times, with \texttt{i} going from 0 to 19. Each pass prints the current time as hours, minutes and seconds. The argument \texttt{flush=True} asks Python to send each line out at once instead of holding it back, so you can watch the output file grow while the job is still running. Then the program sleeps for 30 seconds. The condition skips the sleep after the last line.
+The first line imports \texttt{time}. That module comes with Python, so there's nothing to install. The loop runs twenty times, with \texttt{i} going from 0 to 19. Each pass prints the current time in hours, minutes and seconds. The \texttt{flush=True} part tells Python to send each line out right away instead of holding it back, so you can watch the output file grow while the job's still running. Then the program sleeps for 30 seconds. The \texttt{if} line skips that sleep after the last line.
 
-Count the waiting. There are twenty printed lines and nineteen pauses between them. Nineteen pauses of 30 seconds make 570 seconds, which is 9 minutes and 30 seconds. So a finished output file has exactly twenty lines, and the first and last times are 9 minutes 30 seconds apart. That gives you two checks that need no trust in anyone's memory.
+Now count the waiting. Twenty printed lines have nineteen pauses between them. Nineteen pauses of 30 seconds make 570 seconds, which is 9 minutes and 30 seconds. So a finished output file has exactly twenty lines, and the first and last times are 9 minutes 30 seconds apart. That's two checks that don't depend on anyone's memory.
 
-Question for the room. The output file has seven lines. What does that tell you? Either the job is still running or it was stopped early. Checking the time of the last line against the clock separates the two cases.
-
-Next, getting this file from your laptop to DSMLP.}
+The output file has seven lines. What does that tell you? Either the job is still running or it was stopped early. Compare the time on the last line with the clock, and you'll know which. So how does this file get from your laptop to DSMLP?}
 \end{frame}
 
 \begin{frame}{Long Job}
@@ -213,15 +217,15 @@ Next, getting this file from your laptop to DSMLP.}
   \draw[arr] (b)--node[above]{\ttfamily pull} (c);
 \end{tikzpicture}
 \note{Minutes 42 to 44.
-The file is part of your project, so it travels through Git. On the laptop, in VS Code, create a folder named \texttt{week6} inside \texttt{movie-stats}, and in it a file named \texttt{long\_job.py}. Type the program from your worksheet and save.
+It's part of your project, so it travels through Git. Follow the arrows from left to right, from laptop to GitHub to DSMLP. On the laptop, in VS Code, make a folder named \texttt{week6} inside \texttt{movie-stats}, and in it a file named \texttt{long\_job.py}. Type the program from your worksheet and save.
 
-Then run the routine you know, still on the laptop. First \texttt{git add .}, next \texttt{git commit -m} with the message \texttt{Add long job}, and last \texttt{git push}.
+Then, still on the laptop, run the routine you know. That's \texttt{git add .}, then \texttt{git commit -m} with the message \texttt{Add long job}, and finally \texttt{git push}.
 
-On DSMLP you already have a clone from Tuesday, so you do not clone again. Log in, change into \texttt{movie-stats} and run \texttt{git pull}. It downloads the commits that are new on GitHub into the existing clone. Do this on the login machine, before launching a container.
+You already have a clone on DSMLP from Tuesday, so don't clone again. Log in, change into \texttt{movie-stats} and run \texttt{git pull}. That downloads the new commits from GitHub into the clone you've got. Do it on the login machine, before you launch a container.
 
-Here are the likely errors. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push from the laptop did not happen. Run \texttt{git status} on the laptop and finish the routine. If the pull asks you to sign in, repeat the sign-in step from the clone. If Python later reports an indentation error, compare the spaces at the start of each line with the worksheet, fix the file on the laptop, and push and pull again.
+Here's what can trip you up. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push from the laptop never happened. Run \texttt{git status} on the laptop and finish the routine. If the pull asks you to sign in, repeat the sign-in step from the clone. If Python later reports an indentation error, compare the spaces at the start of each line with the worksheet, fix the file on the laptop, then push and pull again.
 
-Question for the room. Why does the \texttt{data} folder survive the pull untouched? It is ignored, so Git leaves it alone. Next you will do all of this. Type the file now.}
+Why does the \texttt{data} folder come through the pull untouched? It's ignored, so Git leaves it alone. Now you get to do all of this.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -232,9 +236,9 @@ Question for the room. Why does the \texttt{data} folder survive the pull untouc
   \item Pull on DSMLP
 \end{itemize}
 \note{Minutes 44 to 50.
-Work through Part 5 of the worksheet. Create the folder and the file on the laptop, type the six lines, save, then add, commit and push. Log in to DSMLP, change into \texttt{movie-stats}, run \texttt{git pull} and confirm with \texttt{ls week6}.
+Part 5 of the worksheet is up. On the laptop, create the folder and the file, type the six lines and save. Then add, commit and push. Log in to DSMLP, change into \texttt{movie-stats}, run \texttt{git pull} and confirm with \texttt{ls week6}.
 
-While circulating, look for the file saved outside \texttt{week6}, an unsaved editor tab, a commit without a push, and a pull typed on the laptop. Check indentation under the loop and under the condition. Do not run the whole job yet, since it belongs inside tmux.}
+While circulating, look for the file saved outside \texttt{week6}, an unsaved editor tab, a commit without a push, and a pull typed on the laptop. Check indentation under the loop and under the condition. Students shouldn't run the whole job yet, since it belongs inside tmux.}
 \end{frame}
 
 \begin{frame}{Long Job}
@@ -248,15 +252,15 @@ While circulating, look for the file saved outside \texttt{week6}, an unsaved ed
 \bigskip
 Laundry that keeps running
 \note{Minutes 50 to 52.
-Remember the picture from Tuesday. Laundry that keeps running.
+Remember the picture from Tuesday? Laundry that keeps running.
 
-You load the washer, press start and walk away. The laundry keeps running while you are somewhere else. When you return, you look inside and collect the result. Today the washer is a tmux session on DSMLP, the load is \texttt{long\_job.py}, and the clean laundry is a file named \texttt{job\_output.txt}.
+You load the washer, press start and walk away. The laundry keeps running while you're somewhere else. When you come back, you look inside and collect the result. Today the washer is a tmux session on DSMLP, the load is \texttt{long\_job.py}, and the clean laundry is a file named \texttt{job\_output.txt}.
 
-The order of the layers matters. First you log in. Then you start tmux on the login machine. Inside tmux you launch the container. Inside the container you start the program. tmux sits outside the container, so that when your SSH connection closes, the session that holds the container stays open.
+The order of the layers matters. First you log in. Then you start tmux on the login machine. Inside tmux you launch the container, and inside the container you start the program. Because tmux sits outside the container, the session holding the container stays open when your SSH connection closes.
 
-Think of what happens without the outer layer. You launch a container in a plain SSH shell and close the lid. The connection drops, and the shell that held the container may end, along with the job.
+Picture it without that outer layer. You launch a container in a plain SSH shell and close the lid. The connection drops, and the shell that held the container may end, taking the job with it.
 
-Question for the room. Which comes first, the launch command or \texttt{tmux new}? The answer is \texttt{tmux new}. Say the order to your neighbor, login, tmux, container, program. The next slide writes it out as a procedure that you can follow line by line during practice.}
+Which comes first, the launch command or \texttt{tmux new}? It's \texttt{tmux new}. Turn to your neighbor and say the order, login, tmux, container, program. Coming up is the same thing written as a procedure you can follow line by line during practice.}
 \end{frame}
 
 \begin{frame}[fragile]{Long Job}
@@ -273,19 +277,19 @@ Press Ctrl-b, then d, and \texttt{exit}\;
 \end{algorithm}
 The sign \texttt{>} sends printed text into a file.
 \note{Minutes 52 to 55.
-This procedure starts on the login machine, after \texttt{ssh}, with your clone up to date. It ends with two output files.
+You start this procedure on the login machine, after \texttt{ssh}, with your clone up to date. You finish with two output files.
 
-Line one creates the session \texttt{job}. Inside it you type the launch command from the board and wait for the container prompt. Line two moves into the project.
+Line one creates the session \texttt{job}. Inside it, type the launch command from the board and wait for the container prompt. Line two moves into the project.
 
-Line three runs your program again and uses the sign you typed with \texttt{pip freeze} in Week 2. The sign \texttt{>} sends the printed text into a file instead of the screen. The file here is \texttt{stats\_output.txt} inside \texttt{week6}. The command prints nothing when it works. Check it with \texttt{cat week6/stats\_output.txt}, which should show your three lines. Be careful, because \texttt{>} replaces an existing file of that name without asking.
+Line three runs your program again, using a sign you typed with \texttt{pip freeze} in Week 2. The \texttt{>} sends the printed text into a file instead of the screen, here \texttt{stats\_output.txt} inside \texttt{week6}. When it works, it prints nothing. Check with \texttt{cat week6/stats\_output.txt}, which should show your three lines. Careful, though. \texttt{>} replaces an existing file of that name without asking.
 
-Line four moves into \texttt{week6}. Line five starts the long job and sends its twenty lines into \texttt{job\_output.txt}. The terminal then sits there with no prompt for about ten minutes. That is correct. Do not press Control and c, which would stop the program.
+Line four moves into \texttt{week6}. Line five starts the long job and sends its twenty lines into \texttt{job\_output.txt}. Then the terminal just sits there with no prompt for about ten minutes. That's correct. Don't press Control and c, which would stop the program.
 
-Line six leaves. Hold Control and press b, release, press d. You are back on the login machine, outside tmux. Type \texttt{exit} to close the connection.
+Line six is how you leave. Hold Control and press b, release, press d. You're back on the login machine, outside tmux. Type \texttt{exit} to close the connection.
 
-A common error is that \texttt{python3} or the file is not found, so check \texttt{pwd} and the file names. Another is typing \texttt{<} instead of \texttt{>}, which reads from a file and does not write one. If the shell says that the file does not exist, check that sign first and retype the line.
+If \texttt{python3} or the file isn't found, check \texttt{pwd} and the file names. Another slip is typing \texttt{<} instead of \texttt{>}, which reads from a file and doesn't write one. If the shell says the file doesn't exist, check that sign first and retype the line.
 
-Question for the room. Where will \texttt{job\_output.txt} be saved? In \texttt{week6}, because you changed into it. Start now.}
+Where will \texttt{job\_output.txt} be saved? In \texttt{week6}, because you changed into it. Go ahead and start.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -296,7 +300,7 @@ Question for the room. Where will \texttt{job\_output.txt} be saved? In \texttt{
   \item Start the job and detach
 \end{itemize}
 \note{Minutes 55 to 60.
-Work through Part 6 of the worksheet in order. Session first, then the container, then the saved program output, then the long job, then detach and \texttt{exit}. Write down the time when the job starts.
+Work through Part 6 of the worksheet in order. Session first, then the container, then the saved program output, then the long job, then detach and \texttt{exit}. Write down the time when your job starts.
 
 While circulating, check for the status bar before the launch command, confirm that \texttt{stats\_output.txt} holds three lines, and watch for Control and c pressed on the waiting screen. Every job should be running by minute 60. A late starter keeps going and reconnects later in the lab.}
 \end{frame}
@@ -318,15 +322,15 @@ $ scp USERNAME@HOST:movie-stats/week6/job_output.txt week6/
 \bigskip
 Typed on the laptop
 \note{Minutes 60 to 62.
-While the job runs, learn the trip home. The two output files are on DSMLP, inside your clone. Your laptop needs copies so that you can commit them.
+While your job runs, let's figure out the trip home. Both output files live on DSMLP, inside your clone, and you need copies on your laptop so you can commit them.
 
-Open a terminal on the laptop and move into \texttt{movie-stats}. Each \texttt{scp} line names the remote file first, because it is the source, and the local folder \texttt{week6/} second, because it is the destination. The path after the colon starts from your DSMLP home folder. These single files need no \texttt{-r}.
+Open a terminal on the laptop and move into \texttt{movie-stats}. In each \texttt{scp} line, the remote file comes first because it's the source. The local folder \texttt{week6/} comes second because it's the destination. The path after the colon starts from your DSMLP home folder. These are single files, so you don't need \texttt{-r}.
 
-You can copy \texttt{stats\_output.txt} right away, since that command already finished. Wait with \texttt{job\_output.txt} until the job is done. If you copy early, you get only the lines written so far. That does no damage. Copy again later, and the newer copy replaces the older one.
+You can grab \texttt{stats\_output.txt} right away, since that command already finished. Hold off on \texttt{job\_output.txt} until the job is done. If you copy early, you only get the lines written so far. No harm done. Copy again later, and the newer copy replaces the older one.
 
-Here are the likely errors. A message that there is no such file means a spelling difference, or the file was saved in a different folder. Log in and run \texttt{ls \textasciitilde/movie-stats/week6} to see the real names. If a new file with a strange name appears on the laptop and no password was requested, the colon is missing. If the terminal on DSMLP answers that it cannot reach your laptop, you typed the line in the wrong window.
+A few things can go wrong. A no such file message means a spelling difference, or the file was saved in a different folder. Log in and run \texttt{ls \textasciitilde/movie-stats/week6} to see the real names. If a new file with a strange name shows up on the laptop and you were never asked for a password, the colon is missing. If a DSMLP terminal says it can't reach your laptop, you typed the line in the wrong window.
 
-Question for the room. Which of the two files is safe to copy at this moment? The statistics file. The lab begins now.}
+Which of the two files is safe to copy right now? The statistics file. On to the lab.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -337,9 +341,9 @@ Question for the room. Which of the two files is safe to copy at this moment? Th
   \item Reconnect after ten minutes
 \end{itemize}
 \note{Minutes 62 to 75.
-Work through Part 7 of the worksheet. Copy the finished statistics file to the laptop, add the long job command to \texttt{README.md}, and answer the written questions. After at least ten minutes have passed since the job started, log in, run \texttt{tmux attach -t job}, and check the output with \texttt{cat job\_output.txt}.
+For this stretch, use Part 7 of the worksheet. Copy the finished statistics file to your laptop, add the long job command to \texttt{README.md}, and answer the written questions. Once at least ten minutes have passed since your job started, log in, run \texttt{tmux attach -t job}, and check the output with \texttt{cat job\_output.txt}.
 
-While circulating, ask each student to name the machine behind each open window. Look for early attaching followed by Control and c. A student whose session is gone should check whether the file has twenty lines, and restart the job at once if it does not.}
+While circulating, ask each student to name the machine behind each open window. Look for early attaching followed by Control and c. A student whose session is gone should check whether the file has twenty lines, and restart the job at once if it doesn't.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -350,9 +354,9 @@ HH:MM:SS
  ...        (20 lines in all)
 \end{lstlisting}
 \note{Minutes 75 to 78.
-Pause here and look at your job. Silent work time. Students should see the prompt returned inside the session, and \texttt{cat job\_output.txt} showing twenty times. The first and last are 9 minutes 30 seconds apart, possibly a second or so more.
+Time to check on your job, quietly and on your own. You should see that the prompt has returned inside the session, and \texttt{cat job\_output.txt} should show twenty times. The first and last are 9 minutes 30 seconds apart, possibly a second or so more.
 
-The most common failure is a file with fewer than twenty lines. If no prompt has returned, the job is still running, so wait. If the prompt is back and the file is short, the job was interrupted or the session ended. Start the session, container and job again, and finish the copy after the meeting.}
+The most common failure is a file with fewer than twenty lines. If no prompt has come back, the job is still running, so wait. If the prompt is back and the file is short, the job was interrupted or the session ended. Start the session, container and job again, and finish the copy after the meeting.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -363,7 +367,7 @@ The most common failure is a file with fewer than twenty lines. If no prompt has
   \item End the container and session
 \end{itemize}
 \note{Minutes 78 to 87.
-Work through Part 9 of the worksheet. On DSMLP, type \texttt{exit} to leave the container and \texttt{exit} again to end the tmux session, then leave the machine. On the laptop, copy the job output, check it, then add, commit and push. Open the repository on GitHub and confirm that \texttt{week6} holds three files.
+Last stretch of lab, with Part 9 of the worksheet. On DSMLP, type \texttt{exit} to leave the container and \texttt{exit} again to end the tmux session, then leave the machine. On your laptop, copy the job output, check it, then add, commit and push. Open the repository on GitHub and confirm that \texttt{week6} holds three files.
 
 While circulating, make sure no container or session is left running. A student whose job is unfinished writes the remaining commands on the worksheet and completes them later. Warn the room at minute 84.}
 \end{frame}
@@ -382,17 +386,17 @@ While circulating, make sure no container or session is left running. A student 
 \bigskip
 Laundry that keeps running
 \note{Minutes 87 to 90.
-Here is the whole workflow. Log in with \texttt{ssh}. Start \texttt{tmux}. Launch a container. Run the program with its output sent to a file. Detach and leave. Later, attach, check the file, and copy it home with \texttt{scp} from the laptop.
+Let's put the whole workflow together, reading the row from left to right. Log in with \texttt{ssh}. Start \texttt{tmux}. Launch a container. Run the program with its output sent to a file. Detach and leave. Later, attach, check the file, and copy it home with \texttt{scp} from the laptop.
 
 Remember the picture. Laundry that keeps running.
 
-Go back to the example story. The student started a job, left for dinner and returned to a finished file. You have now done the same thing with your own project, and the twenty lines in \texttt{job\_output.txt} are the evidence. Your repository holds the program, its output and the statistics computed on the cluster.
+Think back to heading out to dinner and coming home to a finished file. You've now done that with your own project, and the twenty lines in \texttt{job\_output.txt} are the proof. Your repository holds the program, its output and the statistics computed on the cluster.
 
-Answer one question in your head. Your friend started a long job in a plain SSH shell and wants to close the laptop. What would you suggest for the next run? Start tmux first, then the container, then the program, and detach before leaving.
+Answer this one in your head. Your friend started a long job in a plain SSH shell and wants to close the laptop. What would you suggest for the next run? Start tmux first, then the container, then the program, and detach before leaving.
 
-Before you go, check one thing. No session and no container of yours should still be running on DSMLP, because others share the cluster. If you are unsure, log in and run \texttt{tmux ls}. A reply that there are no sessions is the clean result.
+Before you go, check one thing. None of your sessions or containers should still be running on DSMLP, because others share the cluster. If you're unsure, log in and run \texttt{tmux ls}. A reply saying there are no sessions is the clean result.
 
-Next week the topic is storing the movie data in a database and asking questions with queries. Keep your \texttt{movie-stats} folder and its data on the laptop. Write down any step that failed today, with the exact message, and bring it with you. Thank you, and see you next week. Bring the same laptop.}
+Next week is about storing the movie data in a database and asking it questions with queries. Keep your \texttt{movie-stats} folder and its data on the laptop. If any step failed today, write it down with the exact message and bring it with you. Thanks, everyone, and see you next week. Bring the same laptop.}
 \end{frame}
 
 \end{document}

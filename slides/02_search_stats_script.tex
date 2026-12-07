@@ -6,7 +6,15 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hey, good to see you again. Welcome back! Today's all about search and statistics. You'll read data files right from the terminal, look up what commands do, and run your first program on the movie ratings. The terminal is that window where you type commands, so keep yours open the whole time.
+
+We're building on the \texttt{movie-stats} folder from Tuesday. If the folder or its data files have gone missing, grab a TA during the warm-up and we'll sort it out before the new material starts.
+
+There's a code on the screen if you'd like to sign in while everyone settles. It's totally optional. A few announcements first, and then we'll dive in.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -19,10 +27,10 @@
   \item Paths and file commands
   \item Answer alone first
 \end{itemize}
-\note{Minutes 0 to 10.
-Welcome back. Start with Part 1 of the worksheet, three questions on Tuesday's paths and file commands. Nothing is graded. Answer alone with the laptop closed, then compare with a neighbor and test the answers in your terminal.
+\note{Minutes 1 to 10.
+Let's shake off the dust with Part 1 of the worksheet. It's three questions on Tuesday's paths and file commands, and none of it is graded. Try them on your own first, with the laptop closed. After that, compare with a neighbor and test your answers in the terminal.
 
-While circulating, look for confusion between absolute and relative paths and for \texttt{cp} written with the destination first. Check that each laptop has \texttt{movie-stats} with both CSV files in \texttt{data}. Fix missing installs and folders now. At minute 7, go over the three answers aloud.}
+While circulating, look for confusion between absolute and relative paths, and for \texttt{cp} written with the destination first. Check that each laptop has \texttt{movie-stats} with both CSV files in \texttt{data}. Fix missing installs and folders now. At minute 7, go over the three answers aloud.}
 \end{frame}
 
 \begin{frame}{Terminal Messages}
@@ -37,17 +45,17 @@ While circulating, look for confusion between absolute and relative paths and fo
 \bigskip
 A terminal is texting the computer.
 \note{Minutes 10 to 12.
-Here is the picture for today. A terminal is texting the computer.
+Here's the picture to carry around today. A terminal is texting the computer.
 
-When you text a friend, you type a short message, send it, and wait for a reply. The terminal works the same way. You type one line, press Enter to send it, and the computer replies with text. Then the prompt returns and it is your turn again.
+Think about texting a friend. You type a short message, send it and wait for the reply. Look at the two arrows. Your command goes across the top, and the reply comes back along the bottom. You type one line, press Enter to send it, and the computer answers in text. Then the prompt comes back and it's your turn again.
 
-The comparison also shows two differences. A friend can guess what you meant when a word is misspelled. The shell cannot guess. A wrong letter, a missing space or a capital in the wrong place gets an error reply. That reply is useful, because it usually names the part it did not understand.
+There are two differences, though. If you misspell a word, your friend can probably guess what you meant. The shell can't. A wrong letter, a missing space or a capital in the wrong place gets you an error reply. That reply is actually useful, because it usually names the part it didn't understand.
 
-The second difference is silence. A friend who says nothing may be upset. A command that says nothing, such as \texttt{mkdir} or \texttt{cp}, has usually succeeded.
+The other difference is silence. A friend who says nothing might be upset. A command that says nothing, like \texttt{mkdir} or \texttt{cp}, has usually worked.
 
-Recall the terms from Tuesday. A shell is the program inside the terminal that reads each typed command and runs the command. A path is the text that gives the location of a file or folder. Today your messages will include paths to the data files.
+Quick reminder from Tuesday. The shell is the program inside the terminal that reads each command you type and runs it. A path is the text that says where a file or folder is. Today your messages will include paths to the data files.
 
-Question for the room. Your command gets the reply \texttt{command not found}. What part of your message would you check first? The first word, because it names the program. Next, here is an example story about one very useful message.}
+So say the computer texts back \texttt{command not found}. Which part of your message would you check first? The first word, since that's what names the program. Now let's see what a single message can do for you.}
 \end{frame}
 
 \begin{frame}{Terminal Messages}
@@ -62,15 +70,15 @@ Question for the room. Your command gets the reply \texttt{command not found}. W
 \bigskip
 An example story about one line of typing
 \note{Minutes 12 to 14.
-Here is an example story. A student has a file of movie ratings with about 100,000 rows and wants the average rating. The student opens the file and scrolls. The rows keep coming. Adding them by hand is out of the question, and selecting the whole column with a mouse is slow and prone to small mistakes.
+Imagine you've got a file of movie ratings with about 100,000 rows, and you want the average rating. You open it and start scrolling. And scrolling. The rows just keep coming. Adding them up by hand is out of the question, and selecting the whole column with your mouse is slow and easy to mess up.
 
-Then the student writes a short Python program once. After that, getting the average takes one line of typing in the terminal, \texttt{python3 stats.py data/ratings.csv}, followed by Enter. The reply arrives as text. If the ratings file changes next week, the same line gives the new answer.
+So you write a short Python program, just once. From then on, the average costs you one line of typing, \texttt{python3 stats.py data/ratings.csv}, and then Enter. In the picture, that's the middle box, sitting between the pile of ratings and the answer. The reply shows up as text. If the ratings file changes next week, the same line gives you the new answer.
 
-You will build exactly that program in the second half of today. Before writing it, you learn how to peek at a large file and how to look up what a command does. Looking first is a good habit, because a program is easier to write when you know what the first line of the file looks like.
+You're going to build exactly that program in the second half of today. First, though, you'll learn how to peek into a big file and how to look up what a command does. Peeking first is a good habit. It's much easier to write a program when you know what the first line of the file looks like.
 
-Question for the room. In the story, which parts of the one line are paths? Both \texttt{stats.py} and \texttt{data/ratings.csv} are relative paths, so the line works when the current folder is \texttt{movie-stats}.
+Which parts of that one line are paths? Both \texttt{stats.py} and \texttt{data/ratings.csv}. They're relative paths, so the line works when your current folder is \texttt{movie-stats}.
 
-Next come the commands that read files. Open your terminal and move into your project folder while you listen.}
+Go ahead and open your terminal, and move into your project folder while we talk about reading files.}
 \end{frame}
 
 \begin{frame}[fragile]{Reading Files}
@@ -83,17 +91,17 @@ cat notes.txt
 \bigskip
 \texttt{cat} prints a whole file.
 \note{Minutes 14 to 16.
-The first reading command is \texttt{cat}. You give it a path, and it prints the whole content of that file in the terminal.
+Our first reading command is \texttt{cat}. Give it a path, and it prints everything in that file right in your terminal.
 
-To have a small file to read, create one. Run \texttt{cd \textasciitilde/movie-stats}, then \texttt{nano notes.txt}. Type two short lines, such as today's date and one thing you learned on Tuesday. Press Ctrl-O and Enter to save, and Ctrl-X to leave. Then run \texttt{cat notes.txt}. Your two lines appear, followed by the prompt.
+We need a small file to try it on, so let's make one. Run \texttt{cd \textasciitilde/movie-stats}, then \texttt{nano notes.txt}. Type two short lines, maybe today's date and one thing you learned on Tuesday. Press Ctrl-O and Enter to save, then Ctrl-X to leave. Now run \texttt{cat notes.txt}. Your two lines appear, followed by the prompt.
 
-Notice that \texttt{cat} only reads. The file stays exactly as it was, and no editor opens. That makes it a quick way to check what a file holds.
+\texttt{cat} only reads. No editor opens and the file stays exactly as it was, so it's a quick way to check what's in a file.
 
-There is one caution. The ratings file has 100836 ratings. Running \texttt{cat} on it sends every line to the screen, and the text races past. If that happens, press Ctrl-C to stop the command. Nothing is damaged.
+One word of caution. The ratings file has 100836 ratings. If you \texttt{cat} that, every single line gets sent to the screen and the text races past. Press Ctrl-C to stop it. Nothing gets damaged.
 
-Likely errors are the usual ones. The message \texttt{No such file or directory} means the name or the folder is wrong, so run \texttt{pwd} and \texttt{ls}. The message \texttt{Is a directory} means you gave \texttt{cat} a folder, and \texttt{ls} is the command for folders.
+The errors here are the usual suspects. \texttt{No such file or directory} means the name or the folder is wrong, so run \texttt{pwd} and \texttt{ls}. \texttt{Is a directory} means you handed \texttt{cat} a folder, and for folders you want \texttt{ls}.
 
-Question for the room. Which command shows the names inside \texttt{data}, and which shows the text inside a file? The first is \texttt{ls} and the second is \texttt{cat}. Next, how to read only the top of a large file.}
+So which command shows the names inside \texttt{data}, and which shows the text inside a file? It's \texttt{ls} for the names and \texttt{cat} for the text. But what if the file is huge and you only want the top?}
 \end{frame}
 
 \begin{frame}{Reading Files}
@@ -108,17 +116,17 @@ Question for the room. Which command shows the names inside \texttt{data}, and w
 \texttt{head data/ratings.csv}\\
 \texttt{head -n 1 data/ratings.csv}
 \note{Minutes 16 to 18.
-The command \texttt{head} prints only the beginning of a file. With a path and nothing else, it prints the first ten lines. With the option \texttt{-n} followed by a number, it prints that many lines. An option is an extra word, usually starting with a dash, that changes how a command behaves.
+That's what \texttt{head} is for. On the left of the picture is the big file, and on the right is the little piece you get back. With just a path, \texttt{head} prints the first ten lines. Add the option \texttt{-n} and a number, and it prints that many lines. An option is an extra word, usually starting with a dash, that changes how a command behaves.
 
-Run \texttt{head data/ratings.csv} from inside \texttt{movie-stats}. You see ten lines of values separated by commas. Then run \texttt{head -n 1 data/ratings.csv}. It prints one line, \texttt{userId,movieId,rating,timestamp}. That first line is called the header, and it names the four columns. Every line after it is one rating.
+From inside \texttt{movie-stats}, run \texttt{head data/ratings.csv}. You'll see ten lines of values separated by commas. Then run \texttt{head -n 1 data/ratings.csv}. You get one line, \texttt{userId,movieId,rating,timestamp}. That's called the header, and it names the four columns. Every line after it is one rating.
 
-Now you know something your program needs. The column with the scores is called \texttt{rating}, with a lowercase r.
+You've just learned something your program needs. The scores live in a column called \texttt{rating}, with a lowercase r.
 
-Try the same command on \texttt{data/movies.csv}. Its header is \texttt{movieId,title,genres}. Some titles or genres lines look longer, and that is fine.
+Try the same thing on \texttt{data/movies.csv}, where the header is \texttt{movieId,title,genres}. Some titles or genres lines look longer, and that's fine.
 
-A likely error is leaving out the number, as in \texttt{head -n data/ratings.csv}. The command then treats the path as the number and complains. Put the number right after \texttt{-n}.
+It's easy to forget the number and type \texttt{head -n data/ratings.csv}. Then \texttt{head} treats your path as the number and complains. Put the number right after \texttt{-n}.
 
-Question for the room. The header is one line, and the file holds 100836 ratings. How many lines should the file have, if each rating takes one line? One more than 100836, because of the header. Next, how to find particular lines. Keep the header line in mind for the program.}
+Here's a puzzle. The header takes one line and there are 100836 ratings, one per line. How many lines should the file have? One more than 100836, thanks to the header. Hang on to that header, because your program will care about it.}
 \end{frame}
 
 \begin{frame}{Reading Files}
@@ -134,19 +142,17 @@ Question for the room. The header is one line, and the file holds 100836 ratings
 \texttt{grep Comedy data/movies.csv}\\
 \texttt{grep -c Comedy data/movies.csv}
 \note{Minutes 18 to 21.
-The command \texttt{grep} searches a file and prints every line that contains your search text. The order is the command, then the text, then the file.
+What if you only want certain lines? \texttt{grep} searches a file and prints every line that contains your search text. You type the command, then the text, then the file.
 
-The first line on the slide, \texttt{grep Comedy data/movies.csv}, prints each line of the movie file that contains \texttt{Comedy}. Each printed line has a movie identifier, a title and the genres. There are many matches, so the screen fills. The second line adds the option \texttt{-c}, short for count. It prints a single number, the number of matching lines, instead of the lines themselves.
+Follow the picture from left to right. All the lines of \texttt{movies.csv} go in, and only the matching ones come out. So \texttt{grep Comedy data/movies.csv} prints each line containing \texttt{Comedy}, with a movie identifier, a title and the genres. There are lots of matches, so your screen fills up. If you only want to know how many, run \texttt{grep -c Comedy data/movies.csv}. The \texttt{-c} is short for count, and you get a single number instead of the lines.
 
-Letter case matters. Searching for \texttt{comedy} with a small c gives a different result, and may match nothing in the genre column. The option \texttt{-i} tells \texttt{grep} to ignore letter case.
+Letter case matters. Searching for \texttt{comedy} with a small c gives a different result, and it may match nothing in the genre column. The option \texttt{-i} tells \texttt{grep} to ignore case.
 
-If the search text has a space, put quotation marks around it, so the shell treats it as one piece. A period and a few other punctuation marks have a special meaning in the search text, so stick to letters and digits for now.
+If your search text has a space, put quotation marks around it so the shell keeps it as one piece. A period and a few other punctuation marks mean something special in search text, so stick to letters and digits for now.
 
-A likely surprise is a terminal that seems frozen. If you type \texttt{grep Comedy} without a file, it waits for you to type lines. Press Ctrl-C and add the file path.
+Did your terminal seem to freeze? You probably typed \texttt{grep Comedy} without a file, so it's waiting for you to type lines. Press Ctrl-C and add the file path. And if nothing prints at all, no line matched.
 
-Another quiet result is no output at all. That means no line matched.
-
-Question for the room. What does \texttt{grep userId data/ratings.csv} print? Only the header line, because the other lines hold numbers. Try the three reading commands now. Predict each result before you press Enter in the next block.}
+What would \texttt{grep userId data/ratings.csv} print? Just the header, since all the other lines are numbers. You're about to try all three reading commands, so guess each result before you press Enter.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -157,9 +163,9 @@ Question for the room. What does \texttt{grep userId data/ratings.csv} print? On
   \item Search the movie titles
 \end{itemize}
 \note{Minutes 21 to 26.
-Work through Part 2 of the worksheet. Create \texttt{notes.txt}, print it with \texttt{cat}, read the first line of both data files with \texttt{head}, and search \texttt{movies.csv} with \texttt{grep}. Help a neighbor after your own screen is done.
+Your turn now, with Part 2 of the worksheet. Create \texttt{notes.txt}, print it with \texttt{cat}, read the first line of both data files with \texttt{head}, and search \texttt{movies.csv} with \texttt{grep}. Once your own screen is done, help a neighbor.
 
-While circulating, look for a terminal in the wrong folder, \texttt{cat} run on the large ratings file (Ctrl-C stops it), and a \texttt{grep} command waiting because the file path is missing. Ask each student to name the four columns of the ratings file.}
+While circulating, look for a terminal in the wrong folder, \texttt{cat} run on the large ratings file (Ctrl-C stops it), and a \texttt{grep} command that's waiting because the file path is missing. Ask each student to name the four columns of the ratings file.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -168,9 +174,9 @@ $ head -n 1 data/ratings.csv
 userId,movieId,rating,timestamp
 \end{lstlisting}
 \note{Minutes 26 to 28.
-Pause and run the command on the screen. Silent work time. Students should see the single header line naming the four columns, then a fresh prompt.
+Quick stop here. Run the command on the screen. Work quietly for a moment. You should see just the header line with the four column names, then a fresh prompt.
 
-The most common failure is \texttt{No such file or directory}. The terminal is outside \texttt{movie-stats}, or the data files were never copied. The fix is \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls data}, and the copy step from Tuesday if the folder is empty. A partner screen can serve as a working model.}
+If you get \texttt{No such file or directory}, which is the most common snag, either your terminal is outside \texttt{movie-stats} or the data files never got copied. Run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls data}. If that folder is empty, redo the copy step from Tuesday. A partner's screen makes a handy working model.}
 \end{frame}
 
 \begin{frame}{Program Documentation}
@@ -186,17 +192,17 @@ The most common failure is \texttt{No such file or directory}. The terminal is o
 \bigskip
 Look up an option before guessing.
 \note{Minutes 28 to 30.
-Nobody remembers every option. The skill is knowing where to look. The picture splits the question in two. For a command in the shell, you use \texttt{--help} or \texttt{man}. For something inside Python, you use the function \texttt{help}.
+Nobody remembers every option, and you don't have to. The real skill is knowing where to look. The picture splits that into two rows. On top, for a shell command, you use \texttt{--help} or \texttt{man}. Underneath, for something inside Python, you use the function \texttt{help}.
 
-Start with \texttt{--help}. Run \texttt{grep --help} on Ubuntu. It prints a usage line and then a list of options with one short description each. Find the line for \texttt{-c} and the line for \texttt{-i}. You do not need to read all of it. Scroll up and look for the option you care about.
+Let's start with \texttt{--help}. On Ubuntu, run \texttt{grep --help}. You get a usage line and then a list of options, each with a short description. Find the lines for \texttt{-c} and \texttt{-i}. There's no need to read the whole thing. Just scroll up and hunt for the option you care about.
 
-The first line, which starts with the word \texttt{Usage}, shows the order of the parts. Square brackets around a part mean it is optional. Words in capitals are placeholders that you replace with your own text.
+That first line, the one starting with \texttt{Usage}, shows what order the parts go in. Square brackets mean a part is optional. Words in capitals are placeholders, so you swap in your own text.
 
-On macOS, if a command rejects \texttt{--help}, that is fine. Use the manual page, which comes on the next slide.
+On macOS, a command might reject \texttt{--help}. That's fine. Use the manual page instead, which is coming up.
 
-A likely error is a single dash, as in \texttt{-help}. Long option names take two dashes. The error reply then complains about an option, so read it and add the second dash.
+Watch your dashes. If you type \texttt{-help} with one, you'll get a complaint about an option, because long option names take two. Read the reply and add the second dash.
 
-Question for the room. In a usage line, you see a part inside square brackets. Must you type it? No, it is optional. Next are the manual pages, the Python help function and the official website. Each one answers a slightly different kind of question for you.}
+Suppose a usage line shows something in square brackets. Do you have to type it? Nope, it's optional. After this we'll look at manual pages, Python's help function and the official website. Each one is good for a slightly different kind of question.}
 \end{frame}
 
 \begin{frame}[fragile]{Program Documentation}
@@ -210,15 +216,17 @@ python3
 \bigskip
 Official Python website, \texttt{docs.python.org}\footnote{Source: \citeurl{python2026_csv}}
 \note{Minutes 30 to 33.
-The command \texttt{man} opens the manual page of a command. Run \texttt{man head}. A page fills the terminal. The arrow keys scroll. Press the letter \texttt{q} to leave. Forgetting \texttt{q} is the most common way to feel stuck here.
+Now for \texttt{man}, which opens the manual page of a command. Run \texttt{man head}. A page takes over your terminal, and the arrow keys scroll it. To get out, press the letter \texttt{q}. Forgetting that \texttt{q} is the number one way people get stuck here.
 
-Inside Python there is a different tool. Run \texttt{python3} with nothing after it. The prompt changes to three greater-than signs. You are now typing Python, one line at a time. Type \texttt{help(round)} and press Enter. A short description of the function \texttt{round} appears. It takes a number and, optionally, how many digits to keep. Press \texttt{q} if a viewer stays open. Then type \texttt{quit()} to return to the shell. The same lookup works for any other function.
+Python has its own tool. Run \texttt{python3} with nothing after it. See the prompt turn into three greater-than signs? You're typing Python now, one line at a time. Enter \texttt{help(round)}, and you'll get a short description of \texttt{round}. It takes a number and, if you like, how many digits to keep. If a viewer stays open, press \texttt{q}. Then \texttt{quit()} takes you back to the shell. This lookup works for other functions too.
 
-Keep the two prompts apart. Shell commands such as \texttt{ls} typed after the three signs give a Python error. Python lines typed at the shell prompt give a shell error. Look at the prompt before typing.
+Don't mix up the two prompts. A shell command like \texttt{ls} after the three signs gives a Python error, and Python typed at the shell prompt gives a shell error. Glance at the prompt before you type.
 
-The third source is the official Python documentation at \texttt{docs.python.org}. Use its search box to look up the \texttt{csv} module. The page has explanations and examples that are longer than what \texttt{help} prints.
+Our third source is the official documentation at \texttt{docs.python.org}. Type \texttt{csv} into its search box. That page has longer explanations and examples than \texttt{help} prints.
 
-Question for the room. You want to know what \texttt{len} does while you are already in Python. What do you type? The answer is \texttt{help(len)}. Now try each source yourself. Pick whichever source answers your question the fastest. Most questions in this course need only one of them, and a minute of reading often saves ten minutes of guessing.}
+Say you're already in Python and wonder what \texttt{len} does. What do you type? That's \texttt{help(len)}.
+
+Use whichever source answers your question fastest. Most questions in this course need only one of them, and a minute of reading often saves ten minutes of guessing.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -229,9 +237,9 @@ Question for the room. You want to know what \texttt{len} does while you are alr
   \item Ask Python for help
 \end{itemize}
 \note{Minutes 33 to 40.
-Work through Part 4 of the worksheet. Look up an option with \texttt{grep --help}, open \texttt{man head} and leave with \texttt{q}, then start Python, run \texttt{help(round)} and leave with \texttt{quit()}.
+Time to try those out in Part 4 of the worksheet. Look up an option with \texttt{grep --help}, open \texttt{man head} and leave with \texttt{q}, then start Python, run \texttt{help(round)} and leave with \texttt{quit()}.
 
-While circulating, look for students stuck in a manual page, shell commands typed at the Python prompt, and Python lines typed in the shell. On a macOS laptop where \texttt{--help} complains, direct the student to \texttt{man grep}. Early finishers find the \texttt{csv} page on the website.}
+While circulating, look for students stuck in a manual page, shell commands typed at the Python prompt, and Python lines typed in the shell. On a macOS laptop where \texttt{--help} complains, direct the student to \texttt{man grep}. Early finishers can find the \texttt{csv} page on the website.}
 \end{frame}
 
 \begin{frame}{Script Arguments}
@@ -248,17 +256,17 @@ While circulating, look for students stuck in a manual page, shell commands type
 \bigskip
 Spaces separate the parts of a command.
 \note{Minutes 40 to 42.
-Now the project. The goal is this one line, \texttt{python3 stats.py data/ratings.csv}. Read it as a message with three parts, separated by spaces.
+Okay, project time. Here's the line we're aiming for, \texttt{python3 stats.py data/ratings.csv}. It's a message in three parts, with spaces between them.
 
-The first part, \texttt{python3}, names the program that the shell runs. The second part, \texttt{stats.py}, is your file of Python code. The third part, \texttt{data/ratings.csv}, is the path of the data file. The last part is called a command-line argument, which means a piece of text that you hand to a program when you start it.
+Read the boxes from left to right. \texttt{python3} is the program the shell runs. \texttt{stats.py} is your file of Python code. And \texttt{data/ratings.csv} is the path to the data. That last part is called a command-line argument, which is a piece of text you hand to a program when you start it.
 
-Inside your program, Python collects these texts in a list named \texttt{sys.argv}. The module \texttt{sys} must be imported first. The first entry, \texttt{sys.argv[0]}, is the script name \texttt{stats.py}. The next entry, \texttt{sys.argv[1]}, is the path you typed after it. The word \texttt{python3} is not in the list.
+Inside your program, Python gathers these texts into a list called \texttt{sys.argv}, once you've imported \texttt{sys}. Check the labels under the boxes. \texttt{sys.argv[0]} is the script name, \texttt{stats.py}, and \texttt{sys.argv[1]} is the path you typed after it. The word \texttt{python3} isn't in the list at all.
 
-Why not write the file name inside the code? Then the program would work on one file only. With an argument, the same program reads any file you name, and nobody has to edit the code.
+Why not just write the file name into the code? Because then your program only works on one file. With an argument, it reads whatever file you name, and nobody has to edit anything.
 
-Question for the room. You run \texttt{python3 stats.py data/movies.csv}. What is in \texttt{sys.argv[1]}? It holds the text \texttt{data/movies.csv}. Next, a tiny experiment shows the list.
+If you run \texttt{python3 stats.py data/movies.csv}, what's in \texttt{sys.argv[1]}? The text \texttt{data/movies.csv}.
 
-Before that, notice the order. Python hands your program the texts in the same order you typed them. If you swap two words on the command line, the list changes too, and the program may ask for the wrong thing.}
+Order counts, too. Your program gets the texts in the same order you typed them. Swap two words on the command line and the list changes, so your program may ask for the wrong thing. A tiny experiment will let us see that list for ourselves.}
 \end{frame}
 
 \begin{frame}[fragile]{Script Arguments}
@@ -273,19 +281,19 @@ $ python3 args.py data/ratings.csv
 ['args.py', 'data/ratings.csv']
 \end{lstlisting}
 \note{Minutes 42 to 44.
-Here is a tiny experiment, shown as an instructor demonstration. The file \texttt{args.py} imports \texttt{sys} and prints the whole list. Watch the screen while the command runs. The output is a Python list with two strings, the script name and the path.
+Just watch this one, it's a demonstration. The file \texttt{args.py} imports \texttt{sys} and prints the whole list. Keep your eyes on the screen while the command runs. Out comes a Python list with two strings, the script name and the path.
 
-Notice that the path arrived as plain text. Python did not open anything. Opening the file is your program's job, and that happens on the next slide.
+The path arrived as plain text. Python didn't open anything. Opening the file is your program's job, and we'll do that on the next slide.
 
-Now watch what happens with nothing after the script name. The list has only one entry. A program that then asks for \texttt{sys.argv[1]} stops with \texttt{IndexError: list index out of range}. You will meet that error in the lab, and now you know its cause. The fix is to type the path after the script name.
+What if there's nothing after the script name? Then the list has just one entry. A program that asks for \texttt{sys.argv[1]} at that point stops with \texttt{IndexError: list index out of range}. You'll run into that in the lab, and now you know why. Just type the path after the script name.
 
-Another variation uses two paths. The list then has three entries, and your program reads only the ones it asks for.
+With two paths, the list has three entries, and your program reads only the ones it asks for.
 
-A different error looks like \texttt{can't open file}, followed by the script path. That one comes from \texttt{python3} itself, and it means the script is not in the current folder or the name is misspelled. Run \texttt{pwd} and \texttt{ls}. The listing should show your script. If it is missing, move to the project folder first.
+There's a different error that says \texttt{can't open file}, followed by the script path. That one comes from \texttt{python3} itself. The script isn't in your current folder, or the name is misspelled. Run \texttt{pwd} and \texttt{ls}, and you should see your script listed. If it's missing, move to the project folder first.
 
-The experiment file is separate from your project program, so there is no need to copy it. It only shows how the pieces of a command arrive inside Python.
+You don't need to copy \texttt{args.py}. It's separate from your project and only shows how the pieces of a command land inside Python.
 
-Question for the room. Which of the two errors means Python never started your code? The one that says it cannot open the file. With the path in hand, the next step is to read the file. The same list will tell your program which file that is.}
+So which of those two errors means Python never even started your code? The one that can't open the file. Once your program has the path, it can read the file.}
 \end{frame}
 
 \begin{frame}[fragile]{CSV Reading}
@@ -301,17 +309,19 @@ with open(sys.argv[1], newline="",
 \bigskip
 Each row becomes a dictionary.
 \note{Minutes 44 to 47.
-This is the first half of \texttt{stats.py}. The two imports bring in tools that come with Python, so nothing needs to be installed. The module \texttt{csv} reads comma-separated files, and \texttt{sys} gives the argument list.
+Here's the first half of \texttt{stats.py}. The two imports pull in tools that already come with Python, so there's nothing to install. \texttt{csv} reads comma-separated files, and \texttt{sys} gives you the argument list.
 
-The \texttt{with open} line opens the file whose path is in \texttt{sys.argv[1]} and calls it \texttt{f}. The setting \texttt{newline=""} is the form the \texttt{csv} documentation asks for. The setting \texttt{encoding="utf-8"} says how the characters are stored. The slide breaks this line in two to fit. Inside parentheses, Python allows that.
+The \texttt{with open} line opens whatever file is named in \texttt{sys.argv[1]} and calls it \texttt{f}. The setting \texttt{newline=""} is the form the \texttt{csv} documentation asks for, and \texttt{encoding="utf-8"} says how the characters are stored. That line is split in two only to fit the slide. Python allows that inside parentheses.
 
-The indented line does the reading. A \texttt{csv.DictReader} takes the header line as the column names and turns every later line into a dictionary. The function \texttt{list} collects all of them into a list named \texttt{rows}. When the indented block ends, the file closes by itself.
+The indented line does the actual reading. \texttt{csv.DictReader} uses the header as the column names and turns each later line into a dictionary. Then \texttt{list} collects them all into \texttt{rows}. When the indented block ends, the file closes by itself.
 
-One row looks like a dictionary with four keys, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. Every value is a string, even when it looks like a number. That matters for the average.
+So each row is a dictionary with four keys, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. Every value is a string, even the ones that look like numbers. Remember that for the average.
 
-A likely error is a missing colon at the end of the \texttt{with} line, which gives \texttt{SyntaxError}. Another is a missing indent on the next line, which gives \texttt{IndentationError}. Use four spaces.
+Forget the colon at the end of the \texttt{with} line and you'll get \texttt{SyntaxError}. Forget to indent the next line and you'll get \texttt{IndentationError}. Use four spaces.
 
-Question for the room. The header is not counted as a row. Why? The reader used it for the key names, so the first entry of the list is the first rating. Keep this half of the file in view, because the printed lines come right after it and use the same list. Type it carefully, since one missing bracket stops the whole program. Next, the printed lines. Two of those lines are short.}
+Why isn't the header counted as a row? The reader already used it for the key names, so the first entry is the first rating.
+
+Type carefully, since one missing bracket stops the whole program. The printing lines go right underneath and use this same \texttt{rows} list.}
 \end{frame}
 
 \begin{frame}[fragile]{Summary Lines}
@@ -326,17 +336,17 @@ rows: 100836
 columns: userId, movieId, rating, timestamp
 \end{lstlisting}
 \note{Minutes 47 to 49.
-Two of the three answers take one line each. The first \texttt{print} shows the word \texttt{rows} and the length of the list. Since each rating became one entry, the length is the number of ratings. For the course file, the output is \texttt{rows: 100836}.
+Now we get some answers on the screen. Two of our three take just one line each. The first \texttt{print} shows the word \texttt{rows} and the length of the list. Each rating became one entry, so the length is the number of ratings. On the course file you'll see \texttt{rows: 100836}.
 
-The second \texttt{print} shows the column names. The expression \texttt{rows[0]} is the first row, and its \texttt{keys} are the column names. The method \texttt{join} glues them into one string, with a comma and a space between neighbors. The output is \texttt{columns: userId, movieId, rating, timestamp}.
+The second \texttt{print} shows the column names. \texttt{rows[0]} is the first row, and its \texttt{keys} are the column names. \texttt{join} glues them into one string with a comma and a space between neighbors, giving \texttt{columns: userId, movieId, rating, timestamp}.
 
-When you print two things separated by a comma inside \texttt{print}, Python puts one space between them. That explains the space after each colon in the output.
+Wondering about the space after each colon? When you give \texttt{print} two things separated by a comma, Python puts one space between them.
 
-Here is a useful test. Run your program on \texttt{data/movies.csv} once these lines work. It should report 9742 rows and the columns \texttt{movieId, title, genres}. The same code handles both files, because the path comes from the argument.
+Here's a nice test. Once these lines work, run your program on \texttt{data/movies.csv}. You should get 9742 rows and the columns \texttt{movieId, title, genres}. The same code handles both files, because the path comes from the argument.
 
-A likely error is \texttt{NameError}, which means a name is spelled differently in two places, such as \texttt{row} and \texttt{rows}. Compare letter by letter. The line number in the error report shows where to start looking.
+If you see \texttt{NameError}, a name is probably spelled two different ways, like \texttt{row} in one spot and \texttt{rows} in another. Compare them letter by letter. The line number in the error report tells you where to start looking.
 
-Question for the room. What would \texttt{len(rows[0])} give for the ratings file? It gives 4, the number of columns in one row. The last answer, the mean, needs one more idea.}
+What would \texttt{len(rows[0])} give you for the ratings file? You'd get 4, the number of columns in one row. That leaves the mean, which needs one more idea.}
 \end{frame}
 
 \begin{frame}[fragile]{Summary Lines}
@@ -351,17 +361,19 @@ $t \gets 0$\;
 \Return{$t$ / number of rows, rounded}\;
 \end{algorithm}
 \note{Minutes 49 to 51.
-The mean is the total of the ratings divided by how many there are. The procedure on the screen says it step by step. Start a total at zero. For each row, turn the rating text into a number and add it to the total. At the end, divide by the number of rows and print two decimal places.
+The mean is just the total of the ratings divided by how many there are. Walk down the steps on the screen with me. Start a total at zero. For each row, turn the rating text into a number and add it on. At the end, divide by the number of rows and print two decimal places.
 
-In Python, the file does this in two lines. The first line reads \texttt{total = sum(float(row["rating"]) for row in rows)}. The function \texttt{float} turns text such as \texttt{"3.5"} into the number 3.5. The function \texttt{sum} adds the numbers.
+In Python that's only two lines. The first is \texttt{total = sum(float(row["rating"]) for row in rows)}. \texttt{float} turns text like \texttt{"3.5"} into the number 3.5, and \texttt{sum} adds the numbers up.
 
-The second line is \texttt{print(f"mean rating: \{total / len(rows):.2f\}")}. The ending \texttt{.2f} prints two decimal places. Both lines are printed in full on your worksheet.
+The second is \texttt{print(f"mean rating: \{total / len(rows):.2f\}")}, where \texttt{.2f} means two decimal places. Both lines are written out in full on your worksheet.
 
-Why is \texttt{float} needed? Every value from the reader is a string. Adding strings to a number raises \texttt{TypeError}.
+Why bother with \texttt{float}? Everything the reader gives you is a string, and adding strings to a number raises \texttt{TypeError}.
 
-A likely error is \texttt{KeyError: 'rating'}. It means the rows have no column with that name. Either the key is misspelled, or you ran the program on \texttt{movies.csv}, which has no rating column. In that case the first two lines print and the third fails.
+You might also hit \texttt{KeyError: 'rating'}. That means your rows have no column by that name. Either the key is misspelled, or you ran the program on \texttt{movies.csv}, which has no rating column. In that case the first two lines print and the third one fails.
 
-Question for the room. What happens on a file with a header and no rows? Line two fails, because there is no first row. Now write the whole program.}
+Here's a tricky one. What happens with a file that has a header and no rows? Line two fails, because there's no first row to look at.
+
+And that's every piece of the program. Time to put it together yourself.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -372,7 +384,7 @@ Question for the room. What happens on a file with a header and no rows? Line tw
   \item Compare all three lines
 \end{itemize}
 \note{Minutes 51 to 68.
-Work through Part 5 of the worksheet. Type \texttt{stats.py} in \texttt{movie-stats} with nano, save, and run \texttt{python3 stats.py data/ratings.csv}. Type the code instead of pasting it, and run after each addition.
+This is the big one, Part 5 of the worksheet. Open \texttt{nano} in \texttt{movie-stats}, type up \texttt{stats.py}, save it, and run \texttt{python3 stats.py data/ratings.csv}. Please type the code instead of pasting it, and run it after each addition.
 
 While circulating, look for indentation errors, a file saved outside \texttt{movie-stats}, a file name written into the code instead of \texttt{sys.argv[1]}, and a missing path on the command line. Ask students to read the last line of any error aloud. Pair students who finish early with students who are stuck.}
 \end{frame}
@@ -385,9 +397,9 @@ columns: userId, movieId, rating, timestamp
 mean rating: ...
 \end{lstlisting}
 \note{Minutes 68 to 71.
-Pause and run the command. Silent work time. Students should see three lines. The first two match the screen exactly. The third shows \texttt{mean rating:} followed by a number with at most two decimal places, shown here as three dots.
+Time for everyone to run the command. Work quietly. You should see three lines. The first two should match the screen exactly. The third says \texttt{mean rating:} followed by a number with at most two decimal places. The slide just shows three dots there.
 
-The most common failure is \texttt{IndexError: list index out of range}, caused by running \texttt{python3 stats.py} with no path. Raise a hand if a different message appears. The fix is to add \texttt{data/ratings.csv} after the script name and run again.}
+The usual culprit here is \texttt{IndexError: list index out of range}, which happens when you run \texttt{python3 stats.py} with no path. Add \texttt{data/ratings.csv} after the script name and run it again. Seeing a different message? Raise your hand.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -398,9 +410,9 @@ The most common failure is \texttt{IndexError: list index out of range}, caused 
   \item Explain each message
 \end{itemize}
 \note{Minutes 71 to 87.
-Work through Part 7 of the worksheet. Run \texttt{stats.py} on \texttt{movies.csv}, run it with no argument and with a misspelled path, and write down the last line of each error. Then explain the program to a partner line by line. Stretch items are for early finishers.
+Now try to break your program, with Part 7 of the worksheet. Run \texttt{stats.py} on \texttt{movies.csv}, then run it with no argument and with a misspelled path. Write down the last line of each error. After that, explain your program to a partner, line by line. If you finish early, there are stretch items.
 
-While circulating, help anyone without the three correct lines finish Part 5 first, since that program is the project work for this week. Ask students to predict each error before running. Check that \texttt{stats.py} is saved. Warn the room at minute 83.}
+While circulating, help anyone without the three correct lines finish Part 5 first, since that program is this week's project work. Ask students to predict each error before running. Check that \texttt{stats.py} is saved. Warn the room at minute 83.}
 \end{frame}
 
 \begin{frame}{Terminal Messages}
@@ -415,15 +427,17 @@ While circulating, help anyone without the three correct lines finish Part 5 fir
 \bigskip
 A terminal is texting the computer.
 \note{Minutes 87 to 90.
-Here is today in three steps. You read files with \texttt{cat}, \texttt{head} and \texttt{grep}. You looked things up with \texttt{--help}, \texttt{man} and \texttt{help}. Then you ran your own program with one line, \texttt{python3 stats.py data/ratings.csv}.
+Let's wrap up. The row on the slide is your whole day, left to right. You read files with \texttt{cat}, \texttt{head} and \texttt{grep}. You looked things up with \texttt{--help}, \texttt{man} and \texttt{help}. And then you ran your own program with one line, \texttt{python3 stats.py data/ratings.csv}.
 
 Remember the picture. A terminal is texting the computer. You send a line, you read the reply, and an error reply tells you what to fix.
 
-Think back to the student in the example story, who wanted the average of about 100,000 ratings. You now have a program that answers with one line of typing, and it also reports the row count and the column names.
+Think back to scrolling through those 100,000 or so ratings, looking for an average. Your program now answers that with one line of typing, and throws in the row count and column names too.
 
-Answer one question in your head before you pack up. Where does your program learn which file to read? From \texttt{sys.argv[1]}, the text after the script name. No file name is written in the code.
+Before you pack up, answer this in your head. How does your program know which file to read? It gets that from \texttt{sys.argv[1]}, the text after the script name. No file name is written in the code.
 
-Your \texttt{stats.py} is the first part of the project. Keep it in \texttt{movie-stats} together with the \texttt{data} folder. Next week the same program is reorganized into functions, so a working version today makes that meeting much smoother. If your program does not yet print three lines, write down the last line of the error and ask before you leave. It also helps to run it once more at home and say aloud what each line does. That short rehearsal shows which lines still feel unclear, and those are good questions to bring to the next meeting. Thank you for the work today, and see you next week.}
+Your \texttt{stats.py} is the first part of the project, so keep it in \texttt{movie-stats} along with the \texttt{data} folder. Next week we reorganize this same program into functions, and a working version today makes that meeting much smoother. If yours doesn't print three lines yet, write down the last line of the error and ask before you leave.
+
+It also helps to run it once more at home and say out loud what each line does. That shows you which lines still feel fuzzy, and those are great questions to bring along. Thanks for the work today, and see you next week!}
 \end{frame}
 
 \end{document}

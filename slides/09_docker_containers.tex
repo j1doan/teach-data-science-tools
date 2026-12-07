@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hey everyone, good to see you. Today is all about Docker Containers. Docker packs a program together with the setup it needs, so it can run the same way on another computer. By the time you leave, Docker will be on your laptop, you'll have run a test program in it, and you'll have started Python in it. Your project folder doesn't change today. Thursday is when your own program goes inside.
+
+If you'd like to sign in, scan the code on the screen. It's optional. Keep your laptop charged, since some downloads take a while, and keep it close, since the first work block starts right after the announcements.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -22,28 +28,30 @@
 
 \bigskip
 An example story about ``works on my machine''
-\note{Minutes 0 to 2.
-Here is an example story. A student writes a Python program, runs it on a laptop, and sees the correct result. The student sends the file to a project partner. The partner runs it and gets an error. The student answers, ``Works on my machine.'' Both people are telling the truth. The code is the same file on both laptops, and the results differ.
+\note{Minutes 1 to 2.
+Imagine you've written a Python program. You run it on your laptop and the answer's correct. You send the file to your project partner, and they get an error. So you say, ``Works on my machine.'' And you're both telling the truth. Look at the picture. It's the same code on the left and the right, with different results.
 
-What can differ between two laptops? Take a few seconds and name one thing. Likely answers are the version of Python, the packages that are installed, the versions of those packages, and the operating system underneath. You met part of this problem with the virtual environment, which keeps the packages of one project in one folder. A virtual environment still relies on whatever Python the laptop already has, and on the operating system around it.
+So what can differ between two laptops? Take a few seconds and name one thing.
 
-Today's tool packs more of those surroundings together with the program, so that a second computer starts from the same setup. The tool is called Docker. By the end of the meeting, Docker will be installed on your laptop, you will have run a test program inside it, and you will have started Python inside it. Nothing in your project folder changes today. Thursday is the day your own program goes inside. First, two words need clear meanings.}
+You might've said the Python version, which packages are installed, their versions, or the operating system underneath. Your virtual environment helped with part of this, since it keeps one project's packages in one folder. But it still relies on whatever Python and operating system the laptop already has. Docker packs more of those surroundings along with the program, so a second computer starts from the same setup. Two words need clear meanings first.}
 \end{frame}
 
 \begin{frame}{Machine Differences}
 An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images.
 \note{Minutes 2 to 4.
-Read the sentences on the screen. An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images.
+Take a look at the two sentences up here. An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images.
 
-Go through the list inside the first sentence. The program is the code you want to run. The Python version is fixed inside the image, so the Python installed on your laptop plays no part. The packages, such as pandas, are inside too. The operating system libraries are shared pieces of code that packages depend on, and they are inside as well.
+Let's walk through that list. The program is the code you want to run. The Python version is fixed inside the image, so the Python on your laptop plays no part. Packages such as pandas are in there too. So are the operating system libraries, which are shared pieces of code that packages depend on.
 
-Go back to the example story. The partner's laptop had a different setup. With an image, both people start from one prepared setup, and the differences listed a moment ago stop mattering for that program.
+Think about your partner with the different setup. With an image, you both start from one prepared setup, and those differences stop mattering for that program.
 
-An image does not hold everything. Your keyboard, screen, memory and files still belong to the laptop. A file on your laptop is invisible to the program in a container unless you connect it, which comes up later in this meeting.
+It doesn't hold everything, though. Your keyboard, screen, memory and files still belong to the laptop. The program in a container can't see a file on your laptop unless you connect it, and we'll get to that later today.
 
-Question for the room. Which item in that list did your virtual environment already handle? The answer is the packages. The Python version and the operating system libraries are the new part.
+Quick question. Which item on that list did your virtual environment already handle?
 
-The second sentence names the tool. Everything you type today starts with the word \texttt{docker}. So the next step is getting that command onto your laptop.}
+The packages. The Python version and the operating system libraries are the new part.
+
+That second sentence names our tool. Everything you type today starts with the word \texttt{docker}, so let's get that command onto your laptop.}
 \end{frame}
 
 \begin{frame}[fragile]{Docker Install}
@@ -55,13 +63,13 @@ docker --version
 docker run hello-world
 \end{lstlisting}
 \note{Minutes 4 to 6.
-Installation happens once per laptop. On Windows and macOS you install the application called Docker Desktop from the official Docker website and open it. On a Mac, pick the download that matches your processor, Apple chip or Intel. On Windows, keep the WSL2 option turned on, then in the settings of Docker Desktop turn on integration for your Ubuntu distribution. Linux students follow the official instructions for their distribution.
+You only install this once per laptop. On Windows or macOS, get the app called Docker Desktop from the official Docker website, then open it. On a Mac, pick the download that matches your processor, Apple chip or Intel. On Windows, keep the WSL2 option turned on, then go into Docker Desktop's settings and turn on integration for your Ubuntu distribution. On Linux, follow the official instructions for your distribution.
 
-After the application is open and running, go to your terminal. The first command, \texttt{docker --version}, prints one line that starts with the words \texttt{Docker version} followed by numbers. It shows that the command is installed.
+Once the app is open and running, head to your terminal. You've got two commands in the box. The top one, \texttt{docker --version}, prints one line that starts with \texttt{Docker version} followed by numbers. That tells you the command is installed.
 
-The second command, \texttt{docker run hello-world}, is the real test. Docker looks for an image named \texttt{hello-world} on your laptop. The first time, it says it is unable to find the image locally, downloads it, and runs it. The output contains the line \texttt{Hello from Docker!} followed by a short explanation.
+The bottom one, \texttt{docker run hello-world}, is the real test. Docker looks for an image named \texttt{hello-world} on your laptop. The first time, it says it's unable to find the image locally, then downloads it and runs it. Somewhere in the output you'll see \texttt{Hello from Docker!} and a short explanation.
 
-Two errors are common. A message that Docker cannot connect to the daemon means the Docker Desktop application is not running, so open it and wait until it reports that it has started. A message that the command is not found in Ubuntu on Windows points to the integration setting. You have ten minutes to do this now.}
+Two errors come up a lot. If Docker says it can't connect to the daemon, Docker Desktop isn't running, so open it and wait until it says it has started. If you're on Windows and Ubuntu says the command isn't found, check that integration setting. You've got ten minutes, so go for it.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -72,9 +80,9 @@ Two errors are common. A message that Docker cannot connect to the daemon means 
   \item Run \texttt{docker run hello-world}
 \end{itemize}
 \note{Minutes 6 to 16.
-Work through Part 1 of the worksheet. Install Docker Desktop if it is missing, open it, run \texttt{docker --version}, then \texttt{docker run hello-world}, and copy the requested lines onto the sheet.
+Time to try it, starting at Part 1 on your sheet. Install Docker Desktop if you don't have it, open it, run \texttt{docker --version}, then \texttt{docker run hello-world}, and copy the lines it asks for onto the sheet.
 
-While circulating, look first for laptops where the application was installed but never opened. On Windows, check that the commands are typed in the Ubuntu terminal and that integration is on. Slow downloads are likely when the whole room installs at once, so pair a waiting student with a finished one. Move any laptop that cannot run Docker to the Codespaces fallback by minute 14.}
+As you circulate, look first for laptops where the app got installed but never opened. On Windows, check that people are typing in the Ubuntu terminal and that integration is on. Downloads will probably crawl with the whole room installing at once, so pair a waiting student with a finished one. If a laptop can't run Docker, move it to the Codespaces fallback by minute 14.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -85,9 +93,9 @@ Hello from Docker!
 ...
 \end{lstlisting}
 \note{Minutes 16 to 20.
-Pause and run the command once more. Silent work time. Students should see the line \texttt{Hello from Docker!} with a block of explanation around it. The second run starts without a download, since the image is already on the laptop.
+Let's pause and run that command one more time. This is silent work time. You should see \texttt{Hello from Docker!} with a block of explanation around it. Nothing downloads on this second run, because the image is already on your laptop.
 
-The most common failure is a message that Docker cannot connect to the daemon. The fix is to open Docker Desktop, wait until it reports that it is running, and repeat the command in the same terminal. A student whose install is still running watches a neighbor and finishes during the next work block.}
+The failure you're most likely to hit says Docker can't connect to the daemon. Open Docker Desktop, wait until it says it's running, and repeat the command in the same terminal. If your install is still going, watch a neighbor and finish during the next work block.}
 \end{frame}
 
 \begin{frame}{Recipe and Meal}
@@ -103,15 +111,17 @@ The most common failure is a message that Docker cannot connect to the daemon. T
 \medskip
 An image is a recipe, a container is the cooked meal.
 \note{Minutes 20 to 22.
-Here is the picture for the whole week. An image is a recipe, a container is the cooked meal.
+Here's the picture we'll use all week. An image is a recipe, a container is the cooked meal.
 
-Think about a written recipe for a soup. The recipe lists the ingredients and the steps. Reading it does not feed anyone. When someone follows it, there is a pot of soup on the table. That pot is a real thing that can be tasted, changed by adding salt, or thrown away. The recipe stays as it was. The same recipe can be cooked again tonight and again next week, and each pot is separate.
+Think of a written recipe for soup. It lists ingredients and steps, but reading it doesn't feed anyone. When somebody follows it, there's a pot of soup on the table. You can taste that pot, add salt to it or throw it out, and the recipe stays as it was. Cook it again tonight and again next week, and every pot is separate.
 
-In Docker, the image is the recipe. It sits on your disk and does nothing on its own. A container is the cooked meal. You get one each time you run an image. Adding something inside one container is like adding salt to one pot. The other pots and the recipe do not change.
+On the slide, the recipe on the left is the image. It sits on your disk and does nothing by itself. The three meals on the right are containers, and you get one each time you run an image. Adding something inside one container is like salting one pot. The other pots and the recipe don't change.
 
-Question for the room. You ran \texttt{docker run hello-world} twice. How many recipes were involved, and how many meals? There was one image, and there were two containers.
+So here's one for you. You've run \texttt{docker run hello-world} twice. How many recipes were involved, and how many meals?
 
-One limit of the picture is worth saying aloud. A real recipe can turn out differently with each cook. An image holds the prepared files themselves, so containers from one image start from the same content. Next comes the exact definition of a container.}
+One image, two containers.
+
+The picture does have a limit. A real recipe can come out differently with each cook. An image holds the prepared files themselves, so containers from one image start from the same content. Now let's pin down what a container is.}
 \end{frame}
 
 \begin{frame}{Recipe and Meal}
@@ -125,19 +135,19 @@ A container is one running copy of an image.
   \draw[arr] (i)--node[above]{\ttfamily run} (c);
 \end{tikzpicture}
 \note{Minutes 22 to 25.
-The definition is one line. A container is one running copy of an image. The command that makes the copy is \texttt{docker run}, followed by the name of an image.
+It fits in one line. A container is one running copy of an image. You make that copy with \texttt{docker run} followed by the image's name, which is the arrow in the picture.
 
-Follow what happened with \texttt{hello-world}. Docker found the image, or downloaded it. Docker then made a container from it. The program inside printed its message and ended. When the program inside a container ends, the container stops. A stopped container still exists on your laptop until someone removes it, but nothing is running in it.
+Think back to \texttt{hello-world}. Docker found the image or downloaded it, then made a container from it. The program inside printed its message and ended. When that program ends, the container stops. A stopped container is still on your laptop until someone removes it, but nothing's running in it.
 
-So there are two separate collections on your disk. One holds images. The other holds containers, some running and some stopped. Mixing the two up is a very common confusion with Docker. When you are unsure, ask which thing a new run starts from. That is the image.
+So your disk has two separate collections. One holds images. The other holds containers, some running and some stopped. People mix these up all the time. If you're unsure, ask which thing a new run starts from. That's the image.
 
-Each container also has its own private space for files. A file created inside one container is not copied back into the image. Start a new container from the same image, and the file is absent. You will test this yourself in a little while.
+Each container also gets its own private space for files. A file you create inside one isn't copied back into the image. Start a new container from the same image, and the file isn't there. You'll test that yourself in a bit.
 
-Question for the room. A program inside a container creates a file named \texttt{notes.txt}. A second container is started from the same image. Does the second one have \texttt{notes.txt}? The answer is no, because it starts from the image, and the image never changed.
+Try this one. A program in a container creates \texttt{notes.txt}. Then a second container starts from the same image. Does it have \texttt{notes.txt}?
 
-Next, how to see which images your laptop holds.
+Nope. It starts from the image, and the image never changed.
 
-Keep this definition beside the one for an image, since the worksheet asks you to tell the two apart in your own examples.}
+Hang on to this definition along with the one for an image, since the worksheet asks you to tell them apart in your own examples. So which images does your laptop have?}
 \end{frame}
 
 \begin{frame}[fragile]{Image List}
@@ -153,17 +163,17 @@ docker images
   \draw[arr] (r)--node[above]{\ttfamily pull} (l);
 \end{tikzpicture}
 \note{Minutes 25 to 28.
-The command \texttt{docker images} lists the images stored on your laptop. You should see one entry for \texttt{hello-world}, with a name, a short identifier and a size. Read the entry for the name \texttt{hello-world}. The command only looks and changes nothing.
+To find out, type \texttt{docker images}. It lists the images stored on your laptop. You should see an entry for \texttt{hello-world} with a name, a short identifier and a size. Look for that name. This command only looks, so it changes nothing.
 
-Images arrive on your laptop by download. When you type \texttt{docker run} with an image you do not have, Docker downloads it first. There is also a command that downloads without running, and that is a demonstration from the front of the room.
+Images get to your laptop by download, as the arrow shows. If you \texttt{docker run} an image you don't have, Docker downloads it first. There's also a command that downloads without running, and that one's a demo from the front.
 
-Instructor demonstration. Watch the screen while the command \texttt{docker pull python} runs. Several lines show pieces of the image arriving. Then \texttt{docker images} shows an entry for \texttt{python}. No container was made, because nothing was run. In recipe terms, the recipe has been copied into the kitchen drawer, and no meal has been cooked yet. You do not need to type \texttt{pull} today.
+Instructor demonstration. Watch the screen while \texttt{docker pull python} runs. Several lines show pieces of the image arriving. Then \texttt{docker images} shows an entry for \texttt{python}. No container got made, because nothing was run. In recipe terms, we've copied the recipe into the kitchen drawer and haven't cooked anything. You don't need to type \texttt{pull} today.
 
-One likely error is a misspelled name, such as \texttt{docker run hello-wrld}. Docker answers that it is unable to find the image locally and then reports that it cannot pull it. Fix the spelling and run the command again.
+A typo is a likely error here, say \texttt{docker run hello-wrld}. Docker says it's unable to find the image locally and then that it can't pull it. Fix the spelling and run it again.
 
-Question for the room. After a pull and before any run, how many new containers exist? None. Now look at your own list.
+After a pull and before any run, how many new containers exist?
 
-Try to guess your own list before you run the command. If you completed the first part, one entry should be there, even though you ran the test more than one time.}
+None. Now, before you list your own images, guess what you'll see. If you finished the first part, there should be one entry, even though you ran the test more than once.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -174,9 +184,9 @@ Try to guess your own list before you run the command. If you completed the firs
   \item Sort recipes from meals
 \end{itemize}
 \note{Minutes 28 to 37.
-Work through Part 3 of the worksheet. Run \texttt{docker images}, run \texttt{docker run hello-world} again, list the images a second time, and answer the written questions about images and containers.
+Part 3 is a short one. Run \texttt{docker images}, run \texttt{docker run hello-world} again, list the images a second time, and answer the written questions about images and containers.
 
-While circulating, ask each student to point at the screen and say which thing is the image and which command made a container. Look for the belief that a second run downloads again or adds a second image. Laptops that are still installing should finish Part 1 here and then read the neighbor's list.}
+Make the rounds and ask each student to point at the screen and tell you which thing is the image and which command made a container. Watch for the idea that a second run downloads again or adds a second image. If a laptop is still installing, have them finish Part 1 here and then read a neighbor's list.}
 \end{frame}
 
 \begin{frame}[fragile]{Container Runs}
@@ -188,17 +198,17 @@ $ docker run -it python
 >>> exit()
 \end{lstlisting}
 \note{Minutes 37 to 40.
-The \texttt{hello-world} program prints and ends by itself. Now you want a program that waits for you. The command is \texttt{docker run -it python}. The name \texttt{python} is an official image that holds Python. The option \texttt{-it} connects your keyboard and your terminal to the program inside the container. The letters come from the words interactive and terminal.
+So \texttt{hello-world} prints and quits on its own. Now you want a program that waits for you. Type \texttt{docker run -it python}. Here \texttt{python} is an official image with Python in it. The \texttt{-it} option, short for interactive and terminal, connects your keyboard and terminal to the program inside the container.
 
-The first time, Docker downloads the image. This image is much larger than \texttt{hello-world}, so the wait is longer, and the lines of progress are normal. Then you see a Python version line and the prompt with three greater-than signs. That prompt belongs to the Python inside the container. Type \texttt{2 + 2} and you get \texttt{4}. Type \texttt{exit()} and press Enter. Python ends, so the container stops, and your usual terminal prompt returns.
+The first time, Docker downloads the image. It's much bigger than \texttt{hello-world}, so you'll wait longer, and all those progress lines are normal. Then you get a Python version line and a prompt with three greater-than signs. That prompt belongs to the Python inside the container. Type \texttt{2 + 2} and you get \texttt{4}. Type \texttt{exit()} and press Enter. Python ends, the container stops, and your usual prompt comes back.
 
-The version printed at the top is the one inside the image. It may differ from the version your laptop reports for \texttt{python3 --version}, and that is the point. The laptop's Python is not being used.
+The version at the top is the image's. It may not match what \texttt{python3 --version} says on your laptop, and that's the point. Your laptop's Python isn't being used.
 
-If you leave out \texttt{-it}, the terminal returns at once with nothing shown. Python started without a keyboard attached, found no input and ended. Add the option and run again.
+If you forget \texttt{-it}, you're right back at your terminal with nothing shown. Python started with no keyboard attached, found no input and ended. Add the option and run it again.
 
-Question for the room. In recipe terms, what did \texttt{exit()} finish? It finished one meal. The recipe is still on the disk. Next, the two prompts, side by side.
+In recipe terms, what did \texttt{exit()} finish?
 
-You can run the same command as often as you like. Each run gives a fresh Python that remembers no variables from the run before, because each run is a new container.}
+One meal. The recipe's still on your disk. Run the command as often as you like. Every run is a new container, so you get a fresh Python that remembers no variables from before.}
 \end{frame}
 
 \begin{frame}{Container Runs}
@@ -210,19 +220,17 @@ You can run the same command as often as you like. Each run gives a fresh Python
   \draw[arr] ([yshift=-3mm]p.west)--node[below]{\ttfamily exit()} ([yshift=-3mm]t.east);
 \end{tikzpicture}
 \note{Minutes 40 to 43.
-Two places accept typing, and the prompt tells you which one you are in. A prompt ending in a dollar sign, or a percent sign on many Macs, is your terminal. Commands that start with \texttt{docker} belong there. The three greater-than signs mean Python inside the container. Python code belongs there.
+You've now got two places to type, and the prompt tells you which one you're in. On the left, a prompt ending in a dollar sign, or a percent sign on many Macs, is your terminal. That's where \texttt{docker} commands go. On the right, three greater-than signs mean Python inside the container, so Python code goes there.
 
-A very likely error comes from mixing them. A student types \texttt{docker ps} at the Python prompt. Python reports a \texttt{SyntaxError}, because that line is not Python. The fix is to type \texttt{exit()} first, or to open a second terminal window and type the command there. The opposite mistake also happens. A student types \texttt{print("hi")} at the terminal prompt, and the shell reports a syntax error of its own.
+Mixing them up is very likely. Say you type \texttt{docker ps} at the Python prompt. You'll get a \texttt{SyntaxError}, because that line isn't Python. Type \texttt{exit()} first, or open a second terminal window and run it there. It goes the other way too. Type \texttt{print("hi")} at the terminal prompt, and the shell reports a syntax error of its own.
 
-You can check which Python you are talking to. Inside the container, type \texttt{import sys} and then \texttt{sys.platform}. The answer is \texttt{'linux'}, even on a Mac or a Windows laptop, because the image carries Linux libraries.
+Want to check which Python you're talking to? Inside the container, type \texttt{import sys} and then \texttt{sys.platform}. You get \texttt{'linux'}, even on a Mac or Windows laptop, because the image carries Linux libraries.
 
-Try importing a package, such as \texttt{import pandas}. Python reports \texttt{ModuleNotFoundError}. Your virtual environment has pandas, and this image does not. The container sees only what its image holds. On Thursday you will build an image that includes pandas.
+Now try \texttt{import pandas}. You'll see \texttt{ModuleNotFoundError}. Your virtual environment has pandas, but this image doesn't. A container only sees what its image holds. On Thursday you'll build an image that includes pandas.
 
-Question for the room. Which prompt do you need for \texttt{docker images}? The terminal prompt. Next, how to see running containers.
+Which prompt do you need for \texttt{docker images}?
 
-Before typing any command today, glance at the prompt first. That one habit prevents both mistakes, and it takes only a moment of attention each time.
-
-Say the prompt aloud first.}
+The terminal one. So today, glance at the prompt before you type, and even say out loud which one it is. It takes a second and prevents both mistakes.}
 \end{frame}
 
 \begin{frame}[fragile]{Container List}
@@ -242,15 +250,17 @@ Running containers, then all containers\footnote{Source: \citeurl{docker2026_con
   \draw[arr] (r)--node[above]{program ends} (s);
 \end{tikzpicture}
 \note{Minutes 43 to 45.
-The command \texttt{docker ps} lists containers that are running right now. Add \texttt{-a}, for all, and the list also includes stopped ones. Each entry shows an identifier, the image it came from, the command, a status and a name that Docker invents when you give none.
+How do you see containers? \texttt{docker ps} lists the ones running right now. Add \texttt{-a}, for all, and you get the stopped ones too. Each entry shows an identifier, the image it came from, the command, a status and a name. If you don't give a name, Docker invents one.
 
-To see a running Python container, you need two terminal windows. In the first, run \texttt{docker run -it python} and stay at the Python prompt. In the second, run \texttt{docker ps}. One entry appears with the image \texttt{python}. Go back to the first window and type \texttt{exit()}. Run \texttt{docker ps} again in the second window, and the list holds only its header line. Then run \texttt{docker ps -a}, and the entry is back with a status that says it exited.
+To catch a Python container running, you need two terminal windows. In the first, run \texttt{docker run -it python} and stay at the Python prompt. In the second, run \texttt{docker ps}. You'll see one entry with the image \texttt{python}. Go back to the first window and type \texttt{exit()}. Run \texttt{docker ps} again in the second, and you only get the header line. Now run \texttt{docker ps -a}. The entry's back, with a status saying it exited.
 
-That sequence shows the whole life you need today. A run starts a container, the end of the program stops it, and the stopped container stays listed under \texttt{-a}. Your list under \texttt{-a} also holds the earlier \texttt{hello-world} containers, one for each run.
+That's the whole life cycle you need today. A run starts a container, the program ending stops it, and it stays listed under \texttt{-a}. That list also has your earlier \texttt{hello-world} containers, one per run.
 
-A likely surprise is an empty \texttt{docker ps} right after \texttt{hello-world}. Nothing is wrong. That program ended within moments, so no container is running.
+Don't be surprised if \texttt{docker ps} is empty right after \texttt{hello-world}. Nothing's wrong. That program ended within moments, so nothing's running.
 
-Question for the room. You ran \texttt{hello-world} three times. How many entries for it does \texttt{docker ps -a} show, if none was removed? Three. Try it now.}
+Say you've run \texttt{hello-world} three times and removed nothing. How many entries for it does \texttt{docker ps -a} show?
+
+Three. Try it now.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -261,9 +271,9 @@ Question for the room. You ran \texttt{hello-world} three times. How many entrie
   \item Exit and list again
 \end{itemize}
 \note{Minutes 45 to 55.
-Work through Part 4 of the worksheet. Open two terminal windows. Start \texttt{docker run -it python} in one, run \texttt{docker ps} in the other, exit Python, then run \texttt{docker ps} and \texttt{docker ps -a}.
+Your turn, with Part 4 of the worksheet. Open two terminal windows. Start \texttt{docker run -it python} in one, run \texttt{docker ps} in the other, exit Python, then run \texttt{docker ps} and \texttt{docker ps -a}.
 
-While circulating, look for \texttt{docker} commands typed at the Python prompt, a missing \texttt{-it}, and a second window that was never opened. The first download of the Python image can take several minutes on shared wireless. While it runs, ask the student to predict what each list will show. Ask finished students to explain the difference between the two lists to a neighbor.}
+As you circulate, look for \texttt{docker} commands typed at the Python prompt, a missing \texttt{-it}, and a second window that never got opened. The first download of the Python image can take several minutes on shared wireless. While it runs, ask the student to predict what each list will show. Have finished students explain the difference between the two lists to a neighbor.}
 \end{frame}
 
 \begin{frame}{Container Cleanup}
@@ -281,17 +291,17 @@ Instructor demonstration\footnote{Source: \citeurl{docker2026_container_logs}}
   \draw[arr] (r)--node[right]{\ttfamily logs} (l);
 \end{tikzpicture}
 \note{Minutes 55 to 58.
-This part is a demonstration from the front, so watch the screen. Some programs run for a long time without a keyboard. A small web server is one example. The first line typed here is \texttt{docker run -d --name web python python -u -m http.server}. The option \texttt{-d} runs the container in the background, and \texttt{--name web} gives it a name. The word \texttt{python} appears twice, first as the image and then as the program inside it. The option \texttt{-u} makes Python print without delay.
+Just watch the screen for this one, it's a demo. Some programs run for a long time without a keyboard, like a small web server. The line typed here is \texttt{docker run -d --name web python python -u -m http.server}. The \texttt{-d} runs the container in the background, and \texttt{--name web} names it. You see \texttt{python} twice because the first is the image and the second is the program inside it. The \texttt{-u} makes Python print without delay.
 
-Now \texttt{docker ps} shows a running container named \texttt{web}. The command \texttt{docker logs web} shows what the program has printed, which is a line saying that it is serving HTTP. The command \texttt{docker stop web} stops it. The container can take a few seconds to stop. Now \texttt{docker ps} no longer lists it, and \texttt{docker ps -a} still lists \texttt{web}. Last, \texttt{docker rm web} removes it, and the list under \texttt{-a} no longer shows it.
+Now \texttt{docker ps} shows a running container named \texttt{web}. With \texttt{docker logs web} we see what it has printed, a line saying it's serving HTTP. Then \texttt{docker stop web} stops it, which can take a few seconds. After that, \texttt{docker ps} no longer lists it, but \texttt{docker ps -a} still does. Last, \texttt{docker rm web} removes it, and it's gone from the \texttt{-a} list too.
 
-In recipe terms, the stopped container is a pot left on the stove, and \texttt{rm} clears it away. The image \texttt{python} remains, ready for another run.
+In recipe terms, the stopped container is a pot left on the stove, and \texttt{rm} clears it away. The \texttt{python} image stays, ready for another run.
 
-If the name is already taken, Docker reports a conflict. Remove the old container with \texttt{docker rm web} and run again.
+If the name's already taken, Docker reports a conflict. Remove the old one with \texttt{docker rm web} and run again.
 
-Question for the room. Which of these steps deletes the image? None of them. Next, files.
+Which of these steps deletes the image?
 
-You do not need to type these three commands today. They are listed in the stretch section of the worksheet for anyone who finishes early and wants to try them.}
+None of them. You don't need to type these three commands today. If you finish early and want to try them, they're in the worksheet's stretch section. Now, what about your files?}
 \end{frame}
 
 \begin{frame}{Folder Mounts}
@@ -305,17 +315,19 @@ A mount makes a folder on the laptop appear as a folder inside a container.
   \draw[{Stealth}-{Stealth},thick] (h)--node[above]{\ttfamily -v} (c);
 \end{tikzpicture}
 \note{Minutes 58 to 60.
-So far a container sees only the files in its image. Your files stay on the laptop. The connection between the two is called a mount. Read the sentence on the screen. A mount makes a folder on the laptop appear as a folder inside a container.
+Up to now, a container only sees the files in its image, and yours stay on your laptop. What connects the two is called a mount. Here's the sentence on the slide. A mount makes a folder on the laptop appear as a folder inside a container.
 
-The word appear matters. The files are not copied into the image. The container looks at the same folder that is on your disk. If the program inside writes a file into that folder, the file shows up on your laptop. If the program deletes a file there, the file is gone from your laptop too. So mount only the folder the program needs.
+That word appear matters. Nothing gets copied into the image. The container is looking at the very same folder on your disk. If the program writes a file there, it shows up on your laptop. If it deletes a file there, it's gone from your laptop too. So only mount the folder the program needs.
 
-In recipe terms, the mount is like handing the cook your own bag of vegetables. The recipe does not contain them, and you still own whatever is left in the bag.
+In recipe terms, a mount is like handing the cook your own bag of vegetables. The recipe doesn't contain them, and you still own whatever's left in the bag.
 
-The option for a mount is \texttt{-v}. It takes the laptop folder first, then a colon, then the folder name inside the container.
+The option is \texttt{-v}, the label on the arrow. You give it the laptop folder, then a colon, then the folder name inside the container.
 
-Why does this course need a mount? The ratings data stays on your laptop. It should not be packed into an image that other people might receive. On Thursday your program runs inside a container and reads the data through a mount.
+Why do we need this in the course? Your ratings data stays on your laptop, and it shouldn't be packed into an image that other people might receive. On Thursday your program runs in a container and reads that data through a mount.
 
-Question for the room. Which side of the colon names your laptop? The left side. Here is the command in action.}
+Which side of the colon names your laptop?
+
+The left side. Let's see it in action.}
 \end{frame}
 
 \begin{frame}[fragile]{Folder Mounts}
@@ -329,19 +341,21 @@ $ docker run -v "$(pwd):/work" python ls /work
 hello.txt
 \end{lstlisting}
 \note{Minutes 60 to 63.
-Watch the front screen. The terminal is in a practice folder that holds one text file named \texttt{hello.txt}. The command is long, so take it in pieces. It starts with \texttt{docker run}. Next comes \texttt{-v} and, in quotation marks, \texttt{\$(pwd):/work}. The part \texttt{\$(pwd)} is replaced by the shell with the full path of the current folder. After the colon, \texttt{/work} is the name the folder gets inside the container. Then \texttt{python} is the image. The final words, \texttt{ls /work}, are the program to run inside, in place of the usual Python prompt.
+Eyes on the front screen. We're in a practice folder with one text file, \texttt{hello.txt}. The command's long, so let's take it in pieces. It starts with \texttt{docker run}. Then comes \texttt{-v} and, in quotation marks, \texttt{\$(pwd):/work}. The shell swaps \texttt{\$(pwd)} for the full path of the current folder. After the colon, \texttt{/work} is what the folder is called inside the container. Then \texttt{python} is the image. At the end, \texttt{ls /work} is the program to run inside, instead of the usual Python prompt.
 
-The output is the file name \texttt{hello.txt}. The container listed a folder that lives on this laptop.
+Out comes \texttt{hello.txt}. The container just listed a folder that lives on this laptop.
 
-Now the same command without the \texttt{-v} part. The output says that \texttt{/work} cannot be accessed because no such file or directory exists. Nothing else changed. The mount was the only link.
+Now the same command without the \texttt{-v} part. It says \texttt{/work} can't be accessed because no such file or directory exists. Nothing else changed. The mount was the only link.
 
-The quotation marks protect paths that contain spaces. A common error is running the command from the wrong folder. The container then lists different files, or none. Run \texttt{pwd} first.
+Those quotation marks protect paths with spaces in them. A common mistake is running this from the wrong folder, so the container lists different files, or none. Run \texttt{pwd} first.
 
-You will type a mount command yourself on Thursday with your \texttt{data} folder. Today it stays a demonstration, with a stretch item on the worksheet for early finishers.
+Pick that folder with care. A project folder or small practice folder makes sense. Your whole home folder is far more than any program in this course needs.
 
-Question for the room. Where is \texttt{hello.txt} stored while the container runs? On the laptop. Next you test what a container keeps without a mount.
+You'll type a mount yourself on Thursday with your \texttt{data} folder. Today it stays a demo, though early finishers can try the worksheet's stretch item.
 
-Pick the folder with care. A project folder or a small practice folder is a sensible choice, and your whole home folder is far more than any program in this course needs.}
+While the container runs, where is \texttt{hello.txt} stored?
+
+On the laptop. So what does a container keep without a mount?}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -352,9 +366,9 @@ Pick the folder with care. A project folder or a small practice folder is a sens
   \item Look for the file
 \end{itemize}
 \note{Minutes 63 to 71.
-Work through Part 5 of the worksheet. In one Python container, write a small file and check that it exists. Exit, start a new container from the same image, and check again. Write a prediction before the second check, and stop before running it so that the checkpoint can follow.
+Part 5 of the worksheet lets you find out. In one Python container, write a small file and check that it exists. Exit, start a new container from the same image, and check again. Write down your prediction before that second check, and stop before running it, so the checkpoint can follow.
 
-While circulating, check that each student really exited and ran \texttt{docker run -it python} a second time. Look for typing errors in the \texttt{open} line, which Python reports on the last line of its message. Ask which thing in the recipe picture received the new file. Early finishers can try the mount stretch item at the end of the sheet.}
+As you circulate, make sure each student really exited and ran \texttt{docker run -it python} a second time. Look for typos in the \texttt{open} line, which Python reports on the last line of its message. Ask which thing in the recipe picture got the new file. Early finishers can try the mount stretch item at the end of the sheet.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -364,9 +378,9 @@ While circulating, check that each student really exited and ran \texttt{docker 
 False
 \end{lstlisting}
 \note{Minutes 71 to 75.
-Pause here and run the second check in the new container. Silent work time. Students should see \texttt{False}, after having seen \texttt{True} for the same file in the first container. The reason is that each run starts from the image, and the image never received the file.
+Okay, moment of truth. Run that second check in your new container. This is silent work time. You should see \texttt{False}, even though the same file gave \texttt{True} in the first container. That's because each run starts from the image, and the image never got the file.
 
-The most common failure is a result of \texttt{True}, which means the first container was never left. The fix is to type \texttt{exit()}, check for the terminal prompt, and run \texttt{docker run -it python} again before repeating the two lines.}
+If you're seeing \texttt{True}, you most likely never left the first container. Type \texttt{exit()}, check that you've got your terminal prompt, and run \texttt{docker run -it python} again before repeating the two lines.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -377,9 +391,9 @@ The most common failure is a result of \texttt{True}, which means the first cont
   \item Explain the commands aloud
 \end{itemize}
 \note{Minutes 75 to 87.
-Work through Part 7 of the worksheet. Start the official Python image again from memory, run the short function on the sheet inside it, compare the version with the laptop's version, then explain the commands to a partner.
+Last work block, Part 7 of the worksheet. Start the official Python image again from memory, run the short function from the sheet inside it, compare its version with your laptop's, then explain the commands to a partner.
 
-While circulating, ask students to start the container without looking back at earlier pages. Watch for the indented function lines at the Python prompt, where an empty line ends the definition. Anyone still without a working Docker should complete this part beside a partner and record the error message for follow-up. Warn the room at minute 84.}
+While walking around, ask students to start the container without flipping back to earlier pages. Watch the indented function lines at the Python prompt, where an empty line ends the definition. Anyone who still doesn't have a working Docker should do this part beside a partner and record the error message for follow-up. Warn the room at minute 84.}
 \end{frame}
 
 \begin{frame}{Recipe and Meal}
@@ -396,17 +410,19 @@ While circulating, ask students to start the container without looking back at e
 \bigskip
 An image is a recipe, a container is the cooked meal.
 \note{Minutes 87 to 90.
-Here is the day in five commands, all starting with \texttt{docker}. The version check shows that Docker is installed. Running \texttt{hello-world} shows that it works. Running \texttt{-it python} gives you a Python prompt inside a container. The command \texttt{ps} lists running containers, and \texttt{images} lists the images on your disk.
+Let's wrap up. Read the row from left to right, five commands that all start with \texttt{docker}. The version check shows Docker is installed. Running \texttt{hello-world} shows it works. Running \texttt{-it python} gets you a Python prompt inside a container. Then \texttt{ps} lists running containers, and \texttt{images} lists the images on your disk.
 
 Remember the picture. An image is a recipe, a container is the cooked meal.
 
-Return to the example story about ``works on my machine.'' If the student and the partner both ran the program from one image, they would share the Python version, the packages and the libraries. Their laptops could differ underneath without changing that setup.
+Think back to ``works on my machine.'' If you and your partner both ran the program from one image, you'd share the Python version, the packages and the libraries. Your laptops could differ underneath without changing that setup.
 
-Check yourself with one question. You type \texttt{exit()} inside a Python container. What happens to the container, and what happens to the image? The container stops, and the image stays as it was.
+One question to check yourself. You type \texttt{exit()} inside a Python container. What happens to the container, and what happens to the image?
 
-A repeat of the two run commands is enough practice before the next meeting. Keep Docker Desktop installed. On Thursday you will write a short text file of five lines, build your own image of \texttt{movie-stats} from it, and run your program inside a container with your data folder mounted. Bring the same laptop, with the project folder as it is. Open Docker Desktop before the meeting starts, so that the first command works. Thank you, and see you Thursday.
+The container stops, and the image stays as it was.
 
-If a command fails at home, write down the last lines of the message and bring them with you, so that the problem can be fixed before the building starts.}
+Before next time, repeating the two run commands is enough practice. Keep Docker Desktop installed. On Thursday you'll write a short text file of five lines, build your own image of \texttt{movie-stats} from it, and run your program in a container with your data folder mounted. Bring the same laptop, with the project folder as it is, and open Docker Desktop before we start so your first command works.
+
+If a command fails at home, write down the last lines of the message and bring them, so we can fix it before the building starts. Thanks, and see you Thursday.}
 \end{frame}
 
 \end{document}

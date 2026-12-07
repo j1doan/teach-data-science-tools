@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hi everyone, welcome back to Data Science Tools and Skills. Today's all about SQLite queries. By the time you leave, your \texttt{movie-stats} folder will hold a database and seven saved questions with their answers.
+
+Want to sign in? Scan the code on the screen while people settle. It's optional. Announcements first, then we'll dive in.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -23,27 +29,27 @@
 
 \bigskip
 An example story about a movie club
-\note{Minutes 0 to 2.
-Here is an example story. A student belongs to a film club. One evening the club officer asks a short question: which movie got the most ratings? The student has the file \texttt{ratings.csv}, which holds 100836 rows. Opening the file and counting by eye is out of the question. A spreadsheet could sort it, and then the student would still have to count each block of rows by hand. Next week the officer asks a different question, and the clicking starts over.
+\note{Minutes 1 to 2.
+Imagine you're in a film club. One evening the club officer asks, which movie got the most ratings? You've got \texttt{ratings.csv}, with 100836 rows. Counting by eye is out. A spreadsheet could sort it, but you'd still count each block by hand, and next week's new question starts the clicking over.
 
-Take ten seconds. How would you answer the officer with the Python you already know? Many of you might loop over the rows and fill a dictionary with one count for each movie. That works.
+Take ten seconds. How would you answer with the Python you already know? Maybe you'd loop over the rows and keep a count for each movie in a dictionary. That works.
 
-Today you learn a second way. You store the data in a database once, and then each new question becomes a few lines of text that you can save, rerun and show to another person. By the end of the meeting your \texttt{movie-stats} folder will hold a database and seven saved questions with their answers. One of the questions counts ratings for each user, and the officer's question about movies follows the same pattern. The movie titles arrive on Thursday. Until then, a movie is known by its number, and that is enough to practice every kind of question on the ratings. First, three words need clear meanings.}
+Today's second way is to store the data in a database once. Then each new question is a few lines of text you can save, rerun and show someone. One of your seven counts ratings for each user, and the officer's question about movies follows the same pattern. Titles arrive Thursday. Until then a movie is just its number, which is enough to practice every kind of question on the ratings. First, three words.}
 \end{frame}
 
 \begin{frame}{Ratings Questions}
 \begin{itemize}
   \item A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record.\end{itemize}
 \note{Minutes 2 to 4.
-Read the statement on the screen, and listen for a second one. A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record. SQL is Structured Query Language, the language used to create tables and to request rows from tables. One SQL request is called a query.
+Read the statement on the screen, and listen for a second one. A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record. And here's the second. SQL is Structured Query Language, the language used to create tables and to request rows from tables. One SQL request is called a query.
 
-In your project there are two tables. The table \texttt{movies} has one row for each movie. The table \texttt{ratings} has one row for each rating that a user gave.
+Your project has two tables. \texttt{movies} has one row for each movie. \texttt{ratings} has one row for each rating a user gave.
 
-The database program used here is SQLite. Python can talk to it through a module named \texttt{sqlite3}, which comes with Python, so you install nothing new today. SQLite keeps the whole database in one file on your laptop. In this project that file is named \texttt{movies.db}. Your \texttt{.gitignore} file already lists that name, so the database stays out of Git. Anyone can rebuild it from the two CSV files.
+Our database program is SQLite. Python talks to it through a module named \texttt{sqlite3}, which comes with Python, so there's nothing new to install. SQLite keeps the whole database in one file on your laptop, and ours is called \texttt{movies.db}. Your \texttt{.gitignore} already lists that name, so the database stays out of Git. That's fine, because anyone can rebuild it from the two CSV files.
 
-Question for the room. You already know a DataFrame in pandas. What does a table share with a DataFrame? Both have named columns and rows. One difference is that the database file stays on disk after your program ends, ready for the next question.
+You already know a DataFrame from pandas. What does a table have in common with it? Both have named columns and rows. One difference is that the database file stays on disk after your program ends, ready for the next question.
 
-Next you will look at the file that describes the two tables. Keep VS Code and a terminal side by side. Save the file after typing, because the loading script reads the saved copy from disk.}
+Coming up is the file that describes those two tables. Put VS Code and a terminal side by side. After you type, save, because the loading script reads the saved copy from disk.}
 \end{frame}
 
 \begin{frame}[fragile]{Database Setup}
@@ -64,17 +70,17 @@ CREATE TABLE ratings (
 );
 \end{lstlisting}
 \note{Minutes 4 to 7.
-This file is written in SQL. It creates two empty tables. You will type it yourself in VS Code, inside a folder named \texttt{sql} in your project.
+Here's that file, written in SQL. It creates two empty tables. You'll type it yourself in VS Code, inside a folder named \texttt{sql} in your project.
 
-The statement \texttt{CREATE TABLE movies} makes a table named \texttt{movies}. Inside the parentheses, each line names one column and gives its type. \texttt{INTEGER} means a whole number, \texttt{TEXT} means text, and \texttt{REAL} means a decimal number. Commas separate the columns, and the last column has no comma after it. Each statement ends with a semicolon.
+Look at the top half. \texttt{CREATE TABLE movies} makes a table named \texttt{movies}. Inside the parentheses, each line names a column and gives its type. \texttt{INTEGER} is a whole number, \texttt{TEXT} is text, and \texttt{REAL} is a decimal number. Commas separate the columns, and the last one gets no comma. Each statement ends with a semicolon.
 
-The second table holds one rating per row: who rated, which movie, what score and when. The column \texttt{rating\_time} counts seconds since January 1, 1970.
+The bottom half holds one rating per row, with who rated, which movie, what score and when. \texttt{rating\_time} counts seconds since January 1, 1970. You'll also see \texttt{PRIMARY KEY} and \texttt{REFERENCES}, which describe how the tables connect. Type them as shown, and Thursday explains both.
 
-Two phrases deserve a short mention. \texttt{PRIMARY KEY} and \texttt{REFERENCES} describe how the two tables connect. Type them as shown. Thursday explains both.
+Compare the names with the CSV files. The file says \texttt{movieId}, but the table says \texttt{movie\_id}, with an underscore. The loading script renames the columns, so every query today uses the underscore names.
 
-Compare the column names with the CSV files. The file calls a column \texttt{movieId}, and the table calls it \texttt{movie\_id} with an underscore. The loading script renames the columns, so in every query today you type the underscore names.
+Watch out for an extra comma before a closing parenthesis. SQLite reports a syntax error near that parenthesis. Delete the comma, save, and read the file once more from top to bottom. Also check that it's named exactly \texttt{schema.sql} and both table names are plural.
 
-A likely error is an extra comma before the closing parenthesis. SQLite then reports a syntax error near that parenthesis. Delete the comma and save. Then read the file once more from top to bottom. Also check that the file name is exactly schema.sql and that both table names are in the plural. Question for the room. Which column appears in both tables? It is movie\_id. You will use it often. Next, a script fills these empty tables.}
+Which column shows up in both tables? It's \texttt{movie\_id}, and you'll use it a lot. A script fills these empty tables for you.}
 \end{frame}
 
 \begin{frame}{Database Setup}
@@ -91,15 +97,17 @@ A likely error is an extra comma before the closing parenthesis. SQLite then rep
 
 \texttt{python load\_db.py}
 \note{Minutes 7 to 10.
-The instructor supplies two scripts today, \texttt{load\_db.py} and \texttt{run\_sql.py}. Copy both into the top of your \texttt{movie-stats} folder, next to \texttt{stats.py}.
+The instructor gives you two scripts today, \texttt{load\_db.py} and \texttt{run\_sql.py}. Copy both into the top of your \texttt{movie-stats} folder, next to \texttt{stats.py}.
 
-The script \texttt{load\_db.py} does the loading. It deletes any old \texttt{movies.db}, creates a new one, runs your \texttt{schema.sql}, reads the two CSV files with pandas, renames the columns and appends the rows to the tables.
+Follow the picture from left to right. \texttt{load\_db.py} deletes any old \texttt{movies.db}, creates a new one, runs your \texttt{schema.sql}, reads the two CSV files with pandas, renames the columns and appends the rows to the tables.
 
-To run it, move into the project folder with \texttt{cd \textasciitilde/movie-stats}. Turn on the virtual environment with \texttt{source .venv/bin/activate}. Then type \texttt{python load\_db.py}. When it works, it prints nothing, and the prompt comes back. A new file named \texttt{movies.db} appears in the folder. You can run the script again at any time, because it starts from a fresh file.
+To run it, go to your project with \texttt{cd \textasciitilde/movie-stats}. Turn on the virtual environment with \texttt{source .venv/bin/activate}. Then type \texttt{python load\_db.py}. If it works, it prints nothing, the prompt comes back, and \texttt{movies.db} appears in the folder. Rerun it whenever you like, since it starts from a fresh file.
 
-Two errors are likely. The message \texttt{No module named 'pandas'} means the virtual environment is off, so activate it and run the command again. A \texttt{FileNotFoundError} that names \texttt{sql/schema.sql} or a CSV file means that file is missing or saved in the wrong place. If Python cannot open \texttt{load\_db.py}, the terminal is in another folder. Check with \texttt{pwd} and \texttt{ls}. Both commands only look and change nothing.
+Two errors are likely. \texttt{No module named 'pandas'} means the virtual environment is off, so activate it and run again. A \texttt{FileNotFoundError} naming \texttt{sql/schema.sql} or a CSV file means that file is missing or in the wrong place. And if Python can't open \texttt{load\_db.py}, you're in another folder. Check with \texttt{pwd} and \texttt{ls}, which only look and change nothing.
 
-Question for the room. Why is it safe to delete \texttt{movies.db}? One command rebuilds it from the CSV files. Anything you would miss belongs in a text file, such as your queries. Before the practice block, find the two scripts and confirm that the folder named sql exists inside your project folder. The data folder with both CSV files has been there since the first week. Your turn now.}
+Why is it safe to delete \texttt{movies.db}? One command rebuilds it from the CSV files. Anything you'd miss, like your queries, belongs in a text file.
+
+Before you start, find the two scripts and make sure the \texttt{sql} folder is inside your project. The \texttt{data} folder with both CSV files has been there since week one. Your turn.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -110,7 +118,7 @@ Question for the room. Why is it safe to delete \texttt{movies.db}? One command 
   \item Run \texttt{check.sql}
 \end{itemize}
 \note{Minutes 10 to 17.
-Work through Part 1 of the worksheet. Copy the two supplied scripts into \texttt{movie-stats}, type \texttt{sql/schema.sql}, activate the virtual environment and run \texttt{python load\_db.py}. Then create \texttt{sql/check.sql} with the two counting lines on the worksheet and run \texttt{python run\_sql.py sql/check.sql}. Help a neighbor after your own screen is done, and let the neighbor type.
+Grab Part 1 of the worksheet. Copy the two supplied scripts into \texttt{movie-stats}, type \texttt{sql/schema.sql}, activate the virtual environment and run \texttt{python load\_db.py}. After that, make \texttt{sql/check.sql} with the two counting lines on the worksheet and run \texttt{python run\_sql.py sql/check.sql}. Once your own screen is done, help a neighbor, and let them do the typing.
 
 While circulating, look for a terminal outside \texttt{movie-stats}, an inactive virtual environment, a schema file saved without the \texttt{sql} folder, a missing \texttt{data} folder and an extra comma in the schema. A student without the CSV files needs them from the instructor now.}
 \end{frame}
@@ -125,9 +133,9 @@ SELECT COUNT(*) FROM ratings
 (100836,)
 \end{lstlisting}
 \note{Minutes 17 to 20.
-Pause here and run the command. Silent work time. Students should see each query printed, followed by \texttt{(9742,)} for movies and \texttt{(100836,)} for ratings. The parentheses and the comma mean that each answer is a row with one value.
+Let's pause so you can run the command. This is silent work time. You should see each query printed, followed by \texttt{(9742,)} for movies and \texttt{(100836,)} for ratings. Those parentheses and the comma just mean each answer is a row with one value.
 
-The most common failure is \texttt{no such table: movies}. The loading step did not finish, often because of a typing error in \texttt{schema.sql}. The fix is to correct the file, run \texttt{python load\_db.py} until it prints nothing, and then run the check again.}
+The failure you'll most likely hit is \texttt{no such table: movies}. That means loading didn't finish, often because of a typo in \texttt{schema.sql}. Fix the file, run \texttt{python load\_db.py} until it prints nothing, then run the check again.}
 \end{frame}
 
 \begin{frame}[fragile]{Row Selection}
@@ -140,17 +148,19 @@ LIMIT 3;
 \bigskip
 SQL is Structured Query Language, the language used to create tables and to request rows from tables. One SQL request is called a query.
 \note{Minutes 20 to 23.
-Now you ask questions. The routine from the last block gave you a loaded database. Every query today reads from that database. This query has three lines. The word \texttt{SELECT} is followed by the columns you want to see, here \texttt{title} and \texttt{genres}, separated by a comma. The word \texttt{FROM} is followed by the table. The word \texttt{LIMIT} is followed by the largest number of rows to return. The semicolon marks the end of the query.
+You've got a loaded database, so now you get to ask it things. Every query today reads from it.
 
-Read it as a sentence: select title and genres from movies, and stop after three rows. The answer is again a small table, with two columns and three rows. A query only reads. The stored table stays as it was.
+Look at the three lines in the box. After \texttt{SELECT} come the columns you want to see, here \texttt{title} and \texttt{genres}, with a comma between them. After \texttt{FROM} comes the table. After \texttt{LIMIT} comes the largest number of rows to return. The semicolon ends the query.
 
-A star in place of the column names, as in \texttt{SELECT * FROM movies}, means every column. Keep \texttt{LIMIT} with the star while exploring. The table \texttt{ratings} has 100836 rows, and printing all of them floods the terminal. If that happens, press Ctrl-C.
+Read it like a sentence. Select title and genres from movies, and stop after three rows. What comes back is a small table again, two columns and three rows. A query only reads, so the stored table stays as it was.
 
-SQL accepts small or capital letters for its own words. The course writes them in capitals so that you can tell them apart from table and column names.
+Put a star where the column names go, as in \texttt{SELECT * FROM movies}, and you get every column. Keep \texttt{LIMIT} with the star while you explore. \texttt{ratings} has 100836 rows, and printing them all floods your terminal. If that happens, press Ctrl-C.
 
-A likely error is \texttt{no such column: movieId}. The CSV file uses that spelling, and the table uses \texttt{movie\_id}. Another is a missing comma between two column names. SQLite then reads the second word as a new label for the first column, and one column disappears from the answer.
+SQL takes its own words in small or capital letters. We write them in capitals so you can tell them apart from table and column names.
 
-Next you will see where queries live and how to run them.}
+You might see \texttt{no such column: movieId}. That's the CSV spelling, and the table uses \texttt{movie\_id}. Another slip is a missing comma between two column names. SQLite then reads the second word as a new label for the first column, and a column vanishes from your answer.
+
+So where do queries live, and how do you run them?}
 \end{frame}
 
 \begin{frame}{Row Selection}
@@ -165,17 +175,17 @@ run \texttt{python run\_sql.py sql/queries.sql}\;
 read the rows and correct the query\;
 \end{algorithm}
 \note{Minutes 23 to 25.
-This is the routine for every question today and on Thursday. Your input is a question and the database. Your output is a saved query and the rows it returns.
+Here's the routine for every question, today and Thursday. You start with a question and the database. You end with a saved query and the rows it returns.
 
-First, in the file \texttt{sql/queries.sql}, write a comment line. A comment in SQL starts with two hyphens, and the database skips it. Put the question number and a few words there, for example number 2, ten newest ratings. Second, write the query under the comment and end it with a semicolon. Third, save the file. Fourth, in the terminal, run \texttt{python run\_sql.py sql/queries.sql}. Fifth, read the output.
+Follow the steps down the slide. First, in \texttt{sql/queries.sql}, write a comment line. SQL comments start with two hyphens, and the database skips them. Put the question number and a few words there, like number 2, ten newest ratings. Second, write the query under the comment and end it with a semicolon. Third, save. Fourth, run \texttt{python run\_sql.py sql/queries.sql} in the terminal. Fifth, read the output and fix the query if needed.
 
-The script prints each query with its comment, and then one line for each row, written in parentheses like a Python tuple. It runs every query in the file each time, so the newest answer is at the bottom.
+The script prints each query with its comment, then one line per row, in parentheses like a Python tuple. It runs every query in the file each time, so your newest answer is at the bottom.
 
-The script cuts the file at every semicolon. Keep semicolons out of comments and out of text inside a query.
+One catch. The script cuts the file at every semicolon, so keep semicolons out of comments and out of text inside a query.
 
-A likely error is a missing semicolon between two queries. The script then sends both as one, and SQLite reports a syntax error near the second \texttt{SELECT}. If nothing new appears after an edit, check that you saved the file.
+If you forget the semicolon between two queries, the script sends both as one, and SQLite reports a syntax error near the second \texttt{SELECT}. And if nothing new shows up after an edit, check that you saved.
 
-Question for the room. Why keep the queries in a file instead of typing them once? The file can be rerun, reviewed and committed. Next, you will keep only the rows you care about.}
+Why keep queries in a file instead of typing them once? A file can be rerun, reviewed and committed. Now let's keep only the rows you care about.}
 \end{frame}
 
 \begin{frame}[fragile]{Row Filters}
@@ -188,15 +198,17 @@ WHERE rating = 5.0;
 \bigskip
 \texttt{WHERE} keeps the rows that pass a test
 \note{Minutes 25 to 28.
-The word \texttt{WHERE} adds a test. The database checks the test on each row and keeps the rows that pass. Here the test is that the rating equals 5.0. Notice the single equals sign. Python uses two for a comparison, and the usual SQL form uses one.
+The new word here is \texttt{WHERE}, and it adds a test. The database checks each row and keeps the ones that pass. This test says the rating equals 5.0. Notice the single equals sign. Python uses two to compare, and the usual SQL form uses one.
 
-Other comparisons look familiar: greater than, less than, greater than or equal to, and less than or equal to. Text values go in single quotes. For example, \texttt{WHERE genres = 'Comedy'} keeps the movies whose genre text is exactly the word Comedy. The match includes capital letters, so a lowercase spelling finds nothing. No error appears in that case, only an empty answer, so read your spelling when nothing comes back. Compare the word on your screen with the quoted word letter by letter. A movie whose genre text lists Comedy together with another genre also fails this test, because the whole text differs.
+The other comparisons will look familiar, with greater than, less than, greater than or equal to, and less than or equal to.
 
-The clauses have a fixed order. \texttt{SELECT} comes first, then \texttt{FROM}, then \texttt{WHERE}. Putting \texttt{WHERE} before \texttt{FROM} gives a syntax error.
+Text values go in single quotes. For example, \texttt{WHERE genres = 'Comedy'} keeps movies whose genre text is exactly the word Comedy. Capital letters count, so a lowercase spelling finds nothing. You won't get an error, only an empty answer. When nothing comes back, compare your word with the real one letter by letter. A movie that lists Comedy along with another genre fails too, because the whole text differs.
 
-A likely error is leaving out the quotes around Comedy. SQLite then looks for a column with that name and reports \texttt{no such column: Comedy}. Add the single quotes. Then save the file and run it again. Use the straight quote key. Curly quotes pasted from a document also fail.
+Clauses have a fixed order. \texttt{SELECT} first, then \texttt{FROM}, then \texttt{WHERE}. Put \texttt{WHERE} before \texttt{FROM} and you get a syntax error.
 
-Question for the room. How would you ask for ratings below 2? The test is \texttt{WHERE rating < 2}. Next, a picture of the test at work on three rows.}
+Forget the quotes around Comedy, and SQLite goes looking for a column with that name and says \texttt{no such column: Comedy}. Add the single quotes, save and run it again. Use the straight quote key, since curly quotes pasted from a document fail too.
+
+How would you ask for ratings below 2? You'd write \texttt{WHERE rating < 2}. Let's watch a test work on three rows.}
 \end{frame}
 
 \begin{frame}{Row Filters}
@@ -210,11 +222,11 @@ Question for the room. How would you ask for ratings below 2? The test is \textt
 \bigskip
 Practice rows, typed by hand
 \note{Minutes 28 to 29.
-These three rows are made up for practice, so you can check every answer by eye. User 1 gave movie 10 a 5.0 and movie 20 a 3.0. User 2 gave movie 10 a 4.0.
+These three rows on the left are made up for practice, so you can check every answer by eye. User 1 gave movie 10 a 5.0 and movie 20 a 3.0. User 2 gave movie 10 a 4.0.
 
-The test on the arrow asks for a rating of at least 4. Which rows pass? Say it to your neighbor. The first and the third pass. The second has 3.0 and is dropped. The query selects only \texttt{user\_id} and \texttt{movie\_id}, so the answer shows two values per row.
+The arrow asks for a rating of at least 4. Which rows pass? Tell your neighbor. The first and third do, and the 3.0 gets dropped. We only select \texttt{user\_id} and \texttt{movie\_id}, so each answer row shows two values.
 
-Two tests can be joined with the word \texttt{AND}. Adding \texttt{AND user\_id = 2} to the same query leaves one row, user 2 with movie 10. Next, the order of the rows.}
+You can join two tests with \texttt{AND}. Add \texttt{AND user\_id = 2} and you're left with one row, user 2 with movie 10. What order do rows come in?}
 \end{frame}
 
 \begin{frame}[fragile]{Sort Order}
@@ -228,13 +240,15 @@ LIMIT 10;
 \bigskip
 \texttt{DESC} sorts from largest to smallest
 \note{Minutes 29 to 31.
-A database gives no promise about row order unless you ask for one. The same rows can come back in a different order from what you expect. The clause \texttt{ORDER BY} names the column to sort by. Without another word, the order runs from small to large. The word \texttt{DESC}, short for descending, reverses it.
+A database doesn't promise any row order unless you ask for one, so the same rows can come back in an order you didn't expect. \texttt{ORDER BY} names the column to sort by. On its own it goes from small to large. \texttt{DESC}, short for descending, flips that.
 
-Here the sort column is \texttt{rating\_time}. A larger number means a later moment, so sorting in descending order puts the newest ratings on top. Then \texttt{LIMIT 10} keeps the first ten. The output has ten rows with four values each: user, movie, rating and time. This is question 2 of your project.
+In the box we sort by \texttt{rating\_time}. A bigger number means a later moment, so descending puts the newest ratings on top, and \texttt{LIMIT 10} keeps the first ten. You'll get ten rows with four values each, which are user, movie, rating and time. That's question 2 of your project.
 
-For text, ascending order is alphabetical for words that start with the same kind of letter. Titles that start with a digit or a quotation mark come before titles that start with a letter. Ties in the sort column can appear in either order, so two laptops can list equal times differently. That difference is expected and needs no fix. Question 7 asks for Comedy titles in alphabetical order, limited to 20. Which clauses will you need? You need \texttt{WHERE}, \texttt{ORDER BY title} and \texttt{LIMIT 20}, in that order.
+With text, ascending order is alphabetical for words that start with the same kind of letter. Titles starting with a digit or a quotation mark come before titles starting with a letter. Ties can land in either order, so two laptops may list equal times differently. That's expected, and there's nothing to fix.
 
-A likely error is writing \texttt{LIMIT} before \texttt{ORDER BY}, which gives a syntax error. Your turn to write queries.}
+Question 7 asks for Comedy titles in alphabetical order, limited to 20. Which clauses do you need? You need \texttt{WHERE}, \texttt{ORDER BY title} and \texttt{LIMIT 20}, in that order.
+
+If you write \texttt{LIMIT} before \texttt{ORDER BY}, you'll get a syntax error. Time to write some queries.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -245,7 +259,7 @@ A likely error is writing \texttt{LIMIT} before \texttt{ORDER BY}, which gives a
   \item Run after each query
 \end{itemize}
 \note{Minutes 31 to 52.
-Work through Part 3 of the worksheet. Start with the three practice rows on paper and write each answer before touching the keyboard. Then create \texttt{sql/queries.sql}, add question 2 with its comment line, run the file, and do the same for question 7. Finish the changes listed on the worksheet.
+Open Part 3 of the worksheet. Start with the three practice rows on paper, and write each answer before you touch the keyboard. Then create \texttt{sql/queries.sql}, add question 2 with its comment line and run the file. Do the same for question 7, and finish the changes listed on the worksheet.
 
 While circulating, ask each student to read a query aloud as a sentence. Look for \texttt{movieId} typed in place of \texttt{movie\_id}, missing single quotes, a missing semicolon, clauses in the wrong order and an unsaved file. Early finishers can try the two tests joined with \texttt{AND}. Give a time reminder at minute 48.}
 \end{frame}
@@ -261,9 +275,9 @@ While circulating, ask each student to read a query aloud as a sentence. Look fo
 \bigskip
 \texttt{python run\_sql.py sql/queries.sql}
 \note{Minutes 52 to 55.
-Pause and run the whole file. Silent work time. Students should see query 2 followed by ten rows of four values, with the last value falling or staying equal down the list. Under query 7 they should see no more than 20 titles in alphabetical order, each as a row with one value.
+Time to stop and run the whole file. This is silent work time. Under query 2 you should see ten rows of four values, with the last value falling or staying equal as you go down. Under query 7 you should see no more than 20 titles in alphabetical order, each as a row with one value.
 
-The most common failure is a syntax error near the second \texttt{SELECT}. A semicolon is missing at the end of query 2. Add it, save and run again. If query 7 returns no rows, check the capital C and the spelling of Comedy.}
+The usual failure is a syntax error near the second \texttt{SELECT}, which means query 2 is missing its semicolon. Add it, save and run again. If query 7 returns no rows, check the capital C and the spelling of Comedy.}
 \end{frame}
 
 \begin{frame}{Aggregate Functions}
@@ -274,15 +288,15 @@ The most common failure is a syntax error near the second \texttt{SELECT}. A sem
   \draw[arr] (t)--node[above]{many rows} node[below]{one row} (r);
 \end{tikzpicture}
 \note{Minutes 55 to 58.
-So far each answer row came from one stored row. An aggregate function is different. It reads many rows and returns one value.
+So far, every answer row came from one stored row. An aggregate function works differently. It reads many rows and returns one value, which is what the arrow in the picture shows.
 
-Take the three practice ratings, 5.0, 3.0 and 4.0. \texttt{COUNT(*)} counts the rows and gives 3. \texttt{AVG(rating)} gives the mean. The sum is 12.0, divided by 3, so the answer is 4.0.
+Take our three practice ratings, 5.0, 3.0 and 4.0. \texttt{COUNT(*)} counts the rows and gives 3. \texttt{AVG(rating)} gives the mean. They add up to 12.0, divide by 3, and you get 4.0.
 
-Three more functions work the same way. \texttt{SUM(rating)} adds the values and gives 12.0 here. \texttt{MIN(rating)} gives the smallest value, 3.0. \texttt{MAX(rating)} gives the largest, 5.0. All of them go after the word \texttt{SELECT}, in the place where column names went before. You can ask for several at once, separated by commas, and the answer is one row with several values. The star inside the count means whole rows. Keep the star there, since you are counting rows and no single column. You will use the count and the mean most often.
+Three more work the same way. \texttt{SUM(rating)} adds the values, so 12.0 here. \texttt{MIN(rating)} gives the smallest, 3.0, and \texttt{MAX(rating)} the largest, 5.0. They all go after \texttt{SELECT}, where the column names went before. Ask for several at once with commas, and you get one row with several values. The star inside the count means whole rows. Keep it there, since you're counting rows and no single column. Count and mean are the ones you'll use most.
 
-An aggregate can be combined with \texttt{WHERE}. The filter runs first, and then the function reads the rows that passed. Question for the room. With \texttt{WHERE rating >= 4} added, what does \texttt{COUNT(*)} return on the practice rows? Two rows pass, so the answer is 2.
+You can mix in \texttt{WHERE}. The filter runs first, then the function reads whatever passed. If we add \texttt{WHERE rating >= 4}, what does \texttt{COUNT(*)} return on the practice rows? Two rows pass, so it's 2.
 
-Python has related tools. You used \texttt{len} and a pandas mean in \texttt{stats.py}. The database can now give the same mean from its own copy of the data, which is a useful way to check both. Two separate tools that agree give you more confidence. Next, the exact queries for your project.}
+Python has related tools. You used \texttt{len} and a pandas mean in \texttt{stats.py}. Now the database can give you that mean from its own copy of the data, which is a handy way to check both. When two separate tools agree, you can be more confident. Here's how that looks for your project.}
 \end{frame}
 
 \begin{frame}[fragile]{Aggregate Functions}
@@ -296,13 +310,17 @@ SELECT MIN(rating), MAX(rating), SUM(rating)
 FROM ratings;
 \end{lstlisting}
 \note{Minutes 58 to 60.
-Here are three queries on the real table. The first counts the ratings equal to 5.0. The filter keeps the matching rows, and then the count reads them. That is question 3 of your project. The second returns the mean of all ratings, which is question 4. The third shows the smallest rating, the largest rating and the sum, for practice at the keyboard.
+The box has three queries on the real table. The top one counts ratings equal to 5.0. The filter keeps the matching rows, then the count reads them. That's question 3. The middle one gives the mean of all ratings, which is question 4. The bottom one is keyboard practice, with the smallest rating, the largest and the sum.
 
-Each answer is a single row. The mean prints with many decimal places. Your \texttt{stats.py} prints the same mean rounded to two places, so compare the first digits. A few digits are enough. If they disagree, check that the query has no \texttt{WHERE} line left over. The third query shows several functions in one line, and its three values appear in the order you wrote them. Add the comment lines for questions 3 and 4 when you save these in your file. You will do that in the lab, after the next idea. Read each comment aloud before you run it, to check that the query matches the question.
+Each answer is a single row. The third query packs several functions into one line, and its three values come out in the order you wrote them.
 
-A likely error is \texttt{no such function}, which comes from a misspelled name such as \texttt{AVERAGE}. The name in SQL is \texttt{AVG}.
+The mean prints with lots of decimal places. Your \texttt{stats.py} prints the same mean rounded to two, so compare the first digits. A few are enough. If they disagree, check for a leftover \texttt{WHERE} line.
 
-One question remains. These functions give one number for the whole table. What if you want one number for each group?}
+You'll save these with comment lines for questions 3 and 4 in the lab, after one more idea. Read each comment aloud before you run it, to check that the query matches the question.
+
+If you see \texttt{no such function}, you've probably misspelled a name, like \texttt{AVERAGE}. SQL calls it \texttt{AVG}.
+
+All of these give one number for the whole table. What if you want one number for each group?}
 \end{frame}
 
 \begin{frame}{Grouped Counts}
@@ -317,17 +335,17 @@ One question remains. These functions give one number for the whole table. What 
 \bigskip
 \texttt{GROUP BY} sorts cards into piles and counts each pile.
 \note{Minutes 60 to 63.
-Here is the picture for the next idea. \texttt{GROUP BY} sorts cards into piles and counts each pile.
+Here's a way to picture it. \texttt{GROUP BY} sorts cards into piles and counts each pile.
 
-Imagine that every rating is written on its own card. The card shows the user, the movie and the score. You hold a stack of mixed cards, and the question is how many ratings each movie has. You would put the cards for movie 10 in one pile and the cards for movie 20 in another. After the last card is placed, you count each pile and write down the movie number with its count.
+Imagine every rating is written on its own card, showing the user, the movie and the score. You're holding a mixed stack, and you want to know how many ratings each movie has. So you drop movie 10's cards in one pile and movie 20's in another. Once the last card is down, you count each pile and write the movie number with its count.
 
-On the practice rows there are three cards. Two of them name movie 10 and one names movie 20. The answer has two lines, movie 10 with 2 and movie 20 with 1. Nobody has to name the piles in advance. The number of answer rows equals the number of piles.
+The picture uses our practice rows. That's three cards, two for movie 10 and one for movie 20. Your answer has two lines, movie 10 with 2 and movie 20 with 1. Nobody has to name the piles ahead of time, and you get as many answer rows as piles.
 
-You can do more than count. Once the cards are in piles, you can average the scores inside each pile. Movie 10 has 5.0 and 4.0, with a mean of 4.5. Movie 20 has one score, 3.0.
+Counting isn't the only option. With the cards in piles, you can average the scores inside each one. Movie 10 has 5.0 and 4.0, so its mean is 4.5. Movie 20 has just the one score, 3.0.
 
-Question for the room. If you made piles by \texttt{user\_id} instead, how many piles would the three cards form? There are two users, so two piles, with two cards for user 1 and one card for user 2.
+Say you piled by \texttt{user\_id} instead. How many piles would those three cards make? There are two users, so two piles, with two cards for user 1 and one for user 2.
 
-Now go back to the example story. The club officer's question asks for the tallest pile when cards are piled by movie. Next, the query that builds the piles.}
+Think back to the film club. The officer is asking for the tallest pile when you pile by movie. Let's see the query that builds the piles.}
 \end{frame}
 
 \begin{frame}[fragile]{Grouped Counts}
@@ -342,17 +360,15 @@ LIMIT 3;
 \bigskip
 Practice rows give \texttt{(10, 2)} and \texttt{(20, 1)}
 \note{Minutes 63 to 66.
-Read it line by line. \texttt{SELECT} asks for the movie number and a count. The words \texttt{AS n} give the count column a short name. \texttt{FROM} names the table. \texttt{GROUP BY movie\_id} makes one pile for each movie. \texttt{ORDER BY n DESC} puts the largest count on top. \texttt{LIMIT 3} keeps three lines. Without the order line, the three rows could be any three piles. With it, the tallest pile is on the first line.
+Let's go down the box line by line. \texttt{SELECT} asks for the movie number and a count, and \texttt{AS n} gives that count column a short name. \texttt{FROM} names the table. \texttt{GROUP BY movie\_id} makes one pile per movie. \texttt{ORDER BY n DESC} puts the biggest count on top, and \texttt{LIMIT 3} keeps three lines. Without the order line, you could get any three piles. With it, the tallest pile is first.
 
-On the practice rows only two piles exist, so the answer has two rows: movie 10 with 2, then movie 20 with 1. On the full table the output has three rows, each with a movie number and a count.
+Our practice rows only make two piles, so you'd get movie 10 with 2, then movie 20 with 1. On the full table you get three rows, each with a movie number and a count. That answers the officer with a number instead of a title. Titles sit in the other table, and Thursday connects them.
 
-This answers the officer's question with a number in place of a title. The titles sit in the other table, and Thursday connects them.
+After \texttt{SELECT}, stick to the grouped column or an aggregate. If you add \texttt{rating} by itself, SQLite still runs and shows a value from one card in the pile, which misleads a reader. Use \texttt{AVG(rating)} to describe the whole pile.
 
-The columns after \texttt{SELECT} should be the grouped column or an aggregate. If you add \texttt{rating} alone, SQLite still runs and shows a value from one card in the pile, which misleads a reader. Write \texttt{AVG(rating)} to describe the whole pile.
+Questions 5 and 6 follow this pattern. Question 5 counts rows for each rating value, ordered by rating. Question 6 finds the ten users with the most rows. Which column goes after \texttt{GROUP BY} in each? It's \texttt{rating} for 5 and \texttt{user\_id} for 6.
 
-Questions 5 and 6 of your project use this pattern. Question 5 counts rows for each rating value, ordered by rating. Question 6 finds the ten users with the most rows. Which column goes after \texttt{GROUP BY} in each? The answers are \texttt{rating} and \texttt{user\_id}.
-
-A likely error is \texttt{ORDER BY} written above \texttt{GROUP BY}, which gives a syntax error. Your lab starts now.}
+If \texttt{ORDER BY} lands above \texttt{GROUP BY}, that's a syntax error. On to the lab.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -363,7 +379,7 @@ A likely error is \texttt{ORDER BY} written above \texttt{GROUP BY}, which gives
   \item Answer the officer
 \end{itemize}
 \note{Minutes 66 to 84.
-Work through Part 5 of the worksheet. Add questions 1, 3 and 4 with aggregates, then questions 5 and 6 with \texttt{GROUP BY}. Keep the queries in number order in \texttt{sql/queries.sql}, so question 1 goes above question 2. Run the file after each query. Then write the query for the club officer and finish the written items. The stretch item is for early finishers.
+Head to Part 5 of the worksheet. Add questions 1, 3 and 4 with aggregates, then 5 and 6 with \texttt{GROUP BY}. Keep \texttt{sql/queries.sql} in number order, so question 1 goes above question 2. Run the file after each query. Then write the query for the club officer and finish the written items. There's a stretch item if you're done early.
 
 While circulating, ask students to predict the number of output rows before each run. Look for a missing \texttt{GROUP BY}, a count that is never sorted, \texttt{DESC} left out of question 6 and semicolons inside comment lines. Anyone behind should finish questions 1 to 6 first. Give a time reminder at minute 80.}
 \end{frame}
@@ -379,9 +395,9 @@ While circulating, ask students to predict the number of output rows before each
 \bigskip
 First answer \texttt{(100836,)}
 \note{Minutes 84 to 87.
-Pause and run \texttt{python run\_sql.py sql/queries.sql}. Silent work time. Students should see seven queries, each followed by rows. The first answer is \texttt{(100836,)}. Question 5 shows one row for each rating value, from small to large. Question 6 shows ten rows with a user number and a count, largest count first.
+Hold up for a moment and run \texttt{python run\_sql.py sql/queries.sql}. This is silent work time. You should see seven queries, each followed by rows. The first answer is \texttt{(100836,)}. Question 5 shows one row for each rating value, small to large. Question 6 shows ten rows with a user number and a count, biggest count first.
 
-The most common failure is a single row under question 5 or 6. The \texttt{GROUP BY} line is missing, so the whole table became one pile. Add the line above \texttt{ORDER BY}, save and run again.}
+The common problem is a single row under question 5 or 6. That means the \texttt{GROUP BY} line is missing, so the whole table became one pile. Add it above \texttt{ORDER BY}, save and run again.}
 \end{frame}
 
 \begin{frame}{Ratings Questions}
@@ -398,15 +414,15 @@ The most common failure is a single row under question 5 or 6. The \texttt{GROUP
 \bigskip
 \texttt{GROUP BY} sorts cards into piles and counts each pile.
 \note{Minutes 87 to 90.
-Here is the whole meeting on one line. A query starts with \texttt{SELECT} and \texttt{FROM}. Then, when needed, come \texttt{WHERE}, \texttt{GROUP BY}, \texttt{ORDER BY} and \texttt{LIMIT}, written in the order on the screen. The aggregate functions \texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MIN} and \texttt{MAX} go after \texttt{SELECT}. Remember the picture. \texttt{GROUP BY} sorts cards into piles and counts each pile.
+Look along the row of boxes, because that's the whole meeting. A query starts with \texttt{SELECT} and \texttt{FROM}. Then, if you need them, come \texttt{WHERE}, \texttt{GROUP BY}, \texttt{ORDER BY} and \texttt{LIMIT}, in the order on the screen. \texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MIN} and \texttt{MAX} go after \texttt{SELECT}. And remember, \texttt{GROUP BY} sorts cards into piles and counts each pile.
 
-Your project gained a database that one command rebuilds, \texttt{python load\_db.py}, and a file of seven queries that one command reruns, \texttt{python run\_sql.py sql/queries.sql}. The database file stays out of Git. The schema, the queries and the scripts are ordinary text files that Git can record.
+Your project now has a database that one command rebuilds, \texttt{python load\_db.py}, and seven queries that one command reruns, \texttt{python run\_sql.py sql/queries.sql}. The database file stays out of Git. Your schema, queries and scripts are ordinary text files that Git can record.
 
-Go back to the example story. The club officer asked which movie got the most ratings. Your grouped query can name the movie number and the count. The officer wants a title.
+Back to the film club. The officer wanted to know which movie got the most ratings. Your grouped query can give a movie number and a count, but the officer wants a title.
 
-Answer one question in your head before you pack up. Which table holds the titles, and which column appears in both tables? The titles are in \texttt{movies}, and both tables have \texttt{movie\_id}. That shared column is the link between them. Hold on to that answer.
+Answer this in your head before you pack up. Which table holds the titles, and which column is in both tables? Titles are in \texttt{movies}, and both tables have \texttt{movie\_id}. That shared column is the link, so hang on to that answer.
 
-On Thursday you will connect the two tables through that column, so keep it in mind. At that meeting you will also call a query from Python and complete the ten questions. Bring the same laptop with your \texttt{movie-stats} folder as it is. The meeting opens with a short warm-up where you write three queries on paper. Thank you, and see you Thursday.}
+On Thursday you'll connect the two tables through it, call a query from Python and complete the ten questions. Bring the same laptop with your \texttt{movie-stats} folder as it is. We'll open with a short warm-up where you write three queries on paper. Thanks, everyone, and see you Thursday.}
 \end{frame}
 
 \end{document}

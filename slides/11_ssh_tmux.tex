@@ -6,7 +6,15 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hey everyone, welcome to Data Science Tools and Skills. Today it's SSH and tmux, which means working on a computer that isn't the one in front of you. By the time we're done, your project will be over there, your dataset will be there too, and you'll have started a job, walked away from it and found its output afterward.
+
+Good news first. The terminal commands you already know, like \texttt{pwd}, \texttt{ls} and \texttt{cd}, still work on the other side. What's new is how to get there, how to move files there, and how to stay there.
+
+If you'd like to sign in, the code's on the screen. It's optional. Announcements come first.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -22,14 +30,12 @@
 
 \bigskip
 An example story
-\note{Minutes 0 to 2.
-Here is an example story. A student starts a Python job on a laptop in the late afternoon. The job needs two hours. The student watches the first lines appear, closes the lid, puts the laptop in a backpack and walks to the bus. At home the student opens the lid and looks at the terminal. The job did not finish. The laptop went to sleep when the lid closed, the work stopped, and the output file holds only the beginning.
+\note{Minutes 1 to 2.
+Imagine you start a Python job on your laptop in the late afternoon, and it needs two hours. You watch the first lines show up, close the lid, drop the laptop in your backpack and head for the bus.  At home you open it up and look at the terminal. It didn't finish. The laptop went to sleep when the lid closed, the work stopped, and the output file only has the beginning.
 
-Think about your own habits for ten seconds. How long can your laptop stay open on a desk before you need to leave? What happens to a running program when the battery runs out?
+Take ten seconds on your own habits. How long can your laptop stay open on a desk before you have to leave? And what happens to a running program when the battery runs out?
 
-Today's answer has two parts. First, you run the job on a different computer, one that stays switched on in another place. Second, you ask that computer to keep your terminal session alive after you disconnect. By the end of the meeting, your project will be on that computer, your dataset will be there too, and you will have started a job, walked away from it and found its output afterward.
-
-The terminal commands you already know, such as \texttt{pwd}, \texttt{ls} and \texttt{cd}, still apply on the other side. The new material is how to get there, how to move files there, and how to stay there. Some words come first.}
+Our fix has two parts. You run the job on a different computer, one that stays switched on somewhere else. Then you ask that computer to keep your terminal session alive after you disconnect. We need a few words first.}
 \end{frame}
 
 \begin{frame}{Remote Machines}
@@ -38,15 +44,15 @@ The terminal commands you already know, such as \texttt{pwd}, \texttt{ls} and \t
   \item SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection.
 \end{itemize}
 \note{Minutes 2 to 4.
-Read the first sentence on the screen. A remote machine is a computer in another location that the student controls from the laptop over the network. You do not sit in front of it. Your keyboard and screen stay with you, and the files and programs you work with live over there.
+Look at the first bullet. It says a remote machine is a computer somewhere else that you control from your laptop over the network. You never sit in front of it. Your keyboard and screen stay with you, while the files and programs you're working with live over there.
 
-Read the second sentence. SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection. Encrypted means that the text traveling between the two computers is scrambled, so someone watching the network cannot read it. You type a line on your laptop, the line travels to the remote machine, the remote machine runs it, and the printed text travels back to your window.
+The second bullet says SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection. Encrypted just means the text going between the two computers is scrambled, so someone watching the network can't read it. So you type a line on your laptop, it travels to the remote machine, that machine runs it, and the printed text travels back to your window.
 
-Question for the room. When you type \texttt{ls} inside an SSH session, whose files do you see? Give it a moment. The answer is the files on the remote machine. The laptop only shows the text.
+Here's one for the room. When you type \texttt{ls} inside an SSH session, whose files do you see? Think for a second. It's the files on the remote machine. Your laptop is only showing you the text.
 
-That question is worth repeating all day, because the most common confusion in this topic is losing track of which computer a command runs on. Look at the prompt before you press Enter. The text before the dollar sign usually names the user and the machine, and it changes when you log in.
+Keep asking yourself that all day, because the most common mix-up with this stuff is losing track of which computer a command runs on. Check the prompt before you press Enter. The text before the dollar sign usually names the user and the machine, and it changes when you log in.
 
-The next slide names the particular remote machine for this course, and the kind of system it belongs to.}
+So which remote machine are we using, and what kind of system is it part of?}
 \end{frame}
 
 \begin{frame}{Remote Machines}
@@ -65,15 +71,15 @@ A cluster is a group of computers managed as one system.
 \smallskip
 DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.\footnote{Source: \citeurl{ucsd_dsmlp_blink}}
 \note{Minutes 4 to 6.
-Two more sentences complete the vocabulary for today. A cluster is a group of computers managed as one system. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
+Two more terms and we've got today's vocabulary. A cluster is a group of computers managed as one system. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
 
-Follow the picture from left to right. Your laptop is on the left. In the middle is a DSMLP machine that accepts your login. On the right are other computers in the cluster that do heavier work. Today you stay in the middle box. On Thursday you will ask DSMLP for a container, which runs on the cluster side. You met containers last week, as running copies of an image.
+Trace the picture left to right. There's your laptop, then a DSMLP machine that accepts your login, then other computers in the cluster that do the heavier work. Today we stay in the middle box. On Thursday you'll ask DSMLP for a container, which runs on the cluster side. You met containers last week, as running copies of an image.
 
-You need two things to reach the middle box. One is your account name, and the other is the name of the login machine. The instructor writes the machine name on the board. The slides and the worksheet write it as the word \texttt{HOST}, and the real name is marked as unconfirmed until it is checked. Your account name is written as \texttt{USERNAME}. Replace both words with the real values each time, and copy the real values onto your worksheet now.
+To reach that middle box you need your account name and the name of the login machine. The machine name goes up on the board. Slides and worksheet just call it \texttt{HOST}, and the real name is marked unconfirmed until it's been checked. Your account name shows up as \texttt{USERNAME}. Swap in the real values every time, and copy them onto your worksheet now.
 
-Enrolled students get DSMLP access through the course setup. If your login is refused today, you will still follow every step beside a neighbor.
+If you're enrolled, you get DSMLP access through the course setup. If your login gets refused today, you can still follow every step beside a neighbor.
 
-Question for the room. Why would a course use a shared cluster instead of asking every student to run long jobs on a laptop? Think about the closed lid. Next comes the picture for SSH.}
+Why do you think a course would use a shared cluster instead of asking everyone to run long jobs on their own laptops? Think about that closed lid.}
 \end{frame}
 
 \begin{frame}{SSH Login}
@@ -87,15 +93,15 @@ Question for the room. Why would a course use a shared cluster instead of asking
 \bigskip
 SSH is a remote control, tmux is laundry that keeps running.
 \note{Minutes 6 to 8.
-Here is the picture to keep in your head. SSH is a remote control, tmux is laundry that keeps running. Today you meet both halves, and the first half is the remote control.
+Here's the picture to hang on to. SSH is a remote control, tmux is laundry that keeps running. We'll do both halves today, starting with the remote control.
 
-Hold a remote control and press a button. The button is in your hand, and the thing that changes is the television across the room. SSH works the same way. Your keyboard is in front of you, and the command runs on the machine somewhere else. What comes back is the picture on the screen, which here means printed text.
+When you press a button on a remote, the button is in your hand, but what changes is the TV across the room. SSH works the same way. The keyboard is in front of you, and the command runs on the machine over on the right. What comes back is the picture on the screen, which for us means printed text.
 
-A remote control also does not move the television into your hand. Logging in with SSH does not copy your files to the remote machine, and it does not copy remote files to your laptop. Each computer keeps its own folders. Your \texttt{movie-stats} folder on the laptop is still only on the laptop, even while you are logged in somewhere else. Moving files takes a separate step, which arrives after the first break in typing.
+A remote also doesn't pull the TV into your hand. Logging in with SSH doesn't copy your files to the remote machine, or remote files to your laptop. Each computer keeps its own folders. Your \texttt{movie-stats} folder is still only on your laptop, even while you're logged in somewhere else. Moving files is a separate step, which we'll get to after you've done some typing.
 
-And if you put the remote control down, you have stopped pressing buttons. With plain SSH, when the connection drops, the commands you were running in that session are usually stopped as well. The second half of the picture, the laundry, fixes that later today.
+And once you put the remote down, you've stopped pressing buttons. With plain SSH, if the connection drops, whatever you were running in that session usually gets stopped too. The laundry half fixes that later.
 
-Question for the room. You are logged in to a remote machine and you type \texttt{mkdir test}. On which computer does the new folder appear? Say it to a neighbor. The answer is the remote one. Now the command itself.}
+Quick check. You're logged in to a remote machine and you type \texttt{mkdir test}. Which computer gets the new folder? Tell your neighbor. It's the remote one. So what do you actually type?}
 \end{frame}
 
 \begin{frame}[fragile]{SSH Login}
@@ -111,17 +117,17 @@ $ exit
 \bigskip
 \texttt{HOST} name\footnote{Source: \citeurl{openbsd2026_ssh_man}}
 \note{Minutes 8 to 11.
-One command logs you in. Type \texttt{ssh}, a space, your account name, the at sign, and the machine name. The words \texttt{USERNAME} and \texttt{HOST} are placeholders, so replace both. Type this on your laptop.
+Logging in takes one command, the first line in the code box. It's \texttt{ssh}, a space, your account name, the at sign, and the machine name. \texttt{USERNAME} and \texttt{HOST} are placeholders, so replace both. You type this on your laptop.
 
-The first time you connect to a machine, SSH asks whether you want to continue connecting and shows a long code called a fingerprint, which identifies that machine. Compare it with the one the instructor shows if one is provided, then type the full word \texttt{yes} and press Enter. SSH remembers the machine afterward.
+The first time you connect to a machine, SSH asks if you want to continue connecting and shows a long code called a fingerprint, which identifies that machine. If the instructor shows one, compare them. Then type the whole word \texttt{yes} and press Enter. SSH remembers the machine from then on.
 
-Next comes the password prompt. While you type a password, nothing appears, no dots and no stars. That is expected. Type it and press Enter. If DSMLP asks for a second confirmation on your phone, approve it.
+Then it asks for your password. Nothing shows up while you type it, no dots, no stars. That's normal. Type it and hit Enter. If DSMLP wants a second confirmation on your phone, approve it.
 
-Once you are in, the prompt changes. Run \texttt{pwd}. It prints your home folder on the remote machine, which differs from the laptop. Run \texttt{ls} to look around. To leave, type \texttt{exit}. The prompt returns to your laptop.
+Once you're in, the prompt changes. Run \texttt{pwd} and you'll see your home folder on the remote machine, which isn't the same as the one on your laptop. Run \texttt{ls} to look around. When you want out, type \texttt{exit}, and you're back at your laptop's prompt.
 
-Two errors are common. If the message says it could not resolve the hostname, the machine name is misspelled. Check it against the board. If it says permission denied, the account name or the password is wrong. Retype slowly, and check the keyboard for caps lock.
+Two errors come up a lot. If it says it could not resolve the hostname, the machine name is misspelled, so check it against the board. If it says permission denied, the account name or password is wrong. Retype slowly and check caps lock.
 
-Question for the room. After \texttt{exit}, which computer answers your next \texttt{pwd}? It is the laptop again. If you are ever unsure which side you are on, stop typing, read the prompt and run \texttt{pwd} to check. Your turn to log in.}
+So after \texttt{exit}, which computer answers your next \texttt{pwd}? The laptop again. Any time you're not sure which side you're on, stop, read the prompt and run \texttt{pwd}. Go ahead and log in.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -132,9 +138,9 @@ Question for the room. After \texttt{exit}, which computer answers your next \te
   \item Leave with \texttt{exit}
 \end{itemize}
 \note{Minutes 11 to 18.
-Work through Part 1 of the worksheet. Run \texttt{pwd} on the laptop first, then log in with \texttt{ssh}, run \texttt{pwd} and \texttt{ls} on the remote machine, and leave with \texttt{exit}. Log in a second time before the block ends and stay logged in.
+You'll find these steps in Part 1 of the worksheet. Run \texttt{pwd} on your laptop first. Then log in with \texttt{ssh}, run \texttt{pwd} and \texttt{ls} over on the remote machine, and leave with \texttt{exit}. Before the block ends, log in a second time and stay logged in.
 
-While circulating, look for the placeholder words typed literally, a student who thinks the invisible password means a frozen keyboard, and \texttt{yes} shortened to \texttt{y}. Ask each student to point at the prompt and name the computer. Pair any student whose account is refused with a neighbor, and note the name for follow-up.}
+While you circulate, look for the placeholder words typed literally, anyone who thinks the invisible password means a frozen keyboard, and \texttt{yes} shortened to \texttt{y}. Ask each student to point at the prompt and name the computer. If someone's account is refused, pair them with a neighbor and note the name for follow-up.}
 \end{frame}
 
 \begin{frame}{Project Clone}
@@ -147,15 +153,15 @@ While circulating, look for the placeholder words typed literally, a student who
   \draw[arr] (b)--node[above]{\ttfamily clone} (c);
 \end{tikzpicture}
 \note{Minutes 18 to 20.
-Your code needs to reach the remote machine, and you already have a good route. In Week 3 you pushed your \texttt{movie-stats} repository to GitHub. GitHub holds a copy, with the full history. The remote machine can download that copy with one command, \texttt{git clone}.
+Now your code has to get over there, and you've already built half the route. Back in Week 3 you pushed your \texttt{movie-stats} repository to GitHub, so GitHub has a copy with the full history. The remote machine can download it with one command, \texttt{git clone}.
 
-Read the picture from left to right. The laptop pushes to GitHub, which you have done before. The remote machine clones from GitHub, which is new today. The result is a folder on DSMLP that holds your program, your tests, your Dockerfile and your commit history.
+On the slide, the first arrow is the push from your laptop, which you've done before. The second is the remote machine cloning from GitHub, which is new. You end up with a folder on DSMLP holding your program, your tests, your Dockerfile and your commit history.
 
-Notice what is missing. The \texttt{data} folder is listed in \texttt{.gitignore}, so it never went to GitHub, and a clone cannot bring it down. The \texttt{.venv} folder is missing for the same reason. That is the intended behavior. The dataset travels by a different route in the next block.
+What won't be there? The \texttt{data} folder is listed in \texttt{.gitignore}, so it never went to GitHub and a clone can't bring it down. Same story for \texttt{.venv}. That's on purpose. The dataset takes a different route in the next block.
 
-Also notice that the clone holds only what you pushed. If you changed \texttt{stats.py} on the laptop last night and did not commit and push, the remote copy is the older version. Before cloning, run \texttt{git status} on the laptop. If it lists changes, run \texttt{git add .}, then \texttt{git commit -m} with a message, then \texttt{git push}.
+The clone also only has what you pushed. If you changed \texttt{stats.py} last night and didn't commit and push, the remote copy is the older version. So before cloning, run \texttt{git status} on your laptop. If it lists changes, run \texttt{git add .}, then \texttt{git commit -m} with a message, then \texttt{git push}.
 
-Question for the room. Which files in your project folder will be absent after the clone? Name two. The expected answers are the data folder and the virtual environment. Now the command.}
+Can someone name two things in your project folder that will be missing after the clone? We're looking for the data folder and the virtual environment. Here's the command.}
 \end{frame}
 
 \begin{frame}[fragile]{Project Clone}
@@ -172,17 +178,17 @@ $ ls
 \bigskip
 GitHub sign-in on DSMLP\footnote{Source: \citeurl{github2021_password_auth}}
 \note{Minutes 20 to 22.
-Run these lines after logging in, so that they execute on the remote machine. The two lines that begin with \texttt{git clone} are one command, and the backslash at the end of the first means that it continues. It starts with \texttt{git clone}, then the address of your repository, then the folder name \texttt{movie-stats}. Replace \texttt{ORG} with the course organization name from the board, and \texttt{USERNAME} with your GitHub user name. Your GitHub name may differ from your campus account name.
+Log in first, so these run on the remote machine. The two lines starting at \texttt{git clone} are really one command, and the backslash at the end of the first line says it keeps going. You've got \texttt{git clone}, your repository's address, then the folder name \texttt{movie-stats}. Replace \texttt{ORG} with the course organization name from the board and \texttt{USERNAME} with your GitHub user name, which might not match your campus account name.
 
 The easiest way to get the address right is to open your repository on GitHub in the browser and copy it from the page.
 
-The folder name at the end matters. Without it, the folder would be called \texttt{movie-stats-USERNAME}, and the later copy commands expect the shorter name.
+Don't skip that folder name at the end of the second line. Without it the folder gets called \texttt{movie-stats-USERNAME}, and the copy commands later expect the shorter name.
 
-Because the repository belongs to a course organization, GitHub may ask you to sign in from the remote machine. The exact sign-in steps on DSMLP are still to be confirmed, and the instructor will demonstrate them. A GitHub account password typed at a Git prompt is generally rejected.
+Since the repository belongs to a course organization, GitHub may ask you to sign in from the remote machine. The exact sign-in steps on DSMLP are still to be confirmed, and the instructor will demonstrate them. Typing your GitHub account password at a Git prompt generally gets rejected.
 
-Then run \texttt{cd movie-stats} and \texttt{ls}. You should see \texttt{stats.py} and your other committed files, and no \texttt{data} folder.
+After that, run \texttt{cd movie-stats} and \texttt{ls}. You should see \texttt{stats.py} and your other committed files, with no \texttt{data} folder.
 
-Two errors are common. A message that the repository was not found usually points to a spelling mistake or a sign-in with the wrong account. A message that the destination path already exists means that you cloned earlier. In that case just change into the folder.
+If it says the repository was not found, it's usually a typo or a sign-in with the wrong account. If it says the destination path already exists, you cloned earlier, so just change into the folder.
 
 Your turn to clone.}
 \end{frame}
@@ -195,9 +201,9 @@ Your turn to clone.}
   \item List the cloned files
 \end{itemize}
 \note{Minutes 22 to 27.
-Work through Part 2 of the worksheet. On the laptop, check \texttt{git status} and push anything missing. Then log in, clone into the folder named \texttt{movie-stats}, change into it and list the files.
+Time for Part 2 of the worksheet. On your laptop, check \texttt{git status} and push anything that's missing. Then log in, clone into the folder named \texttt{movie-stats}, change into it and list the files.
 
-While circulating, look for a clone typed on the laptop instead of the remote machine, a missing folder name at the end of the command, and sign-in prompts. Demonstrate the sign-in once for the whole room if several students stop there. A student without a GitHub repository can watch a neighbor and repeat the step later.}
+As you walk around, watch for a clone typed on the laptop instead of the remote machine, a missing folder name at the end of the command, and sign-in prompts. If several students are stuck at the sign-in, demonstrate it once for the whole room. Anyone without a GitHub repository can watch a neighbor and repeat the step later.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -209,9 +215,9 @@ $ git log --oneline
 HASH (HEAD -> main, ...) ...
 \end{lstlisting}
 \note{Minutes 27 to 30.
-Pause here and run the three lines on the remote machine. Silent work time. Students should see \texttt{stats.py} and \texttt{requirements.txt} in the list, no \texttt{data} folder, and a log whose top line matches the newest commit message from the laptop. The codes differ between students.
+Let's pause and run these three lines on the remote machine. This is silent work time. You should see \texttt{stats.py} and \texttt{requirements.txt} in the list, no \texttt{data} folder, and a log whose top line matches the newest commit message from your laptop. The codes at the start will differ from person to person.
 
-The most common failure is \texttt{No such file or directory} after \texttt{cd}. Either the clone ran on the laptop or the folder kept the long name. Check the prompt, run \texttt{ls} in the remote home folder, and clone again with \texttt{movie-stats} at the end.}
+The usual failure is \texttt{No such file or directory} after \texttt{cd}. Either the clone ran on the laptop, or the folder kept the long name. Check your prompt, run \texttt{ls} in the remote home folder, and clone again with \texttt{movie-stats} at the end.}
 \end{frame}
 
 \begin{frame}{File Copies}
@@ -223,15 +229,15 @@ The most common failure is \texttt{No such file or directory} after \texttt{cd}.
   \draw[arr] (b) to[bend left=15] node[below]{\ttfamily scp} (a);
 \end{tikzpicture}
 \note{Minutes 30 to 32.
-The program is on the remote machine, and the dataset is still at home. The tool for moving files over SSH is \texttt{scp}, which stands for secure copy. It follows the pattern of \texttt{cp}, which you used in Week 1. You name the source first and the destination second.
+Your program made it over, but the dataset is still at home. To move files over SSH we use \texttt{scp}, short for secure copy. It works like \texttt{cp} from Week 1, with the source first and the destination second.
 
-The difference is that one of the two sides lives on another computer. You mark that side with your account name, the at sign, the machine name and a colon. Anything after the colon is a path on the remote machine, starting from your home folder there. A side without a colon is a path on the laptop.
+The twist is that one of those two sides is on another computer. You mark that side with your account name, the at sign, the machine name and a colon. Whatever comes after the colon is a path on the remote machine, starting from your home folder there. A side with no colon is a path on your laptop.
 
-Here is the rule that prevents most mistakes. You type \texttt{scp} on the laptop, in both directions. To send a file, the laptop path comes first and the remote side comes second. To fetch a file, the remote side comes first and the laptop path comes second. The remote machine usually cannot reach back into your laptop, so typing \texttt{scp} inside the SSH session is the wrong place.
+This rule will save you the most trouble. You type \texttt{scp} on the laptop, in both directions. The top arrow in the picture is sending, so the laptop path goes first and the remote side second. The bottom arrow is fetching, so the remote side goes first and the laptop path second. The remote machine usually can't reach back into your laptop, so inside the SSH session is the wrong place to type it.
 
-A single file needs plain \texttt{scp}. A folder with files inside needs \texttt{scp -r}, where the letter r means that the copy includes everything inside the folder.
+One file only needs plain \texttt{scp}. A folder with files in it needs \texttt{scp -r}, where the r means everything inside the folder comes along.
 
-Question for the room. The \texttt{data} folder holds the course files. Which form do you need for it? The answer is \texttt{scp -r}. Keep two terminal windows open, one on each computer. The next slide has the lines.}
+So, the \texttt{data} folder holds the course files. Which form does it need? Yep, \texttt{scp -r}. Keep two terminal windows open, one for each computer, and let's see the actual lines.}
 \end{frame}
 
 \begin{frame}[fragile]{File Copies}
@@ -245,15 +251,15 @@ $ scp -r data USERNAME@HOST:movie-stats/
 \bigskip
 Typed on the laptop
 \note{Minutes 32 to 35.
-Open a terminal on the laptop, or type \texttt{exit} until the prompt is the laptop again. Run \texttt{cd \textasciitilde/movie-stats} first.
+These lines all start on your side. Open a terminal on your laptop, or type \texttt{exit} until the prompt is your laptop's again. Run \texttt{cd \textasciitilde/movie-stats} first.
 
-The second line sends one file. It copies \texttt{requirements.txt} to your remote home folder. The colon at the end is required, and nothing after it means the home folder. The third line fetches that file back into your laptop home folder, written with the tilde. This round trip is practice with a small, harmless file.
+The second line sends one file, \texttt{requirements.txt}, to your remote home folder. You need that colon at the end, and having nothing after it means the home folder. The third line brings the file back into your laptop's home folder, written with the tilde. It's a practice round trip with a small, harmless file.
 
-The fourth line sends the whole \texttt{data} folder into the cloned project. The word \texttt{-r} comes right after \texttt{scp}. After it finishes, the remote folder \texttt{movie-stats} holds a folder \texttt{data}, matching the layout on your laptop. Each command asks for your password. During a transfer, the terminal shows the file name and a progress figure.
+The fourth line sends the whole \texttt{data} folder into the cloned project, with \texttt{-r} right after \texttt{scp}. When it's done, the remote \texttt{movie-stats} has a \texttt{data} folder inside, just like your laptop. Each command asks for your password, and during a transfer you'll see the file name and a progress figure.
 
-Here are the likely errors. If you forget the colon, no password prompt appears, and you get a new local file or folder whose name looks like your remote address. Remove nothing yet, and ask for help to check it. If the message says the folder is not a regular file, the \texttt{-r} is missing. If it says no such file or directory, either you are in the wrong laptop folder or the remote clone does not exist.
+Now, what goes wrong? If you forget the colon, you won't get a password prompt, and you'll end up with a new local file or folder named like your remote address. Don't remove anything yet, just ask for help checking it. If it says the folder is not a regular file, you're missing the \texttt{-r}. If it says no such file or directory, either you're in the wrong laptop folder or the remote clone doesn't exist.
 
-Git on the remote machine ignores the copied \texttt{data} folder, because the same \texttt{.gitignore} came with the clone. Check the result with \texttt{ls movie-stats/data} after logging in, and compare the file names. Now make the copies yourself.}
+Git over there ignores the copied \texttt{data} folder, since the same \texttt{.gitignore} came with the clone. After logging in, check with \texttt{ls movie-stats/data} and compare the file names. Give the copies a try.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -264,7 +270,7 @@ Git on the remote machine ignores the copied \texttt{data} folder, because the s
   \item Confirm with \texttt{ls}
 \end{itemize}
 \note{Minutes 35 to 45.
-Work through Part 4 of the worksheet. Run every \texttt{scp} line on the laptop from inside \texttt{movie-stats}. Then log in and confirm with \texttt{ls movie-stats/data} that the files arrived. Compare the names with the laptop folder.
+Part 4 of the worksheet is where you move files yourself. Run every \texttt{scp} line on your laptop, from inside \texttt{movie-stats}. Then log in and use \texttt{ls movie-stats/data} to confirm the files arrived, and compare the names with your laptop folder.
 
 While circulating, look for \texttt{scp} typed inside the SSH session, a missing colon, a missing \texttt{-r}, and a copy that produced \texttt{data/data} from a different destination path. Ask each student which side of the command is the source. Nobody needs to open the data files. A listing of the names is enough.}
 \end{frame}
@@ -280,17 +286,17 @@ While circulating, look for \texttt{scp} typed inside the SSH session, a missing
 \bigskip
 SSH is a remote control, tmux is laundry that keeps running.
 \note{Minutes 45 to 47.
-Now the second half of the picture. SSH is a remote control, tmux is laundry that keeps running.
+Remember that second half? SSH is a remote control, tmux is laundry that keeps running.
 
-Think about a washing machine in a shared laundry room. You load it, press start and leave. You go to class or make food. The machine keeps running while you are gone, because it does not depend on you standing next to it. Later you come back, open the door and find the result.
+Picture the washer in a shared laundry room. You load it, hit start and leave. You go to class or make food. It keeps running while you're gone, because it doesn't need you standing next to it. Later you come back, open the door, and there's your result.
 
-Here is the sentence that goes with the picture. tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects. The session lives over there. Your SSH connection is only a window into it. Closing the window leaves the session alone.
+In computer terms, \texttt{tmux} is a program that keeps a terminal session running on the remote machine after the laptop disconnects. The session lives over there. Your SSH connection is only a window into it, and closing the window leaves the session alone.
 
-Two actions have names. Detaching means stepping away from the session while it keeps running. Attaching means looking into it again.
+There are two words to learn. Detaching means stepping away from the session while it keeps running. Attaching means looking into it again.
 
-The picture also has limits, just as real laundry does. If the building loses power, the washer stops. If the remote machine restarts, or if the system ends your session, the job stops too. Time limits on DSMLP are still to be confirmed. And tmux has to run on the remote machine. Starting it on your laptop would protect nothing from the closed lid, because the laptop still goes to sleep.
+Laundry has limits, and so does this. If the building loses power, the washer stops. If the remote machine restarts, or the system ends your session, your job stops too. Time limits on DSMLP are still to be confirmed. Also, tmux has to run on the remote machine. Starting it on your laptop won't save you from the closed lid, because the laptop still goes to sleep.
 
-Question for the room. In the example story, where should the two-hour job have been started? The answer is inside tmux on a remote machine. The commands come next.}
+Think back to our two-hour job. Where should you have started it? Inside tmux on a remote machine. So how do you do that?}
 \end{frame}
 
 \begin{frame}[fragile]{Tmux Sessions}
@@ -303,17 +309,17 @@ $ exit
 [exited]
 \end{lstlisting}
 \note{Minutes 47 to 50.
-All of these run on the remote machine, after \texttt{ssh}. The first line, \texttt{tmux new -s job}, creates a session and gives it the name \texttt{job}. The screen is redrawn, and a status bar appears along the bottom. That bar is your sign that you are inside.
+Everything here runs on the remote machine, after \texttt{ssh}. The first line, \texttt{tmux new -s job}, makes a session named \texttt{job}. The screen redraws and a status bar appears along the bottom. That bar tells you you're inside.
 
-To detach, hold the Control key and press the letter b. Release both. Then press the letter d by itself. These are two separate motions. tmux prints a line saying that you detached from session \texttt{job}, the status bar disappears, and you are back in the ordinary remote shell. On macOS, use the key labeled control, since the command key does nothing here.
+To detach, hold Control and press b, then let go of both. After that, press d by itself. It's two separate motions. You'll see \texttt{[detached (from session job)]}, the status bar goes away, and you're back in the regular remote shell. On a Mac, use the key labeled control, since the command key does nothing here.
 
-To return, type \texttt{tmux attach -t job}. Everything is where you left it, including text printed while you were away.
+To get back in, type \texttt{tmux attach -t job}. Everything's where you left it, including anything printed while you were gone.
 
-When you are completely finished with a session, type \texttt{exit} inside it. That ends the session and its shell. Compare the two ways of leaving. Detach keeps the session. Exit ends it.
+When you're completely done with a session, type \texttt{exit} inside it. That ends the session and its shell. So there are two ways to leave. Detach keeps the session, and exit ends it.
 
-Here are the likely errors. A message about a duplicate session means that \texttt{job} already exists, so attach to it instead. A message that there are no sessions, or that the session cannot be found, means it ended or you are on a different machine. If typing d just prints a letter d, the Control and b step did not register. Try again slowly.
+A few things can trip you up. A message about a duplicate session means \texttt{job} already exists, so attach to it. If it says there are no sessions, or it can't find yours, the session ended or you're on a different machine. If pressing d just types the letter d, your Control and b didn't register, so try again slowly.
 
-To see which sessions exist, \texttt{tmux ls} lists them. Next, the whole routine for a long job.}
+And if you forget what's running, \texttt{tmux ls} lists your sessions. Let's string it all together for a long job.}
 \end{frame}
 
 \begin{frame}[fragile]{Tmux Sessions}
@@ -328,17 +334,17 @@ Press Ctrl-b, then d\;
 \texttt{ssh} again, then \texttt{tmux attach -t job}\;
 \end{algorithm}
 \note{Minutes 50 to 52.
-Here is the whole routine. The input is a command that takes a long time. The output is its printed result, read after you reconnect.
+This box is the whole routine. The input is a command that takes a long time, and the output is its printed result, which you read after reconnecting.
 
-Step one, log in with \texttt{ssh}. Step two, start a session named \texttt{job} and run your command inside it. Step three, detach with Control and b, then d. Step four, type \texttt{exit} to close the SSH connection. At this point you may close the lid. Step five, log in again later and attach.
+First, log in with \texttt{ssh}. Second, start a session named \texttt{job} and run your command inside it. Third, detach with Control and b, then d. Fourth, type \texttt{exit} to close the SSH connection, and now you can close the lid. Fifth, log in again later and attach.
 
-The order matters. If you start the command before starting tmux, the command belongs to the plain SSH shell, and closing the connection usually stops it. So the habit is session first, command second.
+Order matters here. If you start the command before tmux, it belongs to the plain SSH shell, and closing the connection usually stops it. So get in the habit of session first, command second.
 
-Notice that \texttt{exit} appears in step four after you have detached. At that moment you are outside the session, so \texttt{exit} closes only the connection. If you type \texttt{exit} while still inside tmux, you end the session itself. Check for the status bar before typing it.
+Notice the \texttt{exit} in step four comes after you've detached. You're outside the session then, so it only closes the connection. Type \texttt{exit} while you're still inside tmux and you end the session itself. Look for the status bar before you type it.
 
-The practice job for today is one line, \texttt{date; sleep 600; date}. The semicolons separate three commands that run one after another. The first \texttt{date} prints the current time. The command \texttt{sleep 600} waits for 600 seconds, which is ten minutes. The last \texttt{date} prints the time again. Two printed times ten minutes apart prove that the job ran to the end.
+Today's practice job is one line, \texttt{date; sleep 600; date}. The semicolons split it into three commands that run one after another. The first \texttt{date} prints the current time, \texttt{sleep 600} waits 600 seconds, which is ten minutes, and the last \texttt{date} prints the time again. If the two times are ten minutes apart, your job ran to the end.
 
-Question for the room. Which step protects the job from a closed lid? Now practice with something short before the long run.}
+Which of those five steps protects the job from a closed lid? Let's practice on something short before the long run.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -349,9 +355,9 @@ Question for the room. Which step protects the job from a closed lid? Now practi
   \item Disconnect and reconnect once
 \end{itemize}
 \note{Minutes 52 to 67.
-Work through Part 5 of the worksheet. Log in, start the session, run \texttt{date} inside it, detach, list sessions with \texttt{tmux ls}, and attach again. Then detach, type \texttt{exit} to leave the machine, log back in and attach once more. Finish by typing \texttt{exit} inside the session to end it.
+Flip to Part 5 of the worksheet. Log in, start the session, run \texttt{date} inside it, detach, list your sessions with \texttt{tmux ls}, and attach again. Then detach, type \texttt{exit} to leave the machine, log back in and attach one more time. Finish by typing \texttt{exit} inside the session to end it.
 
-While circulating, check for the status bar, tmux started on the laptop by mistake, Control, b and d pressed all at once, and nested sessions. Ask each student to say whether the next \texttt{exit} will end a session or a connection.}
+While you circulate, check for the status bar, tmux started on the laptop by mistake, Control, b and d pressed all at once, and nested sessions. Ask each student whether their next \texttt{exit} will end a session or a connection.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -365,9 +371,9 @@ job: 1 windows ...
 $ tmux attach -t job
 \end{lstlisting}
 \note{Minutes 67 to 70.
-Pause here. Create the session again, run \texttt{date}, detach, run \texttt{tmux ls} and attach. Silent work time. Students should see a session named \texttt{job} in the list, and after attaching, the earlier date still on the screen with a status bar below.
+Quick pause. Make the session again, run \texttt{date}, detach, run \texttt{tmux ls} and attach. Silent work time. You should see a session named \texttt{job} in the list, and once you attach, your earlier date still on the screen with a status bar below.
 
-The most common failure is \texttt{no sessions}. The student typed \texttt{exit} inside tmux, which ended the session. The fix is \texttt{tmux new -s job} again, followed by the detach keys instead of \texttt{exit}. Stay attached when the check is done.}
+The failure you'll see most is \texttt{no sessions}. That happens when you type \texttt{exit} inside tmux, which ends the session. To fix it, run \texttt{tmux new -s job} again, and this time use the detach keys instead of \texttt{exit}. When your check works, stay attached.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -378,9 +384,9 @@ The most common failure is \texttt{no sessions}. The student typed \texttt{exit}
   \item Reconnect and read both times
 \end{itemize}
 \note{Minutes 70 to 87.
-Work through Part 7 of the worksheet. Inside the session \texttt{job}, run \texttt{date; sleep 600; date}, detach, type \texttt{exit}, and close the laptop lid for a minute. The written questions fill the wait. After ten minutes, open the lid, log in, attach and copy both times.
+Now for the real test, Part 7 of the worksheet. Inside your session \texttt{job}, run \texttt{date; sleep 600; date}, detach, type \texttt{exit}, and close your laptop lid for a minute. The written questions fill the wait. After ten minutes, open the lid, log in, attach and copy down both times.
 
-Watch the clock. Every job must start by minute 74. While circulating, check that each job is inside tmux before the lid closes. A student who starts late can attach early, see the job still waiting, and finish the reading after the meeting.}
+Watch the clock, because every job has to start by minute 74. As you walk around, check that each job is inside tmux before the lid closes. A student who starts late can attach early, see the job still waiting, and finish the reading after the meeting.}
 \end{frame}
 
 \begin{frame}{Closed Lid}
@@ -396,15 +402,15 @@ Watch the clock. Every job must start by minute 74. While circulating, check tha
 \bigskip
 SSH is a remote control, tmux is laundry that keeps running.
 \note{Minutes 87 to 90.
-Here is the whole workflow. Log in with \texttt{ssh}. Bring your code with \texttt{git clone}. Bring your data with \texttt{scp -r}, typed on the laptop. Protect a long job with \texttt{tmux}, using new, detach and attach.
+Those four boxes are your whole day, left to right. Log in with \texttt{ssh}. Bring your code with \texttt{git clone}. Bring your data with \texttt{scp -r}, typed on the laptop. Protect a long job with \texttt{tmux}, using new, detach and attach.
 
-Remember the picture. SSH is a remote control, tmux is laundry that keeps running.
+And the picture to remember. SSH is a remote control, tmux is laundry that keeps running.
 
-Go back to the example story. The student with the two-hour job now has another choice. The job starts inside tmux on a remote machine, the student detaches and closes the lid, and the work continues during the bus ride. At home the student logs in, attaches and reads the result.
+So that two-hour job from the start? Now you've got another choice. You start it inside tmux on a remote machine, detach, close the lid, and it keeps working during your bus ride. At home you log in, attach and read the result.
 
-Answer one question in your head before you pack up. You need to copy a results file from DSMLP to your laptop. On which computer do you type \texttt{scp}, and which side comes first? You type it on the laptop, and the remote side comes first, because it is the source.
+Before you pack up, answer this in your head. You need to copy a results file from DSMLP to your laptop. Which computer do you type \texttt{scp} on, and which side goes first? You type it on the laptop, and the remote side goes first, because it's the source.
 
-Keep two things as they are. Leave the cloned \texttt{movie-stats} folder and its \texttt{data} folder on DSMLP, because Thursday starts from them. If your clone or copy did not finish, complete Parts 2 and 4 before Thursday. On Thursday you will ask DSMLP for a container, run your program there, start a real job in tmux and copy its output home. If a command fails at home, copy the exact message and bring it with you. Check the prompt first, since many failures come from typing on the wrong computer. Thank you, and see you Thursday.}
+Please leave two things as they are on DSMLP, your cloned \texttt{movie-stats} folder and its \texttt{data} folder, because Thursday starts from them. If your clone or copy didn't finish, complete Parts 2 and 4 before then. On Thursday you'll ask DSMLP for a container, run your program there, start a real job in tmux and copy its output home. If a command fails at home, copy the exact message and bring it with you. Check the prompt first, since lots of failures come from typing on the wrong computer. Thanks, everybody, and see you Thursday.}
 \end{frame}
 
 \end{document}

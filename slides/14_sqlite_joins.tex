@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hi everyone, welcome back to Data Science Tools and Skills. Take a breath and get comfortable. Today it's all about SQLite joins, which is how you combine two tables in one query. On Tuesday you counted and filtered a single table. Today those same skills reach across two, and by the end of the meeting your project should answer all ten questions.
+
+If you'd like to sign in, scan the code on the screen while people settle. It's optional. Have your laptop ready with your \texttt{movie-stats} folder, since the second half of the meeting happens there. We've got a few announcements first, and then we'll get going.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -19,8 +25,8 @@
   \item Laptop closed
   \item Ungraded
 \end{itemize}
-\note{Minutes 0 to 10.
-Close your laptop and work alone on Part 1 of the worksheet. It asks for three queries on paper with \texttt{WHERE} and \texttt{GROUP BY} from Tuesday. Nothing is collected or graded. The purpose is for you to see what you remember before the new material. You have about seven minutes to write, and the answers follow.
+\note{Minutes 1 to 10.
+We'll start with a warm-up, so close your laptop for this one. Grab the worksheet and work on your own through Part 1. There are three queries to write on paper, using \texttt{WHERE} and \texttt{GROUP BY} from Tuesday. Nobody collects it and nobody grades it. It's just so you can see what stuck before we add anything new. You've got about six minutes to write, and then we'll go over the answers.
 
 While circulating, look for a double equals sign, a missing \texttt{GROUP BY} line, and \texttt{movieId} in place of \texttt{movie\_id}. At minute 7, take answers aloud and write them on the board. For question 1, the query counts rows with a rating of 5.0. For question 2, it groups by \texttt{rating}. For question 3, \texttt{WHERE} comes before \texttt{GROUP BY user\_id}.}
 \end{frame}
@@ -36,13 +42,13 @@ While circulating, look for a double equals sign, a missing \texttt{GROUP BY} li
 \bigskip
 An example story about a list of numbers
 \note{Minutes 10 to 12.
-Here is an example story. A student proudly sends a friend a list of top movies, made with a grouped query. The friend opens the message and sees two columns of numbers. The first line says movie 10 with a count of 2. The friend writes back with one question: what is movie 10? The student has the answer, but it sits in a different file. The titles are in \texttt{movies.csv}, and the counts came from the ratings.
+Imagine you've made a list of top movies with a grouped query, and you're pretty proud of it. You send it to a friend. They open the message and see two columns of numbers, like the left box up there. The first line says movie 10 with a count of 2. Your friend writes back with one question. What is movie 10? You can find out, but the answer sits in a different file. The titles are in \texttt{movies.csv}, and your counts came from the ratings.
 
-You could look up each number by hand. For ten movies that is tedious, and a single copying slip gives a wrong title. You could also write a Python loop with a dictionary from numbers to titles. A database can do the lookup inside the query.
+So what can you do? You could look up each number by hand. For ten movies that's tedious, and one copying slip gives a wrong title. You could write a Python loop with a dictionary from numbers to titles. Or the database can do the lookup right inside the query.
 
-Question for the room. What do the two tables have in common that would let a program match them? Take a moment and look back at your schema file. Both have a column named \texttt{movie\_id}.
+Here's one for the room. What do the two tables have in common that would let a program match them? Take a moment and look back at your schema file. Both have a column named \texttt{movie\_id}.
 
-Today you connect the tables through that column, call a query from Python, and finish all ten questions of your project. First, look at the two tables side by side. The goal for the end of the meeting is a list that a friend can read without asking what any number means. You will build it step by step.}
+Today you'll connect the tables through that column, call a query from Python, and finish all ten questions of your project. By the end, you want a list your friend can read without asking what any number means. We'll build it step by step, starting with the two tables side by side.}
 \end{frame}
 
 \begin{frame}{Missing Titles}
@@ -57,13 +63,13 @@ Today you connect the tables through that column, call a query from Python, and 
 \bigskip
 Practice rows, typed by hand
 \note{Minutes 12 to 14.
-These rows are made up for practice, and they are small enough to check by eye. On the left is the table \texttt{movies} with two films, titled A and B, each with a year. On the right is the table \texttt{ratings} with three rows, the same ones as on Tuesday. The genre and time columns are left out of the picture.
+These rows are made up for practice, small enough to check by eye. On the left is \texttt{movies}, with two films titled A and B, each with a year. On the right is \texttt{ratings}, with three rows, the same ones as Tuesday. The genre and time columns are left out of the picture.
 
-Find the title behind the third rating. The row says user 2 gave movie 10 a score of 4.0. Now move your eyes to the left table, find 10 and read across. The title is A. You just did a join by hand. You took a number from one table, found the same number in the other table, and put the two rows next to each other.
+Let's find the title behind the third rating. That row says user 2 gave movie 10 a score of 4.0. Now move your eyes to the left table, find 10 and read across. The title is A. You just did a join by hand. You took a number from one table, found the same number in the other, and put the two rows next to each other.
 
-Notice how often each number appears. In \texttt{movies}, the number 10 appears once. In \texttt{ratings}, it appears twice, because two people rated that film. The title is stored once, however many ratings arrive. Fixing a typing mistake in a title then means changing one row.
+Look at how often each number shows up. In \texttt{movies}, 10 appears once. In \texttt{ratings}, it appears twice, because two people rated that film. The title is stored only once, however many ratings arrive. So if there's a typo in a title, you fix one row.
 
-Question for the room. How many rows would a list of every rating with its title have? It has three, one for each rating. The two column roles have names, and those come next. Keep these three rows in mind, because every result today can be checked against them.}
+Quick question before we move on. If you listed every rating with its title, how many rows would you get? Three, one for each rating. Hang on to these three rows, because you can check every result today against them. Those two number columns also play roles that have names.}
 \end{frame}
 
 \begin{frame}{Table Keys}
@@ -72,15 +78,15 @@ Question for the room. How many rows would a list of every rating with its title
   \item A foreign key is a column in one table that holds primary key values from a second table.
 \end{itemize}
 \note{Minutes 14 to 17.
-Read the two statements on the screen with these tables in mind. A primary key is a column whose value is different in every row, so the value identifies one row. A foreign key is a column in one table that holds primary key values from a second table.
+So here are the names, with those two tables still in mind. A primary key is a column whose value is different in every row, so the value identifies one row. A foreign key is a column in one table that holds primary key values from a second table.
 
-In \texttt{movies}, the primary key is \texttt{movie\_id}. Give the number 10, and at most one row answers. A title would be a weaker choice, because two films can carry the same title. A number that the dataset assigns once per film avoids that confusion.
+In \texttt{movies}, the primary key is \texttt{movie\_id}. Hand it the number 10, and at most one row answers. A title would be a weaker choice, since two films can have the same title. A number the dataset assigns once per film avoids that mix-up.
 
-In \texttt{ratings}, the column \texttt{movie\_id} is a foreign key. Each of its values points at a row of \texttt{movies}. Many rating rows may point at the same movie, and a movie may also have no rating at all.
+In \texttt{ratings}, \texttt{movie\_id} is a foreign key. Each value points at a row of \texttt{movies}. Lots of rating rows can point at the same movie, and a movie can also have no ratings at all.
 
-Question for the room. Is \texttt{user\_id} a primary key of \texttt{ratings}? Think about user 1. That user appears in two rows, so the value does not pick out one row, and the answer is no. How about \texttt{movie\_id} in \texttt{ratings}? Movie 10 appears twice, so the answer is also no. The same column name is a primary key in one table and a foreign key in the other. The role depends on the table.
+What do you think, is \texttt{user\_id} a primary key of \texttt{ratings}? Think about user 1. That user is in two rows, so the value doesn't pick out one row. So the answer is no. How about \texttt{movie\_id} in \texttt{ratings}? Movie 10 appears twice, so that's a no too. The same column name is a primary key in one table and a foreign key in the other. The role depends on the table.
 
-You already typed both roles into a file on Tuesday. Here is where. A foreign key tells you which two columns to compare when you want information from both tables at once. Remember both words, because the next slide points to them in your own file.}
+Why care? A foreign key tells you which two columns to compare when you want information from both tables at once. So remember both words. The good news is that you already typed both roles into a file of your own on Tuesday.}
 \end{frame}
 
 \begin{frame}[fragile]{Table Keys}
@@ -96,13 +102,13 @@ CREATE TABLE ratings (
 );
 \end{lstlisting}
 \note{Minutes 17 to 19.
-This is a shortened view of your \texttt{sql/schema.sql}. The dots stand for the other columns, and the shortened text is for reading only. Leave your file as it is.
+And here's that file, a shortened view of your \texttt{sql/schema.sql}. The dots stand for the other columns. It's only for reading, so leave your own file as it is.
 
-In the first table, the words \texttt{PRIMARY KEY} follow the column \texttt{movie\_id}. SQLite then refuses a second movie row with the same number. If you tried to insert one, the message would be \texttt{UNIQUE constraint failed}.
+In the top table, the words \texttt{PRIMARY KEY} follow \texttt{movie\_id}. That makes SQLite refuse a second movie row with the same number. If you tried to insert one, you'd get \texttt{UNIQUE constraint failed}.
 
-In the second table, the words \texttt{REFERENCES movies (movie\_id)} record that this column holds numbers from the \texttt{movie\_id} column of \texttt{movies}. That is the foreign key written down. With its default settings, SQLite records this statement without checking each new rating against the movie list. The line still tells every reader how the tables connect.
+In the bottom table, \texttt{REFERENCES movies (movie\_id)} records that this column holds numbers from the \texttt{movie\_id} column of \texttt{movies}. That's your foreign key, written down where you can point to it. With its default settings, SQLite records this without checking each new rating against the movie list. The line still tells anyone reading how the tables connect.
 
-Question for the room. Which column would you use to match a rating to its title? It is \texttt{movie\_id}, on both sides. Keep your finger on that column name, because the next query uses it twice. The file itself stays unchanged today. Reading it again is enough, since the join only needs the names of the two columns. Now comes the picture for the matching itself. It uses something you have held in your hand, a ticket. Think of the last show or game you attended and how you found your place.}
+So which column would you use to match a rating to its title? It's \texttt{movie\_id}, on both sides. Keep your finger on that name, because the query coming up uses it twice. Nothing in the file changes today. Reading it again is enough, since a join only needs the names of those two columns. To picture the matching, think of the last show or game you went to, and how that little ticket got you to your own place. That's the idea we'll borrow for matching rows, so hold that thought for a second while we draw it.}
 \end{frame}
 
 \begin{frame}{Inner Join}
@@ -118,15 +124,13 @@ Question for the room. Which column would you use to match a rating to its title
 \bigskip
 A join matches ticket stubs to seats by \texttt{movieId}.
 \note{Minutes 19 to 22.
-Here is the picture for this idea. A join matches ticket stubs to seats by \texttt{movieId}.
+Picture a theater. Everyone there is holding a ticket stub with a number on it, like the boxes on the left. Each seat on the right has a number and, in this version, a card with a film title. A join matches ticket stubs to seats by \texttt{movieId}. To find the title for a stub, you walk to the seat with the same number. The stub is a rating row, the seat is a movie row, and the number they both carry is \texttt{movieId}, spelled \texttt{movie\_id} in your database.
 
-Picture a theater. Each person holds a ticket stub with a number on it. Each seat has a number and, in this version, a film title on a card. To find which title belongs to a stub, you walk to the seat with the same number. The stub is a rating row. The seat is a movie row. The number that both carry is \texttt{movieId}, spelled \texttt{movie\_id} in your database.
+Two stubs can lead to the same seat, because two people may have rated the same film. That title then shows up twice in the answer, once beside each score. A stub whose number matches no seat finds nothing and gets left out. A seat that no stub points to is left out too.
 
-Two stubs can lead to the same seat, because two people may have rated the same film. In the answer, that title then appears twice, once beside each score. A stub whose number matches no seat finds nothing and is left out. A seat that no stub points to is also left out.
+Put formally, a join is a query that combines rows from two tables by matching a foreign key to a primary key. Today's kind is called an inner join, and it keeps only the pairs that match.
 
-Here is the formal statement. A join is a query that combines rows from two tables by matching a foreign key to a primary key. The kind you use today is called an inner join. It keeps only the pairs that match.
-
-Question for the room. On the practice rows, user 2 holds a stub with number 10. Which seat is it, and what title is on the card? It is seat 10, with title A. Next, the same walk written in SQL. You will type it into your query file shortly, so watch for the column that appears twice. Watch also for the word that introduces the matching rule. It is short.}
+Give it a try. On the practice rows, user 2 holds a stub with number 10. Which seat is it, and what title is on the card? Seat 10, title A. Now let's write that same walk in SQL. You'll type it into your query file soon, so watch for the column that appears twice, and for the short word that introduces the matching rule.}
 \end{frame}
 
 \begin{frame}[fragile]{Inner Join}
@@ -140,15 +144,15 @@ INNER JOIN movies
 \bigskip
 \texttt{ON} states which rows match
 \note{Minutes 22 to 25.
-Read the query line by line. The first line selects two columns, and each name carries its table in front, joined by a dot. So \texttt{movies.title} means the title column of \texttt{movies}. The second line starts from \texttt{ratings}. The third line says \texttt{INNER JOIN movies}, which brings in the second table. The fourth line begins with \texttt{ON} and gives the matching rule: the \texttt{movie\_id} of the rating equals the \texttt{movie\_id} of the movie.
+Let's read through this from top to bottom, one line at a time. The first line picks two columns, and each name has its table in front, with a dot between. So \texttt{movies.title} means the title column of \texttt{movies}. Line two starts from \texttt{ratings}. Line three, \texttt{INNER JOIN movies}, brings in the second table. The last line starts with \texttt{ON} and gives the matching rule. The rating's \texttt{movie\_id} equals the movie's \texttt{movie\_id}.
 
-The table prefix matters. Both tables have a column named \texttt{movie\_id}. If you write that name alone, SQLite cannot tell which one you mean and reports \texttt{ambiguous column name}. Add the table name and the dot.
+Those table names matter. Both tables have a \texttt{movie\_id}, so if you write it alone, SQLite can't tell which one you mean and says \texttt{ambiguous column name}. Add the table name and the dot.
 
-On the practice rows, the answer has three rows: A with 5.0, B with 3.0 and A with 4.0. Without an \texttt{ORDER BY} line, the database may list them in another order.
+On the practice rows you get three rows, A with 5.0, B with 3.0 and A with 4.0. Without an \texttt{ORDER BY} line, the database may list them in another order.
 
-A second likely error is leaving out the \texttt{ON} line. SQLite then pairs every rating with every movie. On the practice rows that gives six rows in place of three. On the full tables the number of pairs is huge, and the terminal keeps printing. Press Ctrl-C and add the line.
+The other likely slip is when you leave out the \texttt{ON} line. Then SQLite pairs every rating with every movie. On the practice rows that's six rows instead of three. On the full tables it's a huge number of pairs, and the terminal just keeps printing. Press Ctrl-C and add the line.
 
-Question for the room. Which word in the query names the second table? It is the word after \texttt{INNER JOIN}. Next, a picture of the result. Before you look, guess how many rows it will show. Write your guess in the margin of the worksheet, then compare. Count the rating rows on the practice table before you decide, and give a reason for the number to the person beside you.}
+Which word in the query names the second table? The one right after \texttt{INNER JOIN}. Before you see the result as a picture, guess how many rows it'll show. Count the rating rows on the practice table, write your guess in the worksheet margin, and give the person beside you a reason for your number.}
 \end{frame}
 
 \begin{frame}{Inner Join}
@@ -160,13 +164,15 @@ Question for the room. Which word in the query names the second table? It is the
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 \note{Minutes 25 to 27.
-The picture shows what the join produced on the practice rows. Three rating rows went in. Each one looked for the movie row with the same \texttt{movie\_id}. Each one found exactly one, because \texttt{movie\_id} is the primary key of \texttt{movies}. So three rows came out, each holding a title and a score.
+So, how'd your guess do? Follow the arrows from left to right. Three rating rows go in. Each one looks for the movie row with the same \texttt{movie\_id}. Each one finds exactly one, because \texttt{movie\_id} is the primary key of \texttt{movies}. So three rows come out on the right, each with a title and a score.
 
-This gives you a quick check for your own work. When you join ratings to movies through the key, and every rating has its movie, the number of joined rows equals the number of ratings. A count far above that points to a wrong or missing \texttt{ON} line. A count below it means some ratings found no movie.
+So that gives you a really handy check to use on your own work. If you join ratings to movies through the key, and every rating has its movie, you get as many joined rows as there are ratings. A count way above that points to a wrong or missing \texttt{ON} line. A count below it means some ratings found no movie.
 
-The joined result behaves like one wider table. You can filter it with \texttt{WHERE}, group it, sort it and limit it, with the same words as on Tuesday.
+You can treat the joined result like one wider table. Filter it with \texttt{WHERE}, group it, sort it, limit it, all with the same words as Tuesday.
 
-Question for the room. If a third movie existed with no ratings, how many rows would the inner join return? It would still return three. The new film has no stub pointing to it. Next, a filter on the joined rows answers question 8. The filter is a clause you already know from the first meeting of this week, placed after the matching rule. Try to say where it goes before you see it. Think about whether the rows must be matched before they can be filtered by user. Then check your answer against the slide.}
+Here's a twist. Say there's a third movie with no ratings. How many rows does the inner join return? Still three, since no stub points to the new film.
+
+Filtering the joined rows is how you'll answer question 8. You know the clause from Tuesday, and it goes after the matching rule. Try to say where before you see it. Do the rows need to be matched before you can filter them by user? Then check your answer against the query that's coming up.}
 \end{frame}
 
 \begin{frame}[fragile]{Inner Join}
@@ -178,15 +184,17 @@ INNER JOIN movies
 WHERE ratings.user_id = 1;
 \end{lstlisting}
 \note{Minutes 27 to 29.
-This is question 8 of your project: the title and the rating of every row for the user with number 1. The only new line is the last one. \texttt{WHERE} comes after the \texttt{ON} line and keeps the joined rows where the user number equals 1.
+This is question 8 of your project, the title and rating of every row for user number 1. Only the bottom line is new. \texttt{WHERE} comes after the \texttt{ON} line and keeps the joined rows where the user number equals 1.
 
-On the practice rows, two rows remain: A with 5.0 and B with 3.0. The row from user 2 is dropped. On the full dataset the output is one line for each film that user 1 rated, with a title in quotation marks and a score.
+On the practice rows, two rows are left, A with 5.0 and B with 3.0. User 2's row is dropped. On the full dataset you get one line for each film user 1 rated, with a title in quotation marks and a score.
 
-Notice that the query filters on \texttt{ratings.user\_id} and does not print it. A column can be used in a test without appearing in the answer. Here every row would show the same user number anyway.
+Did you notice how the query filters on \texttt{ratings.user\_id} but never prints it? You can test a column without showing it in the answer. Every row would show the same user number anyway.
 
-Question for the room. What would you change to see the ratings of user 2? Only the number on the last line. And where would an \texttt{ORDER BY ratings.rating DESC} line go? It goes after \texttt{WHERE}.
+What would you change to see user 2's ratings? Just the number on the very last line. And if you added \texttt{ORDER BY ratings.rating DESC}, where would it go? It goes after \texttt{WHERE}.
 
-A likely error is placing \texttt{WHERE} above \texttt{INNER JOIN}, which gives a syntax error. The join comes directly after \texttt{FROM}. Next, you combine the join with the card piles. The piles from Tuesday held numbers, and now each pile can carry a title. Think about which column should define the piles before you read the query.}
+A likely mistake is putting \texttt{WHERE} above \texttt{INNER JOIN}, which gives a syntax error. The join comes directly after \texttt{FROM}.
+
+Now let's mix the join with the card piles. Tuesday's piles only had numbers, and now each pile can carry a title. Which column do you think should define the piles? Decide before you see the query, then check whether you picked the same one.}
 \end{frame}
 
 \begin{frame}[fragile]{Joined Counts}
@@ -200,17 +208,19 @@ ORDER BY n DESC
 LIMIT 10;
 \end{lstlisting}
 \note{Minutes 29 to 32.
-Now you can answer the friend in the example story with titles. This is question 9: the ten titles with the most ratings, with their counts. First the join attaches a title to every rating. Then \texttt{GROUP BY movies.movie\_id} makes one pile per film, and \texttt{COUNT(*)} counts each pile. \texttt{ORDER BY n DESC} puts the largest pile on top, and \texttt{LIMIT 10} keeps ten lines.
+Remember your friend with the list of numbers? Now you can answer with titles. This is question 9, the ten titles with the most ratings, with their counts. The join sticks a title onto every rating. Then \texttt{GROUP BY movies.movie\_id} makes one pile per film, and \texttt{COUNT(*)} counts each pile. \texttt{ORDER BY n DESC} puts the biggest pile on top, and \texttt{LIMIT 10} keeps ten lines.
 
-On the practice rows, the answer is A with 2 and then B with 1. On the full dataset you see ten lines, each with a title and a count, with counts that fall or stay equal down the list.
+On the practice rows you get A with 2, then B with 1. On the full dataset it's ten lines of titles and counts, and the counts fall or stay equal as you go down.
 
-Why group by the number and not the title? Two different films can share a title. The number keeps their piles apart.
+Why group by the number and not the title? Two different films can share a title, and the number keeps their piles apart.
 
-Question 10 asks for the ten titles with the highest mean rating. Take the same query and replace the count with \texttt{AVG(ratings.rating) AS mean}, and sort by \texttt{mean}. On the practice rows that gives A with 4.5 and B with 3.0.
+Question 10 wants the ten titles with the highest mean rating. Take this same query, swap the count for \texttt{AVG(ratings.rating) AS mean}, and sort by \texttt{mean}. The practice rows give A with 4.5 and B with 3.0.
 
-Read the result of question 10 with care. A film with a single rating of 5.0 has a mean of 5.0, the highest possible value. A high mean alone says little about how many people agreed.
+Be careful when you read that one. A film with a single 5.0 rating has a mean of 5.0, the highest there is. A high mean by itself says little about how many people agreed.
 
-A likely error is \texttt{no such column: n}, which means the words \texttt{AS n} are missing. Your turn to join. Start with question 8 in the practice block, and keep questions 9 and 10 for the lab. Open your query file now. Check that question 7 is still the last one in it.}
+If you see \texttt{no such column: n}, you've left out \texttt{AS n}.
+
+Your turn is coming. Do question 8 in the practice block and save 9 and 10 for the lab. Open your query file now and check that question 7 is still the last one in it.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -221,7 +231,7 @@ A likely error is \texttt{no such column: n}, which means the words \texttt{AS n
   \item Run and read
 \end{itemize}
 \note{Minutes 32 to 42.
-Work through Part 2 of the worksheet. First match the practice rows on paper. Then add question 8 with its comment line to \texttt{sql/queries.sql}, below question 7, and run \texttt{python run\_sql.py sql/queries.sql} with the virtual environment active.
+Time to try it, with Part 2 of the worksheet. Start on paper by matching the practice rows. After that, add question 8 and its comment line to \texttt{sql/queries.sql}, under question 7. Make sure your virtual environment is active, and run \texttt{python run\_sql.py sql/queries.sql}.
 
 While circulating, look for a missing \texttt{ON} line, a column name without its table prefix, and a semicolon placed after the \texttt{ON} line while a \texttt{WHERE} line still follows. If the terminal prints without stopping, have the student press Ctrl-C and check \texttt{ON}. A student without \texttt{movies.db} should run \texttt{python load\_db.py}.}
 \end{frame}
@@ -234,9 +244,9 @@ While circulating, look for a missing \texttt{ON} line, a column name without it
   \draw[arr] (a)--node[above]{run} (b);
 \end{tikzpicture}
 \note{Minutes 42 to 45.
-Pause and run the query file. Silent work time. Students should see query 8 as the last block of output, followed by rows that each hold a film title and a rating. No row should show only numbers, because the title comes first in every row.
+Let's pause here. Run your query file, and take a few quiet minutes with it. You should see query 8 as the last block of output, followed by rows that each have a film title and a rating. The title comes first, so no row should be only numbers.
 
-The most common failure is \texttt{ambiguous column name: movie\_id}. A column was written without its table. The fix is to write \texttt{ratings.movie\_id} and \texttt{movies.movie\_id} in the \texttt{ON} line, save and run again.}
+The one that trips people up most is \texttt{ambiguous column name: movie\_id}. It means a column was written without its table. In the \texttt{ON} line, write \texttt{ratings.movie\_id} and \texttt{movies.movie\_id}, save, and run it again.}
 \end{frame}
 
 \begin{frame}[fragile]{Python Queries}
@@ -253,15 +263,17 @@ print(pd.read_sql("SELECT rating, COUNT(*) AS n "
                   "FROM ratings GROUP BY rating", db))
 \end{lstlisting}
 \note{Minutes 45 to 48.
-Until now the answers appeared as text in the terminal. Often you want them inside Python, where you can compute further or draw a figure. The instructor supplies a third script, \texttt{read\_sql.py}. Copy it into the top of \texttt{movie-stats}.
+So far your answers have shown up as text in the terminal. Often you'll want them inside Python, so you can compute more or draw a figure. There's a third script from the instructor that does exactly that, and it's called \texttt{read\_sql.py}. Copy it into the top level of \texttt{movie-stats}.
 
-Read it from the top. The first import brings in \texttt{sqlite3}, which comes with Python. The next brings in pandas. The line with \texttt{connect} opens your database file and keeps the connection in the variable \texttt{db}. The last statement, split over two lines on the screen, calls \texttt{pd.read\_sql} with two arguments: the query as a Python string, and the connection. The function runs the query and returns a DataFrame.
+It's short, so let's walk down it together from the top. The first import brings in \texttt{sqlite3}, which comes with Python, and the next brings in pandas. The \texttt{connect} line opens your database file and keeps the connection in \texttt{db}. The last statement, split over two lines up there, calls \texttt{pd.read\_sql} with two things, the query as a Python string and the connection. It runs the query and hands you back a DataFrame.
 
-The query is one you know from Tuesday. It makes one pile for each rating value and counts it.
+And the query itself? You already know this one from Tuesday. It makes one pile for each rating value and counts it.
 
-Run it with \texttt{python read\_sql.py}. The output is a table with the columns \texttt{rating} and \texttt{n}, one row per rating value, with the pandas row numbers down the left side. The name \texttt{n} comes from the words \texttt{AS n} in the query.
+Run it with \texttt{python read\_sql.py}. You'll get a table with columns \texttt{rating} and \texttt{n}, one row per rating value, and pandas row numbers down the left. The name \texttt{n} comes from \texttt{AS n}.
 
-Two errors are likely. \texttt{No module named 'pandas'} means the virtual environment is off. A message containing \texttt{no such table: ratings} means \texttt{movies.db} was never loaded, so run \texttt{python load\_db.py} first. Next, a picture of the path the data takes. The same path works for any query that you saved this week. Only the query string has to change, and the other lines stay as they are. That keeps the change small and any new error close to the change.}
+Two errors are likely. \texttt{No module named 'pandas'} means your virtual environment is off. A message containing \texttt{no such table: ratings} means \texttt{movies.db} was never loaded, so run \texttt{python load\_db.py} first.
+
+This works for any query you saved this week. Change only the query string and leave the other lines alone. The change stays small, and any new error is close to what you touched.}
 \end{frame}
 
 \begin{frame}{Python Queries}
@@ -276,15 +288,17 @@ Two errors are likely. \texttt{No module named 'pandas'} means the virtual envir
 \bigskip
 \texttt{python read\_sql.py}
 \note{Minutes 48 to 50.
-The picture shows the path. The data waits in \texttt{movies.db}. Your query travels to it through the connection. The rows that come back are arranged by \texttt{pd.read\_sql} into a DataFrame, with the column names taken from the query.
+Here's the trip your data takes, left to right. It's waiting in \texttt{movies.db}. Your query travels to it through the connection. Then \texttt{pd.read\_sql} arranges the rows that come back into a DataFrame, with column names taken from your query.
 
-From that point on, everything you did with DataFrames earlier in the project works again. You can take the mean of a column, select rows or pass the result to a function.
+From there, everything you've done with DataFrames earlier in the project works again. Take the mean of a column, select rows, or pass the result to a function.
 
-A useful division of work follows. Let the query pick and summarize the rows, and let Python handle what comes after. In this script the database does the grouping, so Python receives only the short summary in place of all 100836 rows.
+A nice way to split the work is to let the query pick and summarize rows, and let Python handle what comes after. In this script the database does the grouping, so Python only gets the short summary instead of all 100836 rows.
 
-Question for the room. If you changed the query to select \texttt{title} from \texttt{movies} with \texttt{LIMIT 5}, what would the DataFrame look like? It would have one column named \texttt{title} and five rows.
+Picture this. You change the query to select \texttt{title} from \texttt{movies} with \texttt{LIMIT 5}. What does the DataFrame look like? You'd get one column named \texttt{title}, and five rows.
 
-Keep the query inside quotation marks. A query that contains single quotes, such as the Comedy test, fits inside a Python string with double quotes. Your turn to run and change the script. Change one thing at a time, run it, and read the output before the next change. Save the file before every run. Python reads the saved copy from disk, so unsaved text in the editor window has no effect.}
+Keep your query inside quotation marks. If it has single quotes in it, like the Comedy test, it fits fine inside a Python string with double quotes.
+
+You're about to run the script and change it yourself. Change one thing at a time, run it, and read the output before you change anything else. And save before every run. Python reads the saved copy on disk, so unsaved text in your editor does nothing at all.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -295,7 +309,7 @@ Keep the query inside quotation marks. A query that contains single quotes, such
   \item Print the result
 \end{itemize}
 \note{Minutes 50 to 57.
-Work through Part 4 of the worksheet. Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, and compare its output with the answer to question 5. Then replace the query string with the join from question 9, run again and note the column names. Restore the original string afterwards.
+Go ahead and flip to Part 4 of the worksheet. Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, and compare what you get with your answer to question 5. After that, swap the join from question 9 in as the query string, run it again, and note the column names. When you're done, put the original string back.
 
 While circulating, look for a query pasted without quotation marks, a Comedy test that closes the Python string early, and an inactive virtual environment. A long query can be written between triple quotes. Ask each student to say what type of object \texttt{read\_sql} returns.}
 \end{frame}
@@ -311,9 +325,9 @@ While circulating, look for a query pasted without quotation marks, a Comedy tes
 \bigskip
 \texttt{python read\_sql.py}
 \note{Minutes 57 to 60.
-Pause and run the script with its original query. Silent work time. Students should see a table with the columns \texttt{rating} and \texttt{n}, numbered rows on the left, and one row for each rating value. The counts should match the answer to question 5.
+Quick stop. Put the original query back if you haven't, run the script, and check it quietly. You should see a table like the one on the left, with columns \texttt{rating} and \texttt{n}, numbered rows, and one row for each rating value. The counts should match your answer to question 5.
 
-The most common failure is a \texttt{SyntaxError} after editing the query string, caused by a missing or mismatched quotation mark. The fix is to restore the original line from the slide or the supplied file, save and run again.}
+Most often, what goes wrong is a \texttt{SyntaxError} after editing the query string, from a missing or mismatched quotation mark. Restore the original line from the slide or the supplied file, save, and run it again.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -324,7 +338,7 @@ The most common failure is a \texttt{SyntaxError} after editing the query string
   \item Stretch item \texttt{LEFT JOIN}
 \end{itemize}
 \note{Minutes 60 to 76.
-Work through Part 6 of the worksheet. Add questions 9 and 10 to \texttt{sql/queries.sql}, finish any query from Tuesday that is still missing, and run the whole file. All ten should print without an error. The \texttt{LEFT JOIN} on the worksheet is a stretch item for those who finish early. It also lists films with no ratings.
+Lab time, and you'll want Part 6 of the worksheet. Add questions 9 and 10 to \texttt{sql/queries.sql}, finish any query from Tuesday that's still missing, and run the whole file. All ten should print without an error. Done early? The \texttt{LEFT JOIN} on the worksheet is a stretch item, and it also lists films with no ratings.
 
 While circulating, ask for the number of expected rows before each run. Look for \texttt{GROUP BY} written above the \texttt{ON} line, a missing \texttt{AS n} or \texttt{AS mean}, and questions out of number order. Anyone behind should finish questions 8 and 9 before anything else. Give a time reminder at minute 72.}
 \end{frame}
@@ -342,7 +356,7 @@ git push
 \bigskip
 Worksheet Part 7
 \note{Minutes 76 to 85.
-Work through Part 7 of the worksheet. Complete \texttt{README.md} with the command for each part of the project, including the first three lines on the screen. Run \texttt{python -m pytest}. Then read \texttt{git status}, run the last three lines on the screen, and confirm that the push finished.
+Now let's get your work saved and pushed, using Part 7 of the worksheet. Finish your \texttt{README.md} with the command for each part of the project, including the first three lines on the screen. Run \texttt{python -m pytest}. After that, read \texttt{git status}, run the bottom three lines on the screen, and make sure the push finished.
 
 While circulating, check that \texttt{movies.db} and \texttt{data/} are absent from the status list. If \texttt{movies.db} appears, add the line \texttt{movies.db} to \texttt{.gitignore} and save before adding. Check that the three supplied scripts and both files in \texttt{sql} are listed. A rejected push usually means the GitHub copy has a change that the laptop lacks, so help that student with \texttt{git pull} first.}
 \end{frame}
@@ -356,9 +370,9 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 \end{lstlisting}
 \note{Minutes 85 to 88.
-Pause and run the status command. Silent work time. Students should see that the branch is up to date with \texttt{origin/main} and that the working tree is clean. On the GitHub page of the repository, the folder \texttt{sql} should be visible and no database file should appear.
+One last check. Run \texttt{git status} and give it a quiet look. You want to see that your branch is up to date with \texttt{origin/main} and the working tree is clean, just like the screen. On your repository's GitHub page, you should see the \texttt{sql} folder and no database file.
 
-The most common failure is a message that the branch is ahead by one commit. The commit exists only on the laptop. The fix is \texttt{git push}, then the status command again.}
+The usual hiccup is a message saying your branch is ahead by one commit. That commit only exists on your laptop. Run \texttt{git push}, then check the status again.}
 \end{frame}
 
 \begin{frame}{Missing Titles}
@@ -373,13 +387,15 @@ The most common failure is a message that the branch is ahead by one commit. The
 \bigskip
 A join matches ticket stubs to seats by \texttt{movieId}.
 \note{Minutes 88 to 90.
-Go back to the example story. The friend received a list of numbers and asked what movie 10 was. With one join, your list now carries titles beside the counts. Remember the picture. A join matches ticket stubs to seats by \texttt{movieId}.
+Think back to your friend and that list of numbers, asking what movie 10 was. With one join, your list now has titles beside the counts. A join matches ticket stubs to seats by \texttt{movieId}.
 
-You can now store two files in a database, connect them through a key, ask ten questions with saved queries, and read an answer into pandas. The commands that rebuild and rerun all of it are in your README file.
+Look at what you can do now. You can store two files in a database, connect them through a key, ask ten questions with saved queries, and read an answer into pandas. Your README has the commands that rebuild and rerun all of it.
 
-Answer one question in your head. Which line of a join states how the rows match? It is the \texttt{ON} line.
+Answer this one in your head. Which line of a join says how the rows match? It's the \texttt{ON} line.
 
-One test of your work remains. Could another person run your project with only the README file to guide them? At the next meeting you clone the project fresh on a partner laptop and find out. Before then, read your README once as if you had never seen the project. Check that each command is spelled exactly as you type it. A partner will copy those lines letter by letter. Bring your laptop, your repository and some patience, since finding a missing step is the purpose of that meeting. Note any step that exists only in your memory, and add it tonight. Also check that the push from today appears on the GitHub page. Thank you, and see you next week.}
+There's still one test for your work. Could someone else run your project with only the README to guide them? At the next meeting you'll clone it fresh on a partner's laptop and find out. Before then, read your README as if you'd never seen the project. Check that each command is spelled exactly the way you type it, because your partner will copy those lines letter by letter. If there's a step that only lives in your head, add it tonight. Also check that today's push shows up on the GitHub page.
+
+Bring your laptop, your repository and some patience, since finding a missing step is the whole point of that meeting. Thanks, everyone, and see you next week.}
 \end{frame}
 
 \end{document}

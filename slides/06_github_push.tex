@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Welcome back, everyone. Today's all about your project, \texttt{movie-stats}, and where a second copy of it can live. By the time we're done, it'll be on GitHub, and you'll know the three commands that keep it there.
+
+If you'd like to sign in, scan the code on the screen while people settle. It's optional, and nothing's graded. Get your laptop open, plug it in if it's running low, and have a terminal ready, since most of these ninety minutes happen on your own machine. A few announcements come first, then the warm up, and after that we start pushing.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -21,12 +27,12 @@
 
 \bigskip
 Questions on Tuesday's meeting
-\note{Minutes 0 to 10.
-Welcome back. Take the worksheet and answer the three questions in Part 1 on your own, with the laptop closed. Nothing here is collected or scored. The point is to bring Tuesday back before you build on it. Write something for every question, even a guess. After about six minutes, compare with a neighbor, and then the answers are read aloud.
+\note{Minutes 1 to 10.
+Grab your worksheet and try the three questions in Part 1 on your own, with your laptop closed. Nobody's collecting this or scoring it. We just want Tuesday back in your head before we build on it. Put something down for every question, even if it's a guess. After about six minutes, compare with a neighbor, and then we'll read the answers aloud.
 
-The answers to read are these. First, \texttt{git add .} packs the current changes, and \texttt{git commit -m} records them as a commit with a message. Second, \texttt{git diff} shows the changed lines before they are packed. Third, the dataset is large compared with the code and can be downloaded again.
+Here are the answers to read. First, \texttt{git add .} packs the current changes, and \texttt{git commit -m} records them as a commit with a message. Second, \texttt{git diff} shows the changed lines before they're packed. Third, the dataset is large compared with the code, and you can download it again.
 
-While circulating, look for students who mix up packing and committing, and for answers that name \texttt{git status} for changed lines. That command names changed files only. Also find anyone without a commit from Tuesday, and note the seat for help during Part 2.}
+As you circulate, look for students who mix up packing and committing, and for answers that name \texttt{git status} for changed lines. That command only names the changed files. Also find anyone who doesn't have a commit from Tuesday, and note the seat so they get help during Part 2.}
 \end{frame}
 
 \begin{frame}{Backup Copy}
@@ -40,15 +46,15 @@ While circulating, look for students who mix up packing and committing, and for 
 \bigskip
 An example story about one copy
 \note{Minutes 10 to 12.
-Here is an example story. A student has worked on a program for weeks and has saved many commits, each with a clear message. The project is due in the morning. Late in the evening, the laptop stops working and will not start again. The program, the notes and the whole list of commits are on that one machine. The student can describe every change from memory, and none of those descriptions is a file that can be handed in.
+Imagine you've been working on a program for weeks. You've saved lots of commits, each with a clear message, and the project's due in the morning. Then, late in the evening, your laptop dies and won't start again. Your program, your notes and your whole list of commits are all on that one machine. You could describe every change from memory, but none of those descriptions is a file you can hand in.
 
-Git did its job in this story. Every save point was recorded. The weak spot is the location. A commit lives inside the project folder, and the project folder lives on one disk. When the disk is gone, the history goes with it.
+Notice that Git did its job. Every save point was recorded. The weak spot is the location. A commit lives inside the project folder, and that folder lives on one disk. When the disk goes, the history goes with it.
 
-Think about your own \texttt{movie-stats} folder as it stands right now. How many places hold a copy of it? For most of you, the answer is one. If you left your laptop on a bus tonight, you would start the project again from nothing.
+So think about your own \texttt{movie-stats} folder right now. How many places hold a copy of it? For most of you, it's one. Leave your laptop on a bus tonight, and you're starting from nothing.
 
-Question for the room. What would the student in the story need to have done before that evening? Take a few seconds. A second copy somewhere else is the answer, and it has to be made before the trouble starts, because a dead laptop cannot send anything.
+What would you have needed to do before that evening? Take a few seconds.
 
-Today you make that second copy, and you learn a short routine that keeps it current. The next slide names the place where the copy goes.}
+You'd want a second copy somewhere else, and you'd have to make it before the trouble starts, because a dead laptop can't send anything. Today you make that copy, and you learn a short routine that keeps it current. So where does the copy go?}
 \end{frame}
 
 \begin{frame}{Backup Copy}
@@ -65,17 +71,17 @@ Today you make that second copy, and you learn a short routine that keeps it cur
 \medskip
 GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes.
 \note{Minutes 12 to 14.
-Here is the picture for today. \texttt{push} uploads the backup.
+It goes to GitHub. On the left of the picture is the repository on your laptop, on the right is the one on GitHub, and the arrow between them says \texttt{push}. \texttt{push} uploads the backup.
 
-Read the sentence under it. GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes. Git is the program on your laptop. GitHub is a website run by a company. They work together, and they are two separate things.
+Here's the sentence under the picture. GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes. So Git is the program on your laptop, and GitHub is a website run by a company. They work together, but they're two separate things.
 
 A phone that backs up photos is a familiar comparison. The photos are on the phone, and an upload puts a copy somewhere else. A photo taken after the last upload exists only on the phone. Your commits behave the same way. A commit stays on the laptop until you push it. After the push, the copy on GitHub holds that commit too.
 
-Notice what this means for the routine. Committing alone protects you against a bad edit. Pushing also protects you against a lost laptop. A push sends commits only. An edit that you saved in the editor and never committed stays behind.
+So committing alone protects you against a bad edit, and pushing also protects you against a lost laptop. A push only sends commits. If you saved an edit in the editor but never committed it, it stays behind.
 
-The \texttt{.gitignore} file from Tuesday still applies. Files that were never committed are never pushed, so the \texttt{data} folder, the \texttt{.venv} folder and secret files stay on your laptop.
+Your \texttt{.gitignore} from Tuesday still applies. Files you never committed never get pushed, so the \texttt{data} folder, the \texttt{.venv} folder and secret files stay on your laptop.
 
-Question for the room. You commit at noon, push at one, and commit again at two. Which commits are on GitHub? Only the ones made before the push at one. The next step is the setup that makes a push possible.}
+Say you commit at noon, push at one, and commit again at two. Which commits are on GitHub? Only the ones made before the push at one. Now let's set things up so you can push at all.}
 \end{frame}
 
 \begin{frame}[fragile]{GitHub Setup}
@@ -90,17 +96,17 @@ gh auth login
   \item Choose GitHub.com, HTTPS and browser \footnote{Source: \citeurl{github2026_gh_auth}}\footnote{Source: \citeurl{github2021_password_auth}}\footnote{Source: \citeurl{gitecosystem2026_gcm}}
 \end{itemize}
 \note{Minutes 14 to 17.
-Your laptop has to prove to GitHub who you are, and you set that up one time. The tool is the GitHub command line program, typed as \texttt{gh}. First run \texttt{gh --version}. A version number means it is installed. If the terminal says \texttt{command not found}, install it. On Ubuntu inside WSL2, run \texttt{sudo apt update} and then \texttt{sudo apt install gh}. On macOS, follow the installation steps on \texttt{cli.github.com}.
+Your laptop has to prove to GitHub that you're you, and you only set that up once. The tool is the GitHub command line program, which you type as \texttt{gh}. Start with the first line on the slide, \texttt{gh --version}. A version number means it's installed. If you get \texttt{command not found}, install it. On Ubuntu inside WSL2, run \texttt{sudo apt update} and then \texttt{sudo apt install gh}. On macOS, follow the installation steps on \texttt{cli.github.com}.
 
-Next run \texttt{gh auth login}. It asks several questions, and you answer with the arrow keys and Enter. Choose GitHub.com as the site and HTTPS as the protocol. Answer yes when it offers to set up Git with your sign-in. Then choose the web browser option. The terminal shows a short code. Copy it, open the page it names, paste the code and approve. Follow the prompts until the sign-in finishes.
+Then run \texttt{gh auth login}. It asks a few questions, and you answer with the arrow keys and Enter. Pick GitHub.com as the site and HTTPS as the protocol. Say yes when it offers to set up Git with your sign-in, then choose the web browser option. You'll see a short code. Copy it, open the page the terminal names, paste the code and approve. Follow the prompts until the sign-in finishes.
 
-One likely problem in WSL2 is that no browser opens by itself. Open the browser in Windows, type the address printed in the terminal, and enter the code there.
+In WSL2, the browser might not open by itself. If so, open your browser in Windows, type the address printed in the terminal, and enter the code there.
 
-Another surprise comes when Git asks for a username and password during a push. GitHub does not accept your account password at that prompt. Press Ctrl-C, run \texttt{gh auth login} again, and say yes to the Git question.
+Another surprise is Git asking for a username and password during a push. GitHub won't accept your account password there. Press Ctrl-C, run \texttt{gh auth login} again, and say yes to the Git question.
 
-Students using Git for Windows outside WSL may see a browser sign-in window at the first push instead.
+If you're using Git for Windows outside WSL, you may get a browser sign-in window at your first push instead.
 
-Question for the room. Do you need to do this before every push? No, the laptop remembers it. Next, you need an empty place on GitHub to receive the copy.}
+Do you need to do this before every push? Nope, your laptop remembers. What you still need is an empty spot on GitHub to receive the copy.}
 \end{frame}
 
 \begin{frame}{GitHub Setup}
@@ -117,17 +123,17 @@ Question for the room. Do you need to do this before every push? No, the laptop 
   \item No README, \texttt{.gitignore} or license\footnote{Source: \citeurl{github2026_new_repo}}
 \end{itemize}
 \note{Minutes 17 to 19.
-Now create the place that receives your commits. In the browser, go to the course organization on GitHub. An organization is a shared account that holds many repositories. The instructor gives the link in class. Choose the button for a new repository.
+Let's make that spot. In your browser, go to the course organization on GitHub, which is a shared account that holds many repositories. That's the left box in the picture, and the instructor will give you the link in class. Click the button for a new repository.
 
-The name matters. Type \texttt{movie-stats-} followed by your own GitHub username. A student whose username is \texttt{mlopez} types \texttt{movie-stats-mlopez}. Choose private visibility.
+The name matters. Type \texttt{movie-stats-} followed by your own GitHub username. If your username is \texttt{mlopez}, you'd type \texttt{movie-stats-mlopez}. Set the visibility to private.
 
-Leave the repository empty. Do not add a README file, a \texttt{.gitignore} file or a license on that page. Each of those creates a commit on GitHub that your laptop has never seen, and your first push is then rejected. You already have a \texttt{.gitignore}, and you will write the README file yourself in a few minutes.
+Keep it empty. Don't add a README file, a \texttt{.gitignore} or a license on that page. Each one creates a commit on GitHub that your laptop has never seen, and then your first push gets rejected. You've already got a \texttt{.gitignore}, and you'll write the README yourself in a few minutes.
 
-After you create it, the page shows an address that begins with \texttt{https} and ends with the repository name. Copy the HTTPS form. The other form begins with \texttt{git@} and needs a different kind of sign-in. The slides write \texttt{URL} wherever your address goes.
+Once it's created, the page shows an address that begins with \texttt{https} and ends with the repository name. Copy that HTTPS one. The other kind begins with \texttt{git@} and needs a different sort of sign-in. Wherever the slides say \texttt{URL}, your address goes there.
 
-A likely error is creating the repository under your personal account. Check the owner name shown beside the repository name before you press the create button.
+It's easy to create the repository under your personal account by mistake, so check the owner name beside the repository name before you press create.
 
-Question for the room. Why should the new repository start empty? Your laptop already holds the history, and GitHub is only receiving it. Next, you connect the two.}
+Why should the new repository start empty? Because your laptop already has the history, and GitHub is only receiving it. Now let's connect the two.}
 \end{frame}
 
 \begin{frame}[fragile]{GitHub Setup}
@@ -143,19 +149,17 @@ branch 'main' set up to track 'origin/main'.
 \bigskip
 One time per project
 \note{Minutes 19 to 22.
-Three commands connect your folder to the empty repository. Move into the project folder first with \texttt{cd \textasciitilde/movie-stats}.
+Three commands hook your folder up to that empty repository. First, get into your project with \texttt{cd \textasciitilde/movie-stats}.
 
-Then type \texttt{git remote add origin} followed by your address in place of \texttt{URL}. A remote is a saved address of another copy of the repository, and \texttt{origin} is the usual nickname for it. This command prints nothing when it works.
+Then type \texttt{git remote add origin}, with your address where the slide says \texttt{URL}. A remote is a saved address of another copy of the repository, and \texttt{origin} is the usual nickname for it. If it works, it prints nothing.
 
-Then type \texttt{git push -u origin main}. It sends the commits on your branch \texttt{main}, the main line of history from Tuesday, to \texttt{origin}. The \texttt{-u} option makes your laptop remember that destination. From then on, \texttt{git push} by itself is enough.
+Then \texttt{git push -u origin main}. That sends the commits on your branch \texttt{main}, the main line of history from Tuesday, to \texttt{origin}. The \texttt{-u} makes your laptop remember the destination, so from then on a plain \texttt{git push} is enough.
 
-The output has several lines of progress, shown as three dots. Near the end you see \texttt{[new branch]} and \texttt{main -> main}, and a sentence saying that \texttt{main} is set up to track \texttt{origin/main}. The exact wording varies between Git versions.
+You'll see several lines of progress, which are the three dots on the slide. Near the end come \texttt{[new branch]} and \texttt{main -> main}, plus a sentence saying \texttt{main} is set up to track \texttt{origin/main}. The exact wording varies between Git versions.
 
-Here are two likely errors. If Git says \texttt{remote origin already exists}, the address was added before. Run \texttt{git remote set-url origin} followed by the correct address. If Git says \texttt{Repository not found}, check the spelling of the address and that your sign-in is the account that owns access. Running \texttt{git remote -v} prints the saved address so you can read it. A third surprise is a message that \texttt{src refspec main does not match any}. The folder has no commit on \texttt{main} yet, so add and commit first.
+Two errors are likely. If Git says \texttt{remote origin already exists}, the address was added before, so run \texttt{git remote set-url origin} followed by the correct address. If it says \texttt{Repository not found}, check the spelling of the address, and check that you're signed in with the account that owns access. \texttt{git remote -v} prints the saved address so you can read it. You might also see \texttt{src refspec main does not match any}. That means there's no commit on \texttt{main} yet, so add and commit first.
 
-Question for the room. Which of these commands will you type again next week? Neither setup command, because the address and the destination are saved.
-
-Now it is your turn. You will sign in, create the repository and send your history.}
+Which of these will you type again next week? Neither setup command, since the address and destination are saved. Your turn now. Sign in, create the repository and send your history.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -166,9 +170,9 @@ Now it is your turn. You will sign in, create the repository and send your histo
   \item Add the remote and push
 \end{itemize}
 \note{Minutes 22 to 38.
-Work through Part 2 of the worksheet in order. Check \texttt{gh --version}, sign in with \texttt{gh auth login}, create the empty repository in the course organization, then run \texttt{git remote add origin} with your address and \texttt{git push -u origin main}. Reload the repository page in the browser when the push finishes.
+Open your worksheet to Part 2 and go in order. Check \texttt{gh --version}, sign in with \texttt{gh auth login}, create the empty repository in the course organization, then run \texttt{git remote add origin} with your address and \texttt{git push -u origin main}. When the push finishes, reload your repository page in the browser.
 
-While circulating, look for a missing GitHub account, a repository created with a README file, a repository under a personal account, an address that starts with \texttt{git@}, and the word \texttt{URL} typed literally. Ask to see \texttt{git log --oneline} for anyone whose push says that \texttt{main} does not match anything. That student has no commit yet and needs \texttt{git add .} and \texttt{git commit -m} first. Never ask a student to read a password or sign-in code aloud.}
+As you circulate, look for a missing GitHub account, a repository created with a README file, a repository under a personal account, an address that starts with \texttt{git@}, and the word \texttt{URL} typed literally. If someone's push says that \texttt{main} doesn't match anything, ask to see \texttt{git log --oneline}. That student has no commit yet and needs \texttt{git add .} and \texttt{git commit -m} first. Never ask a student to read a password or sign-in code aloud.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -180,9 +184,9 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 \end{lstlisting}
 \note{Minutes 38 to 41.
-Pause here. Silent work time. Run \texttt{git status} and reload your repository page in the browser. Students should see the sentence that the branch is up to date with \texttt{origin/main}. The page should list \texttt{.gitignore}, \texttt{stats.py} and the other work files, with no \texttt{data} folder and no \texttt{.venv} folder.
+Let's pause here. This is silent work time. Run \texttt{git status} and reload your repository page in the browser. You're looking for the sentence that your branch is up to date with \texttt{origin/main}. On the page you should see \texttt{.gitignore}, \texttt{stats.py} and your other work files, with no \texttt{data} folder and no \texttt{.venv} folder.
 
-The most common failure is a rejected push because the new repository was created with a README file. The terminal shows the word \texttt{rejected}. The fix is to run \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, save and close the editor if it opens, and then run \texttt{git push -u origin main}. Ask the instructor to watch this fix. If the status shows no line about \texttt{origin/main}, the push with \texttt{-u} has not succeeded, so run it again and read the message.}
+The most common failure is a rejected push, because the new repository was created with a README file. The terminal shows the word \texttt{rejected}. To fix it, run \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, save and close the editor if it opens, and then run \texttt{git push -u origin main}. Ask the instructor to watch this fix. If the status shows no line about \texttt{origin/main}, the push with \texttt{-u} hasn't succeeded, so run it again and read the message.}
 \end{frame}
 
 \begin{frame}{Daily Push}
@@ -198,15 +202,15 @@ The most common failure is a rejected push because the new repository was create
 \bigskip
 \texttt{push} uploads the backup.
 \note{Minutes 41 to 43.
-The setup is finished, and it stays finished. From today on, your routine has three commands that change something. You pack with \texttt{git add .}, you seal and label with \texttt{git commit -m}, and you send with \texttt{git push}.
+Setup's done, and it stays done. From today, your routine has three commands that actually change something. You pack with \texttt{git add .}, you seal and label with \texttt{git commit -m}, and you send with \texttt{git push}.
 
-Follow the picture from left to right. A saved edit exists only as a file on your disk. After \texttt{add} and \texttt{commit}, it is a save point on your disk. After \texttt{push}, that save point also exists on GitHub. \texttt{push} uploads the backup.
+Follow the picture from left to right. A saved edit is just a file on your disk. After \texttt{add} and \texttt{commit}, it's a save point on your disk. After \texttt{push}, that save point is on GitHub too. \texttt{push} uploads the backup.
 
-Skipping a step has a visible result. If you push without committing, Git answers \texttt{Everything up-to-date}, because no new commit exists to send. The edit is still only on your laptop. If you commit without pushing, \texttt{git status} says your branch is ahead of \texttt{origin/main} by one commit. That sentence is a reminder to push.
+If you skip a step, you can see it. Push without committing, and Git answers \texttt{Everything up-to-date}, because there's no new commit to send. Your edit is still only on your laptop. Commit without pushing, and \texttt{git status} says your branch is ahead of \texttt{origin/main} by one commit. Treat that as a reminder to push.
 
-How often should you push? A good habit is at the end of every work session, and after any change you would be sorry to lose. A push of a small project takes little effort.
+How often should you push? A good habit is at the end of every work session, and after any change you'd be sorry to lose. Pushing a small project takes little effort.
 
-Question for the room. In the example story, the laptop dies at night. The last push happened in the afternoon. What is lost? Only the work done after that afternoon push. Compare that with losing the whole project. The next slide writes the routine as a procedure that you can keep beside you.}
+Think back to the dead laptop. It dies at night, and your last push was that afternoon. What's lost? Only the work you did after that push. Compare that with losing the whole project. Here's the same routine written as a procedure you can keep beside you.}
 \end{frame}
 
 \begin{frame}{Daily Push}
@@ -221,15 +225,15 @@ Question for the room. In the example story, the laptop dies at night. The last 
 \texttt{git status}\;
 \end{algorithm}
 \note{Minutes 43 to 45.
-This is the routine you repeat for the rest of the course. The input is a set of saved edits in a repository that is already connected to GitHub. The output is one new commit that GitHub also holds.
+You'll repeat this for the rest of the course. The input is some saved edits in a repository that's already connected to GitHub. The output is one new commit that GitHub holds too.
 
-Line one, \texttt{git status}, shows the changed files. Read the list and check that nothing private appears. If you want the changed lines, run \texttt{git diff} here, as on Tuesday. Line two packs the box. Line three seals and labels it, with your own message in place of the word \texttt{message}. Line four sends the new commit. Line five confirms that the branch is up to date with \texttt{origin/main} and that nothing is left over.
+Start at the top. Line one, \texttt{git status}, shows which files changed. Read the list and make sure nothing private is on it. If you want to see the changed lines, run \texttt{git diff} here, like on Tuesday. Line two packs the box. Line three seals and labels it, with your own message where it says \texttt{message}. Line four sends the new commit. Line five confirms that you're up to date with \texttt{origin/main} and nothing's left over.
 
-A successful later push is shorter than the first one. Near the end it shows two short codes joined by two dots, followed by \texttt{main -> main}. Your codes are your own.
+A later push prints less than your first one. Near the end you'll see two short codes joined by two dots, then \texttt{main -> main}. Your codes will be your own.
 
-A likely error is \texttt{rejected} with a hint that the remote contains work you do not have. It means GitHub holds a commit that your laptop lacks. Run \texttt{git pull --no-rebase}, save and close the editor if one opens, and push again.
+You might get \texttt{rejected}, with a hint that the remote contains work you don't have. That means GitHub has a commit your laptop doesn't. Run \texttt{git pull --no-rebase}, save and close the editor if one opens, and push again.
 
-Question for the room. Where did \texttt{git remote add} go? It was setup, and the address is already saved. Next comes the first file that a visitor reads on your repository page.}
+So where did \texttt{git remote add} go? That was setup, and the address is already saved. Now for the first file a visitor reads on your repository page.}
 \end{frame}
 
 \begin{frame}{README File}
@@ -243,17 +247,17 @@ Question for the room. Where did \texttt{git remote add} go? It was setup, and t
 \bigskip
 A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.\footnote{Source: \citeurl{github2026_readme}}
 \note{Minutes 45 to 47.
-Read the definition on the screen. A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.
+Here's the definition on the screen. A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.
 
-Think of a person who opens your repository and has never seen it. That person has two questions. What is this project for, and how is it run? Your README file answers both. It also helps you, months from now, when you have forgotten the commands.
+Picture someone opening your repository who's never seen it. They've got two questions. What's this project for, and how do you run it? Your README answers both. It also helps you, months from now, when you've forgotten the commands.
 
-Yours needs four things. A title line, which starts with one pound sign and a space. One paragraph in your own words about what the project does. A smaller heading named Run, which starts with two pound signs. Under it, the commands, each indented by four spaces so they display as code. The format is called Markdown.
+Yours needs four things. A title line, starting with one pound sign and a space. One paragraph, in your own words, about what the project does. A smaller heading named Run, starting with two pound signs. And under it, the commands, each indented by four spaces so they show up as code. This format is called Markdown.
 
-For \texttt{movie-stats}, the run command is \texttt{python3 stats.py data/ratings.csv}, after you activate the environment with \texttt{source .venv/bin/activate}. Type the commands exactly as you run them. Mention that the \texttt{data} folder is not in the repository, so a reader knows to supply it.
+For \texttt{movie-stats}, the run command is \texttt{python3 stats.py data/ratings.csv}, after you activate the environment with \texttt{source .venv/bin/activate}. Type the commands exactly as you run them. Mention that the \texttt{data} folder isn't in the repository, so a reader knows to supply it.
 
-A likely error is naming the file \texttt{readme.txt} or saving it inside a subfolder. The name is \texttt{README.md}, and it sits beside \texttt{stats.py}.
+Watch out for naming the file \texttt{readme.txt} or saving it inside a subfolder. The name is \texttt{README.md}, and it sits beside \texttt{stats.py}.
 
-Question for the room. Which sentence would help a stranger more, a list of your file names or a statement of what the program prints? Now write yours and push it.}
+Which sentence would help a stranger more, a list of your file names or a statement of what the program prints? Go write yours and push it.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -264,9 +268,9 @@ Question for the room. Which sentence would help a stranger more, a list of your
   \item Push the new file
 \end{itemize}
 \note{Minutes 47 to 57.
-Work through Part 4 of the worksheet. Write \texttt{README.md} directly inside \texttt{movie-stats} with a title, one paragraph of purpose and a Run heading with the commands. Run the commands yourself to check them. The program prints a line for rows, a line for columns and a line for the mean rating. Then run the five lines of the push cycle with the message \texttt{Add README}.
+This is Part 4 of the worksheet. Write \texttt{README.md} directly inside \texttt{movie-stats}, with a title, one paragraph of purpose and a Run heading with the commands. Then run those commands yourself to check them. The program prints a line for rows, a line for columns and a line for the mean rating. After that, run the five lines of the push cycle with the message \texttt{Add README}.
 
-While circulating, ask each student to read the purpose paragraph aloud. Look for a paragraph copied from the worksheet, a run command that was never tried, an unsaved file and a commit that was never pushed. A student whose program fails can still push the README file and fix the program afterward. Warn the room two minutes before the end.}
+As you circulate, ask each student to read their purpose paragraph aloud. Look for a paragraph copied from the worksheet, a run command that was never tried, an unsaved file and a commit that was never pushed. If a student's program fails, they can still push the README file and fix the program afterward. Warn the room two minutes before the end.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -276,9 +280,9 @@ HASH (HEAD -> main, origin/main) Add README
  ...
 \end{lstlisting}
 \note{Minutes 57 to 60.
-Pause and run the log. Silent work time. Students should see \texttt{Add README} on the top line, with both \texttt{HEAD -> main} and \texttt{origin/main} beside it. The code at the start differs on every laptop. If a long list fills the screen, press \texttt{q}. Then reload the repository page and look for the text of the README file below the file list.
+Time to pause and run the log. This one's silent work time too. You should see \texttt{Add README} on the top line, with both \texttt{HEAD -> main} and \texttt{origin/main} beside it. The code at the start is different on every laptop. If a long list fills the screen, press \texttt{q}. Then reload your repository page and look for your README text below the file list.
 
-The most common failure is that \texttt{origin/main} sits on a lower line than \texttt{HEAD -> main}. The commit exists on the laptop and was never pushed. The fix is to run \texttt{git push} and then the log again. If the top line is an older message, the README file was not committed. Save it, then run \texttt{git add .}, the commit command and \texttt{git push}.}
+The most common failure is \texttt{origin/main} sitting on a lower line than \texttt{HEAD -> main}. That means the commit is on your laptop but was never pushed. Run \texttt{git push}, then the log again. If the top line is an older message, the README file wasn't committed. Save it, then run \texttt{git add .}, the commit command and \texttt{git push}.}
 \end{frame}
 
 \begin{frame}{Clone and Pull}
@@ -294,19 +298,19 @@ The most common failure is that \texttt{origin/main} sits on a lower line than \
 \bigskip
 Clone once for a new copy. Pull for new commits.
 \note{Minutes 60 to 62.
-A backup is only useful if you can get it back. Two commands bring work from GitHub to a computer.
+A backup only helps if you can get it back. Two commands bring work from GitHub down to a computer, and the picture shows both.
 
-The first is \texttt{git clone} followed by the address. It makes a new folder that holds the files and the whole history. You use it once on a computer that has no copy yet, such as a replacement laptop. In the example story, a pushed project could be cloned onto a borrowed machine that same night.
+Look at the bottom arrow first. \texttt{git clone}, followed by the address, makes a new folder with the files and the whole history. You use it once, on a computer that doesn't have a copy yet, like a replacement laptop. Remember that deadline night? With the project pushed, you could've cloned it onto a borrowed machine that same evening.
 
-The second is \texttt{git pull}. You run it inside a folder that is already a copy. It downloads the commits that are new on GitHub and adds them to your branch.
+The top arrow is \texttt{git pull}. You run it inside a folder that's already a copy. It downloads the commits that are new on GitHub and adds them to your branch.
 
-In the practice you will play both sides on one laptop. You clone into a second folder named \texttt{movie-stats-copy}, change a note there, and push it. Then you return to your original folder and pull. The output includes the word \texttt{Fast-forward}, which means your branch moved ahead to the newer commit.
+In a moment you'll play both sides on one laptop. You clone into a second folder named \texttt{movie-stats-copy}, change a note there, and push it. Then you go back to your original folder and pull. The output includes the word \texttt{Fast-forward}, which means your branch moved ahead to the newer commit.
 
-The clone has no \texttt{data} folder and no \texttt{.venv} folder. Those were never committed, so GitHub never received them.
+Your clone won't have a \texttt{data} folder or a \texttt{.venv} folder. Those were never committed, so GitHub never got them.
 
-A likely error is running \texttt{git clone} inside \texttt{movie-stats}, which puts a repository inside a repository. Run \texttt{cd \textasciitilde} first.
+One easy mistake is running \texttt{git clone} inside \texttt{movie-stats}, which puts a repository inside a repository. Run \texttt{cd \textasciitilde} first.
 
-Question for the room. Which command would you type first on a new laptop? The answer is \texttt{git clone}. Now try the round trip.}
+On a new laptop, which command would you type first? It's \texttt{git clone}. Go try the round trip.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -317,9 +321,9 @@ Question for the room. Which command would you type first on a new laptop? The a
   \item Pull into \texttt{movie-stats}
 \end{itemize}
 \note{Minutes 62 to 77.
-Work through Part 6 of the worksheet. Move to your home folder, clone your repository into \texttt{movie-stats-copy}, compare the file lists, add one line to \texttt{NOTES.md} inside the copy, and run the push cycle there. Then go back to \texttt{movie-stats}, run \texttt{git pull} and read the log. Finish the written questions. The stretch item is for early finishers.
+Head to Part 6 of the worksheet. Move to your home folder, clone your repository into \texttt{movie-stats-copy}, compare the file lists, add one line to \texttt{NOTES.md} inside the copy, and run the push cycle there. Then go back to \texttt{movie-stats}, run \texttt{git pull} and read the log. Finish the written questions. If you're done early, there's a stretch item.
 
-While circulating, ask which folder the terminal is in, using \texttt{pwd}. Look for an edit made in the original folder instead of the copy, which can lead to a rejected push or a refused pull. Check that the file open in VS Code belongs to the copy. After this block, all further project work happens in \texttt{movie-stats}. Save the demonstration window for the instructor at minute 77.}
+As you circulate, ask which folder the terminal is in, using \texttt{pwd}. Look for an edit made in the original folder instead of the copy, which can lead to a rejected push or a refused pull. Check that the file open in VS Code belongs to the copy. After this block, all further project work happens in \texttt{movie-stats}. Save the demonstration window for the instructor at minute 77.}
 \end{frame}
 
 \begin{frame}{Merge Conflict}
@@ -336,19 +340,19 @@ While circulating, ask which folder the terminal is in, using \texttt{pwd}. Look
 \bigskip
 A merge conflict occurs when two branches change the same line of the same file. Git stops the merge and asks the student to choose the final text of the line.
 \note{Minutes 77 to 79.
-For the next ten minutes, watch the screen and keep your hands off the keyboard. This is a demonstration, and there is nothing for you to type.
+For the next ten minutes, hands off the keyboard and eyes on the screen. This is a demonstration, so there's nothing to type.
 
-Read the definition. A merge conflict occurs when two branches change the same line of the same file. Git stops the merge and asks the student to choose the final text of the line. A branch is a line of commits. In this demonstration, one line of commits is in a folder on this machine, and the other has already reached GitHub.
+Here's what we're looking at. A merge conflict occurs when two branches change the same line of the same file. Git stops the merge and asks the student to choose the final text of the line. A branch is a line of commits. In this demonstration, one line of commits is in a folder on this machine, and the other has already reached GitHub.
 
-The picture shows the situation. Both start from a file whose first line reads \texttt{Ratings project}. One folder, named \texttt{demo-a}, changes it to \texttt{Movie ratings}. A second folder, named \texttt{demo-b}, changes the same line to \texttt{Rating statistics}. Both folders are clones of one practice repository.
+In the picture, both start on the left, from a file whose first line reads \texttt{Ratings project}. On the top path, a folder named \texttt{demo-a} changes it to \texttt{Movie ratings}. On the bottom, a folder named \texttt{demo-b} changes that same line to \texttt{Rating statistics}. Both folders are clones of one practice repository.
 
-When the two changes touch different files or distant lines, Git can usually combine them without help. Here both changed one line, and Git has no way to know which wording is wanted. It does not guess.
+If two changes touch different files or distant lines, Git can usually combine them on its own. Here both changed one line, and Git has no way to know which wording you want. It doesn't guess.
 
-A conflict is an ordinary event in shared work. Nothing is destroyed, because both versions are already recorded in commits. The only open task is a choice of words.
+Conflicts are an ordinary part of shared work. Nothing gets destroyed, since both versions are already recorded in commits. All that's left is choosing the words.
 
-As you watch, notice which command reports the problem, what the file looks like afterward, and which commands close it. Those three observations are enough to recognize a conflict later.
+While you watch, notice which command reports the problem, what the file looks like afterward, and which commands close it. Those three things are enough to recognize a conflict later.
 
-Question for the room. Which of the two titles should win? There is no correct answer inside Git. A person decides. Next, watch the conflict happen.}
+So which title should win? Git has no correct answer. A person decides. Let's make the conflict happen.}
 \end{frame}
 
 \begin{frame}[fragile]{Merge Conflict}
@@ -361,17 +365,17 @@ $ git pull --no-rebase
 CONFLICT (content): Merge conflict in README.md
 \end{lstlisting}
 \note{Minutes 79 to 82.
-The first folder has already done its part. In \texttt{demo-a}, the title line was changed, then added, committed and pushed. GitHub now holds that commit.
+Folder \texttt{demo-a} has already done its part. Its title line was changed, then added, committed and pushed, so GitHub now holds that commit.
 
-Watch \texttt{demo-b}. The same title line is edited to the other wording and saved. Then come \texttt{git add .} and \texttt{git commit -m}. Both work, because a commit is local and needs no agreement from anyone. At this moment neither folder knows about the clash.
+Now watch \texttt{demo-b}. We edit the same title line to the other wording and save. Then come \texttt{git add .} and \texttt{git commit -m}. Both work, because a commit is local and doesn't need anyone's agreement. At this point neither folder knows there's a clash.
 
-Now \texttt{git push}. The answer contains the word \texttt{rejected} and the words \texttt{fetch first}. GitHub refuses, because it holds a commit that this folder has never seen. Accepting the push would drop that commit from the branch, so Git stops.
+Here goes \texttt{git push}. The answer has the word \texttt{rejected} and the words \texttt{fetch first}. GitHub says no, because it holds a commit this folder has never seen. Accepting the push would drop that commit from the branch, so Git stops.
 
-The way forward is to download first, with \texttt{git pull --no-rebase}. The extra option tells Git to combine the two lines of history by merging. Git downloads the other commit and tries to combine the changes. It then prints a line starting with \texttt{CONFLICT} that names \texttt{README.md}, followed by a sentence saying that the automatic merge failed.
+So we download first, with \texttt{git pull --no-rebase}. That extra option tells Git to combine the two lines of history by merging. Git downloads the other commit and tries to combine the changes. Then it prints a line starting with \texttt{CONFLICT} that names \texttt{README.md}, followed by a sentence saying the automatic merge failed.
 
-Run \texttt{git status} to see the same file listed as modified by both sides. The status also reports that some paths are unmerged, and it suggests the next steps.
+If we run \texttt{git status}, the same file shows up as modified by both sides. It also reports that some paths are unmerged, and suggests what to do from here.
 
-Question for the room. Has any work been lost at this point? No. Both commits still exist, and the file is waiting for a decision. If you want to back out before finishing, \texttt{git merge --abort} returns the folder to the state before the pull. Next, open the file and read what Git wrote into it.}
+Has any work been lost? No. Both commits still exist, and the file is just waiting for a decision. If you want to back out before finishing, \texttt{git merge --abort} returns the folder to how it was before the pull. Let's open the file and read what Git wrote in it.}
 \end{frame}
 
 \begin{frame}[fragile]{Merge Conflict}
@@ -386,17 +390,17 @@ Movie ratings
 \bigskip
 Top is this folder. Bottom came from GitHub.\footnote{Source: \citeurl{microsoft2026_vscode_merge}}
 \note{Minutes 82 to 85.
-This is the content of \texttt{README.md} after the conflict. Git wrote both versions into the file and added three marker lines around them.
+This is \texttt{README.md} after the conflict. Git put both versions in the file, with three marker lines around them.
 
-The first marker is a row of less-than signs followed by \texttt{HEAD}. Everything under it, down to the row of equals signs, is the version from this folder, \texttt{demo-b}. Everything under the equals signs, down to the row of greater-than signs, is the version that came from GitHub. The names can look backward at first, so read the labels. \texttt{HEAD} means the commit checked out in the folder where the pull ran. The code after the last marker identifies that incoming commit. The slide writes \texttt{HASH} for it.
+At the top is a row of less-than signs followed by \texttt{HEAD}. Everything under it, down to the equals signs, is this folder's version, from \texttt{demo-b}. Everything under the equals signs, down to the row of greater-than signs, came from GitHub. The names can look backward at first, so read the labels. \texttt{HEAD} means the commit checked out in the folder where you ran the pull. The code after the last marker identifies the incoming commit, and the slide writes \texttt{HASH} for it.
 
-Resolving means editing the file until it reads the way you want. You may keep the top line, keep the bottom line, or write a new line that combines them. Then delete all three marker lines. Watch as the file is edited to read \texttt{Movie rating statistics}, with no markers left, and saved.
+To resolve it, you edit the file until it reads the way you want. Keep the top line, keep the bottom line, or write a new one that combines them. Then delete all three marker lines. Watch the file get edited to read \texttt{Movie rating statistics}, with no markers left, and saved.
 
-A common mistake is leaving a marker line in the file. Git will accept the commit anyway, and the strange rows then appear in the project for every reader. In a Python file, a leftover marker causes a syntax error. Search the file for a row of equals signs before saving.
+A common mistake is leaving a marker line behind. Git will accept the commit anyway, and then everyone who reads the project sees those strange rows. In a Python file, a leftover marker causes a syntax error. Before you save, search the file for a row of equals signs.
 
-VS Code may show buttons above the conflict for keeping one side. They edit the same text, and you should still read the result.
+VS Code may show buttons above the conflict for keeping one side. They edit the same text, so you should still read the result.
 
-Question for the room. Which lines have to disappear? All three markers. Then the usual commands finish the job.}
+Which lines have to disappear? All three markers. Then the usual commands finish the job.}
 \end{frame}
 
 \begin{frame}[fragile]{Merge Conflict}
@@ -409,17 +413,17 @@ $ git push
 \bigskip
 The familiar three commands finish the merge.
 \note{Minutes 85 to 87.
-The file is edited and saved. Now come three commands that you already know.
+We've edited and saved the file, and now it's three commands you already know.
 
-First, \texttt{git add .} packs the resolved file. This is also how Git learns that the conflict in that file has been settled. Second, \texttt{git commit -m} with the message \texttt{Resolve title conflict} records the result. This commit joins the two lines of history, the one from this folder and the one from GitHub. The message tells a later reader why that join happened. Third, \texttt{git push} sends it, and this time GitHub accepts, because the folder now contains everything GitHub had.
+First, \texttt{git add .} packs the resolved file. That's also how Git learns the conflict in it is settled. Second, \texttt{git commit -m} with the message \texttt{Resolve title conflict} records the result. This commit joins the two lines of history, the one from this folder and the one from GitHub, and the message tells a later reader why they were joined. Third, \texttt{git push} sends it. This time GitHub accepts, because the folder now has everything GitHub had.
 
-Reload the practice repository page and look for the combined title. Then \texttt{git status} in \texttt{demo-b} reports a clean working tree.
+We reload the practice repository page, and there's the combined title. Then \texttt{git status} in \texttt{demo-b} reports a clean working tree.
 
-For your own project, you will rarely meet a conflict while you work alone on one laptop. It can happen if you edit a file on the GitHub website and edit the same line on your laptop before pulling. A useful habit is to run \texttt{git pull} before you start working, whenever the GitHub copy may have changed.
+On your own project, you'll rarely hit a conflict while working alone on one laptop. It can happen if you edit a file on the GitHub website, then edit the same line on your laptop before pulling. So whenever the GitHub copy may have changed, run \texttt{git pull} before you start working.
 
-If you ever see the markers and feel unsure, stop and read. Look at both versions, decide, delete the markers, save, then add, commit and push.
+If you ever see those markers and feel unsure, stop and read. Look at both versions, decide, delete the markers, save, then add, commit and push.
 
-Question for the room. After the push, what should \texttt{demo-a} run to receive the result? The answer is \texttt{git pull}. The demonstration is over, and the last slide returns to your own repository.}
+After that push, what should \texttt{demo-a} run to get the result? It's \texttt{git pull}. That's the end of the demonstration, so let's get back to your own repository.}
 \end{frame}
 
 \begin{frame}{Backup Copy}
@@ -434,19 +438,19 @@ Question for the room. After the push, what should \texttt{demo-a} run to receiv
 \bigskip
 \texttt{push} uploads the backup.
 \note{Minutes 87 to 90.
-Here is the whole meeting. One time, you signed in with \texttt{gh auth login}, created the empty repository \texttt{movie-stats-USERNAME}, ran \texttt{git remote add origin} with its address, and ran \texttt{git push -u origin main}. None of that needs repeating for this project on this laptop.
+Here's the whole meeting in one go. Once, you signed in with \texttt{gh auth login}, created the empty repository \texttt{movie-stats-USERNAME}, ran \texttt{git remote add origin} with its address, and ran \texttt{git push -u origin main}. You won't repeat any of that for this project on this laptop.
 
-Every time after that, the routine is \texttt{git add .}, then \texttt{git commit -m} with a message that states the change, then \texttt{git push}. Use \texttt{git status} before and after to look. When you need the work somewhere else, \texttt{git clone} makes a new copy and \texttt{git pull} updates an existing one.
+Every time after, it's \texttt{git add .}, then \texttt{git commit -m} with a message that states the change, then \texttt{git push}. Use \texttt{git status} before and after to check. When you need your work somewhere else, \texttt{git clone} makes a new copy and \texttt{git pull} updates an existing one.
 
 Remember the picture. \texttt{push} uploads the backup.
 
-Go back to the example story. If that student had pushed that afternoon, the evening would still be unpleasant, and the project would survive. A borrowed laptop and one clone would bring back the files and the history up to the last push.
+Back to your dead laptop. If you'd pushed that afternoon, the evening would still be unpleasant, but your project would survive. A borrowed laptop and one clone would bring back the files and history up to that last push.
 
-Question for the room. A classmate says the laptop is backed up because every change was committed. What is missing from that claim? The push.
+A classmate says their laptop is backed up because they committed every change. What's missing from that claim? The push.
 
-Your repository now has a README file that says what the project does and how to run it. Keep it current. From next week, add the command for each new part.
+Your repository now has a README file that says what the project does and how to run it. Keep it current, and from next week, add the command for each new part.
 
-Before you leave, check one thing. Run \texttt{git status} in \texttt{movie-stats} and read the second line. It should say that your branch is up to date with \texttt{origin/main}. If it says ahead, push now. On Tuesday you will write tests for your functions, and they will reach GitHub through the same three commands. Thank you, and see you then.}
+Before you leave, check one thing. Run \texttt{git status} in \texttt{movie-stats} and read the second line. It should say your branch is up to date with \texttt{origin/main}. If it says ahead, push now. On Tuesday you'll write tests for your functions, and they'll reach GitHub through the same three commands. Thanks, and see you then.}
 \end{frame}
 
 \end{document}

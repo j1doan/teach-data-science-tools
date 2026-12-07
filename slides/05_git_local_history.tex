@@ -6,7 +6,13 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Good afternoon, everyone. Today is all about Git Local History. Git is a tool that keeps a history of your project, so you can look back and see what changed and why. Everything happens right on your own laptop. You don't need an account, and once Git's installed you don't need a network either. By the end of the meeting, your \texttt{movie-stats} folder will have its own history with several saved versions.
+
+If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -22,14 +28,12 @@
 
 \bigskip
 An example story about file names
-\note{Minutes 0 to 2.
-Here is an example story. A student is finishing a Python program and saves a copy before a risky change. The copy is named \texttt{final}. The next evening the student fixes one more thing and saves \texttt{final2}. A day later another fix produces \texttt{final\_REAL}. A week after that, the student opens the folder and sees three files that look almost the same. Which one runs correctly? Which one has the newest fix? What changed between them, and why? The file names answer none of these questions, and the only way to find out is to open each file and compare the lines by eye.
+\note{Minutes 1 to 2.
+Imagine you're finishing a Python program and about to try something risky. You save a copy first and call it \texttt{final}. The next evening you save \texttt{final2}, and a day later \texttt{final\_REAL}. A week goes by, and you're staring at three files that look almost the same. Which one runs correctly? What changed between them, and why? The names don't tell you, so you compare the lines by eye.
 
-Take ten seconds and think about your own folders. Have you ever made a copy of a file just in case? What did you call it?
+Take ten seconds. Have you ever made a copy of a file just in case? What did you call it?
 
-Git solves this problem. Your folder keeps one file with one name. Git records the older versions inside the project folder, and each recorded version carries a short message that you write. You can read the list of messages later and see what happened in order.
-
-Everything today stays on your laptop. No account and no network are needed once Git is installed. By the end of the meeting, your \texttt{movie-stats} folder will have its own history with several saved versions. First, three words need clear meanings.}
+This is the problem Git solves. Look at the box on the right. Your folder keeps one file with one name. Git records the older versions inside the project folder, each with a short message that you write. Later you can read what happened, in order. First, we need three words.}
 \end{frame}
 
 \begin{frame}{Saved Versions}
@@ -37,15 +41,15 @@ Everything today stays on your laptop. No account and no network are needed once
   \item Git is a program that records snapshots of a project folder. Each snapshot is called a commit.
   \item A repository is a project folder together with the full list of commits Git has recorded for the folder.\end{itemize}
 \note{Minutes 2 to 5.
-Three sentences are the vocabulary for today, and two of them are on the screen. Read the first one on the screen. Git is a program that records snapshots of a project folder. Each snapshot is called a commit. A snapshot means the content of your files at one moment. When you change a file afterward, the old snapshot stays as it was.
+We've got three sentences of vocabulary today, and two of them are up on the screen. Here's the first. Git is a program that records snapshots of a project folder. Each snapshot is called a commit. By snapshot, we mean what's in your files at one moment. If you change a file afterward, the old snapshot stays as it was.
 
-Second, a repository is a project folder together with the full list of commits Git has recorded for the folder. Your \texttt{movie-stats} folder is an ordinary folder right now. In a few minutes one command turns it into a repository. The files stay where they are, and you edit them the same way as before.
+The second one says a repository is a project folder together with the full list of commits Git has recorded for the folder. Right now your \texttt{movie-stats} folder is just an ordinary folder. In a few minutes, one command turns it into a repository. Your files stay where they are, and you edit them the same way as before.
 
-Third, listen to one more sentence, which returns on a later slide. A diff is the list of lines added and lines removed between two commits. Git can also show a diff between your latest commit and the edits you have not saved into a commit yet. That second use is the one you will practice today, because it lets you read your own change before you record it.
+The third isn't on this slide, so listen for it. It comes back later. A diff is the list of lines added and lines removed between two commits. Git can also show you a diff between your latest commit and edits you haven't saved into a commit yet. That's the use you'll practice today, because it lets you read your own change before you record it.
 
-Question for the room. In the example story, which of these three things would tell the student what changed between \texttt{final} and \texttt{final2}? Give it a moment. The answer is the diff.
+So think about those three files. Which of these three things would tell you what changed between \texttt{final} and \texttt{final2}? Give it a moment. It's the diff.
 
-One more name will come up. GitHub is a website, and it is a separate thing from Git. GitHub is the topic on Thursday. Today every commit stays on your own laptop. The next step is getting Git ready, which you do once per computer.}
+You'll also hear the name GitHub. That's a website, a separate thing from Git, and it's Thursday's topic. Today every commit stays on your own laptop. First we have to get Git ready, which you only do once per computer.}
 \end{frame}
 
 \begin{frame}[fragile]{Git Setup}
@@ -60,19 +64,17 @@ git config --global core.editor nano
 \bigskip
 One time per computer
 \note{Minutes 5 to 8.
-These five lines are one-time setup. You run them once on this laptop and then leave them alone. They are separate from the daily workflow.
+These five lines are one-time setup. Run them once on this laptop and then leave them alone. They aren't part of your daily workflow.
 
-The first line, \texttt{git --version}, asks whether Git is installed. A working laptop prints the words \texttt{git version} followed by a number. If the terminal says \texttt{command not found}, Git is missing. On Ubuntu inside WSL2, install it with \texttt{sudo apt update} and then \texttt{sudo apt install git}. On macOS, run \texttt{xcode-select --install} and accept the prompt.
+At the top, \texttt{git --version} asks whether Git is installed. A working laptop prints the words \texttt{git version} followed by a number. If the terminal says \texttt{command not found}, Git is missing. On Ubuntu inside WSL2, install it with \texttt{sudo apt update} and then \texttt{sudo apt install git}. On macOS, run \texttt{xcode-select --install} and accept the prompt.
 
-The second and third lines record who you are. Replace the example text with your own name and your own email address, and keep the quotation marks. Git stores both in every commit. Anyone who later receives your commits can read them, so choose an address you are comfortable sharing.
+Lines two and three tell Git who you are. Swap the example text for your own name and your own email address, and keep the quotation marks. Git stores both in every commit, and anyone who later gets your commits can read them. So pick an address you're comfortable sharing.
 
-The fourth line names the main line of history \texttt{main}. Thursday's steps expect that name.
+The fourth line names the main line of history \texttt{main}. Thursday's steps expect that name. The fifth picks an editor called \texttt{nano}, for the rare case where Git opens an editor by itself.
 
-The fifth line picks the editor called \texttt{nano} for the rare case where Git opens an editor by itself.
+When those four \texttt{config} lines work, they print nothing. Silence is what you want, so don't run a line again hoping for a message. If you want to check a setting, run \texttt{git config --global user.name}, and your name prints back.
 
-The four \texttt{config} lines print nothing when they succeed. Silence is the expected result, so do not run the same line again to look for a message. To check a setting, run \texttt{git config --global user.name}, and your name prints back.
-
-A common error is a missing closing quotation mark. The terminal then shows a lone \texttt{>} and waits. Press Ctrl-C and type the line again. The next block is seven minutes of guided practice. Now try all of this yourself.}
+One common slip is leaving off the closing quotation mark. The terminal then shows a lone \texttt{>} and waits. Press Ctrl-C and type the line again. Now you get seven minutes of guided practice to try all of this yourself.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -83,7 +85,7 @@ A common error is a missing closing quotation mark. The terminal then shows a lo
   \item Move into \texttt{movie-stats}
 \end{itemize}
 \note{Minutes 8 to 15.
-Work through Part 1 of the worksheet. Run the version check first, then the four settings with your own name and email, then \texttt{cd \textasciitilde/movie-stats} followed by \texttt{pwd} and \texttt{ls}. Help a neighbor after your own screen is done, and let the neighbor do the typing.
+Open your worksheet to Part 1. Run the version check first, then the four settings with your own name and email. After that, run \texttt{cd \textasciitilde/movie-stats}, followed by \texttt{pwd} and \texttt{ls}. Once your own screen is done, help a neighbor, and let the neighbor do the typing.
 
 While circulating, look for a missing Git install, the example name left unchanged, and curly quotation marks pasted from a document. Check that the output of \texttt{pwd} ends in \texttt{movie-stats}. A student without the folder from earlier weeks needs the starter folder from the instructor before minute 27.}
 \end{frame}
@@ -99,13 +101,13 @@ While circulating, look for a missing Git install, the example name left unchang
   \node[below=1mm of b] {leave out};
 \end{tikzpicture}
 \note{Minutes 15 to 17.
-Before Git records anything, decide what it must leave out. Look at your project folder. Some files are your work, such as \texttt{stats.py}, \texttt{top\_movies.py}, \texttt{requirements.txt} and your notebook. Those belong in the history.
+Before Git records anything, we have to decide what it should leave out. Think about what's in your project folder. Some of it is your work, like \texttt{stats.py}, \texttt{top\_movies.py}, \texttt{requirements.txt} and your notebook. That's on the left of the picture, and it belongs in the history.
 
-Other things in the folder do not belong there. The \texttt{data} folder holds the course dataset, which is large compared with your code and can be downloaded again. The \texttt{.venv} folder holds installed packages, and it can be rebuilt from \texttt{requirements.txt}. A file named \texttt{.env} is a common place for secret values, such as an API key, which works like a password for a program. Anyone who gets a copy of the history can read what is in it. A secret that enters a commit stays in the history, even if a later commit deletes the file. For a real key, the remedy is to cancel that key and get a new one.
+The shaded box on the right doesn't belong there. The \texttt{data} folder holds the course dataset, which is big compared with your code, and you can download it again. The \texttt{.venv} folder holds installed packages, and you can rebuild it from \texttt{requirements.txt}. Then there's \texttt{.env}, a common place for secret values such as an API key, which works like a password for a program. Anyone who gets a copy of the history can read what's in it. And once a secret gets into a commit, it stays in the history, even if a later commit deletes the file. If it's a real key, the fix is to cancel that key and get a new one.
 
-The tool for leaving things out is a plain text file named \texttt{.gitignore}. Git reads it and skips every file and folder that matches a line in it.
+To leave things out, we use a plain text file named \texttt{.gitignore}. Git reads it and skips every file and folder that matches a line in it.
 
-Question for the room. Why write this file before the first save instead of afterward? The reason is that an ignore rule has no effect on a file Git already records. Order matters, so \texttt{.gitignore} comes first. The next slide shows the exact lines.}
+Why do you think we write this file before the first save instead of afterward? It's because an ignore rule has no effect on a file Git already records. Order matters, so \texttt{.gitignore} comes first. Let's see the exact lines.}
 \end{frame}
 
 \begin{frame}[fragile]{Ignored Files}
@@ -120,15 +122,15 @@ __pycache__/
 movies.db
 \end{lstlisting}
 \note{Minutes 17 to 19.
-This is the whole file for the course project. In VS Code, with the \texttt{movie-stats} folder open, create a new file, name it \texttt{.gitignore}, type these five lines and save. The name starts with a dot and has no ending after the word \texttt{gitignore}.
+What you see here is the whole file for the course project. Open the \texttt{movie-stats} folder in VS Code, create a new file, name it \texttt{.gitignore}, type these five lines and save. The name starts with a dot, and nothing comes after the word \texttt{gitignore}.
 
-Line one, \texttt{data/}, leaves out the dataset folder. The slash at the end means a folder. Line two leaves out the virtual environment. Line three leaves out the secrets file. Line four, \texttt{\_\_pycache\_\_/}, leaves out files that Python creates on its own when one file imports another. The last line names a database file that you will build in a later week. Listing it now costs nothing.
+From the top, \texttt{data/} leaves out the dataset folder, and the slash at the end means it's a folder. The second line leaves out the virtual environment, and the third leaves out the secrets file. Then \texttt{\_\_pycache\_\_/} leaves out files that Python creates on its own when one file imports another. The last one names a database file you'll build in a later week. Listing it now costs nothing.
 
-Type the lines exactly, with one pattern on each line and no quotation marks. A file whose name starts with a dot is hidden from a plain \texttt{ls}. Run \texttt{ls -a} to see it.
+Type the lines exactly, one pattern per line, with no quotation marks. Files that start with a dot are hidden from a plain \texttt{ls}, so use \texttt{ls -a} to see yours.
 
-Two errors are common. The first is saving the file in the wrong folder. It has to sit directly inside \texttt{movie-stats}, next to \texttt{stats.py}. The second is a name such as \texttt{.gitignore.txt} or \texttt{gitignore} without the dot. Git ignores nothing in that case. Rename the file in the VS Code file list.
+Watch out for two common errors. One is saving the file in the wrong folder. It has to sit directly inside \texttt{movie-stats}, next to \texttt{stats.py}. The other is a name like \texttt{.gitignore.txt}, or \texttt{gitignore} without the dot. Then Git ignores nothing, so rename the file in the VS Code file list.
 
-The \texttt{.gitignore} file itself is part of your work, so Git records it along with your code. With the leave-out list ready, the history can begin.}
+The \texttt{.gitignore} file is part of your work too, so Git records it along with your code. Once the leave-out list is ready, the history can begin.}
 \end{frame}
 
 \begin{frame}{First Commit}
@@ -144,15 +146,15 @@ The \texttt{.gitignore} file itself is part of your work, so Git records it alon
 \bigskip
 \texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
 \note{Minutes 19 to 21.
-Here is the picture to keep in your head. \texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
+Here's the picture to keep in your head. \texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
 
-Think about moving out of a room. First you put things into a box. At that point you have chosen what goes in. Then you tape the box shut and write on the outside what it holds. In Git, \texttt{git add .} does the packing. The dot means the current folder and everything inside it, except what \texttt{.gitignore} leaves out. Next, \texttt{git commit -m} seals the box, and the text after \texttt{-m} is the label.
+Picture yourself moving out of a room. First you put things into a box, and that's you choosing what goes in. Then you tape it shut and write on the outside what it holds. In Git, \texttt{git add .} does the packing. The dot means the current folder and everything inside it, except what \texttt{.gitignore} leaves out. Then \texttt{git commit -m} seals the box, and whatever text comes after \texttt{-m} is the label.
 
-Now think about a video game with save points. You reach a point, you save, and that moment is recorded. You keep playing, and the saved moment stays available. A commit is that saved moment for your project.
+Now picture a video game with save points. You reach one, you save, and that moment is recorded. You keep playing, and the saved moment is still there for you. A commit is that saved moment for your project.
 
-Packing alone saves nothing in the history. A box that was never sealed and labeled is still an open box. You need both commands, in that order.
+Packing by itself saves nothing in the history. A box you never sealed and labeled is still an open box. You need both commands, in that order, just like the arrows run from left to right.
 
-Question for the room. What makes a useful label on a box? A label such as ``stuff'' helps nobody a month later. A label such as ``winter clothes'' tells you what is inside without opening it. Commit messages follow the same idea. Next come the actual commands, starting with the one that creates the repository.}
+So what makes a useful label on a box? If it just says ``stuff'', that helps nobody a month later. If it says ``winter clothes'', you know what's inside without opening it. Commit messages work the same way. Now for the real commands, starting with the one that creates the repository.}
 \end{frame}
 
 \begin{frame}[fragile]{First Commit}
@@ -167,13 +169,13 @@ Untracked files:
   ...
 \end{lstlisting}
 \note{Minutes 21 to 23.
-Start in the project folder. The command \texttt{cd \textasciitilde/movie-stats} moves there. Then \texttt{git init} turns the folder into a repository. You run \texttt{git init} once for a project. It prints a line that begins \texttt{Initialized empty Git repository in} and ends with the location of a hidden folder named \texttt{.git}. That hidden folder holds the whole history, so leave it alone. Deleting it deletes every saved version, so never remove it to tidy up.
+First, get into your project folder with \texttt{cd \textasciitilde/movie-stats}. Then \texttt{git init} turns the folder into a repository. You only run it once for a project. It prints a line that begins \texttt{Initialized empty Git repository in} and ends with the location of a hidden folder named \texttt{.git}. That hidden folder holds your whole history, so leave it alone. Delete it and every saved version goes with it, so never remove it to tidy up.
 
-Check where you are before typing \texttt{git init}. Run \texttt{pwd}, and the answer should end in \texttt{movie-stats}. A common mistake is running it in the home folder, which makes Git watch everything you own. If that happens, stop and raise your hand before running anything else.
+Before you type \texttt{git init}, check where you are. Run \texttt{pwd}, and the answer should end in \texttt{movie-stats}. A common mistake is running it in the home folder, which makes Git watch everything you own. If that happens, stop and raise your hand before you run anything else.
 
-Then run \texttt{git status}. This command only looks, so you can run it at any time. The slide shortens its output. You see the branch name \texttt{main}, the words \texttt{No commits yet}, and a list under \texttt{Untracked files}. Untracked means Git has not recorded the file before.
+After that, run \texttt{git status}. It only looks, so you can run it any time you like. The slide shortens its output. You'll see the branch name \texttt{main}, the words \texttt{No commits yet}, and a list under \texttt{Untracked files}. Untracked just means Git hasn't recorded that file before.
 
-Read that list carefully. It should show \texttt{.gitignore}, \texttt{stats.py} and your other work files. It should show no \texttt{data}, no \texttt{.venv} and no \texttt{.env}. If one of those appears, fix \texttt{.gitignore}, save it, and run \texttt{git status} again. One more check comes before packing the box, and it concerns your notebook.}
+Read that list carefully. You want \texttt{.gitignore}, \texttt{stats.py} and your other work files. You don't want \texttt{data}, \texttt{.venv} or \texttt{.env}. If one of those shows up, fix \texttt{.gitignore}, save it, and run \texttt{git status} again. There's one more check before we pack the box, and it's about your notebook.}
 \end{frame}
 
 \begin{frame}{Notebook Outputs}
@@ -187,15 +189,15 @@ Read that list carefully. It should show \texttt{.gitignore}, \texttt{stats.py} 
 \bigskip
 Clear \texttt{explore.ipynb} outputs before each commit\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}\footnote{Source: \citeurl{microsoft2026_vscode_ui}}
 \note{Minutes 23 to 25.
-Your project has a notebook named \texttt{explore.ipynb}. A notebook file stores your code cells and also the outputs under them. If a cell displayed rows of the dataset, those rows are saved inside the notebook file. That would carry data into the history even though the \texttt{data} folder is ignored. Outputs also make a diff long and difficult to read.
+Your project has a notebook called \texttt{explore.ipynb}. The notebook file stores your code cells, and it also stores the outputs under them. So if a cell displayed rows of the dataset, those rows are sitting inside the file. They'd end up in the history even though the \texttt{data} folder is ignored. Outputs also make a diff long and hard to read.
 
-So the habit is to clear outputs before a commit. Open \texttt{explore.ipynb} in VS Code. Choose the button labeled Clear All Outputs at the top of the notebook. Then save the file. Both steps matter, because Git reads the saved file on disk. A cleared notebook that was never saved still has its old outputs on disk.
+That's why we clear outputs before a commit. Open \texttt{explore.ipynb} in VS Code, click the button labeled Clear All Outputs at the top of the notebook, and then save. You need both steps, because Git reads the saved file on disk. If you clear it and never save, the old outputs are still on disk.
 
-The expected result is a notebook that shows your code cells with nothing printed below them. Your code is unchanged. Only the printed results and figures under the cells are removed, and your saved code stays exactly as you wrote it. Running the cells again brings the outputs back whenever you want to see them, and then you clear and save again before the next commit.
+Afterward you should see your code cells with nothing printed below them, like the shaded box on the right. Only the printed results and figures are gone. Your code stays exactly as you wrote it. Run the cells again whenever you want the outputs back, then clear and save again before the next commit.
 
-If you cannot find the button, open the command list with Ctrl-Shift-P, or Cmd-Shift-P on macOS, and search for the word clear.
+Can't find the button? Open the command list with Ctrl-Shift-P, or Cmd-Shift-P on macOS, and search for the word clear.
 
-Question for the room. What could appear in an output that you would not want to share? Think of data rows, file locations or a printed key. With the notebook clean, you are ready to pack and seal.}
+What could show up in an output that you wouldn't want to share? Think about data rows, file locations or a printed key. Once your notebook's clean, you're ready to pack and seal.}
 \end{frame}
 
 \begin{frame}[fragile]{First Commit}
@@ -209,15 +211,15 @@ $ git commit -m "Add project files"
  ...
 \end{lstlisting}
 \note{Minutes 25 to 27.
-Now pack and seal. Type \texttt{git add .} with a space before the dot. It prints nothing when it works, so a quiet terminal and a fresh prompt mean the packing is done. Then type \texttt{git commit -m "Add project files"}. The quotation marks surround the message.
+Time to pack and seal. Type \texttt{git add .} with a space before the dot. When it works it prints nothing, so a quiet terminal and a fresh prompt mean you're packed. Then type \texttt{git commit -m "Add project files"}, with quotation marks around the message.
 
-The output starts with \texttt{[main (root-commit)}, then a short code, then your message. The slide writes \texttt{HASH} for that code. Your laptop shows its own letters and digits, and they differ from your neighbor's. The word \texttt{root-commit} appears only on the very first commit. After a summary line, there is one \texttt{create mode} line for each recorded file. Read those lines. They are your proof of what went into the box. No line should mention \texttt{data}, \texttt{.venv} or \texttt{.env}.
+The output starts with \texttt{[main (root-commit)}, then a short code, then your message. The slide writes \texttt{HASH} where that code goes. Your laptop shows its own letters and digits, different from your neighbor's. You'll only see \texttt{root-commit} on the very first commit. Below a summary line there's one \texttt{create mode} line for each recorded file. Read them, because they're your proof of what went into the box. None of them should mention \texttt{data}, \texttt{.venv} or \texttt{.env}.
 
-Here are two likely errors. If Git prints \texttt{Author identity unknown}, the name or email setting is missing, so repeat those two setup lines and commit again. If you forget \texttt{-m}, an editor opens and waits for a message. In \texttt{nano}, type the message, press Ctrl-O, press Enter, then press Ctrl-X.
+Two errors might come up. If Git prints \texttt{Author identity unknown}, your name or email setting is missing, so repeat those two setup lines and commit again. If you forget \texttt{-m}, an editor opens and waits for a message. In \texttt{nano}, type the message, press Ctrl-O, press Enter, then press Ctrl-X.
 
-One warning is worth knowing. The command \texttt{git add .} packs everything that is not ignored. That is why you read \texttt{git status} first.
+Remember that \texttt{git add .} packs everything that isn't ignored. That's why you read \texttt{git status} first.
 
-Your turn now. You will write \texttt{.gitignore}, create the repository, clear the notebook and make your first commit.}
+Your turn. You'll write \texttt{.gitignore}, create the repository, clear the notebook and make your very first commit.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -228,7 +230,7 @@ Your turn now. You will write \texttt{.gitignore}, create the repository, clear 
   \item Make the first commit
 \end{itemize}
 \note{Minutes 27 to 38.
-Work through Part 2 of the worksheet in order. Write and save \texttt{.gitignore}, check \texttt{pwd}, run \texttt{git init}, clear and save the notebook, run \texttt{git status}, then \texttt{git add .} and \texttt{git commit -m "Add project files"}.
+Head to Part 2 of the worksheet and go in order. Write and save \texttt{.gitignore}, check \texttt{pwd}, run \texttt{git init}, clear and save the notebook, run \texttt{git status}, then \texttt{git add .} and \texttt{git commit -m "Add project files"}.
 
 While circulating, read each \texttt{git status} list before the student types \texttt{git add .}. Look for \texttt{data/} or \texttt{.env} in the list, a repository started in the home folder, an unsaved \texttt{.gitignore} and a file named \texttt{.gitignore.txt}. Ask each student to say in one sentence what \texttt{add} and \texttt{commit} did.}
 \end{frame}
@@ -242,9 +244,9 @@ $ git log --oneline
 HASH (HEAD -> main) Add project files
 \end{lstlisting}
 \note{Minutes 38 to 41.
-Pause here and run both commands. Silent work time. Students should see \texttt{nothing to commit, working tree clean} and a log with one line that ends in \texttt{Add project files}. The code at the start of that line differs on every laptop.
+Let's pause here and run both commands. This is silent work time. You should see \texttt{nothing to commit, working tree clean}, and a log with one line that ends in \texttt{Add project files}. The code at the start of that line is different on every laptop.
 
-The most common failure is \texttt{fatal: not a git repository}. The terminal is in a different folder. The fix is \texttt{cd \textasciitilde/movie-stats}, then the same command again. If the status still lists changes, a file was saved after the commit. Run \texttt{git add .} and commit once more with a message that states the change.}
+The failure that comes up most is \texttt{fatal: not a git repository}. That means your terminal is in a different folder. Run \texttt{cd \textasciitilde/movie-stats}, then try the same command again. If status still lists changes, you saved a file after the commit. Run \texttt{git add .} and commit once more, with a message that says what changed.}
 \end{frame}
 
 \begin{frame}{Reading Diffs}
@@ -261,17 +263,17 @@ A diff is the list of lines added and lines removed between two commits.
 \smallskip
 Read the change before \texttt{git add .}
 \note{Minutes 41 to 44.
-You have one save point. Now suppose you edit a file. How do you find out exactly what is different from the save point? The command is \texttt{git diff}. Used before packing, it compares your saved files with your last commit, and it lists the lines you removed and the lines you added. Like \texttt{git status}, it only looks. It changes nothing.
+So you've got one save point. Now say you edit a file. How do you find out exactly what's different from that save point? You use \texttt{git diff}. Before you pack anything, it compares your saved files with your last commit and lists the lines you removed and the lines you added. Like \texttt{git status}, it only looks. It doesn't change a thing.
 
-The two commands answer different questions. The command \texttt{git status} tells you which files changed. The command \texttt{git diff} tells you which lines changed inside them.
+The two answer different questions. \texttt{git status} tells you which files changed. \texttt{git diff} tells you which lines changed inside them.
 
-Timing matters. Run \texttt{git diff} after you save the file and before you run \texttt{git add .}. Once the change is packed, plain \texttt{git diff} prints nothing about it. So the habit is to look first and pack second.
+Timing matters here. Run \texttt{git diff} after you save the file and before you run \texttt{git add .}. Once the change is packed, plain \texttt{git diff} prints nothing about it. So look first, pack second.
 
-Also remember that a brand new file does not show up in \texttt{git diff}. Git has no older version to compare with. The command \texttt{git status} lists it under untracked files, and you can open it in the editor to read it.
+A brand new file won't show up in \texttt{git diff}, since Git has no older version to compare it with. \texttt{git status} lists it under untracked files, and you can open it in the editor to read it.
 
-If \texttt{git diff} prints nothing after an edit, check that you saved the file. An unsaved edit exists only in the editor window, and Git cannot see it.
+If you edit something and \texttt{git diff} prints nothing, check that you saved. An unsaved edit lives only in the editor window, and Git can't see it.
 
-This is a short habit that saves long searches later. Question for the room. In the example story about \texttt{final} and \texttt{final2}, how long would it take to find one changed line by eye in a long program? A diff points straight at it. The next slide shows how to read one.}
+It's a quick habit that saves you long searches later. Back to \texttt{final} and \texttt{final2}. In a long program, how long would it take you to find one changed line by eye? A diff points straight at it. Let's read one.}
 \end{frame}
 
 \begin{frame}[fragile]{Reading Diffs}
@@ -285,15 +287,15 @@ $ git diff
 \bigskip
 Minus lines were removed. Plus lines were added.
 \note{Minutes 44 to 46.
-This is a diff from the course program. Someone changed the number of decimal places in the mean from two to three. The line starting with a minus sign is the old version. The line starting with a plus sign is the new version. One edited line appears as one line removed and one line added.
+Here's a diff from the course program. Someone changed the number of decimal places in the mean from two to three. The line with the minus sign is the old version, and the line with the plus sign is the new one. So a single edited line shows up as one line removed and one line added.
 
-The slide leaves out the top part of the output, shown as three dots. On your screen you will see the file name there, and a line that starts with two at signs, which gives the position in the file. Lines with neither sign are unchanged neighbors, printed so you can tell where you are.
+Those three dots stand for the top part of the output, which the slide leaves out. On your screen you'll see the file name there, plus a line starting with two at signs, which gives the position in the file. Lines with neither sign are unchanged neighbors, printed so you can tell where you are.
 
-If the output fills the screen and the terminal seems stuck, you are in a viewer. Press the letter \texttt{q} to leave it. The arrow keys scroll up and down.
+If the output fills the screen and your terminal seems stuck, you're in a viewer. Press the letter \texttt{q} to get out. The arrow keys scroll up and down.
 
-Question for the room. The project asks for the mean with two decimal places. Should this change be committed? It should be changed back. Today you do that by editing the line in VS Code and saving. When the file matches the last commit again, \texttt{git diff} prints nothing.
+The project asks for the mean with two decimal places. So should this change be committed? Nope, it should be changed back. Today you do that by editing the line in VS Code and saving. Once the file matches the last commit again, \texttt{git diff} prints nothing.
 
-That is the value of reading a diff first. You catch an unwanted change before it enters the history. Next, here is the whole routine in one place.}
+That's why reading a diff first pays off. You catch a change you don't want before it gets into the history. Now let's put the whole routine in one place.}
 \end{frame}
 
 \begin{frame}[fragile]{Commit History}
@@ -308,17 +310,17 @@ That is the value of reading a diff first. You catch an unwanted change before i
 \texttt{git log --oneline}\;
 \end{algorithm}
 \note{Minutes 46 to 48.
-This is the routine you repeat for the rest of the course. Your input is a set of saved edits. Your output is one new commit.
+You'll repeat this routine for the rest of the course. What goes in is a set of saved edits, and what comes out is one new commit.
 
-Line one, \texttt{git status}, shows which files changed. Check that nothing private or unexpected is listed. Line two, \texttt{git diff}, shows the changed lines. Read them, and fix anything you did not mean to change. Line three, \texttt{git add .}, packs the box. Line four, \texttt{git commit -m}, seals and labels it. Replace the word \texttt{message} with a short statement of what changed. Line five, \texttt{git log --oneline}, shows that the new commit is in the history.
+Start with \texttt{git status} to see which files changed, and check that nothing private or unexpected is listed. Then \texttt{git diff} shows the changed lines. Read them, and fix anything you didn't mean to change. Third, \texttt{git add .} packs the box. Fourth, \texttt{git commit -m} seals and labels it. Replace the word \texttt{message} with a short statement of what changed. Last, \texttt{git log --oneline} shows that your new commit is in the history.
 
-The command \texttt{git init} is absent from this list because you already ran it. It happens once for a project, and the five lines here happen every time you save a version. The \texttt{.gitignore} file also stays in place and keeps working.
+You won't find \texttt{git init} on this list, because you already ran it. That happens once for a project, while these five lines happen every time you save a version. Your \texttt{.gitignore} file stays put and keeps working too.
 
-If your notebook changed, add one step before line one. Clear its outputs and save it.
+If your notebook changed, there's one extra step before line one. Clear its outputs and save it.
 
-A likely error is running the commit with no new changes. Git answers \texttt{nothing to commit, working tree clean}. Nothing is broken. It means the history already matches your files. If you expected a change, check that you saved the file.
+You might try to commit when there's nothing new. Git answers \texttt{nothing to commit, working tree clean}. Nothing's broken. It just means the history already matches your files. If you expected a change, check that you saved the file.
 
-Question for the room. Which lines only look and never change anything? They are the status, the diff and the log. Next, the history itself and the labels on it.}
+Which of these lines only look and never change anything? It's the status, the diff and the log. Speaking of the log, let's look at the history itself and the labels on it.}
 \end{frame}
 
 \begin{frame}{Commit History}
@@ -335,15 +337,15 @@ Question for the room. Which lines only look and never change anything? They are
 \smallskip
 A message states the change.
 \note{Minutes 48 to 51.
-Each commit is added after the one before it, so the history reads as a chain of save points. The picture shows time moving from left to right. The command \texttt{git log --oneline} prints that chain as a list with the newest commit at the top. Each line starts with a short code that identifies the commit, followed by your message. The newest line also shows \texttt{HEAD -> main}, which marks where you are now.
+Every commit gets added after the one before it, so your history reads like a chain of save points. In the picture, time moves from left to right. When you run \texttt{git log --oneline}, that chain prints as a list with the newest commit at the top. Each line starts with a short code that identifies the commit, then your message. The newest line also shows \texttt{HEAD -> main}, which marks where you are now.
 
-After your next commit, you should see two lines. Read from the top to see the latest work first. The top one ends in \texttt{Add comment to main}, and the bottom one ends in \texttt{Add project files}.
+After your next commit you should see two lines. The top one, your latest work, ends in \texttt{Add comment to main}. The bottom one ends in \texttt{Add project files}.
 
-Messages are the labels on the boxes. A useful message states the change. Compare \texttt{update} with \texttt{Fix sort order in top movies}. The second one tells a reader what happened without opening any file. Messages such as \texttt{final} or \texttt{final2} bring back the problem from the example story. Aim for one change per commit, so that one message can describe it.
+Those messages are the labels on your boxes, and a useful one states the change. Compare \texttt{update} with \texttt{Fix sort order in top movies}. With the second, a reader knows what happened without opening any file. Messages like \texttt{final} or \texttt{final2} drag you right back to that folder of look-alike files. Try for one change per commit, so one message can describe it.
 
-Question for the room. You added a line to your notes file that explains a bug. What message would you write? Say it to the person beside you.
+Say you added a line to your notes file that explains a bug. What message would you write? Tell the person beside you.
 
-If \texttt{git log} says your current branch does not have any commits yet, the first commit did not happen. Run \texttt{git status} and then repeat the add and commit steps. Now practice the full cycle. You will read a diff, undo an unwanted edit by hand, and record a wanted one.}
+If \texttt{git log} says your current branch does not have any commits yet, the first commit didn't happen. Run \texttt{git status}, then do the add and commit steps again. Now you'll practice the full cycle. You'll read a diff, undo an edit you don't want by hand, and record one you do.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -354,7 +356,7 @@ If \texttt{git log} says your current branch does not have any commits yet, the 
   \item Commit one comment line
 \end{itemize}
 \note{Minutes 51 to 62.
-Work through Part 4 of the worksheet. In \texttt{stats.py}, change \texttt{.2f} to \texttt{.3f}, save, and run \texttt{git diff}. Change it back by hand and save. Then add the comment line from the worksheet above the function \texttt{main}, and run the full commit cycle with the message \texttt{Add comment to main}.
+Over to Part 4 of the worksheet. In \texttt{stats.py}, change \texttt{.2f} to \texttt{.3f}, save, and run \texttt{git diff}. Then change it back by hand and save. After that, add the comment line from the worksheet above the function \texttt{main}, and run the full commit cycle with the message \texttt{Add comment to main}.
 
 While circulating, look for unsaved files, a terminal stuck in the diff viewer (press \texttt{q}), and \texttt{git add .} typed before \texttt{git diff}. If a student's \texttt{stats.py} has a different print line, any small edit inside a printed label works.}
 \end{frame}
@@ -366,9 +368,9 @@ HASH2 (HEAD -> main) Add comment to main
 HASH1 Add project files
 \end{lstlisting}
 \note{Minutes 62 to 65.
-Pause and run the log. Silent work time. Students should see two commits, with \texttt{Add comment to main} on top. The codes shown as \texttt{HASH1} and \texttt{HASH2} differ on every laptop. A run of \texttt{git status} should report a clean working tree.
+Go ahead and run the log. Silent work time again. You should see two commits, with \texttt{Add comment to main} on top. The slide says \texttt{HASH1} and \texttt{HASH2} where the codes go, and those are different on every laptop. If you run \texttt{git status}, it should report a clean working tree.
 
-The most common failure is a log with only the first commit. The edit was never saved, or \texttt{git commit} was skipped after \texttt{git add .}. The fix is to save the file, run \texttt{git status}, then run \texttt{git add .} and the commit command again.}
+The usual problem is a log with only the first commit. Either the edit never got saved, or \texttt{git commit} was skipped after \texttt{git add .}. To fix it, save the file, run \texttt{git status}, then run \texttt{git add .} and the commit command again.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -379,7 +381,7 @@ The most common failure is a log with only the first commit. The edit was never 
   \item Explain your history aloud
 \end{itemize}
 \note{Minutes 65 to 87.
-Work through Part 6 of the worksheet. Create a practice \texttt{.env} file with a made-up value and confirm that \texttt{git status} leaves it out. Never type a real key. Add a line to \texttt{NOTES.md} and run the commit cycle on your own. Then trade explanations with a partner and finish the written questions. Stretch items are for early finishers.
+It's lab time, with Part 6 of the worksheet. Make a practice \texttt{.env} file with a made-up value, and confirm that \texttt{git status} leaves it out. Never type a real key. Then add a line to \texttt{NOTES.md} and run the commit cycle on your own. After that, trade explanations with a partner and finish the written questions. If you're done early, there are stretch items.
 
 While circulating, ask students to predict the output before each \texttt{git status}. Check commit messages and suggest a rewrite for vague ones. Anyone behind should finish Parts 2 and 4 first, since the repository is the project work for today. Warn the room at minute 82.}
 \end{frame}
@@ -398,15 +400,15 @@ While circulating, ask students to predict the output before each \texttt{git st
 \bigskip
 \texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
 \note{Minutes 87 to 90.
-Here is the whole workflow. Write \texttt{.gitignore}. Run \texttt{git init} once. Then, each time you reach a version worth keeping, run \texttt{git add .} and \texttt{git commit -m} with a clear message, and check with \texttt{git log --oneline}. Along the way, \texttt{git status} and \texttt{git diff} let you look before you save, and notebook outputs get cleared first.
+Let's wrap up with the whole workflow, left to right. Write \texttt{.gitignore}. Run \texttt{git init} once. Then every time you reach a version worth keeping, run \texttt{git add .} and \texttt{git commit -m} with a clear message, and check it with \texttt{git log --oneline}. Along the way, \texttt{git status} and \texttt{git diff} let you look before you save, and notebook outputs get cleared first.
 
 Remember the picture. \texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
 
-Go back to the example story. The student with \texttt{final}, \texttt{final2} and \texttt{final\_REAL} could now keep one file and read a list of messages that says what happened at each step. Your own project has such a list as of today.
+Think back to \texttt{final}, \texttt{final2} and \texttt{final\_REAL}. Now you could keep one file and read a list of messages that says what happened at each step. As of today, your own project has a list like that.
 
-Answer one question in your head before you pack up. If you edit \texttt{stats.py} tonight, which command shows you the changed lines? Which two commands then record them? The first answer is \texttt{git diff}. The other two are \texttt{git add .} and \texttt{git commit -m}.
+Before you pack up, answer this in your head. If you edit \texttt{stats.py} tonight, which command shows you the changed lines? And which two commands record them? The first is \texttt{git diff}. The other two are \texttt{git add .} and \texttt{git commit -m}. Say those to yourself once more.
 
-Say those commands to yourself once more. One limit is important. Every commit you made today exists only on this laptop. If the laptop is lost, the history goes with it. On Thursday you will set up GitHub, a website that stores a copy of a repository, and send your commits there. Keep your \texttt{movie-stats} folder as it is, and bring the same laptop. Also keep \texttt{.gitignore} in place, since it protects every later commit that you make in this project. Thank you, and see you Thursday.}
+There's one important limit. Every commit you made today exists only on this laptop. If the laptop is lost, the history goes with it. On Thursday you'll set up GitHub, a website that stores a copy of a repository, and send your commits there. Keep your \texttt{movie-stats} folder as it is, and bring the same laptop. Leave \texttt{.gitignore} in place too, since it protects every later commit you make in this project. Thank you, and see you Thursday.}
 \end{frame}
 
 \end{document}

@@ -6,7 +6,15 @@
 %>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
 \titlegraphic{\hbox to \textwidth{\hfill\attendanceblock{SCAN FOR ATTENDANCE}{24mm}}\vss}
 %<<< ATTENDANCE-QR-TITLE
-\maketitle
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\note{Minutes 0 to 1.
+Hi, welcome back. It's the second meeting of Week 5, and today is all about Docker images. By the time we're done, you'll have a Dockerfile in your project, an image built from it, and a container that reads your ratings data from your laptop through a mount.
+
+If the QR code is up, go ahead and scan it to sign in. That's totally optional.
+
+New today? Grab your laptop charger and open the worksheet now, so you're ready for the warm-up. Announcements come first, then we dive in.}
+\end{frame}
 
 {\metroset{numbering=none}
 \begin{frame}[noframenumbering]{Announcements}
@@ -18,10 +26,10 @@
   \item Command for Python in a container
   \item File written inside, new container
 \end{enumerate}
-\note{Minutes 0 to 10.
-Ten minutes, ungraded, three questions from Tuesday. Answer alone on Part 1 of the worksheet, then compare with a neighbor from minute 6, and listen for the read-out at minute 8.
+\note{Minutes 1 to 10.
+Let's warm up. This is ungraded, so relax. You've got three questions from Tuesday on Part 1 of the worksheet. What's one difference between an image and a container? Which command runs Python in a container? And if you write a file inside a container, then start a new one, what happens? Try them on your own first. At minute 6, compare with a neighbor, and listen for the read-out at minute 8.
 
-While circulating, look for answers that call a container a file, a missing \texttt{-it}, and the belief that a new container keeps old files. Read the answers aloud. An image is the stored file, and a container is one running copy of it. The command is \texttt{docker run -it python}. The new container does not have the file. Ask everyone to open Docker Desktop now.}
+While you circulate, look for answers that call a container a file, a missing \texttt{-it}, and the belief that a new container keeps old files. Read the answers aloud. An image is the stored file, and a container is one running copy of it. The command is \texttt{docker run -it python}. The new container doesn't have the file. Ask everyone to open Docker Desktop now.}
 \end{frame}
 
 \begin{frame}{Written Recipe}
@@ -37,13 +45,13 @@ While circulating, look for answers that call a container a file, a missing \tex
 \bigskip
 An example story about a shared dish
 \note{Minutes 10 to 12.
-Here is an example story. A student makes a soup that friends like. One friend wants to cook the same dish at home. The first time, the student explains it from memory over the phone and forgets a step, and the soup comes out differently. The next time, the student writes the recipe down, with the ingredients and the steps in order. The friend follows the page in a different kitchen and cooks the same dish.
+Imagine you make a soup your friends love. One of them wants to cook it at home. The first time, you explain it from memory over the phone, you forget a step, and their soup comes out differently. The next time, you write the recipe down, ingredients and steps in order. Your friend follows that page in a completely different kitchen and cooks the same dish. That's the picture on the slide, from the cook on the left to the friend on the right.
 
-Your program has the same problem. You know how to set it up. You pick a Python version, install the packages from \texttt{requirements.txt}, and run \texttt{stats.py} with the ratings file. Someone else has to be told all of that. A spoken explanation loses steps.
+Your program has the same problem. You know how to set it up. You pick a Python version, install the packages from \texttt{requirements.txt}, and run \texttt{stats.py} with the ratings file. Anyone else has to be told all of that, and spoken explanations lose steps.
 
-Docker lets you write the steps in a small text file that a computer can follow. Anyone with your project folder and Docker can follow the same steps and get a matching setup.
+Docker lets you write those steps in a small text file that a computer can follow. Anyone with your project folder and Docker can follow the same steps and get a matching setup.
 
-Question for the room. What would you have to tell a friend so that your program runs on a laptop that has never seen it? Name the Python version, the packages, the program file, the command and where the data goes. Hold those five items in mind, because the coming slides record them one at a time. First comes the name of that file.}
+So what would you have to tell a friend so your program runs on a laptop that's never seen it? Shout some out. We want the Python version, the packages, the program file, the command and where the data goes. Hold on to those five, because the coming slides record them one at a time. First, the name of that text file.}
 \end{frame}
 
 \begin{frame}{Written Recipe}
@@ -62,17 +70,17 @@ A Dockerfile is a text file that lists the steps Docker follows to build an imag
 \medskip
 An image is a recipe, a container is the cooked meal.
 \note{Minutes 12 to 14.
-Read the sentence on the screen. A Dockerfile is a text file that lists the steps Docker follows to build an image.
+Here's the sentence on the screen. A Dockerfile is a text file that lists the steps Docker follows to build an image.
 
-Now connect it to the picture from Tuesday. An image is a recipe, a container is the cooked meal. The Dockerfile is the page you write by hand. Docker reads it and produces the image, which then plays the role of the recipe that can be cooked again and again. Every run of that image gives a fresh container, a new cooked meal.
+Remember our line from Tuesday? An image is a recipe, a container is the cooked meal. The Dockerfile is the page you write by hand. Docker reads it and produces the image, and that image is the recipe you can cook again and again. Every run gives you a fresh container, a new cooked meal.
 
-So there are two verbs today. To build means to turn the Dockerfile and your files into an image. You do that when the files change. To run means to start a container from the image. You do that every time you want output.
+That gives us two verbs today. To build means turning the Dockerfile and your files into an image, and you do that when the files change. To run means starting a container from the image, and you do that every time you want output.
 
-Look at the picture from left to right. A text file, then an image, then a container. Each arrow is one command, \texttt{docker build} and \texttt{docker run}.
+Follow the picture from left to right. Text file, image, container. Each arrow is one command, \texttt{docker build} and then \texttt{docker run}.
 
-Question for the room. You edit your program tonight. Which of the last two boxes still holds the old program? The image does, and so does any container made from it, until you build again.
+Say you edit your program tonight. Which of the last two boxes still holds the old program? The image does, and so does any container made from it, until you build again.
 
-The word image still has the meaning from Tuesday, and so does container. The new piece is only the text file at the start. Here it is in full, and it is short.}
+Image and container mean exactly what they did on Tuesday. The only new piece is that text file at the start. Let's see the whole thing. It's short.}
 \end{frame}
 
 \begin{frame}[fragile]{Dockerfile Lines}
@@ -84,21 +92,17 @@ RUN pip install -r requirements.txt
 CMD ["python", "stats.py", "data/ratings.csv"]
 \end{lstlisting}
 \note{Minutes 14 to 17.
-These five lines are the whole file for the course project. The file is named \texttt{Dockerfile}, with a capital D and no ending such as \texttt{.txt}. It sits directly in the \texttt{movie-stats} folder, next to \texttt{stats.py} and \texttt{requirements.txt}.
+That's it, five lines, the entire file for our project. Name it \texttt{Dockerfile}, with a capital D and no ending like \texttt{.txt}. It goes directly in the \texttt{movie-stats} folder, next to \texttt{stats.py} and \texttt{requirements.txt}.
 
-Compare the lines with the list a friend would need. The first line picks the Python version. The second picks a working folder inside the image. The third copies two of your files in. The fourth installs the packages. The fifth records the command that runs the program. The one item missing is the data, and that is on purpose. The data comes in later through a mount.
+Match these against what your friend needed. Line one picks the Python version. Line two picks a working folder inside the image. Line three copies in two of your files, line four installs the packages, and line five records the command that runs the program. The data is missing on purpose. It comes in later through a mount.
 
-Type the lines exactly. Every instruction word at the start of a line is written in capitals by custom. In line three, the final \texttt{./} is required, and it means the current working folder inside the image. In line five, keep the square brackets, the double quotation marks and the commas. Curly quotation marks pasted from a word processor break that line.
+Type these exactly. Instruction words at the start of each line are in capitals by custom. In line three, you need that final \texttt{./}, which means the current working folder inside the image. In line five, keep the square brackets, the double quotation marks and the commas. Curly quotes pasted from a word processor will break it.
 
-Notice that \texttt{data} appears in line five and nowhere in line three. The image knows where it will look for the ratings file, and it does not contain that file.
+Also notice that \texttt{data} shows up in line five and nowhere in line three. The image knows where it'll look for the ratings file, but it doesn't contain that file.
 
-Question for the room. Which line would you change to use a different version of Python? The first one.
+Which line would you change to use a different version of Python? The first one.
 
-The next two slides go through the lines in order, starting with the first two.
-
-Type slowly the first time, and compare each line with the screen.
-
-Save the file when you finish.}
+When you type it, go slowly the first time, compare each line with the screen, and save when you finish. Now let's walk through the lines in order, starting with the top two.}
 \end{frame}
 
 \begin{frame}{Dockerfile Lines}
@@ -116,15 +120,13 @@ Save the file when you finish.}
   \draw[arr] (p)--node[above]{\ttfamily WORKDIR} (w);
 \end{tikzpicture}
 \note{Minutes 17 to 19.
-The line \texttt{FROM python:3.12-slim} names the image you start from. It is an official Python image, a relative of the \texttt{python} image you ran on Tuesday. The part after the colon is called a tag, and it picks the version, here Python 3.12. The word slim marks a smaller variant with fewer extras. Writing the version number keeps the choice fixed, so a build next month does not silently move to a newer Python.
+Up top, \texttt{FROM python:3.12-slim} names the image you start from. It's an official Python image, a relative of the \texttt{python} image you ran on Tuesday. The part after the colon is called a tag, and it picks the version, here Python 3.12. Slim means a smaller variant with fewer extras. Writing the number keeps the choice fixed, so a build next month won't silently jump to a newer Python.
 
-Your own laptop may report a different version with \texttt{python3 --version}. That is fine in most cases. If a package version listed in your \texttt{requirements.txt} does not exist for Python 3.12, the build reports that no matching distribution was found. One fix is to change the tag in \texttt{FROM} to the version your laptop reports, such as \texttt{3.13-slim}, and build again.
+Your laptop might report a different version with \texttt{python3 --version}. Usually that's fine. But if a package version in your \texttt{requirements.txt} doesn't exist for Python 3.12, the build says no matching distribution was found. One fix is changing the tag in \texttt{FROM} to your laptop's version, such as \texttt{3.13-slim}, and building again.
 
-The line \texttt{WORKDIR /app} creates a folder named \texttt{app} inside the image and makes it the current folder for the lines that follow. It is like running \texttt{mkdir} and \texttt{cd} inside the image. The folder is not on your laptop, and you will not find it in your file list.
+Then there's \texttt{WORKDIR /app}. It creates a folder named \texttt{app} inside the image and makes it the current folder for the lines that follow. It's like running \texttt{mkdir} and \texttt{cd} inside the image. That folder isn't on your laptop, so you won't find it in your file list. It'll matter again when the data arrives.
 
-Question for the room. After \texttt{WORKDIR /app}, where does a file land when line three copies it to \texttt{./}? It lands in \texttt{/app}. That brings up the remaining three lines.
-
-That choice of folder matters again when the data arrives.}
+Quick one. After \texttt{WORKDIR /app}, where does a file land when line three copies it to \texttt{./}? In \texttt{/app}. That leaves three lines.}
 \end{frame}
 
 \begin{frame}{Dockerfile Lines}
@@ -138,19 +140,19 @@ That choice of folder matters again when the data arrives.}
 \bigskip
 Files and packages first, program later
 \note{Minutes 19 to 21.
-The line \texttt{COPY requirements.txt stats.py ./} copies two files from your project folder into the working folder of the image. Only these two go in. The data folder, the virtual environment and the notebook stay out, because no line asks for them.
+Look at the two boxes. On the left is what happens during the build, and on the right is what happens at each start.
 
-The line \texttt{RUN pip install -r requirements.txt} installs the listed packages while the image is being built. The packages become part of the image. Your virtual environment on the laptop is not copied, and the image does not need one.
+\texttt{COPY requirements.txt stats.py ./} copies those two files from your project folder into the image's working folder. Only those two go in. The data folder, virtual environment and notebook stay out, since no line asks for them.
 
-The last line, starting with \texttt{CMD}, records the command that a container runs when it starts. Nothing runs at build time for this line. It is a note stored in the image.
+\texttt{RUN pip install -r requirements.txt} installs the listed packages while the image is being built, so they become part of the image. Your laptop's virtual environment isn't copied, and the image doesn't need one.
 
-Hold on to the difference. \texttt{RUN} happens during the build. \texttt{CMD} happens every time a container starts. A student who writes \texttt{RUN python stats.py data/ratings.csv} would see the build fail, since the data is not there during the build.
+\texttt{CMD} records the command a container runs when it starts. Nothing runs for it at build time. It's a note stored in the image.
 
-If your program imports a second file of your own, that file also has to be listed in the \texttt{COPY} line. Otherwise the container reports \texttt{ModuleNotFoundError}.
+So keep those two moments separate. \texttt{RUN} happens during the build, and \texttt{CMD} happens every time a container starts. If you wrote \texttt{RUN python stats.py data/ratings.csv}, the build would fail, because the data isn't there during the build.
 
-Question for the room. Which line makes pandas available inside the image? The \texttt{RUN} line, using the list that \texttt{COPY} brought in. Now write the file.
+And if your program imports a second file of your own, list it in the \texttt{COPY} line too. Otherwise the container reports \texttt{ModuleNotFoundError}.
 
-Keep the two moments, build and start, separate in your head.}
+So which line makes pandas available inside the image? \texttt{RUN}, using the list that \texttt{COPY} brought in. Time to write the file.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -161,9 +163,9 @@ Keep the two moments, build and start, separate in your head.}
   \item Save and check spelling
 \end{itemize}
 \note{Minutes 21 to 29.
-Work through Part 2 of the worksheet. In VS Code, with the \texttt{movie-stats} folder open, create a file named \texttt{Dockerfile}, type the five lines, save, and answer the questions beside them.
+Your turn, on Part 2 of the worksheet. Open the \texttt{movie-stats} folder in VS Code, create a file named \texttt{Dockerfile}, type the five lines, save, and answer the questions beside them.
 
-While circulating, look for the name \texttt{Dockerfile.txt}, a file saved outside \texttt{movie-stats}, a missing \texttt{./} in the copy line, curly quotation marks in the last line and an unsaved file. Check with each student that \texttt{ls} shows \texttt{Dockerfile}, \texttt{requirements.txt} and \texttt{stats.py} together. A student without a usable \texttt{requirements.txt} needs the starter folder.}
+While you circulate, look for the name \texttt{Dockerfile.txt}, a file saved outside \texttt{movie-stats}, a missing \texttt{./} in the copy line, curly quotation marks in the last line and an unsaved file. Check with each student that \texttt{ls} shows \texttt{Dockerfile}, \texttt{requirements.txt} and \texttt{stats.py} together. A student without a usable \texttt{requirements.txt} needs the starter folder.}
 \end{frame}
 
 \begin{frame}[fragile]{Image Build}
@@ -179,17 +181,17 @@ docker build -t movie-stats:week5 .
   \draw[arr] (f)--node[above]{build} (i);
 \end{tikzpicture}
 \note{Minutes 29 to 32.
-The build command is \texttt{docker build -t movie-stats:week5 .} and it has four pieces. First, \texttt{docker build} asks for a build. Second, \texttt{-t} gives the result a name. Third, \texttt{movie-stats:week5} is that name, with the tag \texttt{week5} after the colon. Last comes a single dot, separated by a space. The dot means the current folder, where Docker looks for the \texttt{Dockerfile} and the files to copy.
+Time to build. The command is \texttt{docker build -t movie-stats:week5 .} and it has four pieces. \texttt{docker build} asks for a build. \texttt{-t} gives the result a name. \texttt{movie-stats:week5} is that name, with the tag \texttt{week5} after the colon. Last, after a space, comes a single dot. It means the current folder, where Docker looks for the \texttt{Dockerfile} and the files to copy.
 
-Run it from inside \texttt{movie-stats}. Check with \texttt{pwd} first. The output is a series of numbered steps that follow your lines, and the install step takes a while. The first build also downloads the starting image. When the build succeeds, the final lines mention the name you gave.
+Before typing, read it aloud once, piece by piece. Spaces separate the pieces, and there are none around the colon. If you spell the name differently here, you'd have to spell it that same way in every later command, so stick with the slide.
 
-Three errors are likely. A message saying that the command requires one argument means the dot is missing. A message that Docker failed to read the Dockerfile means the terminal is in the wrong folder or the file has a different name. A message that it cannot connect to the daemon means Docker Desktop is closed.
+Run it from inside \texttt{movie-stats}, and check with \texttt{pwd} first. You'll see numbered steps that follow your lines, and the install step takes a while. The first build also downloads the starting image. When it works, the last lines mention your name for the image.
 
-Question for the room. What does the dot at the end stand for? The current folder.
+Three errors are likely. If it says the command requires one argument, the dot is missing. If Docker failed to read the Dockerfile, you're in the wrong folder or the file has a different name. If it can't connect to the daemon, Docker Desktop is closed.
 
-Builds often fail the first time, so the next slide gives a routine for that.
+So what does that dot stand for? The current folder.
 
-Read the command aloud once, piece by piece, before typing it. Spaces separate the pieces, and the colon inside the name has no spaces around it. A name typed differently here has to be typed the same different way in every later command, so keep the spelling on the slide.}
+Builds often fail the first time, so here's a routine for that.}
 \end{frame}
 
 \begin{frame}{Image Build}
@@ -205,17 +207,17 @@ build the image\;
 }
 \end{algorithm}
 \note{Minutes 32 to 34.
-Treat a failed build the way you treated a traceback. The input is your project folder with its Dockerfile. The output you want is a built image.
+If your build fails, treat it the way you treated a traceback. You start with your project folder and its Dockerfile, and you want a built image.
 
-Start by building. While the build reports an error, do three things. Read the first error message. Docker usually shows which line of the Dockerfile was running when it stopped. Fix that line, or the file it mentions. Save, and build again.
+The loop on the slide is simple. Build. While there's an error, read the first error message. Docker usually shows which Dockerfile line was running when it stopped. Fix that line, or the file it mentions, save, and build again.
 
-Here are examples. If the message mentions an unknown instruction, a word at the start of a line is misspelled, such as \texttt{COYP}. If it says a file was not found during the copy step, check the spelling of \texttt{stats.py} and \texttt{requirements.txt}, and check that both are in the folder. If the install step fails, scroll up to the lines that come from \texttt{pip}. A package name or version it cannot find is listed there.
+Some examples. An unknown instruction means a word at the start of a line is misspelled, like \texttt{COYP}. A file not found during the copy step means you should check the spelling of \texttt{stats.py} and \texttt{requirements.txt}, and that both are in the folder. If the install step fails, scroll up to the lines from \texttt{pip}. The package name or version it can't find is listed there.
 
-Steps that did not change since the last build are usually reused, and Docker marks them as cached. That makes a second attempt quicker when the fix is near the bottom of the file.
+Docker usually reuses steps that haven't changed and marks them as cached, so a second try is quicker when your fix is near the bottom of the file.
 
-Do not change several things at once. One fix and one new build tells you whether that fix worked.
+Don't change several things at once. One fix and one new build tells you whether that fix worked.
 
-Question for the room. The build stops at the \texttt{RUN} line. Which two files would you open first? The requirements file and the Dockerfile. Now build your own image.}
+Say your build stops at the \texttt{RUN} line. Which two files would you open first? The requirements file and the Dockerfile. Okay, go build yours.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
@@ -226,9 +228,9 @@ Question for the room. The build stops at the \texttt{RUN} line. Which two files
   \item Record any error
 \end{itemize}
 \note{Minutes 34 to 44.
-Work through Part 3 of the worksheet. Run \texttt{pwd}, then the build command, and repair errors one at a time with the routine from the previous slide. Copy the requested lines.
+Head to Part 3 of the worksheet. Run \texttt{pwd}, then the build command, and fix errors one at a time using the routine we just saw. Copy the lines the worksheet asks for.
 
-While circulating, read the first error with the student instead of the last screenful. Look for a missing dot, a wrong folder, a closed Docker Desktop and pinned package versions that the Python in the \texttt{FROM} line cannot install. Shared wireless can slow the download, so a pair may watch one build while the second one continues. Move laptops without Docker to the fallback.}
+While you circulate, read the first error with the student instead of the last screenful. Look for a missing dot, a wrong folder, a closed Docker Desktop and pinned package versions that the Python in the \texttt{FROM} line can't install. Shared wireless can slow the download, so a pair may watch one build while the second one continues. Move laptops without Docker to the fallback.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -237,9 +239,9 @@ $ docker images
 ... movie-stats ... week5 ...
 \end{lstlisting}
 \note{Minutes 44 to 48.
-Pause and run \texttt{docker images}. Silent work time. Students should see an entry for \texttt{movie-stats} with the tag \texttt{week5}. The slide shortens the entry.
+Let's pause and run \texttt{docker images}. This is silent work time. You should see an entry for \texttt{movie-stats} with the tag \texttt{week5}. The slide shortens it.
 
-The most common failure is a missing entry because the build ended in an error that scrolled past. The fix is to run the build command again from \texttt{movie-stats}, find the first line marked as an error, repair that line and build once more. A student still building keeps waiting and checks afterward.}
+The most common failure is no entry at all, because the build ended in an error that scrolled past. To fix it, run the build command again from \texttt{movie-stats}, find the first line marked as an error, repair that line and build once more. If you're still building, just keep waiting and check afterward.}
 \end{frame}
 
 \begin{frame}{Data Mount}
@@ -253,21 +255,17 @@ A mount makes a folder on the laptop appear as a folder inside a container.
   \draw[{Stealth}-{Stealth},thick] (h)--node[above]{\ttfamily -v} (c);
 \end{tikzpicture}
 \note{Minutes 48 to 50.
-Your image holds Python, the packages and \texttt{stats.py}. It does not hold the ratings file. A container started from it with no extra help has no data to read.
+So you've got an image with Python, the packages and \texttt{stats.py}. What it doesn't have is the ratings file. Start a container from it with no extra help, and there's no data to read.
 
-Read the sentence on the screen, which you saw on Tuesday. A mount makes a folder on the laptop appear as a folder inside a container.
+You saw this sentence on Tuesday. A mount makes a folder on the laptop appear as a folder inside a container.
 
-In this project, the laptop side is the folder \texttt{data} inside \texttt{movie-stats}. The container side is \texttt{/app/data}. The working folder in the image is \texttt{/app}, and the command in the last line of the Dockerfile asks for \texttt{data/ratings.csv}. Starting from \texttt{/app}, that path points to \texttt{/app/data/ratings.csv}. So the two sides line up.
+Look at the picture. On the left, the laptop side is the \texttt{data} folder inside \texttt{movie-stats}. On the right, the container side is \texttt{/app/data}. Why there? The image's working folder is \texttt{/app}, and the last line of the Dockerfile asks for \texttt{data/ratings.csv}. Starting from \texttt{/app}, that points to \texttt{/app/data/ratings.csv}. So the two sides line up.
 
-Keeping data outside has practical reasons. The image stays smaller. The data is not handed to everyone who receives the image. And a friend with the same Dockerfile can mount a data folder from a different laptop without changing any line.
+Why keep the data outside at all? The image stays smaller. The data isn't handed to everyone who gets the image. And a friend with the same Dockerfile can mount a data folder from their own laptop without changing a line.
 
-Question for the room. What would happen if you mounted the folder to \texttt{/data} instead of \texttt{/app/data}? The program would still look under \texttt{/app/data}, find nothing there and stop with an error.
+What would happen if you mounted to \texttt{/data} instead of \texttt{/app/data}? The program would still look under \texttt{/app/data}, find nothing and stop with an error.
 
-Both spellings have to match. The next slide shows the full command and the output to expect.
-
-Watch the two spellings of that folder when you type.
-
-Keep both names visible.}
+So both folder names have to match what's on the slide. Keep an eye on them as you type. Here's the full command and what it should print.}
 \end{frame}
 
 \begin{frame}[fragile]{Data Mount}
@@ -283,19 +281,15 @@ columns: userId, movieId, rating, timestamp
 mean rating: MEAN
 \end{lstlisting}
 \note{Minutes 50 to 53.
-Here is the run command. On the slide it is split over two lines with a backslash, and you may type it on one line without the backslash. It starts with \texttt{docker run}. Then \texttt{-v} introduces the mount. Inside the quotation marks, \texttt{\$(pwd)/data} is your data folder on the laptop, since the shell replaces \texttt{\$(pwd)} with the current folder. After the colon comes \texttt{/app/data}. The final word is the image name with its tag.
+Here's the run command. The slide splits it over two lines with a backslash, but you can type it on one line without it. It starts with \texttt{docker run}, then \texttt{-v} introduces the mount. Inside the quotes, \texttt{\$(pwd)/data} is your laptop's data folder, because the shell swaps \texttt{\$(pwd)} for the current folder. After the colon comes \texttt{/app/data}. Last is the image name with its tag.
 
-The program prints three lines. The first says \texttt{rows: 100836}. The second lists the columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. The third gives the mean rating with two decimal places. The slide writes \texttt{MEAN} in place of that number, and your screen shows the value.
+You'll get three lines. First, \texttt{rows: 100836}. Second, the columns, \texttt{userId}, \texttt{movieId}, \texttt{rating} and \texttt{timestamp}. Third, the mean rating with two decimal places. The slide writes \texttt{MEAN} there, and your screen shows the actual number. Then the container stops, because the program ended.
 
-Then the container stops, because the program ended.
+The likeliest error is \texttt{FileNotFoundError} for \texttt{data/ratings.csv}. Check three things. Your terminal is in \texttt{movie-stats}, \texttt{ls data} lists \texttt{ratings.csv}, and the path after the colon is \texttt{/app/data}. Another slip is putting \texttt{-v} after the image name. Docker then treats it as the program to run and reports that it can't start it.
 
-The most likely error is a \texttt{FileNotFoundError} for \texttt{data/ratings.csv}. Check three things. The terminal should be in \texttt{movie-stats}. The command \texttt{ls data} should list \texttt{ratings.csv}. The path after the colon should be \texttt{/app/data}. Another error is putting \texttt{-v} after the image name. Docker then treats it as the program to run and reports that it cannot start it.
+Which part of this command would a friend keep unchanged? All of it, as long as they're inside the project folder.
 
-Question for the room. Which part of this command would a friend keep unchanged? All of it, as long as the friend is inside the project folder. Now run it.
-
-Compare this output with a run of the program on your laptop. The two should agree line for line.
-
-Then wait for the usual prompt to return.}
+Go ahead and run it. Compare with a run on your laptop, since the two should agree line for line. Then wait for your usual prompt to come back.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -306,9 +300,9 @@ Then wait for the usual prompt to return.}
   \item Compare with the laptop
 \end{itemize}
 \note{Minutes 53 to 65.
-Work through Part 5 of the worksheet. First run the image with no mount and read the last line of the traceback. Then run it with the mount and compare the three lines with the output of \texttt{python3 stats.py data/ratings.csv} on the laptop.
+Open up Part 5 of the worksheet. First, run the image with no mount and read the last line of the traceback. Then run it with the mount, and compare its three lines with what \texttt{python3 stats.py data/ratings.csv} prints on your laptop.
 
-While circulating, look for a terminal outside \texttt{movie-stats}, a data folder with a different file name, \texttt{-v} typed after the image name and missing quotation marks. Ask students to say where the ratings file is stored during the run. The laptop run needs the virtual environment activated. Early finishers can start the stretch item.}
+While you circulate, look for a terminal outside \texttt{movie-stats}, a data folder with a different file name, \texttt{-v} typed after the image name and missing quotation marks. Ask students to say where the ratings file is stored during the run. The laptop run needs the virtual environment activated. Early finishers can start the stretch item.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -320,9 +314,9 @@ columns: userId, movieId, rating, timestamp
 mean rating: MEAN
 \end{lstlisting}
 \note{Minutes 65 to 69.
-Pause and run the mounted command once more. Silent work time. Students should see three lines, with \texttt{rows: 100836}, the four column names and a mean rating with two decimal places. The slide marks the mean as \texttt{MEAN}, and the screen shows the number.
+Quick checkpoint. Run the mounted command once more, in silent work time. You should see three lines, with \texttt{rows: 100836}, the four column names and a mean rating with two decimal places. The slide says \texttt{MEAN}, and your screen shows the number.
 
-The most common failure is \texttt{FileNotFoundError} for \texttt{data/ratings.csv}. The fix is to run \texttt{cd \textasciitilde/movie-stats}, confirm that \texttt{ls data} lists \texttt{ratings.csv}, check the text \texttt{/app/data} in the command and run it again.}
+The most common failure is \texttt{FileNotFoundError} for \texttt{data/ratings.csv}. To fix it, run \texttt{cd \textasciitilde/movie-stats}, confirm that \texttt{ls data} lists \texttt{ratings.csv}, check the text \texttt{/app/data} in your command and run it again.}
 \end{frame}
 
 \begin{frame}{Image Rebuild}
@@ -337,21 +331,19 @@ The most common failure is \texttt{FileNotFoundError} for \texttt{data/ratings.c
 \bigskip
 The image keeps the copy made at build time.
 \note{Minutes 69 to 71.
-The \texttt{COPY} line took a copy of \texttt{stats.py} at the moment of the build. Editing the file on your laptop afterward does not change the image. A run of the old image prints the old output.
+Here's something that trips people up. The \texttt{COPY} line took a copy of \texttt{stats.py} at the moment you built. If you edit the file on your laptop afterward, the image doesn't change, and running it prints the old output.
 
-So the routine after a code change has two commands. Save the file, build with the same \texttt{docker build} line, then run with the same mounted \texttt{docker run} line. The name \texttt{movie-stats:week5} moves to the new image.
+So after a code change, follow the boxes from left to right. Edit and save, build with the same \texttt{docker build} line, then run with the same mounted \texttt{docker run} line. The name \texttt{movie-stats:week5} moves to the new image. Both commands are in your terminal history, so the up arrow brings them back.
 
-Data behaves differently. The data folder is mounted at run time, so a change to a file in \texttt{data} is visible on the next run without any build.
+Data is different. The folder is mounted at run time, so a change to a file in \texttt{data} shows up on the next run with no build.
 
-In the recipe picture, changing your notes at home does not change a meal that is already on the table. You write the new recipe and cook again.
+Think of the recipe. Changing your notes at home doesn't change a meal that's already on the table. You write the new recipe and cook again.
 
 The rebuild may repeat the package install, because the \texttt{COPY} line that brings in \texttt{stats.py} comes before the \texttt{RUN} line. Waiting is normal.
 
-The classic error is editing the code, running, seeing no change and editing more. Check whether you built after the last save.
+The classic mistake is to edit, run, see no change and edit some more. First check whether you built after your last save.
 
-Question for the room. You add a package to \texttt{requirements.txt}. Is a build needed? Yes, because the packages are installed during the build. Try the cycle with a small edit.
-
-Keep both commands in your terminal history, and the up arrow brings each one back.}
+If you add a package to \texttt{requirements.txt}, do you need to build? Yes, because packages are installed during the build. Let's try the cycle with a small edit.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -362,9 +354,9 @@ Keep both commands in your terminal history, and the up arrow brings each one ba
   \item Restore the label
 \end{itemize}
 \note{Minutes 71 to 79.
-Work through Part 7 of the worksheet. Change the label \texttt{rows:} in \texttt{stats.py} to \texttt{row count:}, save, run the old image, then build and run again. Change the label back, save and build once more.
+Flip to Part 7 of the worksheet. In \texttt{stats.py}, change the label \texttt{rows:} to \texttt{row count:}, save, and run the old image. Then build and run again. After that, change the label back, save and build once more.
 
-While circulating, ask for a prediction before the first run after the edit. Look for unsaved files, a build typed from another folder and a label that was never restored. The project requires the original three lines, so check the final output before a student moves on to the commit.}
+While you circulate, ask for a prediction before the first run after the edit. Look for unsaved files, a build typed from another folder and a label that was never restored. The project requires the original three lines, so check the final output before a student moves on to the commit.}
 \end{frame}
 
 \begin{frame}[fragile]{Project Commit}
@@ -383,17 +375,17 @@ git push
   \draw[arr] (l)--node[above]{\ttfamily push} (g);
 \end{tikzpicture}\footnote{Source: \citeurl{git2026_push}}
 \note{Minutes 79 to 81.
-The Dockerfile is part of your project, so it belongs in the history and on GitHub. These are the commands from Week 3, with one look first.
+Your Dockerfile is part of the project, so it belongs in the history and on GitHub. These are your Week 3 commands, with one look first.
 
-Before them, open \texttt{README.md} and add the build command and the run command, so that a reader knows how to run this part. Save the file.
+Before them, open \texttt{README.md}, add the build command and the run command so a reader knows how to run this part, and save.
 
-Run \texttt{git status}. The list should show \texttt{Dockerfile} as a new file and \texttt{README.md} as changed. It should show nothing from \texttt{data}, which your \texttt{.gitignore} leaves out. If \texttt{stats.py} appears as changed, check with \texttt{git diff} that the label is back to its old text. Then run \texttt{git add .}, then the commit with the message \texttt{Add Dockerfile}, then \texttt{git push}. Refresh the repository page on GitHub, and look for the file in the list.
+Run \texttt{git status}. You should see \texttt{Dockerfile} as a new file and \texttt{README.md} as changed, and nothing from \texttt{data}, which your \texttt{.gitignore} leaves out. If \texttt{stats.py} shows as changed, use \texttt{git diff} to check that the label is back to its old text. Then \texttt{git add .}, then \texttt{git commit -m "Add Dockerfile"}, then \texttt{git push}. Refresh your repository page on GitHub and look for the file.
 
-Return to the story. A friend who clones your repository gets the written recipe. With Docker and a copy of the data in a \texttt{data} folder, the friend can type your two commands and cook the same dish.
+Think back to the soup. A friend who clones your repository gets the written recipe. With Docker and a copy of the data in a \texttt{data} folder, they can type your two commands and cook the same dish.
 
-A likely error is a rejected push because GitHub has a newer commit, for instance after an edit on the website. Run \texttt{git pull}, then \texttt{git push} again. Ask for help if Git opens an editor.
+Your push might get rejected because GitHub has a newer commit, say after an edit on the website. Run \texttt{git pull}, then \texttt{git push} again. Ask for help if Git opens an editor.
 
-Question for the room. Why is the image itself absent from this list? Git records the files in your folder, and the image is stored by Docker elsewhere. It can be rebuilt from those files. Now finish the part.}
+Why isn't the image itself in that list? Git records the files in your folder, while Docker stores the image elsewhere, and it can be rebuilt from those files. Go finish this part.}
 \end{frame}
 
 \begin{frame}{Lab}
@@ -404,9 +396,9 @@ Question for the room. Why is the image itself absent from this list? Git record
   \item Answer the written questions
 \end{itemize}
 \note{Minutes 81 to 87.
-Work through Part 8 of the worksheet. Add the build command and the run command to \texttt{README.md}, check \texttt{git status}, commit, push and answer the last questions.
+Last lab, Part 8 of the worksheet. Add the build command and the run command to \texttt{README.md}, check \texttt{git status}, then commit, push and answer the last questions.
 
-While circulating, read each status list before the student adds files, and stop any list that contains data. Look for an unsaved \texttt{README.md}, a failed GitHub sign-in and a label left changed in \texttt{stats.py}. Anyone behind should finish the build and the mounted run first, since the commit can be completed at home. Warn the room at minute 85.}
+While you circulate, read each status list before the student adds files, and stop any list that contains data. Look for an unsaved \texttt{README.md}, a failed GitHub sign-in and a label left changed in \texttt{stats.py}. Anyone behind should finish the build and the mounted run first, since the commit can be completed at home. Warn the room at minute 85.}
 \end{frame}
 
 \begin{frame}{Written Recipe}
@@ -421,17 +413,15 @@ While circulating, read each status list before the student adds files, and stop
 \bigskip
 An image is a recipe, a container is the cooked meal.
 \note{Minutes 87 to 90.
-Here is the week in one line. Write a \texttt{Dockerfile} with five instructions, run \texttt{docker build} with the name \texttt{movie-stats:week5}, then \texttt{docker run} with \texttt{-v} to mount your data folder. Use \texttt{docker images} to see what you have built, and build again after any change to the code.
+Here's the week in one line. Write a \texttt{Dockerfile} with five instructions, run \texttt{docker build} with the name \texttt{movie-stats:week5}, then \texttt{docker run} with \texttt{-v} to mount your data folder. \texttt{docker images} shows what you've built, and you build again after any code change.
 
-Remember the picture. An image is a recipe, a container is the cooked meal. The Dockerfile is the page you wrote, and anyone who follows it can make the image.
+Remember the picture. An image is a recipe, a container is the cooked meal. The Dockerfile is the page you wrote, and anyone who follows it can make the image. Like your friend cooking your soup in another kitchen, a reader of your repository now gets the written steps. They supply Docker and a data folder.
 
-Go back to the example story. The friend with the written recipe could cook the same dish in a different kitchen. Your repository now carries the written steps for your program. The reader supplies Docker and a data folder.
+Two questions to check yourself. Which Dockerfile line runs when a container starts? The \texttt{CMD} line. And why mount the data folder instead of copying it? So it stays on the laptop that owns it, outside the image.
 
-Check yourself with two questions. First, which line of the Dockerfile runs when a container starts? The \texttt{CMD} line. Second, why is the data folder mounted instead of copied? It stays on the laptop that owns it, outside the image.
+Say the two commands to yourself once, build, then run with a mount.
 
-Say the two commands to yourself once, build and then run with a mount. Next week moves to another computer. You will log in to DSMLP, the campus cluster, clone your repository there, copy your data and run a long job. Check that your push from today appears on GitHub before then, because that copy is the one you will clone. Keep your laptop's project folder as it is. Thank you, and see you next week.
-
-If your build or push is unfinished, complete it before next week using the worksheet steps.}
+Next week we move to another computer. You'll log in to DSMLP, the campus cluster, clone your repository there, copy your data and run a long job. Before then, check that today's push shows up on GitHub, because that's the copy you'll clone. Keep your laptop's project folder as it is. If your build or push isn't done, finish it before next week with the worksheet steps. Thanks, and see you next week.}
 \end{frame}
 
 \end{document}

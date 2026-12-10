@@ -8,9 +8,14 @@
 % Note pages hold read-aloud scripts, so they drop the thumbnail and use a smaller font.
 \setbeamertemplate{note page}[plain]
 \setbeamerfont{note page}{size=\footnotesize}
-\metroset{block=fill,progressbar=frametitle}
-% MiKTeX resolves the family name "Fira Mono" to the oblique face; load files by name.
-\setmonofont{FiraMono-Regular.otf}[BoldFont=FiraMono-Bold.otf]
+\metroset{block=fill,progressbar=none,numbering=none}
+\setbeamercolor{frametitle}{bg=white,fg=black}
+% More room above the frame title than the Metropolis default of 2.2ex.
+\makeatletter\setlength{\metropolis@frametitle@padding}{4ex}\makeatother
+\setbeamercolor{normal text}{bg=white}
+% Google Sans for text and Google Sans Code for code, loaded from assets/fonts (OFL).
+\setsansfont[Path=assets/fonts/,Extension=.ttf,UprightFont=GoogleSans-Regular,BoldFont=GoogleSans-Bold]{GoogleSans}
+\setmonofont[Path=assets/fonts/,Extension=.ttf,UprightFont=GoogleSansCode-Regular,BoldFont=GoogleSansCode-Bold]{GoogleSansCode}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \usepackage{listings}
@@ -20,13 +25,50 @@
   hot/.style={box,fill=black!10},arr/.style={-{Stealth},thick}}
 % ===== ATTENDANCE QR (shared by every deck) =====
 % scripts/make_qr_attendance.py writes slides/qr.png once per term. A dashed box shows until then.
-% Usage: \attendanceblock{caption}{QR width}
-\newcommand{\attendanceblock}[2]{\begin{tabular}{@{}c@{}}
-  \parbox{62mm}{\centering\normalsize\textbf{#1}}\\[1.5mm]
-  \IfFileExists{qr.png}{\includegraphics[width=#2]{qr.png}}{%
-    \tikz\node[draw,dashed,thick,minimum width=#2,minimum height=#2,inner sep=0pt]{QR CODE};}
+% Usage: \attendanceblock{QR width}
+\newcommand{\attendanceblock}[1]{\begin{tabular}{@{}c@{}}
+  \IfFileExists{qr.png}{\colorbox{white}{\includegraphics[width=#1]{qr.png}}}{%
+    \tikz\node[draw=white,dashed,thick,text=white,minimum width=#1,minimum height=#1,inner sep=0pt]{QR CODE};}
 \end{tabular}}
 \subtitle{[Course number]}
 \institute{UC San Diego}
 \author{}
 \date{}
+% ===== TITLE SLIDE =====
+% Drawn as the frame background: it needs no saved positions and works with notes on a second screen.
+\definecolor{titleviolet}{HTML}{8B5CF6}
+\definecolor{titleteal}{HTML}{14B8A6}
+\newcommand{\titleart}{%
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \useasboundingbox (0,0) rectangle (160,90);
+  \begin{scope}
+    \clip (0,0) rectangle (160,90);
+    % Soft glow under two sweeps of thin strands along the left edge.
+    \foreach \w in {5,10,16} {
+      \draw[titleviolet,line width=\w pt,opacity=0.07] (6,92) .. controls (26,64) and (13,44) .. (-3,32);
+      \draw[titleviolet,line width=\w pt,opacity=0.07] (-3,38) .. controls (22,38) and (44,18) .. (52,-3);
+    }
+    \foreach \i in {0,...,28} {
+      \pgfmathsetmacro{\op}{0.10+0.55*abs(sin(\i*23))}
+      \draw[titleviolet,line width=0.5pt,opacity=\op]
+        ({\i*0.75},92) .. controls ({20+\i*0.5},{66-\i*0.3}) and ({12+\i*0.2},{46-\i*0.2}) .. (-3,{28+\i*0.45});
+      \draw[titleviolet!75!blue,line width=0.5pt,opacity=\op]
+        (-3,{43-\i*0.8}) .. controls ({24-\i*0.2},{44-\i}) and ({50-\i*0.7},{24-\i*0.6}) .. ({62-\i*1.2},-3);
+    }
+    \draw[titleviolet!35!white,line width=0.8pt,opacity=0.9] (-3,43) .. controls (24,44) and (50,24) .. (62,-3);
+  \end{scope}
+  % Centred stack, slightly right of the middle to balance the strands.
+  \node[text=titleteal] at (89,65) {\large\bfseries\insertinstitute};
+  \node[text=white,text width=112mm,align=flush center,font=\fontsize{26}{31}\selectfont\bfseries] at (89,49) {\inserttitle};
+  \node[draw=titleviolet,line width=0.8pt,rounded corners=3.6mm,text=white,minimum height=7.2mm,minimum width=48mm]
+    at (89,32) {\normalsize\insertsubtitle};
+  \draw[titleteal,line width=0.8pt] (79,22) -- (99,22);
+  \node[anchor=north east,inner sep=0pt] at (153,83)
+    {\textcolor{white}{\scriptsize Presented by:}\hspace{2mm}\raisebox{-0.4\height}{\includegraphics[height=8mm]{assets/ucsd-logo-mono.png}}};
+  \node[anchor=south east,inner sep=0pt] at (153,7) {\hbox{\inserttitlegraphic}};
+\end{tikzpicture}}
+\newenvironment{titleframe}{%
+  \setbeamercolor{background canvas}{bg=black}%
+  \setbeamertemplate{background}{\titleart}%
+  \setbeamertemplate{title page}{}%
+  \begin{frame}[plain,noframenumbering]}{\end{frame}}

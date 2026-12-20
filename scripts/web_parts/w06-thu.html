@@ -1,0 +1,40 @@
+<section id="explain"><h2>Explanation</h2>
+<p>The remote container on DSMLP has the same commands as the laptop. A long job runs in tmux so that dinner does not stop it. The program writes lines with <code>flush=True</code>, so each line reaches the output file at once, and a student who returns sees how far the job went.</p>
+<p>The output file is copied back with <code>scp</code>, and the copy is committed and pushed like any other project file.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>A long job and a closed terminal</h3>
+<p class="mute">One output line stands for 30 seconds of the job, and one second of this page stands for 30 seconds.</p>
+<div class="row"><label><input type="checkbox" id="j-tm"> run inside tmux</label><button id="j-go">python3 long_job.py &gt; job_output.txt</button><button class="alt" id="j-x">Close the terminal</button><button class="alt" id="j-r">Reset</button></div>
+<div class="box"><h4 id="j-h">job_output.txt</h4><pre id="j-o" style="min-height:3em;max-height:180px;overflow:auto"></pre></div><p id="j-m" class="mute"></p></div>
+<script>
+(()=>{let i,run,tm,iv,L,gone;const rst=()=>{clearInterval(iv);i=0;run=false;L=[];gone=false;$('#j-o').textContent='';$('#j-m').textContent='';$('#j-go').disabled=false};rst();
+ const tick=()=>{if(i>=20){clearInterval(iv);run=false;$('#j-m').textContent='The job finished with 20 lines.';return}
+  const s=i*30;L.push('18:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));i++;$('#j-o').textContent=L.join('\n');$('#j-h').textContent='job_output.txt ('+i+' lines)'};
+ $('#j-go').onclick=()=>{rst();tm=$('#j-tm').checked;run=true;$('#j-go').disabled=true;tick();iv=setInterval(tick,1000)};
+ $('#j-x').onclick=()=>{if(!run){$('#j-m').textContent=i>=20?'The job had already finished.':'No job is running.';return}
+  if(tm){$('#j-m').textContent='The terminal closed. The tmux session keeps the job running. Attach later to see the rest.'}
+  else{clearInterval(iv);run=false;$('#j-m').textContent='The terminal closed and the job ended at line '+i+'. The file stays short.'}};
+ $('#j-r').onclick=rst})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p><code>week6/long_job.py</code>. It prints a time stamp every 30 seconds for ten minutes.</p>
+<pre>import time
+
+for i in range(20):
+    print(time.strftime("%H:%M:%S"), flush=True)
+    if i &lt; 19:
+        time.sleep(30)</pre>
+<p>Run the job in tmux, copy the output back and push it. The first block runs on the remote machine and the second on the laptop.</p>
+<div class="fills"><input class="fill" data-k="USERNAME" placeholder="USERNAME" aria-label="User name"><input class="fill" data-k="HOST" placeholder="HOST" aria-label="Host name"></div>
+<pre>tmux new -s job
+cd ~/movie-stats/week6
+python3 long_job.py &gt; job_output.txt
+# Ctrl-b, then d</pre>
+<pre>cd ~/movie-stats
+scp <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:movie-stats/week6/job_output.txt week6/
+cat week6/job_output.txt
+git add .
+git commit -m "Add Week 6 outputs"
+git push</pre>
+</section>

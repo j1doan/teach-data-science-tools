@@ -1,0 +1,40 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A terminal shows one folder at a time, the current folder. Every command that names a file starts from that folder unless the name begins with <code>/</code> or <code>~</code>.</p>
+<p>The path <code>/home/maria/movie-stats/data/ratings.csv</code> is absolute, so it works from any folder. The path <code>data/ratings.csv</code> is relative, so it works only from <code>movie-stats</code>. Two dots, <code>..</code>, name the folder above.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Practice terminal</h3>
+<p class="mute">An invented laptop for Maria. Type a command or press a button. Commands known here are <code>pwd</code>, <code>ls</code>, <code>cd</code> and <code>mkdir</code>.</p>
+<div id="t1"></div><div class="box" style="margin-top:10px"><h4>Folder tree</h4><pre id="tree" style="background:none;color:inherit;padding:0"></pre></div></div>
+<script>
+(()=>{const H=['home','maria'],mk=()=>({home:{maria:{Downloads:{'ml-latest-small':{'ratings.csv':1,'movies.csv':1}},practice:{'note.txt':1}}}});
+let fs=mk(),cwd=[...H];
+const isDir=n=>typeof n==='object';
+const walk=a=>a.reduce((n,k)=>n&&isDir(n)?n[k]:undefined,fs);
+const parse=(p,start)=>{let a=p.startsWith('/')?[]:p.startsWith('~')?[...H]:[...start];p=p.replace(/^~?\/?/,'');
+ for(const s of p.split('/').filter(Boolean)){if(s==='..')a.pop();else if(s!=='.')a.push(s)}return a};
+const draw=()=>{const L=[];const go=(n,pre,here)=>Object.keys(n).sort().forEach(k=>{const p=[...here,k],cur=p.join('/')===cwd.join('/');
+ L.push(pre+(isDir(n[k])?k+'/':k)+(cur?'   <-- you are here':''));if(isDir(n[k]))go(n[k],pre+'  ',p)});L.unshift('/'+(cwd.length?'':'   <-- you are here'));go(fs,'  ',[]);$('#tree').textContent=L.join('\n')};
+term($('#t1'),{prompt:()=>'maria@laptop:'+(cwd.join('/')===H.join('/')?'~':'/'+cwd.join('/'))+'$',
+ chips:['pwd','ls','cd practice','cd ..','cd ~','ls Downloads','mkdir movie-stats','cd movie-stats'],
+ reset:()=>{fs=mk();cwd=[...H];draw()},
+ run:c=>{const[a,...r]=c.split(/\s+/),arg=r[0]||'';
+  if(a==='pwd')return'/'+cwd.join('/');
+  if(a==='ls'){const n=walk(arg?parse(arg,cwd):cwd);return!n?'ls: cannot access \''+arg+'\': No such file or directory':isDir(n)?Object.keys(n).join('  '):arg}
+  if(a==='cd'){const p=arg?parse(arg,cwd):[...H],n=walk(p);if(!n)return'bash: cd: '+arg+': No such file or directory';if(!isDir(n))return'bash: cd: '+arg+': Not a directory';cwd=p;draw();return''}
+  if(a==='mkdir'){if(!arg)return'mkdir: missing operand';const n=walk(cwd);if(n[arg])return'mkdir: cannot create directory \''+arg+'\': File exists';n[arg]={};draw();return''}}});
+draw()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Project folder, the starting point of every later week. Replace <code>FOLDER</code> with the folder that holds <code>ratings.csv</code>.</p>
+<pre>cd
+mkdir movie-stats
+cd movie-stats
+mkdir data
+cp FOLDER/ratings.csv data/
+cp FOLDER/movies.csv data/</pre>
+<p>Check list for a stuck command. Each line is one question to answer before asking for help.</p>
+<pre>pwd            # which folder is the terminal in
+ls             # is the file listed here
+ls data        # is the file one folder down</pre>
+</section>

@@ -1,0 +1,45 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A traceback lists the calls that led to an error. The oldest call is at the top and the newest at the bottom. The last line is the headline: it names the error and gives a short reason. The line above the headline shows the code that failed.</p>
+<p>A breakpoint pauses the program before one line. While paused, the variables panel shows the current values, and each step runs one line. In a notebook, cells share one memory, so a cell can work only because of an earlier cell that has since been changed. Restart and Run All clears the memory and runs the cells in order.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Reading a traceback</h3>
+<p id="tb-q"></p>
+<pre id="tb" style="cursor:pointer"></pre><p id="tb-fb" class="mute"></p></div>
+<div class="demo"><h3>Stepping through a program</h3>
+<div class="grid2"><div><pre id="st-code"></pre></div>
+<div class="box"><h4>Variables</h4><div id="st-vars" style="font-family:var(--mono);font-size:.85rem">paused before line 5</div></div></div>
+<div class="row"><button id="st-go">Step</button><button class="alt" id="st-reset">Restart</button><span id="st-msg" class="mute"></span></div></div>
+<script>
+(()=>{const T=['Traceback (most recent call last):','  File "bug.py", line 5, in <module>','    report([])','  File "bug.py", line 4, in report','    print(mean(ratings))','  File "bug.py", line 2, in mean','    return sum(values) / len(values)','ZeroDivisionError: division by zero'];
+ const Q=[['Click the headline of the traceback.',7,'The headline is the last line. It names the error.'],['Click the line of code that divides.',6,'That line is in the function mean, the newest call.'],['Click the line that started everything.',2,'The oldest call is near the top. It calls report with an empty list.']];
+ let q=0;const pre=$('#tb');
+ T.forEach((t,i)=>{const s=document.createElement('div');s.textContent=t;s.onclick=()=>{if(q>=Q.length)return;if(i===Q[q][1]){$('#tb-fb').innerHTML='<span class="ok">Correct.</span> '+Q[q][2];q++;ask()}else{pre.classList.add('shake');setTimeout(()=>pre.classList.remove('shake'),300);$('#tb-fb').textContent='Not that line. Read the traceback from the bottom.'}};pre.append(s)});
+ const ask=()=>$('#tb-q').textContent=q<Q.length?Q[q][0]:'All three found. A traceback is read from the bottom.';ask();
+ const C=['def mean(values):','    return sum(values) / len(values)','def report(ratings):','    print(mean(ratings))','report([])'];
+ const S=[[5,'ratings = [] (not yet defined)'],[3,'ratings = []'],[4,'ratings = []'],[2,'values = []'],[2,'values = []\nsum(values) = 0\nlen(values) = 0'],[0,'ZeroDivisionError: division by zero']];
+ let k=0;const draw=()=>{const L=S[Math.min(k,S.length-1)][0];$('#st-code').textContent=C.map((l,i)=>(i+1===L?'> ':'  ')+(i+1)+'  '+l).join('\n');$('#st-vars').textContent=S[Math.min(k,S.length-1)][1];
+  $('#st-msg').textContent=k>=S.length-1?'The error appears when len(values) is 0.':'Step '+k+' of '+(S.length-1);$('#st-go').disabled=k>=S.length-1};
+ $('#st-go').onclick=()=>{k++;draw()};$('#st-reset').onclick=()=>{k=0;draw()};draw()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>A help request that another person can answer without a second question.</p>
+<pre>Goal:
+Command run:
+Folder where it was run (pwd):
+Expected result:
+Actual result:
+Last line of the traceback:
+Already tried:</pre>
+<p>The three notebook cells of the practice, run in order from the top.</p>
+<pre>from stats import load_ratings, mean_rating
+
+ratings = load_ratings("data/ratings.csv")
+
+mean_rating(ratings)</pre>
+<p>A bug note for the project file.</p>
+<pre>Bug: what went wrong, in a few words
+Where: file and line
+Cause: one sentence
+Fix: the changed line</pre>
+</section>

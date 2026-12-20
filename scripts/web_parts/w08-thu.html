@@ -1,0 +1,34 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A game save point is a commit that is also pushed. The final submission is the state of the repository on GitHub, so the check is made on the GitHub page and in a second clone, and not only on the laptop. A fix that works in one folder and fails in a second clone usually depends on a file that was never committed.</p>
+<p><code>.gitignore</code> keeps <code>data/</code>, <code>.venv/</code>, <code>.env</code> and <code>movies.db</code> out of the repository, so each of those names must be absent from the GitHub page.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Final checklist</h3>
+<p>Tick each item on the GitHub page. Ticks are saved on this page.</p>
+<div class="grid2"><div class="box"><h4>Present on GitHub</h4><div id="z-p"></div></div><div class="box"><h4>Absent from GitHub</h4><div id="z-a"></div></div></div>
+<p id="z-m" style="font-weight:600"></p></div>
+<script>
+(()=>{const P=['README.md','NOTES.md','.gitignore','requirements.txt','stats.py','top_movies.py','explore.ipynb','Dockerfile','load_db.py','run_sql.py','read_sql.py','sql/','tests/','week6/'],A=['data/','.venv/','.env','movies.db'];
+ const mk=(el,L)=>L.forEach(x=>{const l=document.createElement('label');l.style.display='block';l.innerHTML='<input type="checkbox" class="ans"> <code>'+x+'</code>';$(el).append(l)});mk('#z-p',P);mk('#z-a',A);
+ const f=()=>{const c=$$('.demo input[type=checkbox]'),n=c.filter(x=>x.checked).length;$('#z-m').textContent=n===c.length?'Every item is confirmed. The repository is ready.':n+' of '+c.length+' items confirmed.'};
+ $$('.demo input[type=checkbox]').forEach(e=>e.addEventListener('change',f));setTimeout(f,0)})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>The five-command save cycle with a message that states the change.</p>
+<pre>git status
+git diff
+git add .
+git commit -m "Add setup steps to README"
+git push</pre>
+<p>Second clone, to confirm that the fix reaches a fresh folder. Replace <code>URL</code>.</p>
+<div class="fills"><input class="fill" data-k="URL" placeholder="URL" aria-label="Repository address"></div>
+<pre>cd ~/partner
+git clone <span class="ph" data-k="URL">URL</span> check2
+cd check2
+cp -r ~/movie-stats/data .
+cat README.md</pre>
+<p>Test and requirements commands for a missing package.</p>
+<pre>pip install pytest
+pip freeze &gt; requirements.txt
+python -m pytest</pre>
+</section>

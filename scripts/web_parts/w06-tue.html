@@ -1,0 +1,41 @@
+<section id="explain"><h2>Explanation</h2>
+<p>SSH is a remote control. <code>ssh USERNAME@HOST</code> opens a terminal on another machine, and everything typed there runs on that machine. <code>scp</code> copies a file between the two machines.</p>
+<p>A closed laptop ends the connection, and a job started in a plain remote terminal ends with it. tmux is laundry that keeps running. A job started inside a tmux session continues after the laptop disconnects, and <code>tmux attach -t job</code> returns to the session.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Remote terminal with tmux</h3>
+<p class="mute">Try <code>sleep 600</code> before logging in to tmux, press Close lid, and compare with a job started after <code>tmux new -s job</code>. The machine names are invented.</p>
+<div id="t6"></div><div class="row" style="margin-top:8px"><button class="alt" id="lid">Close the laptop lid</button></div></div>
+<script>
+(()=>{let login,cur,S,plain,clk;const rst=()=>{login=false;cur=null;S={};plain=false;clk=0};rst();
+ const when=()=>{const m=40+clk++;return'Tue Jan 12 15:'+String(m).padStart(2,'0')+':00 PST 2027'};
+ const t=term($('#t6'),{prompt:()=>login?(cur?'['+cur+'] ':'')+'maria@remote:~$':'maria@laptop:~$',reset:rst,
+  chips:['ssh maria@remote','tmux new -s job','date','sleep 600','Ctrl-b d','tmux ls','tmux attach -t job','exit'],
+  run:c=>{
+   if(c.startsWith('ssh ')){login=true;return'Connected to the remote machine.'}
+   if(c==='exit'){if(cur){delete S[cur];cur=null;return'[exited]'}if(login){login=false;plain=false;return'Connection closed.'}return''}
+   if(c==='Ctrl-b d'){if(!cur)return'(nothing to detach from)';const s=cur;cur=null;return'[detached (from session '+s+')]'}
+   if(!login)return c.startsWith('tmux')?'tmux is installed on the remote machine. Log in first.':undefined;
+   if(c.startsWith('tmux new -s ')){cur=c.slice(12);S[cur]=[];return'(a green status bar appears at the bottom)'}
+   if(c==='tmux ls'){const k=Object.keys(S);return k.length?k.map(x=>x+': 1 windows'+(x===cur?' (attached)':'')).join('\n'):'no server running on /tmp/tmux-1000/default'}
+   if(c.startsWith('tmux attach -t ')){const s=c.slice(15);if(!S[s])return"can't find session: "+s;cur=s;return S[s].join('\n')}
+   if(c==='date'){const d=when();if(cur)S[cur].push(d);return d}
+   if(c==='sleep 600'){if(cur){S[cur].push('sleep 600 (running)');return'(the job runs inside tmux)'}plain=true;return'(the job runs in this plain terminal)'}}});
+ $('#lid').onclick=()=>{if(!login){t.say('Nothing to close. No remote login is open.');return}
+  const k=Object.keys(S);t.say(plain?'The connection dropped and the job in the plain terminal ended with it.':k.length?'The connection dropped. Session '+k.join(', ')+' keeps running on the remote machine.':'The connection dropped. Nothing was running.');login=false;cur=null;plain=false;t.go('')}})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Enter the two values once and the commands below update.</p>
+<div class="fills"><input class="fill" data-k="USERNAME" placeholder="USERNAME" aria-label="User name"><input class="fill" data-k="HOST" placeholder="HOST" aria-label="Host name"></div>
+<pre>ssh <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>
+cd ~/movie-stats
+scp requirements.txt <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:
+scp <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:requirements.txt ~/
+scp -r data <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:movie-stats/</pre>
+<p>The tmux cycle. Detach with Ctrl and b together, then d.</p>
+<pre>tmux new -s job
+date; sleep 600; date
+# Ctrl-b, then d
+tmux ls
+tmux attach -t job</pre>
+</section>

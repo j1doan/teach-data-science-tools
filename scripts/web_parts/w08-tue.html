@@ -1,0 +1,39 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A new teammate's first day is the test of a README. The teammate has only the clone and the README, so every missing step becomes a breakage. A breakage is any place where a new reader gets stuck, gets an error or has to guess.</p>
+<p>The task of the meeting is to record breakages in a partner's repository and not to repair them. The owner repairs them in the next meeting.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Where a fresh clone stops</h3>
+<p>Choose what the README of an invented project contains. The simulated teammate follows the lines in order.</p>
+<div class="row" style="flex-direction:column;align-items:flex-start">
+<label><input type="checkbox" id="f-v" checked> a command that creates and activates <code>.venv</code></label>
+<label><input type="checkbox" id="f-i" checked> <code>pip install -r requirements.txt</code></label>
+<label><input type="checkbox" id="f-p" checked> <code>requirements.txt</code> lists pandas and pytest</label>
+<label><input type="checkbox" id="f-d" checked> where the data files go</label>
+<label><input type="checkbox" id="f-r" checked> the command that runs <code>stats.py</code></label>
+<label><input type="checkbox" id="f-t" checked> the command that runs the tests</label></div>
+<table id="f-res"></table></div>
+<script>
+(()=>{const f=()=>{const o=id=>$('#'+id).checked;let ok=true;const S=[
+ ['Create environment',o('f-v'),'The README has no environment step. The teammate runs pip on the system Python and sees <code>externally-managed-environment</code>.'],
+ ['Install packages',o('f-i')&&o('f-p'),o('f-i')?'<code>requirements.txt</code> misses a package. Python reports <code>ModuleNotFoundError</code>.':'No install line. Python reports <code>ModuleNotFoundError: No module named pandas</code>.'],
+ ['Place data',o('f-d'),'The README names no folder for the data. The program reports <code>FileNotFoundError</code> for <code>data/ratings.csv</code>.'],
+ ['Run the program',o('f-r'),'No run command. The teammate guesses a file name.'],
+ ['Run the tests',o('f-t'),'No test command. The teammate cannot check the work.']];
+ $('#f-res').innerHTML='<tr><th>Step</th><th>Result</th></tr>'+S.map(([n,p,m])=>{if(!ok)return'<tr><td>'+n+'</td><td><span class="pill idle">not reached</span></td></tr>';
+  if(p)return'<tr><td>'+n+'</td><td><span class="pill ok">works</span></td></tr>';ok=false;return'<tr><td>'+n+'</td><td><span class="pill bad">breakage</span> '+m+'</td></tr>'}).join('')};
+ $$('#f-v,#f-i,#f-p,#f-d,#f-r,#f-t').forEach(e=>e.addEventListener('change',f));f()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Fresh clone in a partner folder. Replace <code>URL</code> and <code>USERNAME</code>.</p>
+<div class="fills"><input class="fill" data-k="URL" placeholder="URL" aria-label="Repository address"><input class="fill" data-k="USERNAME" placeholder="USERNAME" aria-label="Partner user name"></div>
+<pre>mkdir -p ~/partner
+cd ~/partner
+git clone <span class="ph" data-k="URL">URL</span>
+cd movie-stats-<span class="ph" data-k="USERNAME">USERNAME</span>
+cat README.md
+cp -r ~/movie-stats/data .</pre>
+<p>Breakage entry, one for each stuck place. The first row is an invented example.</p>
+<pre>README step | Command typed | Last line of output | Expected
+Step 2      | pip install pandas | externally-managed-environment | Packages installed</pre>
+</section>

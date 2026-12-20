@@ -1,0 +1,55 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A resume is a movie trailer. It shows the best scenes of the project in a few lines and leaves the full film to the repository. A visitor opens the repository first, so the front page of <code>README.md</code> must state the purpose, the data source, the run command, the test command and the part done by the student.</p>
+<p>A project bullet has an action verb, an object and a method, and a result or purpose. Each claim must be true, and each tool named must be one the student can explain.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Bullet check</h3>
+<textarea id="b-in" rows="2">Wrote pytest tests that check empty input.</textarea>
+<table id="b-res"></table></div>
+<div class="demo"><h3>README front page check</h3>
+<textarea id="m-in" rows="9" style="font-family:var(--mono)"># movie-stats
+Python program that reports statistics on movie ratings.
+Data: MovieLens ml-latest-small, not included.
+
+    python3 stats.py data/ratings.csv
+    python -m pytest
+
+My part: wrote the tests and the Dockerfile.</textarea>
+<table id="m-res"></table></div>
+<script>
+(()=>{const V='added analyzed automated built configured containerized created debugged designed documented fixed implemented packaged pushed queried reduced tested wrote'.split(' '),
+ T=/pytest|pandas|docker|sql|sqlite|git|github|tmux|python|csv|readme|venv|notebook|debugger/i;
+ const tb=(rows)=>'<tr><th>Check</th><th>Result</th></tr>'+rows.map(([n,p,h])=>'<tr><td>'+n+'</td><td><span class="pill '+(p?'ok':'bad')+'">'+(p?'yes':'no')+'</span> <span class="mute">'+(p?'':h)+'</span></td></tr>').join('');
+ const b=()=>{const s=$('#b-in').value.trim(),w=s.split(/\s+/).filter(Boolean);
+  $('#b-res').innerHTML=tb([['Starts with an action verb',V.includes((w[0]||'').toLowerCase()),'Begin with a verb such as Wrote, Built or Fixed.'],
+   ['Names a tool or file',T.test(s),'Name the tool or the file.'],
+   ['States a result or purpose',/\b(that|so|to|which|for)\b|\d/.test(s),'Add what the work checks, finds or produces.'],
+   ['Avoids vague phrases',!/worked on|helped|responsible for|\bwe\b|\bi\b/i.test(s),'Replace vague words with one action.'],
+   ['At most 25 words ('+w.length+')',w.length>0&&w.length<=25,'Shorten the line.']])};
+ const m=()=>{const s=$('#m-in').value;$('#m-res').innerHTML=tb([['Purpose',/program|reports|analy/i.test(s),'State what the project does.'],['Data source',/data:|movielens/i.test(s),'Name the data and how to get it.'],['Run command',/python3? \S+\.py/.test(s),'Give the run command.'],['Test command',/pytest/.test(s),'Give the test command.'],['Own part',/my part|my role/i.test(s),'State what the student did.']])};
+ $('#b-in').addEventListener('input',b);$('#m-in').addEventListener('input',m);b();m()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Project bullet. One sentence, one action.</p>
+<pre>ACTION VERB + OBJECT + METHOD + RESULT OR PURPOSE.
+Wrote pytest tests that check empty input.</pre>
+<p>README front page.</p>
+<pre># movie-stats
+Python program that reports statistics on movie ratings.
+Data: MovieLens ml-latest-small, not included.
+
+    python3 stats.py data/ratings.csv
+    python -m pytest
+
+My part: ...</pre>
+<p>Resume sections for the one-page draft.</p>
+<pre>Name and links
+Education
+Projects
+Experience
+Skills</pre>
+<p>Commit after editing the README.</p>
+<pre>git add .
+git commit -m "Describe project in README"
+git push</pre>
+</section>

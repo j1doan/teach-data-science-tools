@@ -1,0 +1,39 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A mock interview is a dress rehearsal. The candidate talks while typing, the interviewer asks one question and answers clarifying questions, and the observer writes down what happened and at which minute. A round lasts 12 minutes: the opening takes minutes 0 to 2, code and tests take minutes 2 to 9, and feedback takes minutes 9 to 12.</p>
+<p>The candidate restates the input and output, asks a clarifying question, says a small example and its answer, states the plan, types while describing each step, and says each expected result before running the code. When stuck, the candidate says what is unclear, works a tiny case, checks one line and asks for a hint.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Round clock and observer sheet</h3>
+<div class="row"><button id="c-go">Start round</button><button class="alt" id="c-rs">Reset</button><label><input type="checkbox" id="c-f" checked> preview, one second for each minute</label></div>
+<div class="row"><b id="c-t" style="font-size:1.4rem">0:00</b><span id="c-ph" class="pill idle">not started</span></div>
+<div class="row"><button class="alt" data-b="Restated the question">Restated the question</button><button class="alt" data-b="Gave an example">Gave an example</button><button class="alt" data-b="Planned before typing">Planned before typing</button><button class="alt" data-b="Predicted a test result">Predicted a test result</button></div>
+<table id="c-log"></table></div>
+<script>
+(()=>{let s=0,iv,log=[];const ph=m=>m<2?'Opening':m<9?'Code and tests':m<12?'Feedback':'Round over';
+ const show=()=>{const m=Math.floor(s/60);$('#c-t').textContent=m+':'+String(s%60).padStart(2,'0');$('#c-ph').textContent=ph(m);
+  $('#c-log').innerHTML='<tr><th>Behavior seen</th><th>Minute</th></tr>'+(log.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')||'<tr><td colspan="2" class="mute">Nothing logged yet.</td></tr>')};
+ $('#c-go').onclick=()=>{clearInterval(iv);const k=$('#c-f').checked?60:1;iv=setInterval(()=>{s+=k;if(s>=720){s=720;clearInterval(iv)}show()},1000);};
+ $('#c-rs').onclick=()=>{clearInterval(iv);s=0;log=[];show()};
+ $$('[data-b]').forEach(b=>b.onclick=()=>{log.push([b.dataset.b,Math.floor(s/60)]);show()});show()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Spoken opening for a function.</p>
+<pre>Restate: the function takes ... and returns ...
+Ask: can the input be empty, and what should happen then?
+Example: for ... the answer is ...
+Plan: first ..., then ..., then return ...</pre>
+<p><code>practice.py</code> with the invented rows.</p>
+<pre>import pandas as pd
+
+RATINGS = pd.DataFrame({
+    "userId": [1, 1, 2, 2, 3, 4],
+    "movieId": [10, 20, 10, 30, 30, 30],
+    "rating": [4.0, 5.0, 3.0, 2.0, 4.0, 3.0],
+    "timestamp": [1, 2, 3, 4, 5, 6],
+})</pre>
+<pre>mkdir ~/mock
+cd ~/mock
+source ~/movie-stats/.venv/bin/activate
+python3 practice.py
+python -m pytest test_practice.py</pre>
+</section>

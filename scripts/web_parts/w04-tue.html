@@ -1,0 +1,70 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A test is a function that calls another function with a known input and checks the answer with <code>assert</code>. A test is tasting the food before serving it. <code>python -m pytest</code> finds every function whose name starts with <code>test_</code>, runs each one and prints a dot for a pass and an <code>F</code> for a failure.</p>
+<p>An edge case is an input at the edge of what a function accepts, such as an empty table. A docstring is a text in triple quotes directly under <code>def</code> that states what the function returns and when it raises an error.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Running pytest</h3>
+<div class="row">Version of <code>mean_rating</code>
+<select id="p-v"><option value="a">original, no empty check</option><option value="b">with empty check</option><option value="c">off by one, divides by len minus 1</option></select></div>
+<div class="row" id="p-t"></div>
+<div class="row"><button id="p-run">python -m pytest</button></div>
+<div class="term"><div id="p-out" style="white-space:pre-wrap">Press the button.</div></div></div>
+<script>
+(()=>{const f=x=>Number.isInteger(x)?x.toFixed(1):x,R=[4,5,3],raise=(e)=>{const x=new Error(e);x.py=e;throw x};
+ const V={a:r=>{if(!r.length)raise('ZeroDivisionError: division by zero');return r.reduce((a,b)=>a+b,0)/r.length},
+  b:r=>{if(!r.length)raise('ValueError: no ratings');return r.reduce((a,b)=>a+b,0)/r.length},
+  c:r=>{if(r.length<2)raise('ZeroDivisionError: division by zero');return r.reduce((a,b)=>a+b,0)/(r.length-1)}};
+ const T=[['test_row_count',v=>R.length===3?null:'assert 3 == '+R.length],['test_mean_rating',v=>{const x=V[v](R);return x===4?null:'assert '+f(x)+' == 4.0'}],
+  ['test_mean_rating_one_row',v=>{const x=V[v]([4]);return x===4?null:'assert '+f(x)+' == 4.0'}],
+  ['test_mean_rating_empty',v=>{try{V[v]([])}catch(e){return e.py==='ValueError: no ratings'?null:'Expected ValueError, got '+e.py}return'DID NOT RAISE'}]];
+ const box=$('#p-t');T.forEach((t,i)=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" checked> <code>'+t[0]+'</code>';box.append(l)});
+ $('#p-run').onclick=()=>{const v=$('#p-v').value,sel=$$('input',box);const res=T.map((t,i)=>{if(!sel[i].checked)return null;try{return t[1](v)}catch(e){return e.py||e.message}});
+  const act=T.map((t,i)=>sel[i].checked?[t[0],res[i]]:null).filter(Boolean);
+  const bad=act.filter(a=>a[1]!==null);
+  $('#p-out').textContent='test_stats.py '+act.map(a=>a[1]===null?'.':'F').join('')+'\n'+bad.map(b=>'\n___ '+b[0]+' ___\nE   '+b[1]).join('\n')+'\n\n'+(bad.length?bad.length+' failed, ':'')+(act.length-bad.length)+' passed'};
+ })();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p><code>tests/test_stats.py</code>. The last two functions are the edge cases.</p>
+<pre>import pandas as pd
+import pytest
+
+from stats import mean_rating, row_count
+
+RATINGS = pd.DataFrame(
+    {"userId": [1, 1, 2], "movieId": [10, 20, 10],
+     "rating": [4.0, 5.0, 3.0], "timestamp": [1, 2, 3]})
+
+
+def test_row_count():
+    assert row_count(RATINGS) == 3
+
+
+def test_mean_rating():
+    assert mean_rating(RATINGS) == 4.0
+
+
+def test_mean_rating_one_row():
+    assert mean_rating(RATINGS.head(1)) == 4.0
+
+
+def test_mean_rating_empty():
+    with pytest.raises(ValueError):
+        mean_rating(RATINGS.head(0))</pre>
+<p>The guard and the docstring of <code>mean_rating</code>.</p>
+<pre>def mean_rating(ratings):
+    """Return the mean of the rating column as a float.
+
+    Raise ValueError when ratings has no rows.
+    """
+    if len(ratings) == 0:
+        raise ValueError("no ratings")
+    return float(ratings["rating"].mean())</pre>
+<p>Setup and the report cycle.</p>
+<pre>pip install pytest
+pip freeze &gt; requirements.txt
+python -m pytest
+git add .
+git commit -m "Add tests and docstring"
+git push</pre>
+</section>

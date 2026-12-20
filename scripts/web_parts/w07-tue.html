@@ -1,0 +1,58 @@
+<section id="explain"><h2>Explanation</h2>
+<p><code>GROUP BY</code> sorts cards into piles and counts each pile. A relational database stores data in tables, and SQL is the language that asks for rows. A query reads in this order: <code>SELECT</code> names the columns, <code>FROM</code> names the table, <code>WHERE</code> keeps the rows that match, <code>GROUP BY</code> makes the piles, <code>ORDER BY</code> sorts the result and <code>LIMIT</code> cuts it short.</p>
+<p>SQLite keeps the whole database in one file, here <code>movies.db</code>, which stays out of Git.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Query builder</h3>
+<p class="mute">The table <code>ratings</code> holds six invented rows.</p>
+<table id="q-src"></table>
+<div class="row">SELECT <select id="q-c"><option>*</option><option>movie_id, rating</option><option>COUNT(*)</option><option>AVG(rating)</option></select>
+<label><input type="checkbox" id="q-w"> WHERE rating &gt;= <input id="q-wv" value="3" size="2"></label>
+<label><input type="checkbox" id="q-g"> GROUP BY movie_id</label></div>
+<div class="row">ORDER BY <select id="q-o"></select> LIMIT <input id="q-l" size="3" placeholder="none"></div>
+<pre id="q-sql"></pre><table id="q-res"></table></div>
+<script>
+(()=>{const R=[[1,10,4.0,1],[1,20,5.0,2],[2,10,3.0,3],[2,30,2.0,4],[3,30,4.0,5],[4,30,3.0,6]],H=['user_id','movie_id','rating','rating_time'];
+ const tb=(h,r)=>'<tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('');
+ $('#q-src').innerHTML=tb(H,R);
+ const f=()=>{const c=$('#q-c').value,agg=c.includes('(')&&c!=='movie_id, rating',gr=$('#q-g').checked&&agg,w=$('#q-w').checked,wv=parseFloat($('#q-wv').value);
+  $('#q-g').disabled=!agg;
+  const opts=agg?(gr?['','movie_id','result DESC']:['']):['','rating DESC','rating_time DESC'];const cur=$('#q-o').value;
+  $('#q-o').innerHTML=opts.map(o=>'<option value="'+o+'">'+(o||'none')+'</option>').join('');if(opts.includes(cur))$('#q-o').value=cur;const o=$('#q-o').value;
+  let r=R.filter(x=>!w||x[2]>=wv),h,out;const col=(k,rows)=>rows.map(x=>x[H.indexOf(k)]);
+  if(!agg){const ix=c==='*'?[0,1,2,3]:[1,2];if(o==='rating DESC')r=[...r].sort((a,b)=>b[2]-a[2]);if(o==='rating_time DESC')r=[...r].sort((a,b)=>b[3]-a[3]);h=ix.map(i=>H[i]);out=r.map(x=>ix.map(i=>x[i]))}
+  else{const fn=x=>c==='COUNT(*)'?x.length:+(x.reduce((a,b)=>a+b[2],0)/x.length).toFixed(2);const nm=c==='COUNT(*)'?'n':'avg_rating';
+   if(gr){const m={};r.forEach(x=>(m[x[1]]=m[x[1]]||[]).push(x));out=Object.keys(m).map(k=>[+k,fn(m[k])]);h=['movie_id',nm];if(o==='movie_id')out.sort((a,b)=>a[0]-b[0]);if(o==='result DESC')out.sort((a,b)=>b[1]-a[1])}
+   else{out=r.length?[[fn(r)]]:[[c==='COUNT(*)'?0:'NULL']];h=[nm]}}
+  const lim=parseInt($('#q-l').value);if(lim>0)out=out.slice(0,lim);
+  $('#q-sql').textContent='SELECT '+(agg?(gr?'movie_id, ':'')+c+' AS '+h[h.length-1]:c)+'\nFROM ratings'+(w?'\nWHERE rating >= '+wv:'')+(gr?'\nGROUP BY movie_id':'')+(o?'\nORDER BY '+(o==='result DESC'?h[1]+' DESC':o):'')+(lim>0?'\nLIMIT '+lim:'')+';';
+  $('#q-res').innerHTML=tb(h,out)};
+ $$('#q-c,#q-w,#q-wv,#q-g,#q-o,#q-l').forEach(e=>e.addEventListener('input',f));f()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>The two tables, created once by <code>load_db.py</code>.</p>
+<pre>CREATE TABLE movies (
+    movie_id INTEGER PRIMARY KEY,
+    title TEXT,
+    genres TEXT
+);
+CREATE TABLE ratings (
+    user_id INTEGER,
+    movie_id INTEGER REFERENCES movies (movie_id),
+    rating REAL,
+    rating_time INTEGER
+);</pre>
+<p>Query shapes for <code>sql/queries.sql</code>. Replace each capital word.</p>
+<pre>SELECT COUNT(*) FROM ratings;
+
+SELECT * FROM ratings
+WHERE rating &gt;= 4
+ORDER BY rating_time DESC
+LIMIT 10;
+
+SELECT movie_id, COUNT(*) AS n
+FROM ratings
+GROUP BY movie_id
+ORDER BY n DESC
+LIMIT 10;</pre>
+</section>

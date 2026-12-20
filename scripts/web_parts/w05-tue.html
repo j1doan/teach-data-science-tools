@@ -1,0 +1,37 @@
+<section id="explain"><h2>Explanation</h2>
+<p>An image is a recipe. A container is the cooked meal: one running copy made from the image. Every <code>docker run</code> cooks a new meal from the same recipe, so a file written inside one container is missing from the next one.</p>
+<p>The option <code>-v "$(pwd):/work"</code> shares a folder of the laptop with the container. Files written in the shared folder stay on the laptop after the container ends.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Recipe and meals</h3>
+<div class="row"><button id="k-run">docker run python</button><label><input type="checkbox" id="k-m"> add <code>-v</code>, share the folder <code>work</code></label><button class="alt" id="k-reset">Reset</button></div>
+<div class="grid2"><div class="box"><h4>Image</h4><span class="chip">python</span> <span class="mute">stored once</span></div><div class="box"><h4>Laptop folder work</h4><div id="k-host"></div></div></div>
+<div class="box" style="margin-top:10px"><h4>Containers</h4><div id="k-list"></div></div><p id="k-msg" class="mute"></p></div>
+<script>
+(()=>{let C,host,n;const rst=()=>{C=[];host=new Set;n=0};rst();
+ const say=m=>$('#k-msg').textContent=m;
+ const draw=()=>{$('#k-host').innerHTML=[...host].map(f=>'<span class="chip">'+f+'</span>').join('')||'<span class="mute">empty</span>';
+  const L=$('#k-list');L.innerHTML='';if(!C.length)L.innerHTML='<span class="mute">none yet</span>';
+  C.forEach((c,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML='<code>container '+c.id+'</code> <span class="pill idle">'+(c.m?'-v work':'no mount')+'</span>';
+   [['Write note.txt',()=>{(c.m?host:c.files).add('note.txt');say('Container '+c.id+' wrote note.txt'+(c.m?' into the shared folder.':' inside itself.'))}],
+    ['Check note.txt',()=>say('Container '+c.id+': note.txt '+(c.files.has('note.txt')||(c.m&&host.has('note.txt'))?'exists.':'is missing.'))],
+    ['Remove',()=>{C.splice(i,1);say('docker rm removed container '+c.id+' and every file inside it.')}]].forEach(([t,f])=>{const b=document.createElement('button');b.className='alt';b.textContent=t;b.onclick=()=>{f();draw()};d.append(b)});L.append(d)})};
+ $('#k-run').onclick=()=>{C.push({id:++n,m:$('#k-m').checked,files:new Set});say('A new container started from the same image.');draw()};
+ $('#k-reset').onclick=()=>{rst();say('');draw()};draw()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Commands of the Docker meeting, in the order of the worksheet.</p>
+<pre>docker --version
+docker run hello-world
+docker run -it python
+docker run -v "$(pwd):/work" python ls /work
+docker run -d --name web python python -u -m http.server
+docker logs web
+docker stop web
+docker rm web
+docker ps -a</pre>
+<p>Checking a file inside a container, typed at the Python prompt.</p>
+<pre>import os
+open("note.txt", "w").write("hi")
+os.path.exists("note.txt")</pre>
+</section>

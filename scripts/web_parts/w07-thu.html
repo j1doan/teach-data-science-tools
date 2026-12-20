@@ -1,0 +1,46 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A join matches ticket stubs to seats by <code>movie_id</code>. The table <code>ratings</code> knows only the number of a movie, and the table <code>movies</code> knows the title. <code>INNER JOIN</code> keeps the rows that find a match on both sides. <code>LEFT JOIN</code> keeps every row of the left table, with an empty value where no match exists.</p>
+<p>The standard library module <code>sqlite3</code> sends a query to the database file, and <code>pandas.read_sql</code> returns the result as a DataFrame.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Matching by movie_id</h3>
+<div class="grid2"><div><b>ratings</b> (invented)<table id="j-r"></table></div><div><b>movies</b> (invented)<table id="j-m"></table></div></div>
+<div class="row"><label><input type="radio" name="jm" value="none" checked> no join</label> <label><input type="radio" name="jm" value="inner"> <code>INNER JOIN</code></label> <label><input type="radio" name="jm" value="left"> <code>LEFT JOIN</code> from movies</label></div>
+<pre id="j-sql"></pre><table id="j-res"></table><p id="j-note" class="mute"></p></div>
+<script>
+(()=>{const R=[[1,10,4.0],[1,20,5.0],[2,10,3.0],[2,30,2.0],[3,30,4.0],[4,30,3.0]],M=[[10,'Example One'],[20,'Example Two'],[30,'Example Three'],[40,'Example Four']];
+ const tb=(h,r)=>'<tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('');
+ $('#j-r').innerHTML=tb(['user_id','movie_id','rating'],R);$('#j-m').innerHTML=tb(['movie_id','title'],M);
+ const cnt=id=>R.filter(x=>x[1]===id).length;
+ const f=()=>{const m=$('input[name=jm]:checked').value;let s,h,r,n;
+  if(m==='none'){s='SELECT movie_id, COUNT(*) AS n\nFROM ratings\nGROUP BY movie_id;';h=['movie_id','n'];r=M.map(x=>x[0]).filter(i=>cnt(i)).map(i=>[i,cnt(i)]);n='Only numbers appear. The titles are in the other table.'}
+  else if(m==='inner'){s='SELECT movies.title, COUNT(*) AS n\nFROM ratings\nINNER JOIN movies\n  ON ratings.movie_id = movies.movie_id\nGROUP BY movies.movie_id;';h=['title','n'];r=M.filter(x=>cnt(x[0])).map(x=>[x[1],cnt(x[0])]);n='Titles appear, and Example Four is missing because no rating matches it.'}
+  else{s='SELECT movies.title, COUNT(ratings.movie_id) AS n\nFROM movies\nLEFT JOIN ratings\n  ON ratings.movie_id = movies.movie_id\nGROUP BY movies.movie_id\nORDER BY n;';h=['title','n'];r=M.map(x=>[x[1],cnt(x[0])]).sort((a,b)=>a[1]-b[1]);n='Example Four appears with 0, so a movie without ratings is visible.'}
+  $('#j-sql').textContent=s;$('#j-res').innerHTML=tb(h,r);$('#j-note').textContent=n};
+ $$('input[name=jm]').forEach(e=>e.addEventListener('change',f));f()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Join query of the lab.</p>
+<pre>SELECT movies.title, ratings.rating
+FROM ratings
+INNER JOIN movies
+  ON ratings.movie_id = movies.movie_id
+WHERE ratings.user_id = 1;</pre>
+<p><code>read_sql.py</code> reads a query into pandas. The query is a string, and the connection closes after the read.</p>
+<pre>import sqlite3
+
+import pandas as pd
+
+QUERY = """SELECT movies.title, COUNT(*) AS n FROM ratings
+INNER JOIN movies ON ratings.movie_id = movies.movie_id
+GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10"""
+
+with sqlite3.connect("movies.db") as conn:
+    print(pd.read_sql(QUERY, conn))</pre>
+<p>The five commands of the final README.</p>
+<pre>python stats.py data/ratings.csv
+python -m pytest
+python load_db.py
+python run_sql.py sql/queries.sql
+python read_sql.py</pre>
+</section>

@@ -1,0 +1,43 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A commit exists only on the laptop until <code>git push</code> uploads it to GitHub. <code>push</code> uploads the backup. <code>git clone URL</code> downloads a full copy with the history, and <code>git pull</code> brings new commits into a copy that already exists.</p>
+<p>The setup commands <code>git remote add origin URL</code> and <code>git push -u origin main</code> run one time. Afterward, the push cycle is <code>git add .</code>, <code>git commit -m "message"</code> and <code>git push</code>.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Laptop and GitHub</h3>
+<div class="row"><button id="a-c">git commit</button><button id="a-p">git push</button><button class="alt" id="a-d">Laptop dies</button><button class="alt" id="a-n">New laptop, git clone</button><button class="alt" id="a-r">Start over</button></div>
+<div class="grid2"><div class="box"><h4 id="a-lh">Laptop</h4><div id="a-l"></div></div><div class="box"><h4>GitHub</h4><div id="a-g"></div></div></div>
+<p id="a-m" class="mute"></p></div>
+<script>
+(()=>{let L,G,N,alive;const rst=()=>{L=[];G=[];N=0;alive=true};rst();
+ const sh=a=>a.length?a.map(x=>'<span class="chip'+(x[1]?' gone':'')+'">'+x[0]+'</span>').join(''):'<span class="mute">no commits</span>';
+ const draw=m=>{$('#a-l').innerHTML=alive?sh(L.map(x=>[x,0])):'<span class="mute">no laptop</span>';$('#a-g').innerHTML=sh(G.map(x=>[x,0]));
+  $('#a-c').disabled=$('#a-p').disabled=!alive;$('#a-d').disabled=!alive;$('#a-n').disabled=alive;$('#a-m').textContent=m||''};
+ $('#a-c').onclick=()=>{L.push('c'+(++N));draw('Committed on the laptop. GitHub has not changed.')};
+ $('#a-p').onclick=()=>{const u=L.filter(x=>!G.includes(x));G.push(...u);draw(u.length?'Pushed '+u.length+' commit(s).':'Everything up to date.')};
+ $('#a-d').onclick=()=>{const u=L.filter(x=>!G.includes(x));alive=false;L=[];draw(u.length?'The laptop is gone. '+u.length+' commit(s) never pushed are lost.':'The laptop is gone. Every commit is safe on GitHub.')};
+ $('#a-n').onclick=()=>{alive=true;L=[...G];draw('The clone has every pushed commit.')};
+ $('#a-r').onclick=()=>{rst();draw()};draw()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Fill the box once and the commands below update. The repository is created on GitHub with no README file, <code>.gitignore</code> or license.</p>
+<div class="fills"><input class="fill" data-k="URL" placeholder="URL" aria-label="Repository address"></div>
+<pre>cd ~/movie-stats
+git remote add origin <span class="ph" data-k="URL">URL</span>
+git push -u origin main</pre>
+<p>Layout of <code>README.md</code>.</p>
+<pre># movie-stats
+
+One paragraph that states the purpose of the project.
+The data folder is not stored in the repository.
+
+## Run
+
+    source .venv/bin/activate
+    python3 stats.py data/ratings.csv</pre>
+<p>A second copy and a pull.</p>
+<pre>cd ~
+git clone <span class="ph" data-k="URL">URL</span> movie-stats-copy
+cd ~/movie-stats
+git pull
+git log --oneline</pre>
+</section>

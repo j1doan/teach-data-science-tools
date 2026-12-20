@@ -1,0 +1,67 @@
+<section id="explain"><h2>Explanation</h2>
+<p><code>pip</code> installs a package into the Python that runs it. A virtual environment is a folder, here <code>.venv</code>, that holds a private Python and a private set of packages for one project. Activating the environment points <code>python</code> and <code>pip</code> at that folder, and the prompt shows <code>(.venv)</code> as a reminder.</p>
+<p>The command <code>pip freeze &gt; requirements.txt</code> writes the installed packages to a file. A second laptop rebuilds the same environment with <code>pip install -r requirements.txt</code>.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Practice terminal with two Pythons</h3>
+<p class="mute">Press the buttons in order, then try <code>python3 -c "import pandas"</code> before and after activation. The Python names are invented but the messages follow the real ones.</p>
+<div id="t2"></div></div>
+<script>
+(()=>{let env=false,on=false,pk=[],req=false;
+term($('#t2'),{prompt:()=>(on?'(.venv) ':'')+'maria@laptop:~/movie-stats$',
+ chips:['python3 -m venv .venv','source .venv/bin/activate','pip install pandas','pip freeze','pip freeze > requirements.txt','cat requirements.txt','python3 -c "import pandas"','deactivate','pip install -r requirements.txt'],
+ reset:()=>{env=on=req=false;pk=[]},
+ run:c=>{
+  if(c==='python3 -m venv .venv'){env=true;return''}
+  if(c==='source .venv/bin/activate'){if(!env)return'bash: .venv/bin/activate: No such file or directory';on=true;return''}
+  if(c==='deactivate'){on=false;return''}
+  if(c==='pip install pandas'){if(!on)return'error: externally-managed-environment\nThe system Python refuses installs. Create and activate a virtual environment first.';
+   if(!pk.includes('pandas'))pk.push('pandas');return'Successfully installed pandas'}
+  if(c==='pip freeze')return on?pk.map(x=>x+'==VERSION').join('\n'):'';
+  if(c==='pip freeze > requirements.txt'){req=on?pk.map(x=>x+'==VERSION').join('\n'):'';return''}
+  if(c==='cat requirements.txt')return req===false?'cat: requirements.txt: No such file or directory':req;
+  if(c==='pip install -r requirements.txt'){if(!on)return'error: externally-managed-environment';if(req===false)return'ERROR: Could not open requirements file';if(req)pk=[...new Set([...pk,'pandas'])];return'Successfully installed pandas'}
+  if(c==='python3 -c "import pandas"')return on&&pk.includes('pandas')?'':'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\nModuleNotFoundError: No module named \'pandas\''}})})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Environment commands, run from <code>movie-stats</code>. The last two lines rebuild the environment on another laptop.</p>
+<pre>python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas
+pip freeze &gt; requirements.txt
+
+python3 -m venv ~/practice-env
+source ~/practice-env/bin/activate
+pip install -r requirements.txt</pre>
+<p>Skeleton of <code>stats.py</code> after the rewrite. Each <code>...</code> is one expression.</p>
+<pre>import sys
+
+import pandas as pd
+
+
+def load_ratings(path):
+    return ...
+
+
+def row_count(ratings):
+    return ...
+
+
+def column_names(ratings):
+    return ...
+
+
+def mean_rating(ratings):
+    return float(...)
+
+
+def main():
+    ratings = load_ratings(sys.argv[1])
+    print("rows:", row_count(ratings))
+    print("columns:", ", ".join(column_names(ratings)))
+    print(f"mean rating: {mean_rating(ratings):.2f}")
+
+
+if __name__ == "__main__":
+    main()</pre>
+</section>

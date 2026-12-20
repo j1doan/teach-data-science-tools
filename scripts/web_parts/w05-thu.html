@@ -1,0 +1,32 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A Dockerfile is the written recipe. Each line makes one layer of the image. <code>docker build</code> reuses a stored layer when nothing that the layer depends on has changed, and it rebuilds that layer and every layer below it when something has changed. A short Dockerfile with the files copied late rebuilds quickly.</p>
+<p>The data stays outside the image. <code>docker run -v "$(pwd)/data:/app/data" movie-stats:week5</code> shares the laptop folder <code>data</code> at the path <code>/app/data</code>.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Which layers rebuild</h3>
+<div class="row">After the first build, change <label><input type="radio" name="ch" value="" checked> nothing</label> <label><input type="radio" name="ch" value="stats.py"> <code>stats.py</code></label> <label><input type="radio" name="ch" value="requirements.txt"> <code>requirements.txt</code></label> <label><input type="radio" name="ch" value="base"> the Python version</label></div>
+<div class="row"><label><input type="checkbox" id="l-split"> copy <code>requirements.txt</code> first and <code>stats.py</code> later (instructor variant)</label></div>
+<table id="l-t"></table><p id="l-m"></p></div>
+<script>
+(()=>{const A=[['FROM python:3.12-slim','base'],['WORKDIR /app',''],['COPY requirements.txt stats.py ./','requirements.txt stats.py'],['RUN pip install -r requirements.txt',''],['CMD ["python", "stats.py", "data/ratings.csv"]','']];
+ const B=[['FROM python:3.12-slim','base'],['WORKDIR /app',''],['COPY requirements.txt ./','requirements.txt'],['RUN pip install -r requirements.txt',''],['COPY stats.py ./','stats.py'],['CMD ["python", "stats.py", "data/ratings.csv"]','']];
+ const f=()=>{const ch=$('input[name=ch]:checked').value,L=$('#l-split').checked?B:A;let re=false,pip=false;
+  $('#l-t').innerHTML='<tr><th>Layer</th><th>On the next build</th></tr>'+L.map(([t,d])=>{if(ch&&d.split(' ').includes(ch))re=true;if(re&&t.startsWith('RUN pip'))pip=true;
+   return'<tr><td><code>'+t+'</code></td><td><span class="pill '+(re?'bad':'ok')+'">'+(re?'rebuilt':'cached')+'</span></td></tr>'}).join('');
+  $('#l-m').textContent=!ch?'Nothing changed, so every layer comes from the cache.':pip?'The package install ran again, which is the slow step.':'The package install came from the cache.'};
+ $$('input[name=ch],#l-split').forEach(e=>e.addEventListener('change',f));f()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p><code>Dockerfile</code> in <code>movie-stats</code>. The Dockerfile has five lines.</p>
+<pre>FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt stats.py ./
+RUN pip install -r requirements.txt
+CMD ["python", "stats.py", "data/ratings.csv"]</pre>
+<p>Build, run and commit.</p>
+<pre>docker build -t movie-stats:week5 .
+docker run -v "$(pwd)/data:/app/data" movie-stats:week5
+git add .
+git commit -m "Add Dockerfile"
+git push</pre>
+</section>

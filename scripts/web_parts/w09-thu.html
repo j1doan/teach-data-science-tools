@@ -1,0 +1,35 @@
+<section id="explain"><h2>Explanation</h2>
+<p>STAR is a short story with a beginning, middle and end. S is the situation, T is the task, A is the action and R is the result. The action is the longest part and names what the speaker did, in two or three steps. The result states what was true after the event that was not true before.</p>
+<p>A technical explanation follows the same rule. It states one sentence about what the project does, then names only parts that the speaker's own copy contains.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>STAR builder</h3>
+<p class="mute">Write one or two sentences in each box. The page joins them and estimates the speaking time at 130 words a minute.</p>
+<div class="row"><label style="flex:1">Situation <textarea id="s0" rows="2"></textarea></label><label style="flex:1">Task <textarea id="s1" rows="2"></textarea></label></div>
+<div class="row"><label style="flex:1">Action <textarea id="s2" rows="3"></textarea></label><label style="flex:1">Result <textarea id="s3" rows="3"></textarea></label></div>
+<pre id="s-out" style="white-space:pre-wrap"></pre><p id="s-m" class="mute"></p></div>
+<script>
+(()=>{const f=()=>{const v=[0,1,2,3].map(i=>$('#s'+i).value.trim()),t=v.filter(Boolean).join(' '),n=t.split(/\s+/).filter(Boolean).length;
+ $('#s-out').textContent=t||'The answer appears here.';
+ const a=v[2].split(/\s+/).filter(Boolean).length;
+ $('#s-m').textContent=n+' words, about '+Math.round(n/130*60)+' seconds aloud.'+(n&&a<n/3?' The action is shorter than a third of the answer. Add one more step.':'')};
+ [0,1,2,3].forEach(i=>$('#s'+i).addEventListener('input',f));f()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>STAR notes.</p>
+<pre>Situation:
+Task:
+Action (two or three steps):
+  1.
+  2.
+Result:
+Follow-up question and answer:</pre>
+<p>Technical explanation in two lengths.</p>
+<pre>One sentence: movie-stats is a Python program that ...
+Thirty seconds: It reads ... with ... , tests ... with pytest, and runs in ... .</pre>
+<p>The function narrated aloud, one line at a time.</p>
+<pre>def mean_rating(ratings):
+    if len(ratings) == 0:
+        raise ValueError("no ratings")
+    return float(ratings["rating"].mean())</pre>
+</section>

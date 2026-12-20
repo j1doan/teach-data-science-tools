@@ -1,0 +1,43 @@
+<section id="explain"><h2>Explanation</h2>
+<p>An AI coding assistant is a fast, confident classmate. The answer arrives quickly and sounds sure, whether or not the code is right. Tests are the answer key. Write the tests first, commit them, and then ask for the function. A passing test is evidence, and a confident explanation is not.</p>
+<p>A request works best when it names the file, the function, the input, the output and the limit on the change. <code>git diff</code> shows every changed line, and <code>git restore stats.py</code> returns the file to the last commit.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Request builder</h3>
+<div class="row">File <input id="r-f" value="stats.py" size="10"> Function <input id="r-fn" value="ratings_per_movie(ratings)" size="26"></div>
+<div class="row">Input <input id="r-i" value="the DataFrame from load_ratings" size="34"></div>
+<div class="row">Output <input id="r-o" value="a pandas Series with the number of ratings for each movieId, indexed by movieId" size="60"></div>
+<div class="row">Limit <input id="r-l" value="Change no other code." size="30"></div>
+<pre id="r-p"></pre></div>
+<div class="demo"><h3>Checking the answer</h3>
+<p>The assistant returned this body. Run the two tests, then choose a different body.</p>
+<div class="row"><select id="c-s"><option value="x">ratings.count_by("movieId")</option><option value="g">ratings.groupby("movieId").size()</option><option value="v">ratings["movieId"].value_counts()</option><option value="c">ratings.count("movieId")</option></select><button id="c-run">python -m pytest</button></div>
+<div class="term"><div id="c-out" style="white-space:pre-wrap">Press the button.</div></div></div>
+<script>
+(()=>{const f=()=>$('#r-p').textContent='In '+$('#r-f').value+', write '+$('#r-fn').value+'.\n'+$('#r-fn').value.split('(')[1].replace(')','')+' is '+$('#r-i').value+'.\nReturn '+$('#r-o').value+'.\n'+$('#r-l').value;
+ ['#r-f','#r-fn','#r-i','#r-o','#r-l'].forEach(s=>$(s).addEventListener('input',()=>{try{f()}catch(e){}}));f();
+ const E={x:'AttributeError: \'DataFrame\' object has no attribute \'count_by\'',c:'ValueError: No axis named movieId for object type DataFrame'};
+ $('#c-run').onclick=()=>{const k=$('#c-s').value;$('#c-out').textContent=E[k]?'FF\n\nE   '+E[k]+'\n\n2 failed':'..\n\n2 passed'};})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Request to an assistant. Replace each line with the facts of the task.</p>
+<pre>In FILE, write FUNCTION(ARGUMENTS).
+ARGUMENT is DESCRIPTION OF THE INPUT.
+Return DESCRIPTION OF THE OUTPUT.
+Change no other code.</pre>
+<p>The two tests written before the request.</p>
+<pre>def test_ratings_per_movie():
+    assert ratings_per_movie(RATINGS)[10] == 2
+
+
+def test_ratings_per_movie_total():
+    assert ratings_per_movie(RATINGS).sum() == 3</pre>
+<p>The review cycle for any assistant answer.</p>
+<pre>git status
+python -m pytest
+git diff
+git add .
+git commit -m "Add ratings_per_movie"
+# when the answer is wrong and the tests stay red:
+git restore stats.py</pre>
+</section>

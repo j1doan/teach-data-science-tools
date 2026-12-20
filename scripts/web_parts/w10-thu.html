@@ -1,0 +1,34 @@
+<section id="explain"><h2>Explanation</h2>
+<p>A tool answer has a fixed shape. Say what the tool does in one sentence. Name one command or file. Describe a true time it helped, if there is one. Stop. For an unfamiliar tool, say so, name the closest known tool and name a next check.</p>
+<p>Each tool of the course has one analogy, and the analogy keeps the same wording in every handout.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Tool card draw</h3>
+<p>Draw a card, say the answer aloud in the fixed shape, then reveal the analogy.</p>
+<div class="row"><button id="d-go">Draw a card</button><button class="alt" id="d-rev" disabled>Reveal the analogy</button></div>
+<div class="box"><h4>Tool</h4><div id="d-t" style="font-size:1.2rem;font-weight:600">Press Draw a card.</div><div id="d-a" style="margin-top:6px"></div></div>
+<div class="row"><label style="flex:1">What it does <input id="d-w" style="width:100%"></label><label style="flex:1">Command or file <input id="d-c" style="width:100%"></label></div>
+<label>Time it helped <input id="d-h" style="width:100%"></label><pre id="d-out" style="white-space:pre-wrap"></pre></div>
+<script>
+(()=>{const A={{ANALOGIES}};let c=null;
+ $('#d-go').onclick=()=>{c=A[Math.floor(Math.random()*A.length)];$('#d-t').textContent=c[0];$('#d-a').textContent='';$('#d-rev').disabled=false};
+ $('#d-rev').onclick=()=>{if(c)$('#d-a').textContent=c[1]};
+ const f=()=>$('#d-out').textContent=[$('#d-w').value,$('#d-c').value&&'Example: '+$('#d-c').value,$('#d-h').value&&$('#d-h').value].filter(Boolean).join(' ');
+ ['#d-w','#d-c','#d-h'].forEach(s=>$(s).addEventListener('input',f))})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Tool card in note form.</p>
+<pre>Tool:
+What it does:
+Command or file:
+Time it helped:</pre>
+<p>Unfamiliar tool.</p>
+<pre>This tool is unfamiliar.
+The closest known tool is TOOL, which ... .
+A next check is ... .</pre>
+<p>Commands of the guided practice.</p>
+<pre>cd ~/movie-stats
+source .venv/bin/activate
+git log --oneline
+python -m pytest</pre>
+</section>

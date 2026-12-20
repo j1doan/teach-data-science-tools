@@ -297,6 +297,14 @@ def pager(i, names, where):
     return f'<nav class="pager" aria-label="Meetings, {where}">{prev}<span class="pos">Meeting {i + 1} of {len(MEETINGS)}</span>{nxt}</nav>'
 
 
+def menu(i, names):
+    """Hamburger list of all 20 meetings, so a student can jump without the Next link. No JavaScript."""
+    cur = ' aria-current="page"'
+    li = "".join(f'<li><a href="{fname(j)}"{cur if j == i else ""}>Week {w}, {DAYS[d][1]}: {html.escape(names[j])}</a></li>'
+                 for j, (w, d) in enumerate(MEETINGS))
+    return f'<details class="menu"><summary><span class="bars" aria-hidden="true"></span>All Meetings</summary><ol>{li}</ol></details>'
+
+
 def page(i, urls, plan, shared, names):
     w, d = MEETINGS[i]
     title, h = tex_to_html(qpath(w, d))
@@ -333,7 +341,7 @@ def page(i, urls, plan, shared, names):
 <h1>{html.escape(title)}</h1><p class="sub">{code(wf)}</p>
 <p class="progress" id="progress" role="status"></p></div>
 <div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-<div class="wrap">{pager(i, names, "top")}</div></header>
+<div class="wrap">{menu(i, names)}{pager(i, names, "top")}</div></header>
 <noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script>const KEYS={keys};{shared}</script>

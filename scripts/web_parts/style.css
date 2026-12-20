@@ -33,6 +33,16 @@ nav.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem .7
 nav.pager a{color:inherit;text-decoration:none;padding:.35rem .8rem;border:1px solid #ffffff55;border-radius:.3rem;max-width:42%}
 nav.pager a:hover{background:#ffffff1f;border-color:var(--gold)}
 nav.pager .pos{align-self:center;color:#dbe3ef;font-size:.82rem;white-space:nowrap}
+/* Hamburger menu of all meetings (details element, no script) */
+.menu{position:relative;margin-top:.4rem;text-align:right}
+.menu summary{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;list-style:none;font-size:.9rem;padding:.35rem .8rem;border:1px solid #ffffff55;border-radius:.3rem}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:hover,.menu[open] summary{background:#ffffff1f;border-color:var(--gold)}
+.menu .bars{width:1.1rem;height:.85rem;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/100% 2px,linear-gradient(currentColor 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
+.menu ol{position:absolute;z-index:8;right:0;text-align:left;margin:.3rem 0 0;padding:.4rem 0;list-style:none;width:min(26rem,100%);max-height:70vh;overflow-y:auto;background:var(--white);color:var(--navy);border:1px solid var(--rule);border-top:3px solid var(--gold);box-shadow:0 .5rem 1.5rem #182b4940}
+.menu ol a{display:block;padding:.35rem 1rem;color:var(--navy);text-decoration:none;font-size:.92rem;line-height:1.35}
+.menu ol a:hover{background:var(--tint);color:var(--blue)}
+.menu ol a[aria-current]{font-weight:600;border-left:4px solid var(--gold);padding-left:.75rem}
 .progressbar{height:.3rem;background:#ffffff33}
 .progressbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .progress{font-size:.85rem;color:#dbe3ef;margin:0 0 .6rem}
@@ -152,6 +162,8 @@ main{min-width:0;max-width:64rem}
 .toc a{display:block;padding:.2rem 0;color:var(--navy);text-decoration:none;border-bottom:3px solid transparent}
 .toc a:hover{color:var(--blue)}
 .toc a[aria-current]{border-bottom-color:var(--gold);font-weight:600}
+.toc ul.sub{display:flex;gap:.25rem 1.2rem;margin:0;padding:0}
+.toc ul.sub>li{margin:0}
 .ring,.ring-cap{display:none}
 .ring .bg{fill:var(--rule)}.ring .fg{fill:var(--blue)}.ring text{fill:var(--navy);font:600 .95rem var(--sans)}
 @media (min-width:62rem){
@@ -177,5 +189,6 @@ section#run{border-left:6px solid var(--gold);padding-left:1rem}
 details.sim{margin-block:1.2rem;border:1px solid var(--rule);padding:.3rem 1rem;background:var(--tint)}
 details.sim>summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .verdict.near{border-left:4px solid var(--gold);background:#fff8dc;padding:.3rem .7rem;color:var(--navy)}
-.toc ul.sub{list-style:none;margin:.2rem 0 .4rem;padding-left:.9rem;font-size:.85rem}
+@media (min-width:62rem){.toc ul.sub{display:block;margin:.2rem 0 .4rem;padding-left:.9rem;font-size:.85rem}.toc ul.sub>li{margin-block:.35em}}
+.toc ul.sub{list-style:none}
 h3[id]{scroll-margin-top:4.5rem}

@@ -39,7 +39,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';

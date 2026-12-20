@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the 20 web handouts (web/wNN-day.html) from instructor/week_*/*-questions.tex and scripts/web_parts/*.
+"""Build the 20 web handouts (web/wNN-day.html) from web_src/week_*/*-questions.tex and scripts/web_parts/*.
 
 The "Your Turn" part of each page is instructor/week_N/*-questions.tex converted with pandoc. The explanation,
 demonstration and templates are written by hand in scripts/web_parts/wNN-day.html. Every page
@@ -21,7 +21,7 @@ DAYS = {"tues": ("tue", "Tuesday"), "thurs": ("thu", "Thursday")}
 
 
 def qpath(w, d):
-    return ROOT / "instructor" / f"week_{w}" / f"{d}-questions.tex"
+    return ROOT / "web_src" / f"week_{w}" / f"{d}-questions.tex"
 
 
 def fname(i):
@@ -84,7 +84,9 @@ def split_turn(h):
 def _heading(s):
     s = " ".join(s.split())
     m = re.match(r"(.*?)\s*\((\d+) min\)$", s)
-    return f'<h3>{m[1]}<span class="time">{m[2]} min</span></h3>' if m else f"<h3>{s}</h3>"
+    n = re.match(r"(\d+)\.", s)
+    i = f' id="s{n[1]}"' if n else ""
+    return f'<h3{i}>{m[1]}<span class="time">{m[2]} min</span></h3>' if m else f"<h3{i}>{s}</h3>"
 
 
 def inputs(h):
@@ -165,9 +167,9 @@ def answer_keys(w, d):
     t = (ROOT / "instructor" / f"week_{w}" / f"{d}.tex").read_text(encoding="utf8")
     if r"\section{Answer key}" not in t:
         return {}
-    k = t.split(r"\section{Answer key}")[1].split(r"\section{Common errors}")[0]
+    k = re.split(r"\\section\*?\{", t.split(r"\section{Answer key}")[1])[0]
     parts = {}
-    for m in re.finditer(r"\\subsection\*\{Part (\d+)\}(.*?)(?=\\subsection\*|\Z)", k, re.S):
+    for m in re.finditer(r"\\subsection\*\{(?:Part|Section) (\d+)\}(.*?)(?=\\subsection\*|\Z)", k, re.S):
         body, stack, cur, items = m[2], [], None, []
         for tok in ENUM.finditer(body):
             top = len(stack) == 1 and stack[0] == "enumerate"
@@ -195,8 +197,8 @@ CODE_ITEM = ((re.compile(r"\bwrite the quer(?:y|ies)\b|\bwrite the line that gro
 def tag_items(turn, keys, store, name=""):
     """Label every answer box by part and item, mark code answers, and attach answer-key entries."""
     out = []
-    for chunk in re.split(r"(?=<h3>)", turn):
-        m = re.match(r"<h3>(\d+)\.", chunk)
+    for chunk in re.split(r"(?=<h3[ >])", turn):
+        m = re.match(r'<h3(?: id="s\d+")?>(\d+)\.', chunk)
         out.append(_tag(chunk, keys.get(int(m[1])), int(m[1]), store, name) if m else chunk)
     return "".join(out)
 
@@ -215,11 +217,11 @@ def _tag(chunk, spec, n, store, name):
         segs = segs[:len(spec)]  # interviewer packets follow the last numbered item
     keyed = spec is not None and len(spec) == len(segs)
     if spec is not None and not keyed:
-        print(f"note: {name} part {n}: {len(segs)} items but {len(spec)} key entries, no checker there", file=sys.stderr)
+        print(f"note: {name} section {n}: {len(segs)} items but {len(spec)} key entries, no checker there", file=sys.stderr)
     res, pos = [], 0
     for idx, (a, b) in enumerate(segs):
         seg = chunk[a:b]
-        seg = seg.replace('aria-label="Answer"', f'aria-label="Part {n}, item {idx + 1}"')
+        seg = seg.replace('aria-label="Answer"', f'aria-label="Section {n}, item {idx + 1}"')
         prompt = re.sub(r"<[^>]+>", "", re.sub(r"<pre>.*?</pre>", "", seg, flags=re.S))
         for rx, lang in CODE_ITEM:
             if rx.search(prompt):
@@ -230,7 +232,7 @@ def _tag(chunk, spec, n, store, name):
             store.append({**spec[idx], "p": n, "i": idx + 1, "q": " ".join(html.unescape(prompt).split())[:110]})
         res += [chunk[pos:a], seg]
         pos = b
-    btn = (f'<div class="checker"><button class="check-btn" type="button" data-part="{n}">Check my answers, Part {n}</button>'
+    btn = (f'<div class="checker"><button class="check-btn" type="button" data-part="{n}">Check my answers, Section {n}</button>'
            f'<span class="score mute" data-part="{n}" role="status"></span></div>') if keyed and any(spec) else ""
     return "".join(res) + chunk[pos:] + btn
 
@@ -264,8 +266,8 @@ HELP = """<details class="help"><summary>How This Page Works</summary><ul>
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details>"""
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details>"""
 
 
 RUN = json.loads((PARTS / "run.json").read_text(encoding="utf8"))
@@ -303,6 +305,8 @@ def page(i, urls, plan, shared, names):
     turn = tag_items(inputs(turn), answer_keys(w, d), store, fname(i))
     story = f'<div class="callout story"><b class="k">Example story</b><p>{code(p["story"])}.</p></div>'
     toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in (("overview", "Overview"), ("explain", "Explanation"), *((("run", "Run It"),) if fname(i)[:-5] in RUN else ()), ("demo", "Demonstration"), ("templates", "Templates"), ("turn", "Your Turn")))
+    secs = re.findall(r'<h3 id="s(\d+)">(.*?)<span class="time">', turn)
+    toc += '<li><ul class="sub">' + "".join(f'<li><a href="#s{n}">{n}. {re.sub(r"^\d+\.\s*", "", t)}</a></li>' for n, t in secs) + "</ul></li>"
     body = f"""<section id="overview"><h2>Overview</h2>{inputs(head)}{story}{HELP}</section>
 {frag}
 <section id="turn"><h2>Your Turn</h2>

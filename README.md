@@ -1,6 +1,6 @@
 # Data Science Tools and Skills
 
-[Course number], UC San Diego, Winter 2027. An informal seminar with no grade on the software tools of Data Science classes. One project, `movie-stats` on the MovieLens ml-latest-small dataset, grows through the first seven weeks. The final two weeks cover internship interviews.
+UC San Diego, Winter 2027. An informal seminar with no grade on the software tools of Data Science classes. One project, `movie-stats` on the MovieLens ml-latest-small dataset, grows through the first seven weeks. The final two weeks cover internship interviews.
 
 | Item | Detail |
 |----|----|
@@ -50,13 +50,14 @@ Details are in `syllabus/syllabus.tex` and `syllabus/project.tex`. See [REQUIREM
 |----|----|
 | `syllabus/` | Syllabus and course project |
 | `slides/` | 20 decks with speaker notes and the shared preamble |
-| `starter/` | Starter code from the worksheets and slides, and the supplied scripts |
-| `handouts/week_N/` | Student worksheets |
-| `instructor/week_N/` | Instructor notes and answer keys |
+| `starter/` | Starter code from the web pages and slides, and the supplied scripts |
+| `web/` | The 20 web pages and `style.css`, which students download and work along with during the demonstrations |
+| `handouts/week_N/` | One-page cheat sheets that students take home |
+| `instructor/week_N/` | Instructor notes and answer keys for the TAs, and the question lists (`*-questions.tex`) that the web pages are built from |
 | `instructor/data/` | Synthetic practice data generator |
 | `instructor/movie-stats/` | Reference solution of the course project |
-| `lecturenotes.tex` | Shared look of the syllabus, worksheets and instructor files |
-| `scripts/` | Attendance QR code and tally scripts |
+| `lecturenotes.tex` | Shared look of the syllabus, cheat sheets and instructor files |
+| `scripts/` | Web build, cheat sheet and notes check scripts, and the attendance QR code and tally scripts |
 
 Answer keys are part of this repository. Keep it private while the course runs, or remove `instructor/` before publishing.
 
@@ -67,11 +68,15 @@ Run each command from the folder that holds the file, twice for slides and three
 | Documents | Command |
 |----|----|
 | Slides | `lualatex FILE.tex` |
-| Syllabus, worksheets, instructor files | `xelatex FILE.tex` |
+| Syllabus, cheat sheets, instructor files | `xelatex FILE.tex` |
+| Web pages | `python scripts/build_web.py` |
+| Cheat sheets | `python scripts/make_cheatsheets.py`, then `xelatex` in each `handouts/week_N/` |
+
+The instructor presents with the slides. Students follow the demonstrations on the web pages, and the TAs use the instructor files. The web pages check answers against the keys in `instructor/`, so rebuild them after editing a key. `python scripts/lint_notes.py` checks the speaker notes.
 
 Slides show speaker notes on a second screen. For an audience-only PDF, comment out `\setbeameroption{show notes on second screen=right}` in `slides/preamble.tex`.
 
-The reference project is tested by running `python -m pytest .` in `instructor/movie-stats/`.
+The web pages are tested with `python -m pytest scripts` and `python scripts/smoke_web.py`. The reference project is tested by running `python -m pytest .` in `instructor/movie-stats/`.
 
 Synthetic practice data comes from `python instructor/data/make_data.py`.
 

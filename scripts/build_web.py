@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PARTS = ROOT / "scripts" / "web_parts"
 MEETINGS = [(w, d) for w in range(1, 11) for d in ("tues", "thurs")]
+MONTHS = {"Jan": "January", "Feb": "February", "Mar": "March"}
 DAYS = {"tues": ("tue", "Tuesday"), "thurs": ("thu", "Thursday")}
 
 
@@ -258,7 +259,8 @@ def fonts_css():
             subset.save_font(f, buf, o)
             css += (f'@font-face{{font-family:"{family}";font-weight:{weight};font-style:normal;font-display:swap;'
                     f'src:url(data:font/woff;base64,{base64.b64encode(buf.getvalue()).decode()}) format("woff")}}\n')
-    return css
+    logo = base64.b64encode((ROOT / "slides" / "assets" / "ucsd-logo.png").read_bytes()).decode()
+    return css + f".brand .logo{{background:url(data:image/png;base64,{logo}) left center/contain no-repeat}}\n"
 
 
 # ---- pages -------------------------------------------------------------------------------------
@@ -337,18 +339,19 @@ def page(i, urls, plan, shared, names):
 <title>{html.escape(meet)}, {html.escape(title)}</title><meta name="description" content="{html.escape(re.sub('`', '', wf))}">
 <meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
 <body><a class="skip" href="#main">Skip to the content</a>
-<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; {meet} &middot; {p["date"]}</p>
-<h1>{html.escape(title)}</h1><p class="sub">{code(wf)}</p>
-<p class="progress" id="progress" role="status"></p></div>
+<header class="site-header"><div class="brand"><span class="logo" role="img" aria-label="UC San Diego"></span><span class="bar" aria-hidden="true"></span><div class="name"><b>Data Science Tools and Skills</b><span>Winter 2027</span></div></div>
+<div class="head-r"><span class="pos">Meeting {i + 1} of {len(MEETINGS)}</span>{menu(i, names)}</div></header>
 <div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-<div class="wrap">{menu(i, names)}{pager(i, names, "top")}</div></header>
+<div class="hero"><div class="wrap"><p class="eyebrow">Week {w} &middot; {MONTHS[p["date"].split()[1]]} {p["date"].split()[2]}</p>
+<h1>{html.escape(title)}</h1><p class="sub">{code(wf)}</p>
+<p class="progress" id="progress" role="status"></p></div></div>
 <noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script>const KEYS={keys};{shared}</script>
 <div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc">{toc}</ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 {body}
-</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p>{pager(i, names, "bottom")}</div></footer>
+{pager(i, names, "bottom")}</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p></div></footer>
 <script>startPage()</script></body></html>
 """
 

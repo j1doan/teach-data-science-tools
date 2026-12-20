@@ -1,21 +1,49 @@
 # Data Science Tools and Skills
 
-UC San Diego, Winter 2027. An informal seminar with no grade on the software tools of Data Science classes. One project, `movie-stats` on the MovieLens ml-latest-small dataset, grows through the first seven weeks. The final two weeks cover internship interviews.
+This is an informal seminar at UC San Diego for Data Science freshmen and the occasional sophomore. It teaches the software tools that Data Science classes expect students to know, such as the terminal, Git, testing, Docker and SQL. Nothing is graded, and there is no attendance requirement, although students are asked to come regularly.
 
-| Item | Detail |
+The only prerequisite is Python. Students need a laptop that runs Windows, macOS or Linux. Windows students install Ubuntu through WSL and type every command there.
+
+Over the first eight weeks every student builds one small project, `movie-stats`, which reports statistics on the MovieLens ml-latest-small ratings. Each week adds one piece to it, so the tools are used together and earlier weeks get repeated. The last two weeks cover internship interviews.
+
+The seminar is planned for Winter 2027, on Tuesdays and Thursdays from 11 a.m. to 1 p.m., from January 5 to March 11. The slide decks are written for 90 minutes of class time. The room is not confirmed yet. The instructor name and contact details are still to be filled in.
+
+## How a meeting runs
+
+Every meeting has a slide deck, a web page for the students and an instructor guide for the TAs. All three follow the same order, and they all use the same section numbers.
+
+### What the presenter does
+
+The presenter lectures from the slide deck for that meeting. The speaker notes are a script that can be read aloud, and they show on a second screen. The deck alternates between short stretches of lecture and pause slides. A pause slide names the web page and the section to open, for example "Open w03-tue, section 2". The presenter tells the students to open that section, waits while they work, and asks for a raised hand once each student's output matches. When most hands are up, the presenter goes back to the lecture. The next pause slide points to the next section, and so on until the 90 minutes are over.
+
+From Week 1 to Week 7, the Thursday meeting opens with a 10-minute warm-up that revisits Tuesday. It is ungraded.
+
+### What the students do
+
+Each student has the `web` folder on the laptop and opens the page for the day in a browser. Each page has these parts, from top to bottom:
+
+- An overview with a short story and the goals of the meeting.
+- An explanation of the tool in a few sentences.
+- A "Run It" box that lists the commands to type. Students type these in their own terminal, on their own machine, and read the real output on their own screen. On the first day they also download the MovieLens data from the terminal.
+- An optional, collapsed practice simulator. It is a pretend terminal for students who want to try a command safely before typing it for real. Nothing in it touches the student's files.
+- Templates that can be copied.
+- The numbered sections of "Your Turn". These are the questions. Each one asks the student to run something and write down what they see.
+
+A student answers the questions in the page and presses "Check my answers" at the bottom of each section. The page marks each answer green or red. A close answer with a small typo still counts as correct. After a miss, the student can press "Show answer" to see the model answer. For open-ended questions the student compares their answer with the model answer and presses "Mine matches". Answers are saved in the browser on that laptop only, and nobody collects them.
+
+### What the TAs do
+
+TAs walk around the room while the students work, and they help anyone whose output does not match. Each meeting has one instructor guide, which is written for a TA who does not know the material as well as the presenter. The guide follows the web page section by section. For every section it says what the students are doing, what the output should look like, which questions students tend to ask with short answers, and which mistakes are common with their fixes. The answers to the questions are at the end of the guide. TAs do not hand anything out.
+
+### Who gets which handout
+
+| Person | What they get |
 |----|----|
-| Instructor | [Instructor name and contact] |
-| Meetings | Planned for Tuesday and Thursday, 3:30 to 5:00 p.m., January 5 to March 11, 2027. Time to be confirmed |
-| Location | To be confirmed |
-| Audience | Freshman and sophomore Data Science students |
-| Prerequisite | Python programming. The course assumes no other experience. |
-| Length | Seven weeks with two 90-minute meetings per week |
-| Meeting 1 of each week | Instruction in blocks of 15 to 45 minutes, each with guided steps on the student's laptop |
-| Meeting 2 of each week | A 10-minute individual check on the Meeting 1 material, then instruction and a lab |
-| Individual check | Three short written questions that each student answers alone with the laptop closed |
-| Work outside class | About one hour per week to repeat the guided steps and finish the lab |
-| Equipment | A laptop running Windows, macOS or Linux |
-| Assessment | Seven individual checks and seven lab outputs added to the course project |
+| Students | The `web` folder, which holds the 20 pages and one style file. They can also take home the one-page cheat sheet for each meeting from `handouts/`. They receive the syllabus and the project description at the start of the course. |
+| TAs | The instructor guide for each meeting, and access to the same web pages and cheat sheets as the students. |
+| Presenter | The slide deck for each meeting, the instructor guides, and the reference project in `instructor/movie-stats/`. |
+
+There are no printed worksheets and no blank answer sheets. The web page is the only place where students write their answers.
 
 ## Schedule
 
@@ -42,47 +70,38 @@ UC San Diego, Winter 2027. An informal seminar with no grade on the software too
 | 19 | 10 | Tu Mar 9 | Mock interviews on project code |
 | 20 | 10 | Th Mar 11 | Mock interviews on project tools |
 
-Details are in `syllabus/syllabus.tex` and `syllabus/project.tex`. See [REQUIREMENTS.md](REQUIREMENTS.md) for software.
+The syllabus is in `syllabus/syllabus.tex` and the project description is in `syllabus/project.tex`. The software students need is listed in [REQUIREMENTS.md](REQUIREMENTS.md).
 
-## Repository layout
+## What is in this repository
 
-| Path | Contents |
+| Folder or file | What it holds |
 |----|----|
-| `syllabus/` | Syllabus and course project |
-| `slides/` | 20 decks with speaker notes and the shared preamble |
-| `starter/` | Starter code from the web pages and slides, and the supplied scripts |
-| `web/` | The 20 web pages and `style.css`, which students download and work along with during the demonstrations |
-| `handouts/week_N/` | One-page cheat sheets that students take home |
-| `instructor/week_N/` | Instructor notes and answer keys for the TAs, and the question lists (`*-questions.tex`) that the web pages are built from |
-| `instructor/data/` | Synthetic practice data generator |
-| `instructor/movie-stats/` | Reference solution of the course project |
-| `lecturenotes.tex` | Shared look of the syllabus, cheat sheets and instructor files |
-| `scripts/` | Web build, cheat sheet and notes check scripts, and the attendance QR code and tally scripts |
+| `syllabus/` | The syllabus and the course project description. |
+| `slides/` | The 20 slide decks with their speaker notes, and the shared preamble. |
+| `web/` | The 20 student web pages and `style.css`. This is the folder students download. It is built by a script, so it is never edited by hand. |
+| `web_src/week_N/` | The question lists that the web pages are built from. Edit these to change the questions. |
+| `scripts/` | The script that builds the web pages, the text of their Run It boxes and shared page code, plus the cheat sheet and note checking scripts. |
+| `handouts/week_N/` | The one-page cheat sheets that students take home. |
+| `instructor/week_N/` | The instructor guide for each meeting, plus the reference project and the generator for the synthetic practice data. |
+| `starter/` | Starter code and the supplied scripts that students receive during the course. |
+| `lecturenotes.tex` | The shared look of the syllabus, the cheat sheets and the instructor guides. |
 
-Answer keys are part of this repository. Keep it private while the course runs, or remove `instructor/` before publishing.
+The instructor guides contain the answer keys, and the web pages use those keys to check answers. Keep the repository private while the course runs, or remove `instructor/` before sharing it.
 
 ## Building
 
-Run each command from the folder that holds the file, twice for slides and three times for the rest so that page counts and contents settle.
+Run each command from the folder that holds the file. Slides need two runs and the other documents need three, so that page numbers and references settle.
 
-| Documents | Command |
+| What | Command |
 |----|----|
 | Slides | `lualatex FILE.tex` |
-| Syllabus, cheat sheets, instructor files | `xelatex FILE.tex` |
+| Syllabus, cheat sheets and instructor guides | `xelatex FILE.tex` |
 | Web pages | `python scripts/build_web.py` |
 | Cheat sheets | `python scripts/make_cheatsheets.py`, then `xelatex` in each `handouts/week_N/` |
 
-The instructor presents with the slides. Students follow the demonstrations on the web pages, and the TAs use the instructor files. The web pages check answers against the keys in `instructor/`, so rebuild them after editing a key. `python scripts/lint_notes.py` checks the speaker notes.
+Rebuild the web pages after changing a question in `web_src/` or an answer key in `instructor/`. The slides show speaker notes on a second screen. For a PDF without notes, comment out `\setbeameroption{show notes on second screen=right}` in `slides/preamble.tex`.
 
-Slides show speaker notes on a second screen. For an audience-only PDF, comment out `\setbeameroption{show notes on second screen=right}` in `slides/preamble.tex`.
-
-The web pages are tested with `python -m pytest scripts` and `python scripts/smoke_web.py`. The reference project is tested by running `python -m pytest .` in `instructor/movie-stats/`.
-
-Synthetic practice data comes from `python instructor/data/make_data.py`.
-
-## Attendance
-
-Students are asked to commit to attending the meetings regularly. Attendance is not graded. The sign-in code on the title slide of each deck is optional and shows a placeholder until `python scripts/make_qr_attendance.py` is run with a form link and the slides are rebuilt. The older `scripts/attendance.py` prints a pass list from the retired course and is not used.
+To check the work, run `python scripts/lint_notes.py` for the speaker notes, `python -m pytest scripts` and `python scripts/smoke_web.py` for the web pages, and `python -m pytest .` inside `instructor/movie-stats/` for the reference project. The synthetic practice data comes from `python instructor/data/make_data.py`.
 
 ## License
 

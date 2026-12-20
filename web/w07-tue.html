@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Database setup</a></li><li><a href="#s2">2. Checkpoint</a></li><li><a href="#s3">3. Row selection</a></li><li><a href="#s4">4. Checkpoint</a></li><li><a href="#s5">5. Lab</a></li><li><a href="#s6">6. Checkpoint</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -113,8 +113,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p><code>GROUP BY</code> sorts cards into piles and counts each pile. A relational database stores data in tables, and SQL is the language that asks for rows. A query reads in this order: <code>SELECT</code> names the columns, <code>FROM</code> names the table, <code>WHERE</code> keeps the rows that match, <code>GROUP BY</code> makes the piles, <code>ORDER BY</code> sorts the result and <code>LIMIT</code> cuts it short.</p>
 <p>SQLite keeps the whole database in one file, here <code>movies.db</code>, which stays out of Git.</p>
@@ -180,7 +180,7 @@ LIMIT 10;</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Database setup<span class="time">7 min</span></h3>
+<h3 id="s1">1. Database setup<span class="time">7 min</span></h3>
 <ol>
 <li><p>Copy the supplied files <code>load_db.py</code> and <code>run_sql.py</code> into <code>movie-stats</code>.</p></li>
 <li><p>In VS Code, create the folder <code>sql</code> and the file <code>sql/schema.sql</code>.</p>
@@ -203,13 +203,13 @@ SELECT COUNT(*) FROM ratings;</code></pre></li>
 source .venv/bin/activate
 python load_db.py</code></pre></li>
 </ol>
-<h3>2. Checkpoint<span class="time">3 min</span></h3>
+<h3 id="s2">2. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Run <code>python run_sql.py sql/check.sql</code>.</p>
 <ol>
-<li data-key="0"><p>Answer for <code>movies</code> <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>Answer for <code>ratings</code> <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Answer for <code>movies</code> <input class="ans short" aria-label="Section 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Answer for <code>ratings</code> <input class="ans short" aria-label="Section 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Row selection<span class="time">21 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Row selection<span class="time">21 min</span></h3>
 <p>Practice rows of the table <code>ratings</code>, typed by hand.</p>
 <table>
 <thead>
@@ -242,45 +242,45 @@ python load_db.py</code></pre></li>
 </tbody>
 </table>
 <ol>
-<li data-key="2"><p>On paper, write the rows returned by <code>SELECT user_id, movie_id FROM ratings WHERE rating &gt;= 4;</code><textarea class="ans" rows="3" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="3"><p>On paper, write the first row returned by <code>SELECT * FROM ratings ORDER BY rating_time DESC;</code><textarea class="ans" rows="2" aria-label="Part 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="4"><p>Create <code>sql/queries.sql</code> with question 2, the ten rows of <code>ratings</code> with the largest <code>rating_time</code>. Begin with the comment line below. Number of values in each output row <input class="ans short" aria-label="Part 3, item 3"></p>
+<li data-key="2"><p>On paper, write the rows returned by <code>SELECT user_id, movie_id FROM ratings WHERE rating &gt;= 4;</code><textarea class="ans" rows="3" aria-label="Section 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>On paper, write the first row returned by <code>SELECT * FROM ratings ORDER BY rating_time DESC;</code><textarea class="ans" rows="2" aria-label="Section 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Create <code>sql/queries.sql</code> with question 2, the ten rows of <code>ratings</code> with the largest <code>rating_time</code>. Begin with the comment line below. Number of values in each output row <input class="ans short" aria-label="Section 3, item 3"></p>
 <pre class="sql" data-language="SQL"><code>-- 2 Ten newest ratings</code></pre><div class="verdict" aria-live="polite"></div></li>
 <li><p>Run <code>python run_sql.py sql/queries.sql</code>.</p></li>
-<li data-key="5"><p>Add question 7 below, the titles with <code>genres</code> equal to <code>Comedy</code>, in alphabetical order, limited to 20. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="4" aria-label="Part 3, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Remove the quotes around <code>Comedy</code>, save and run. Copy the last line of the error, then restore the quotes.<textarea class="ans" rows="2" aria-label="Part 3, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Write a query for the titles and genres of three movies. Try it in <code>sql/check.sql</code>.<textarea class="ans" rows="3" aria-label="Part 3, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Add question 7 below, the titles with <code>genres</code> equal to <code>Comedy</code>, in alphabetical order, limited to 20. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="4" aria-label="Section 3, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Remove the quotes around <code>Comedy</code>, save and run. Copy the last line of the error, then restore the quotes.<textarea class="ans" rows="2" aria-label="Section 3, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Write a query for the titles and genres of three movies. Try it in <code>sql/check.sql</code>.<textarea class="ans" rows="3" aria-label="Section 3, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Run <code>python run_sql.py sql/queries.sql</code>.</p>
 <ol>
-<li data-key="8"><p>Is the last value of each row under question 2 falling or equal down the list? <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="9"><p>First title under question 7 <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Is the last value of each row under question 2 falling or equal down the list? <input class="ans short" aria-label="Section 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>First title under question 7 <input class="ans short" aria-label="Section 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Lab<span class="time">18 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Lab<span class="time">18 min</span></h3>
 <p>Keep the questions in number order in <code>sql/queries.sql</code>. Put a comment line with the number above each query, and keep semicolons out of comments. Run the file after each query.</p>
 <ol>
-<li data-key="10"><p>Question 1, the number of rows in <code>ratings</code>. Answer <input class="ans short" aria-label="Part 5, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>Question 3, the number of rows with a rating of 5.0. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="3" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Question 4, the mean rating. Compare with <code>python stats.py data/ratings.csv</code>. Do the first digits agree? <input class="ans short" aria-label="Part 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>Question 5, the number of rows for each rating value, ordered by rating. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="3" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>Question 6, the ten <code>user_id</code> values with the most rows, with the counts. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="4" aria-label="Part 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>In <code>sql/check.sql</code>, write the club officer’s question as a query for the one <code>movie_id</code> with the most ratings. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="4" aria-label="Part 5, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="16"><p>On the practice rows, write the result of <code>SELECT movie_id, COUNT(*) FROM ratings GROUP BY movie_id;</code><textarea class="ans" rows="3" aria-label="Part 5, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="17"><p>On the practice rows, write the results of <code>SUM(rating)</code>, <code>MIN(rating)</code> and <code>MAX(rating)</code>.<textarea class="ans" rows="2" aria-label="Part 5, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="18"><p>Explain <code>GROUP BY</code> to a partner with the card piles. Write one sentence.<textarea class="ans" rows="3" aria-label="Part 5, item 9"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Question 1, the number of rows in <code>ratings</code>. Answer <input class="ans short" aria-label="Section 5, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Question 3, the number of rows with a rating of 5.0. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="3" aria-label="Section 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Question 4, the mean rating. Compare with <code>python stats.py data/ratings.csv</code>. Do the first digits agree? <input class="ans short" aria-label="Section 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Question 5, the number of rows for each rating value, ordered by rating. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="3" aria-label="Section 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Question 6, the ten <code>user_id</code> values with the most rows, with the counts. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="4" aria-label="Section 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>In <code>sql/check.sql</code>, write the club officer’s question as a query for the one <code>movie_id</code> with the most ratings. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="4" aria-label="Section 5, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>On the practice rows, write the result of <code>SELECT movie_id, COUNT(*) FROM ratings GROUP BY movie_id;</code><textarea class="ans" rows="3" aria-label="Section 5, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>On the practice rows, write the results of <code>SUM(rating)</code>, <code>MIN(rating)</code> and <code>MAX(rating)</code>.<textarea class="ans" rows="2" aria-label="Section 5, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Explain <code>GROUP BY</code> to a partner with the card piles. Write one sentence.<textarea class="ans" rows="3" aria-label="Section 5, item 9"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
 <p>List each <code>movie_id</code> with its mean rating, only for ratings of at least 4. Predict the practice-row result first.<textarea class="ans" rows="4" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Run the whole file.</p>
 <ol>
-<li data-key="19"><p>Number of queries in the file <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="20"><p>Number of output rows under question 6 <input class="ans short" aria-label="Part 6, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Number of queries in the file <input class="ans short" aria-label="Section 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Number of output rows under question 6 <input class="ans short" aria-label="Section 6, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w06-thu.html"><span aria-hidden="true">&larr;</span> DSMLP Jobs</a><span class="pos">Meeting 13 of 20</span><a href="w07-thu.html">SQLite Joins <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Guided practice</a></li><li><a href="#s2">2. Checkpoint</a></li><li><a href="#s3">3. Round 1</a></li><li><a href="#s4">4. Round 2</a></li><li><a href="#s5">5. Checkpoint</a></li><li><a href="#s6">6. Round 3</a></li><li><a href="#s7">7. Second attempt</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -114,8 +114,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>A mock interview is a dress rehearsal. The candidate talks while typing, the interviewer asks one question and answers clarifying questions, and the observer writes down what happened and at which minute. A round lasts 12 minutes: the opening takes minutes 0 to 2, code and tests take minutes 2 to 9, and feedback takes minutes 9 to 12.</p>
 <p>The candidate restates the input and output, asks a clarifying question, says a small example and its answer, states the plan, types while describing each step, and says each expected result before running the code. When stuck, the candidate says what is unclear, works a tiny case, checks one line and asks for a hint.</p>
@@ -161,7 +161,7 @@ python -m pytest test_practice.py</pre>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
 <h3>Candidate checklist</h3>
 <p>Restate the input and output. Ask clarifying questions. Say a small example and its answer. Say the plan. Type while describing each step. Say each expected result, then run. When stuck, say what is unclear, work a tiny case, check one line and ask for a hint.</p>
-<h3>1. Guided practice<span class="time">8 min</span></h3>
+<h3 id="s1">1. Guided practice<span class="time">8 min</span></h3>
 <ol>
 <li><p>Run the lines one at a time.</p>
 <pre><code>mkdir ~/mock
@@ -176,16 +176,16 @@ RATINGS = pd.DataFrame({
     &quot;rating&quot;: [4.0, 5.0, 3.0, 2.0, 4.0, 3.0],
     &quot;timestamp&quot;: [1, 2, 3, 4, 5, 6],
 })</code></pre></li>
-<li data-key="0"><p>Give the spoken opening for <code>row_count(ratings)</code>, which returns the number of rows. Write your example and its answer.<textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>Write the function below the table, add a <code>print</code> call on <code>RATINGS</code>, predict the output, save and run <code>python3 practice.py</code>. Predicted output <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Swap partners’ roles. Repeat for <code>column_names(ratings)</code>, which returns the column names as a list. Predicted output <textarea class="ans" rows="2" aria-label="Part 1, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Give the spoken opening for <code>row_count(ratings)</code>, which returns the number of rows. Write your example and its answer.<textarea class="ans" rows="2" aria-label="Section 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Write the function below the table, add a <code>print</code> call on <code>RATINGS</code>, predict the output, save and run <code>python3 practice.py</code>. Predicted output <textarea class="ans" rows="2" aria-label="Section 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Swap partners’ roles. Repeat for <code>column_names(ratings)</code>, which returns the column names as a list. Predicted output <textarea class="ans" rows="2" aria-label="Section 1, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="3"><p>Run <code>python3 practice.py</code>. Copy the two output lines.<textarea class="ans" rows="3" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Run <code>python3 practice.py</code>. Copy the two output lines.<textarea class="ans" rows="3" aria-label="Section 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>Roles and observer sheet</h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>Roles and observer sheet</h3>
 <table>
 <thead>
 <tr>
@@ -246,35 +246,35 @@ RATINGS = pd.DataFrame({
 </table>
 <p>One thing that worked <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 <p>One thing to change <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
-<h3>3. Round 1<span class="time">12 min</span></h3>
+<h3 id="s3">3. Round 1<span class="time">12 min</span></h3>
 <p>Member 1 is the candidate, with Packet 1. All candidates type in <code>practice.py</code>.</p>
 <ol>
-<li data-key="4"><p>Candidate or observer, write one clarifying question that was asked.<textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Candidate or observer, write one clarifying question that was asked.<textarea class="ans" rows="2" aria-label="Section 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Round 2<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Round 2<span class="time">12 min</span></h3>
 <p>Member 2 is the candidate, with Packet 2.</p>
 <ol>
-<li data-key="5"><p>Write the first test result that was predicted aloud.<textarea class="ans" rows="2" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Write the first test result that was predicted aloud.<textarea class="ans" rows="2" aria-label="Section 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="6"><p>Run <code>python3 practice.py</code>. Copy the last line of output.<textarea class="ans" rows="2" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Write the change from your feedback. Before your candidate round, write one thing seen in another round.<textarea class="ans" rows="3" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Run <code>python3 practice.py</code>. Copy the last line of output.<textarea class="ans" rows="2" aria-label="Section 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Write the change from your feedback. Before your candidate round, write one thing seen in another round.<textarea class="ans" rows="3" aria-label="Section 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Round 3<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Round 3<span class="time">12 min</span></h3>
 <p>Member 3 is the candidate, with Packet 3. The tests go in a new file, <code>test_practice.py</code>, and run with the command below.</p>
 <pre><code>python -m pytest test_practice.py</code></pre>
 <ol>
-<li data-key="8"><p>Last line of the pytest output <textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Last line of the pytest output <textarea class="ans" rows="2" aria-label="Section 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Second attempt<span class="time">11 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. Second attempt<span class="time">11 min</span></h3>
 <ol>
-<li data-key="9"><p>Each member takes about 3 minutes to repeat the opening and plan from that member’s round, applying one change. The change practiced <textarea class="ans" rows="2" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>The listener’s note on whether the change appeared <textarea class="ans" rows="2" aria-label="Part 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>Name two things to do after getting stuck.<textarea class="ans" rows="3" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Why is a result predicted before the code runs?<textarea class="ans" rows="3" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>A candidate has typed in silence for a minute. What can the interviewer ask without using a hint?<textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Each member takes about 3 minutes to repeat the opening and plan from that member’s round, applying one change. The change practiced <textarea class="ans" rows="2" aria-label="Section 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>The listener’s note on whether the change appeared <textarea class="ans" rows="2" aria-label="Section 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Name two things to do after getting stuck.<textarea class="ans" rows="3" aria-label="Section 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Why is a result predicted before the code runs?<textarea class="ans" rows="3" aria-label="Section 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>A candidate has typed in silence for a minute. What can the interviewer ask without using a hint?<textarea class="ans" rows="2" aria-label="Section 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
@@ -348,7 +348,7 @@ RATINGS = pd.DataFrame({
 </ul>
 <p>Follow-up question. Why raise an error for an empty table when zero could be returned?</p>
 </details>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w09-thu.html"><span aria-hidden="true">&larr;</span> Behavioral and Technical Explanation</a><span class="pos">Meeting 19 of 20</span><a href="w10-thu.html">Mock Interviews on Tools <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

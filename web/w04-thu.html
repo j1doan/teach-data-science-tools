@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Warm-up</a></li><li><a href="#s2">2. Assistant requests</a></li><li><a href="#s3">3. Tests first</a></li><li><a href="#s4">4. Checkpoint</a></li><li><a href="#s5">5. New function</a></li><li><a href="#s6">6. Checkpoint</a></li><li><a href="#s7">7. Project part</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -117,8 +117,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>An AI coding assistant is a fast, confident classmate. The answer arrives quickly and sounds sure, whether or not the code is right. Tests are the answer key. Write the tests first, commit them, and then ask for the function. A passing test is evidence, and a confident explanation is not.</p>
 <p>A request works best when it names the file, the function, the input, the output and the limit on the change. <code>git diff</code> shows every changed line, and <code>git restore stats.py</code> returns the file to the last commit.</p>
@@ -170,25 +170,25 @@ git restore stats.py</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Warm-up<span class="time">10 min</span></h3>
+<h3 id="s1">1. Warm-up<span class="time">10 min</span></h3>
 <p>Answer alone with the laptop closed. Nothing is graded.</p>
 <ol>
-<li data-key="0"><p>Which file names and function names does pytest search for?<textarea class="ans" rows="2" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>In a failure report, what do the lines that begin with <code>E</code> show?<textarea class="ans" rows="2" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>When does a test with <code>with pytest.raises(ValueError):</code> pass?<textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Which file names and function names does pytest search for?<textarea class="ans" rows="2" aria-label="Section 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>In a failure report, what do the lines that begin with <code>E</code> show?<textarea class="ans" rows="2" aria-label="Section 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>When does a test with <code>with pytest.raises(ValueError):</code> pass?<textarea class="ans" rows="2" aria-label="Section 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Assistant requests<span class="time">10 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Assistant requests<span class="time">10 min</span></h3>
 <p>Never paste a password, a key, rows from <code>data</code> or details about people.</p>
 <ol>
 <li data-key="3"><p>Run the lines below. The second line ends in a traceback on purpose.</p>
 <pre><code>git status
 python -c &quot;import pandas as pd; from stats import mean_rating; mean_rating(pd.DataFrame({&#39;rating&#39;: []}))&quot;</code></pre>
-<p>Last line of the traceback <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="4"><p>Ask the assistant to explain the traceback. One claim from the answer and the line of <code>stats.py</code> that confirms or rejects it<textarea class="ans" rows="3" aria-label="Part 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Paste <code>load_ratings</code> and ask what it takes and returns. One sentence of the answer and a way to check it<textarea class="ans" rows="3" aria-label="Part 2, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Ask for a function <code>highest_rating(ratings)</code> that returns the largest value of the <code>rating</code> column. Ask for the answer in the chat only. Change no file. One name after a dot in the answer<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p>Last line of the traceback <input class="ans short" aria-label="Section 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Ask the assistant to explain the traceback. One claim from the answer and the line of <code>stats.py</code> that confirms or rejects it<textarea class="ans" rows="3" aria-label="Section 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Paste <code>load_ratings</code> and ask what it takes and returns. One sentence of the answer and a way to check it<textarea class="ans" rows="3" aria-label="Section 2, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Ask for a function <code>highest_rating(ratings)</code> that returns the largest value of the <code>rating</code> column. Ask for the answer in the chat only. Change no file. One name after a dot in the answer<textarea class="ans" rows="2" aria-label="Section 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Tests first<span class="time">7 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Tests first<span class="time">7 min</span></h3>
 <ol>
 <li><p>Add <code>ratings_per_movie</code> to the <code>from stats import</code> line of <code>tests/test_stats.py</code>. Add the tests below and save.</p>
 <pre class="python" data-language="Python"><code>def test_ratings_per_movie():
@@ -197,23 +197,23 @@ python -c &quot;import pandas as pd; from stats import mean_rating; mean_rating(
 
 def test_ratings_per_movie_total():
     assert ratings_per_movie(RATINGS).sum() == 3</code></pre></li>
-<li data-key="7"><p>Run <code>python -m pytest</code>. Name of the error <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Run <code>python -m pytest</code>. Name of the error <input class="ans short" aria-label="Section 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Commit the tests.</p>
 <pre><code>git add .
 git commit -m &quot;Add tests for ratings_per_movie&quot;</code></pre></li>
 <li><p>Type the wrong answer below, written for this course, into <code>stats.py</code> above <code>def main():</code>. Save.</p>
 <pre class="python" data-language="Python"><code>def ratings_per_movie(ratings):
     return ratings.count_by(&quot;movieId&quot;)</code></pre></li>
-<li data-key="8"><p>Run <code>python -m pytest</code>. Number failed <input class="ans short" aria-label="Part 3, item 5"> Number passed <input class="ans short" aria-label="Part 3, item 5"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="9"><p>Run <code>git diff</code>. Copy one added line.<textarea class="ans" rows="2" aria-label="Part 3, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>Run <code>git restore stats.py</code>, then <code>git diff</code>. What is printed?<textarea class="ans" rows="2" aria-label="Part 3, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>python -m pytest</code>. Number failed <input class="ans short" aria-label="Section 3, item 5"> Number passed <input class="ans short" aria-label="Section 3, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Run <code>git diff</code>. Copy one added line.<textarea class="ans" rows="2" aria-label="Section 3, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Run <code>git restore stats.py</code>, then <code>git diff</code>. What is printed?<textarea class="ans" rows="2" aria-label="Section 3, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="11"><p>Run <code>git status</code> and <code>python -m pytest</code>. Last line of each <textarea class="ans" rows="3" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Run <code>git status</code> and <code>python -m pytest</code>. Last line of each <textarea class="ans" rows="3" aria-label="Section 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. New function<span class="time">16 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. New function<span class="time">16 min</span></h3>
 <ol>
 <li><p>Send the request below to the assistant. Put the answer in <code>stats.py</code> above <code>def main():</code> and save.</p>
 <pre><code>In stats.py, write ratings_per_movie(ratings).
@@ -221,20 +221,20 @@ ratings is the DataFrame from load_ratings.
 Return a pandas Series with the number of
 ratings for each movieId, indexed by movieId.
 Change no other code.</code></pre></li>
-<li data-key="12"><p>Run <code>git diff</code>. Did anything else change?<textarea class="ans" rows="2" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>Run <code>python -m pytest</code>. Last line <input class="ans short" aria-label="Part 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>If the diff or a test is wrong, run <code>git restore stats.py</code>, add the missing detail to the request and repeat. Detail added, if any<textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>One line of the diff checked by hand, and how it was checked<textarea class="ans" rows="3" aria-label="Part 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Run <code>git diff</code>. Did anything else change?<textarea class="ans" rows="2" aria-label="Section 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Run <code>python -m pytest</code>. Last line <input class="ans short" aria-label="Section 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>If the diff or a test is wrong, run <code>git restore stats.py</code>, add the missing detail to the request and repeat. Detail added, if any<textarea class="ans" rows="2" aria-label="Section 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>One line of the diff checked by hand, and how it was checked<textarea class="ans" rows="3" aria-label="Section 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Commit.</p>
 <pre><code>git add .
 git commit -m &quot;Add ratings_per_movie&quot;</code></pre></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="16"><p>Run <code>python -m pytest</code> and <code>git log --oneline</code>. Number passed <input class="ans short" aria-label="Part 6, item 1"> Newest message <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Run <code>python -m pytest</code> and <code>git log --oneline</code>. Number passed <input class="ans short" aria-label="Section 6, item 1"> Newest message <input class="ans short" aria-label="Section 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Project part<span class="time">14 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. Project part<span class="time">14 min</span></h3>
 <ol>
 <li><p>Add <code>column_names</code> to the import line. Add the two tests below and save.</p>
 <pre class="python" data-language="Python"><code>def test_row_count_empty():
@@ -243,8 +243,8 @@ git commit -m &quot;Add ratings_per_movie&quot;</code></pre></li>
 
 def test_column_names():
     assert column_names(RATINGS) == [&quot;userId&quot;, &quot;movieId&quot;, &quot;rating&quot;, &quot;timestamp&quot;]</code></pre></li>
-<li data-key="17"><p>Run <code>python -m pytest</code>. Number passed <input class="ans short" aria-label="Part 7, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="18"><p>Give <code>load_ratings</code>, <code>row_count</code>, <code>column_names</code> and <code>mean_rating</code> a docstring with the purpose, the argument and the return value. Write the docstring line for the return value of <code>column_names</code>.<textarea class="ans" rows="2" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Run <code>python -m pytest</code>. Number passed <input class="ans short" aria-label="Section 7, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Give <code>load_ratings</code>, <code>row_count</code>, <code>column_names</code> and <code>mean_rating</code> a docstring with the purpose, the argument and the return value. Write the docstring line for the return value of <code>column_names</code>.<textarea class="ans" rows="2" aria-label="Section 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="19"><p>In <code>NOTES.md</code>, state that <code>ratings_per_movie</code> was written by an AI coding assistant, and copy the line of the diff checked by hand.</p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Run the lines in order.</p>
 <pre><code>python -m pytest
@@ -258,7 +258,7 @@ git push</code></pre></li>
 <p><strong>Stretch item</strong></p>
 <p>Write a test for <code>highest_rating</code> on <code>RATINGS</code> before asking the assistant for the function. Expected value and a reason<textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w04-tue.html"><span aria-hidden="true">&larr;</span> Tests and Docstrings</a><span class="pos">Meeting 8 of 20</span><a href="w05-tue.html">Docker Containers <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

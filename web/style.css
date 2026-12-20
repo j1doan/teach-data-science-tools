@@ -182,3 +182,5 @@ section#run{border-left:6px solid var(--gold);padding-left:1rem}
 details.sim{margin-block:1.2rem;border:1px solid var(--rule);padding:.3rem 1rem;background:var(--tint)}
 details.sim>summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .verdict.near{border-left:4px solid var(--gold);background:#fff8dc;padding:.3rem .7rem;color:var(--navy)}
+.toc ul.sub{list-style:none;margin:.2rem 0 .4rem;padding-left:.9rem;font-size:.85rem}
+h3[id]{scroll-margin-top:4.5rem}

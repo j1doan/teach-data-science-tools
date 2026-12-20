@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Docker install</a></li><li><a href="#s2">2. Checkpoint</a></li><li><a href="#s3">3. Images</a></li><li><a href="#s4">4. Running containers</a></li><li><a href="#s5">5. Container files</a></li><li><a href="#s6">6. Checkpoint</a></li><li><a href="#s7">7. Guided practice</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -114,8 +114,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>An image is a recipe. A container is the cooked meal: one running copy made from the image. Every <code>docker run</code> cooks a new meal from the same recipe, so a file written inside one container is missing from the next one.</p>
 <p>The option <code>-v "$(pwd):/work"</code> shares a folder of the laptop with the container. Files written in the shared folder stay on the laptop after the container ends.</p>
@@ -160,69 +160,69 @@ os.path.exists("note.txt")</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Docker install<span class="time">10 min</span></h3>
+<h3 id="s1">1. Docker install<span class="time">10 min</span></h3>
 <p>Install Docker Desktop if it is missing and open it <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. On Windows, use the Ubuntu terminal.</p>
 <pre><code>docker --version
 docker run hello-world</code></pre>
 <ol>
-<li data-key="0"><p>Output of the first command <input class="ans short" aria-label="Part 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>The line of the second output that begins with <code>Hello</code> <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Any error message, copied from its last line <textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Output of the first command <input class="ans short" aria-label="Section 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>The line of the second output that begins with <code>Hello</code> <input class="ans short" aria-label="Section 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Any error message, copied from its last line <textarea class="ans" rows="2" aria-label="Section 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Checkpoint<span class="time">4 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Checkpoint<span class="time">4 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="3"><p>Run <code>docker run hello-world</code> again. Was anything downloaded this time? <textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Run <code>docker run hello-world</code> again. Was anything downloaded this time? <textarea class="ans" rows="2" aria-label="Section 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Images<span class="time">9 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Images<span class="time">9 min</span></h3>
 <ol>
-<li data-key="4"><p>Run <code>docker images</code>. Names of the images listed <textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Run <code>docker run hello-world</code>, then <code>docker images</code> again. Number of entries for <code>hello-world</code> <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Write <em>recipe</em> or <em>meal</em> beside each. The stored <code>hello-world</code> download <input class="ans short" aria-label="Part 3, item 3"> One run of <code>hello-world</code> <input class="ans short" aria-label="Part 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Difference between an image and a container, in your own words <textarea class="ans" rows="3" aria-label="Part 3, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="8"><p>One difference between two laptops that can make the same program fail on one of them <textarea class="ans" rows="2" aria-label="Part 3, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Run <code>docker images</code>. Names of the images listed <textarea class="ans" rows="2" aria-label="Section 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>docker run hello-world</code>, then <code>docker images</code> again. Number of entries for <code>hello-world</code> <input class="ans short" aria-label="Section 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Write <em>recipe</em> or <em>meal</em> beside each. The stored <code>hello-world</code> download <input class="ans short" aria-label="Section 3, item 3"> One run of <code>hello-world</code> <input class="ans short" aria-label="Section 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Difference between an image and a container, in your own words <textarea class="ans" rows="3" aria-label="Section 3, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>One difference between two laptops that can make the same program fail on one of them <textarea class="ans" rows="2" aria-label="Section 3, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Running containers<span class="time">10 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Running containers<span class="time">10 min</span></h3>
 <p>Open two terminal windows.</p>
 <ol>
 <li data-key="9"><p>In window A, start Python in a container. Then type <code>2 + 2</code> at the Python prompt.</p>
 <pre><code>docker run -it python</code></pre>
-<p>Python version printed inside the container <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>In window B, run <code>docker ps</code>. Image name in the entry <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>In window A, type <code>exit()</code>. In window B, run <code>docker ps</code> again. What changed? <textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Run <code>docker ps -a</code>. Status word at the start of the status of the Python container <input class="ans short" aria-label="Part 4, item 4"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>Purpose of <code>-it</code> <textarea class="ans" rows="2" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>A <code>SyntaxError</code> appears after typing <code>docker ps</code> at the <code>&gt;&gt;&gt;</code> prompt. Reason and fix <textarea class="ans" rows="3" aria-label="Part 4, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p>Python version printed inside the container <input class="ans short" aria-label="Section 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>In window B, run <code>docker ps</code>. Image name in the entry <input class="ans short" aria-label="Section 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>In window A, type <code>exit()</code>. In window B, run <code>docker ps</code> again. What changed? <textarea class="ans" rows="2" aria-label="Section 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Run <code>docker ps -a</code>. Status word at the start of the status of the Python container <input class="ans short" aria-label="Section 4, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Purpose of <code>-it</code> <textarea class="ans" rows="2" aria-label="Section 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>A <code>SyntaxError</code> appears after typing <code>docker ps</code> at the <code>&gt;&gt;&gt;</code> prompt. Reason and fix <textarea class="ans" rows="3" aria-label="Section 4, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Container files<span class="time">8 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Container files<span class="time">8 min</span></h3>
 <ol>
-<li data-key="15"><p>Start <code>docker run -it python</code> and type the lines below. Output of the last line <input class="ans short" aria-label="Part 5, item 1"></p>
+<li data-key="15"><p>Start <code>docker run -it python</code> and type the lines below. Output of the last line <input class="ans short" aria-label="Section 5, item 1"></p>
 <pre class="python" data-language="Python"><code>import os
 open(&quot;note.txt&quot;, &quot;w&quot;).write(&quot;hi&quot;)
 os.path.exists(&quot;note.txt&quot;)</code></pre><div class="verdict" aria-live="polite"></div></li>
 <li><p>Type <code>exit()</code>, then start <code>docker run -it python</code> again.</p></li>
-<li data-key="16"><p>Before checking, predict whether <code>note.txt</code> exists in this new container, and give a reason. <textarea class="ans" rows="3" aria-label="Part 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Before checking, predict whether <code>note.txt</code> exists in this new container, and give a reason. <textarea class="ans" rows="3" aria-label="Section 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Checkpoint<span class="time">4 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Checkpoint<span class="time">4 min</span></h3>
 <p>Work silently, in the new container.</p>
 <ol>
-<li data-key="17"><p>Run the lines below, then <code>exit()</code>. Output of the second line <input class="ans short" aria-label="Part 6, item 1"></p>
+<li data-key="17"><p>Run the lines below, then <code>exit()</code>. Output of the second line <input class="ans short" aria-label="Section 6, item 1"></p>
 <pre class="python" data-language="Python"><code>import os
 os.path.exists(&quot;note.txt&quot;)</code></pre><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Guided practice<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. Guided practice<span class="time">12 min</span></h3>
 <ol>
-<li data-key="18"><p>From memory, write the command that starts Python in a container. <textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="19"><p>Run it and type the function below. Press Enter on an empty line to end the definition. Output of the last line <input class="ans short" aria-label="Part 7, item 2"></p>
+<li data-key="18"><p>From memory, write the command that starts Python in a container. <textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Section 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Run it and type the function below. Press Enter on an empty line to end the definition. Output of the last line <input class="ans short" aria-label="Section 7, item 2"></p>
 <pre class="python" data-language="Python"><code>def mean(values):
     return sum(values) / len(values)
 
 mean([1, 2, 6])</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="20"><p>Run <code>import pandas</code>. Last line of the output <input class="ans short" aria-label="Part 7, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="21"><p>Type <code>exit()</code> and run <code>python3 --version</code> on the laptop. Compare with the version inside the container. <textarea class="ans" rows="2" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Run <code>import pandas</code>. Last line of the output <input class="ans short" aria-label="Section 7, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="21"><p>Type <code>exit()</code> and run <code>python3 --version</code> on the laptop. Compare with the version inside the container. <textarea class="ans" rows="2" aria-label="Section 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="22"><p>Explain to a partner what each command does, then write one sentence for each.</p>
-<p><code>docker run hello-world</code> <textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea><code>docker images</code> <textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea><code>docker ps</code> <textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="23"><p>In the example story, a partner gets an error and the student answers that the program works on the student’s machine. How could an image help? <textarea class="ans" rows="3" aria-label="Part 7, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p><code>docker run hello-world</code> <textarea class="ans" rows="2" aria-label="Section 7, item 5"></textarea><code>docker images</code> <textarea class="ans" rows="2" aria-label="Section 7, item 5"></textarea><code>docker ps</code> <textarea class="ans" rows="2" aria-label="Section 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="23"><p>In the example story, a partner gets an error and the student answers that the program works on the student’s machine. How could an image help? <textarea class="ans" rows="3" aria-label="Section 7, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item. Folder mount</strong></p>
@@ -244,7 +244,7 @@ docker ps -a</code></pre>
 <li id="fn1"><p>Source: ;<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w04-thu.html"><span aria-hidden="true">&larr;</span> AI Coding Assistants</a><span class="pos">Meeting 9 of 20</span><a href="w05-thu.html">Docker Images <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

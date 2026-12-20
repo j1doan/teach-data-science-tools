@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Warm Up</a></li><li><a href="#s2">2. File search</a></li><li><a href="#s3">3. Checkpoint</a></li><li><a href="#s4">4. Documentation</a></li><li><a href="#s5">5. Program stats.py</a></li><li><a href="#s6">6. Checkpoint</a></li><li><a href="#s7">7. Errors</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -113,8 +113,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>A command is a short message to the computer, and the reply is text. <code>head</code> prints the first lines of a file, <code>grep</code> prints the lines that contain a pattern, and <code>cat</code> prints a whole file.</p>
 <p>A Python program is a file of commands saved for reuse. The text typed after the program name arrives in the program as a list called <code>sys.argv</code>, so <code>python3 stats.py data/ratings.csv</code> hands the path <code>data/ratings.csv</code> to the program as <code>sys.argv[1]</code>. The program reads each row with <code>csv.DictReader</code>, which pairs every value with its column name.</p>
@@ -178,37 +178,37 @@ grep -c Comedy data/movies.csv</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Warm Up<span class="time">10 min</span></h3>
+<h3 id="s1">1. Warm Up<span class="time">10 min</span></h3>
 <p>Ungraded. Answer alone with the laptop closed, then compare and test.</p>
 <ol>
-<li data-key="0"><p>What does <code>pwd</code> print?<textarea class="ans" rows="2" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>The current folder is <code>/home/maria</code>. Write the relative path and the absolute path of <code>ratings.csv</code>, which is in the folder <code>data</code> inside <code>movie-stats</code> inside the home folder.<textarea class="ans" rows="3" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Write the command that copies <code>note.txt</code> into the existing folder <code>backup</code>.<textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>What does <code>pwd</code> print?<textarea class="ans" rows="2" aria-label="Section 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>The current folder is <code>/home/maria</code>. Write the relative path and the absolute path of <code>ratings.csv</code>, which is in the folder <code>data</code> inside <code>movie-stats</code> inside the home folder.<textarea class="ans" rows="3" aria-label="Section 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Write the command that copies <code>note.txt</code> into the existing folder <code>backup</code>.<textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Section 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. File search<span class="time">5 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. File search<span class="time">5 min</span></h3>
 <ol>
 <li><p>Run the lines below. In nano, type two lines, press Ctrl-O, Enter and Ctrl-X.</p>
 <pre><code>cd ~/movie-stats
 nano notes.txt
 cat notes.txt</code></pre></li>
-<li data-key="3"><p>Run <code>head -n 1 data/ratings.csv</code>. Output <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="4"><p>Run <code>head -n 1 data/movies.csv</code>. Output <input class="ans short" aria-label="Part 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Run <code>grep -c Comedy data/movies.csv</code>. What does the number count?<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Predict the output of <code>grep userId data/ratings.csv</code>, then run the command.<textarea class="ans" rows="2" aria-label="Part 2, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Run <code>head -n 1 data/ratings.csv</code>. Output <input class="ans short" aria-label="Section 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Run <code>head -n 1 data/movies.csv</code>. Output <input class="ans short" aria-label="Section 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>grep -c Comedy data/movies.csv</code>. What does the number count?<textarea class="ans" rows="2" aria-label="Section 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Predict the output of <code>grep userId data/ratings.csv</code>, then run the command.<textarea class="ans" rows="2" aria-label="Section 2, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Checkpoint<span class="time">2 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Checkpoint<span class="time">2 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="7"><p>Run <code>head -n 1 data/ratings.csv</code>. Number of column names <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Run <code>head -n 1 data/ratings.csv</code>. Number of column names <input class="ans short" aria-label="Section 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Documentation<span class="time">7 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Documentation<span class="time">7 min</span></h3>
 <ol>
-<li data-key="8"><p>Run <code>grep --help</code>. On macOS, use <code>man grep</code> if the command complains. Which option ignores letter case?<textarea class="ans" rows="2" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="9"><p>Run <code>man head</code> and press <code>q</code> to leave. Which option sets the number of lines?<textarea class="ans" rows="2" aria-label="Part 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>Run <code>python3</code>, then <code>help(round)</code>. Press <code>q</code> if a viewer stays open, then run <code>quit()</code>. What does the second argument of <code>round</code> control?<textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>Stretch item. Find the page of the <code>csv</code> module on <code>docs.python.org</code>. Name one thing listed there.<textarea class="ans" rows="2" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>grep --help</code>. On macOS, use <code>man grep</code> if the command complains. Which option ignores letter case?<textarea class="ans" rows="2" aria-label="Section 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Run <code>man head</code> and press <code>q</code> to leave. Which option sets the number of lines?<textarea class="ans" rows="2" aria-label="Section 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Run <code>python3</code>, then <code>help(round)</code>. Press <code>q</code> if a viewer stays open, then run <code>quit()</code>. What does the second argument of <code>round</code> control?<textarea class="ans" rows="2" aria-label="Section 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Stretch item. Find the page of the <code>csv</code> module on <code>docs.python.org</code>. Name one thing listed there.<textarea class="ans" rows="2" aria-label="Section 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Program stats.py<span class="time">17 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Program stats.py<span class="time">17 min</span></h3>
 <ol>
 <li><p>In <code>movie-stats</code>, run <code>nano stats.py</code> and type the program. Indent with four spaces. Save with Ctrl-O and Enter, and leave with Ctrl-X.</p>
 <pre class="python" data-language="Python"><code>import csv
@@ -223,29 +223,29 @@ total = sum(float(row[&quot;rating&quot;]) for row in rows)
 print(f&quot;mean rating: {total / len(rows):.2f}&quot;)</code></pre></li>
 <li data-key="12"><p>Run the program.</p>
 <pre><code>python3 stats.py data/ratings.csv</code></pre>
-<p>Write the three output lines.<textarea class="ans" rows="4" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>What text is in <code>sys.argv[1]</code> during this run?<textarea class="ans" rows="2" aria-label="Part 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>Why is <code>float</code> applied to <code>row["rating"]</code>?<textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p>Write the three output lines.<textarea class="ans" rows="4" aria-label="Section 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>What text is in <code>sys.argv[1]</code> during this run?<textarea class="ans" rows="2" aria-label="Section 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Why is <code>float</code> applied to <code>row["rating"]</code>?<textarea class="ans" rows="2" aria-label="Section 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="15"><p>Run the program once more. Copy the line that starts with <code>columns</code>.<textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>Run the program once more. Copy the line that starts with <code>columns</code>.<textarea class="ans" rows="2" aria-label="Section 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Errors<span class="time">16 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. Errors<span class="time">16 min</span></h3>
 <p>Predict each result before running the command.</p>
 <ol>
-<li data-key="16"><p>Run <code>python3 stats.py data/movies.csv</code>. Lines printed before the error <textarea class="ans" rows="3" aria-label="Part 7, item 1"></textarea>Last line of the error and its cause <textarea class="ans" rows="3" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="17"><p>Run <code>python3 stats.py</code>. Last line of the error and its cause <textarea class="ans" rows="3" aria-label="Part 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="18"><p>Run <code>python3 stats.py data/rating.csv</code>. Last line of the error and its cause <textarea class="ans" rows="3" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="19"><p>Run <code>cd data</code> and then <code>python3 stats.py ratings.csv</code>. Why does the command fail? Return with <code>cd ..</code> afterward.<textarea class="ans" rows="3" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="20"><p>Explain <code>stats.py</code> to a partner line by line. Write one sentence on what <code>csv.DictReader</code> produces.<textarea class="ans" rows="3" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Run <code>python3 stats.py data/movies.csv</code>. Lines printed before the error <textarea class="ans" rows="3" aria-label="Section 7, item 1"></textarea>Last line of the error and its cause <textarea class="ans" rows="3" aria-label="Section 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Run <code>python3 stats.py</code>. Last line of the error and its cause <textarea class="ans" rows="3" aria-label="Section 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Run <code>python3 stats.py data/rating.csv</code>. Last line of the error and its cause <textarea class="ans" rows="3" aria-label="Section 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Run <code>cd data</code> and then <code>python3 stats.py ratings.csv</code>. Why does the command fail? Return with <code>cd ..</code> afterward.<textarea class="ans" rows="3" aria-label="Section 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Explain <code>stats.py</code> to a partner line by line. Write one sentence on what <code>csv.DictReader</code> produces.<textarea class="ans" rows="3" aria-label="Section 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch items</strong></p>
 <p>Add a fourth line that prints the largest rating. Write the code.<textarea class="ans" rows="3" aria-label="Answer"></textarea>Remove the new line again, so that the program prints three lines.</p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w01-tue.html"><span aria-hidden="true">&larr;</span> Files and Folders</a><span class="pos">Meeting 2 of 20</span><a href="w02-tue.html">Virtual Environments and Scripts <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

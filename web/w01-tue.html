@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Install</a></li><li><a href="#s2">2. Checkpoint</a></li><li><a href="#s3">3. Moving around</a></li><li><a href="#s4">4. New folders</a></li><li><a href="#s5">5. Project folder</a></li><li><a href="#s6">6. Checkpoint</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -115,8 +115,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>A terminal shows one folder at a time, the current folder. Every command that names a file starts from that folder unless the name begins with <code>/</code> or <code>~</code>.</p>
 <p>The path <code>/home/maria/movie-stats/data/ratings.csv</code> is absolute, so it works from any folder. The path <code>data/ratings.csv</code> is relative, so it works only from <code>movie-stats</code>. Two dots, <code>..</code>, name the folder above.</p>
@@ -168,31 +168,31 @@ ls data        # is the file one folder down</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Install<span class="time">14 min</span></h3>
+<h3 id="s1">1. Install<span class="time">14 min</span></h3>
 <p>Windows only. Skip items 1 to 3 on macOS and Linux.</p>
 <ol>
 <li><p>Open PowerShell with Run as administrator<sup class="src"><a href="https://learn.microsoft.com/en-us/windows/wsl/install" title="Source 1">1</a></sup> and run the command below. Restart the laptop when it finishes.</p>
 <pre><code>wsl --install</code></pre></li>
-<li data-key="0"><p>Open the Ubuntu app<sup class="src"><a href="https://learn.microsoft.com/en-us/windows/wsl/install" title="Source 1">1</a></sup>. Create a Linux user name and password. The password stays invisible while typed. User name <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>In PowerShell, run <code>wsl -l -v</code>. Number in the version column for Ubuntu <input class="ans short" aria-label="Part 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>All laptops. In the terminal (Ubuntu on Windows), run the command below. Output <input class="ans short" aria-label="Part 1, item 4"></p>
+<li data-key="0"><p>Open the Ubuntu app<sup class="src"><a href="https://learn.microsoft.com/en-us/windows/wsl/install" title="Source 1">1</a></sup>. Create a Linux user name and password. The password stays invisible while typed. User name <input class="ans short" aria-label="Section 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>In PowerShell, run <code>wsl -l -v</code>. Number in the version column for Ubuntu <input class="ans short" aria-label="Section 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>All laptops. In the terminal (Ubuntu on Windows), run the command below. Output <input class="ans short" aria-label="Section 1, item 4"></p>
 <pre><code>python3 --version</code></pre><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <p>If Ubuntu or Linux answers <code>command not found</code>, run <code>sudo apt update</code> and then <code>sudo apt install python3</code>.</p>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="3"><p>Run <code>python3 --version</code> again. First word of the output <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Run <code>python3 --version</code> again. First word of the output <input class="ans short" aria-label="Section 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Moving around<span class="time">7 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Moving around<span class="time">7 min</span></h3>
 <ol>
-<li data-key="4"><p>Run <code>cd</code> and then <code>pwd</code>. Output <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Run <code>ls</code>. Two names from the output, or the word none <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Predict the output of <code>pwd</code> after <code>cd ..</code>. Prediction <input class="ans short" aria-label="Part 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Run <code>cd ..</code> and <code>pwd</code>. Output <input class="ans short" aria-label="Part 3, item 4"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="8"><p>Run <code>cd</code> and <code>pwd</code>. Which folder is this? <input class="ans short" aria-label="Part 3, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Run <code>cd</code> and then <code>pwd</code>. Output <input class="ans short" aria-label="Section 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>ls</code>. Two names from the output, or the word none <input class="ans short" aria-label="Section 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Predict the output of <code>pwd</code> after <code>cd ..</code>. Prediction <input class="ans short" aria-label="Section 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Run <code>cd ..</code> and <code>pwd</code>. Output <input class="ans short" aria-label="Section 3, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>cd</code> and <code>pwd</code>. Which folder is this? <input class="ans short" aria-label="Section 3, item 5"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. New folders<span class="time">18 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. New folders<span class="time">18 min</span></h3>
 <ol>
 <li data-key="9"><p>Run the lines one at a time. In nano, type one sentence, press Ctrl-O, Enter and Ctrl-X.</p>
 <pre><code>cd
@@ -200,27 +200,27 @@ mkdir practice
 cd practice
 nano note.txt
 ls</code></pre>
-<p>Output of <code>ls</code> <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<p>Output of <code>ls</code> <input class="ans short" aria-label="Section 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="10"><p>Run the lines below.</p>
 <pre><code>cp note.txt copy.txt
 mkdir backup
 cp copy.txt backup/
 ls
 ls backup</code></pre>
-<p>Names printed by <code>ls</code> <input class="ans short" aria-label="Part 4, item 2"></p>
-<p>Names printed by <code>ls backup</code> <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>Run <code>pwd</code>. Write the absolute path of the file <code>copy.txt</code> inside <code>backup</code>.<textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Write the relative path of the same file, starting in <code>practice</code>.<textarea class="ans" rows="2" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>Run <code>cd backup</code> and then <code>ls ..</code>. What do the two dots name?<textarea class="ans" rows="2" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>From <code>backup</code>, copy <code>note.txt</code> of the folder above into <code>backup</code>. Write the command.<textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Part 4, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>What happens to an existing destination file when <code>cp</code> copies onto it?<textarea class="ans" rows="2" aria-label="Part 4, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="16"><p>How many folders does <code>mkdir movie stats</code> create? Reason <textarea class="ans" rows="2" aria-label="Part 4, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p>Names printed by <code>ls</code> <input class="ans short" aria-label="Section 4, item 2"></p>
+<p>Names printed by <code>ls backup</code> <input class="ans short" aria-label="Section 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Run <code>pwd</code>. Write the absolute path of the file <code>copy.txt</code> inside <code>backup</code>.<textarea class="ans" rows="2" aria-label="Section 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Write the relative path of the same file, starting in <code>practice</code>.<textarea class="ans" rows="2" aria-label="Section 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Run <code>cd backup</code> and then <code>ls ..</code>. What do the two dots name?<textarea class="ans" rows="2" aria-label="Section 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>From <code>backup</code>, copy <code>note.txt</code> of the folder above into <code>backup</code>. Write the command.<textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Section 4, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>What happens to an existing destination file when <code>cp</code> copies onto it?<textarea class="ans" rows="2" aria-label="Section 4, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>How many folders does <code>mkdir movie stats</code> create? Reason <textarea class="ans" rows="2" aria-label="Section 4, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
 <p>Run <code>cd ~/practice</code> and <code>cp -r backup backup2</code>. Run <code>ls backup2</code> and state what <code>-r</code> copied.<textarea class="ans" rows="2" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Project folder<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Project folder<span class="time">12 min</span></h3>
 <ol>
 <li><p>Download <code>ml-latest-small.zip</code> from the GroupLens MovieLens page<sup class="src"><a href="https://grouplens.org/datasets/movielens/latest/" title="Source 2">2</a></sup> and unzip it in the Downloads folder.</p></li>
 <li><p>Create the project folders.</p>
@@ -228,19 +228,19 @@ ls backup</code></pre>
 mkdir movie-stats
 cd movie-stats
 mkdir data</code></pre></li>
-<li data-key="17"><p>Find the unzipped files. Use <code>ls ~/Downloads</code> on macOS and Linux. On Windows, run <code>ls /mnt/c/Users</code> and then list <code>/mnt/c/Users/NAME/Downloads</code>, with the Windows user folder in place of <code>NAME</code>. Path of the folder that holds <code>ratings.csv</code> <textarea class="ans" rows="2" aria-label="Part 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Find the unzipped files. Use <code>ls ~/Downloads</code> on macOS and Linux. On Windows, run <code>ls /mnt/c/Users</code> and then list <code>/mnt/c/Users/NAME/Downloads</code>, with the Windows user folder in place of <code>NAME</code>. Path of the folder that holds <code>ratings.csv</code> <textarea class="ans" rows="2" aria-label="Section 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Copy the two files, with that path in place of <code>FOLDER</code>. Leave the files unchanged.</p>
 <pre><code>cp FOLDER/ratings.csv data/
 cp FOLDER/movies.csv data/</code></pre></li>
-<li data-key="18"><p>From <code>movie-stats</code>, write the relative path of the ratings file.<textarea class="ans" rows="2" aria-label="Part 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>From <code>movie-stats</code>, write the relative path of the ratings file.<textarea class="ans" rows="2" aria-label="Section 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="19"><p>Run <code>cd ~/movie-stats</code> and <code>ls</code>. Output <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="20"><p>Run <code>ls data</code>. Output <input class="ans short" aria-label="Part 6, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Run <code>cd ~/movie-stats</code> and <code>ls</code>. Output <input class="ans short" aria-label="Section 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Run <code>ls data</code>. Output <input class="ans short" aria-label="Section 6, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://learn.microsoft.com/en-us/windows/wsl/install">https://learn.microsoft.com/en-us/windows/wsl/install</a></li><li><a href="https://grouplens.org/datasets/movielens/latest/">https://grouplens.org/datasets/movielens/latest/</a></li></ol></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><span></span><span class="pos">Meeting 1 of 20</span><a href="w01-thu.html">Search and Statistics <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

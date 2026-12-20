@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Git setup</a></li><li><a href="#s2">2. First commit</a></li><li><a href="#s3">3. Checkpoint</a></li><li><a href="#s4">4. Diffs</a></li><li><a href="#s5">5. Checkpoint</a></li><li><a href="#s6">6. Lab</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -114,8 +114,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>Git keeps three places. The working folder holds the files being edited. The staging box holds the changes chosen for the next snapshot. The history holds the snapshots, called commits. The command <code>git add .</code> packs the box and <code>git commit -m "message"</code> seals the box and labels it, like a game save point.</p>
 <p>The file <code>.gitignore</code> lists names that Git skips. Write it before the first <code>git add .</code>, because a file that has been added once stays in the history.</p>
@@ -176,7 +176,7 @@ git log --oneline</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Git setup<span class="time">7 min</span></h3>
+<h3 id="s1">1. Git setup<span class="time">7 min</span></h3>
 <p>Run the lines one at a time, with your own name and email address.</p>
 <pre><code>git --version
 git config --global user.name &quot;Your Name&quot;
@@ -187,11 +187,11 @@ cd ~/movie-stats
 pwd
 ls</code></pre>
 <ol>
-<li data-key="0"><p>Version printed by the first command <input class="ans short" aria-label="Part 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>Run <code>git config --global user.name</code>. Output <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Last folder name in the output of <code>pwd</code> <input class="ans short" aria-label="Part 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Version printed by the first command <input class="ans short" aria-label="Section 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Run <code>git config --global user.name</code>. Output <input class="ans short" aria-label="Section 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Last folder name in the output of <code>pwd</code> <input class="ans short" aria-label="Section 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. First commit<span class="time">11 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. First commit<span class="time">11 min</span></h3>
 <ol>
 <li data-key="3"><p>In VS Code, create the file <code>.gitignore</code> directly inside <code>movie-stats</code> with the five lines below, then save.</p>
 <pre><code>data/
@@ -199,56 +199,56 @@ ls</code></pre>
 .env
 __pycache__/
 movies.db</code></pre>
-<p>Reason for leaving out <code>data/</code> <textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="4"><p>Check with <code>pwd</code> that the terminal is in <code>movie-stats</code>, then run <code>git init</code>. First three words of the output <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<p>Reason for leaving out <code>data/</code> <textarea class="ans" rows="2" aria-label="Section 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Check with <code>pwd</code> that the terminal is in <code>movie-stats</code>, then run <code>git init</code>. First three words of the output <input class="ans short" aria-label="Section 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Open <code>explore.ipynb</code>, choose Clear All Outputs<sup class="src"><a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks" title="Source 1">1</a></sup> and save.</p></li>
-<li data-key="5"><p>Run <code>git status</code>. List the untracked files.<textarea class="ans" rows="3" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>git status</code>. List the untracked files.<textarea class="ans" rows="3" aria-label="Section 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>The list must show no <code>data/</code>, <code>.venv/</code> or <code>.env</code>. If one appears, fix <code>.gitignore</code> before going on.</p></li>
-<li data-key="6"><p>Run the two commands below. Copy one line that begins with <code>create mode</code>.<textarea class="ans" rows="2" aria-label="Part 2, item 6"></textarea></p>
+<li data-key="6"><p>Run the two commands below. Copy one line that begins with <code>create mode</code>.<textarea class="ans" rows="2" aria-label="Section 2, item 6"></textarea></p>
 <pre><code>git add .
 git commit -m &quot;Add project files&quot;</code></pre><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="7"><p>Run <code>git status</code>. Last line of the output <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="8"><p>Run <code>git log --oneline</code>. Output <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Run <code>git status</code>. Last line of the output <input class="ans short" aria-label="Section 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>git log --oneline</code>. Output <input class="ans short" aria-label="Section 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Diffs<span class="time">11 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Diffs<span class="time">11 min</span></h3>
 <ol>
-<li data-key="9"><p>In <code>stats.py</code>, change <code>.2f</code> to <code>.3f</code> and save. Run <code>git diff</code>. Copy the removed line and the added line. Press <code>q</code> if a viewer stays open.<textarea class="ans" rows="3" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>Change <code>.3f</code> back to <code>.2f</code> by hand, save and run <code>git diff</code>. What is printed?<textarea class="ans" rows="2" aria-label="Part 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>In <code>stats.py</code>, change <code>.2f</code> to <code>.3f</code> and save. Run <code>git diff</code>. Copy the removed line and the added line. Press <code>q</code> if a viewer stays open.<textarea class="ans" rows="3" aria-label="Section 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Change <code>.3f</code> back to <code>.2f</code> by hand, save and run <code>git diff</code>. What is printed?<textarea class="ans" rows="2" aria-label="Section 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Add the comment below on its own line, directly above <code>def main():</code>, and save.</p>
 <pre class="python" data-language="Python"><code># Print the three summary lines.</code></pre></li>
-<li data-key="11"><p>Run the commands in order. Copy the line of <code>git diff</code> output that holds your comment.<textarea class="ans" rows="2" aria-label="Part 4, item 4"></textarea></p>
+<li data-key="11"><p>Run the commands in order. Copy the line of <code>git diff</code> output that holds your comment.<textarea class="ans" rows="2" aria-label="Section 4, item 4"></textarea></p>
 <pre><code>git status
 git diff
 git add .
 git commit -m &quot;Add comment to main&quot;
 git log --oneline</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Reason for running <code>git diff</code> before <code>git add .</code><textarea class="ans" rows="3" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Reason for running <code>git diff</code> before <code>git add .</code><textarea class="ans" rows="3" aria-label="Section 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="13"><p>Run <code>git log --oneline</code>. Write both messages, top line first.<textarea class="ans" rows="3" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Run <code>git log --oneline</code>. Write both messages, top line first.<textarea class="ans" rows="3" aria-label="Section 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Lab<span class="time">22 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Lab<span class="time">22 min</span></h3>
 <ol>
-<li data-key="14"><p>In VS Code, create the file <code>.env</code> in <code>movie-stats</code>, or open it if it exists. Add the line <code>API_KEY=fake-123</code> and save. Never type a real key. Predict whether <code>git status</code> lists the file, then run the command.<textarea class="ans" rows="3" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>Add one line about today to <code>NOTES.md</code> and save. Run the five commands of Part 4 with your own message. Write the message.<textarea class="ans" rows="2" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="16"><p>Run <code>git log --oneline</code>. Number of commits and the newest message <textarea class="ans" rows="2" aria-label="Part 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="17"><p>Explain your history to a partner, using the box and the save point. Write one sentence on what <code>git add .</code> does and one on what <code>git commit -m</code> does.<textarea class="ans" rows="4" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="18"><p>Rewrite the message <code>stuff</code> for a commit that fixes the sort order in <code>top_movies.py</code>.<textarea class="ans" rows="2" aria-label="Part 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="19"><p>A file was edited and <code>git diff</code> prints nothing. Give two possible reasons.<textarea class="ans" rows="3" aria-label="Part 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="20"><p>Why is <code>.gitignore</code> written before the first <code>git add .</code>?<textarea class="ans" rows="3" aria-label="Part 6, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="21"><p>The laptop is lost tonight. What happens to the commits?<textarea class="ans" rows="2" aria-label="Part 6, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>In VS Code, create the file <code>.env</code> in <code>movie-stats</code>, or open it if it exists. Add the line <code>API_KEY=fake-123</code> and save. Never type a real key. Predict whether <code>git status</code> lists the file, then run the command.<textarea class="ans" rows="3" aria-label="Section 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>Add one line about today to <code>NOTES.md</code> and save. Run the five commands of Part 4 with your own message. Write the message.<textarea class="ans" rows="2" aria-label="Section 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Run <code>git log --oneline</code>. Number of commits and the newest message <textarea class="ans" rows="2" aria-label="Section 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Explain your history to a partner, using the box and the save point. Write one sentence on what <code>git add .</code> does and one on what <code>git commit -m</code> does.<textarea class="ans" rows="4" aria-label="Section 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Rewrite the message <code>stuff</code> for a commit that fixes the sort order in <code>top_movies.py</code>.<textarea class="ans" rows="2" aria-label="Section 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>A file was edited and <code>git diff</code> prints nothing. Give two possible reasons.<textarea class="ans" rows="3" aria-label="Section 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Why is <code>.gitignore</code> written before the first <code>git add .</code>?<textarea class="ans" rows="3" aria-label="Section 6, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="21"><p>The laptop is lost tonight. What happens to the commits?<textarea class="ans" rows="2" aria-label="Section 6, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
 <p>Run <code>git show</code> and press <code>q</code> to leave. Write what it prints about the newest commit.<textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://code.visualstudio.com/docs/datascience/jupyter-notebooks">https://code.visualstudio.com/docs/datascience/jupyter-notebooks</a></li></ol></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w02-thu.html"><span aria-hidden="true">&larr;</span> Debugging and Notebooks</a><span class="pos">Meeting 5 of 20</span><a href="w03-thu.html">GitHub Push <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

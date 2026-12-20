@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Warm up</a></li><li><a href="#s2">2. Container launch</a></li><li><a href="#s3">3. Container run</a></li><li><a href="#s4">4. Checkpoint</a></li><li><a href="#s5">5. Long job</a></li><li><a href="#s6">6. tmux job</a></li><li><a href="#s7">7. First lab</a></li><li><a href="#s8">8. Checkpoint</a></li><li><a href="#s9">9. Second lab</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -117,8 +117,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>The remote container on DSMLP has the same commands as the laptop. A long job runs in tmux so that dinner does not stop it. The program writes lines with <code>flush=True</code>, so each line reaches the output file at once, and a student who returns sees how far the job went.</p>
 <p>The output file is copied back with <code>scp</code>, and the copy is committed and pushed like any other project file.</p>
@@ -166,37 +166,37 @@ git push</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Warm up<span class="time">10 min</span></h3>
+<h3 id="s1">1. Warm up<span class="time">10 min</span></h3>
 <p>Ungraded. Answer alone with the laptop closed, then compare with a neighbor.</p>
 <ol>
-<li data-key="0"><p>Command that logs in to DSMLP <textarea class="ans" rows="2" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>Command that copies the <code>data</code> folder into <code>movie-stats</code> on DSMLP. On which computer is it typed? <textarea class="ans" rows="3" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Keys that detach from tmux, and the command that attaches to session <code>job</code> <textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Command that logs in to DSMLP <textarea class="ans" rows="2" aria-label="Section 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Command that copies the <code>data</code> folder into <code>movie-stats</code> on DSMLP. On which computer is it typed? <textarea class="ans" rows="3" aria-label="Section 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Keys that detach from tmux, and the command that attaches to session <code>job</code> <textarea class="ans" rows="2" aria-label="Section 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Container launch<span class="time">9 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Container launch<span class="time">9 min</span></h3>
 <ol>
 <li><p>Run <code>ssh USERNAME@HOST</code>, then the launch command from the board.</p></li>
-<li data-key="3"><p>Inside the container, run the lines below. Is the <code>data</code> folder listed? <input class="ans short" aria-label="Part 2, item 2"></p>
+<li data-key="3"><p>Inside the container, run the lines below. Is the <code>data</code> folder listed? <input class="ans short" aria-label="Section 2, item 2"></p>
 <pre><code>cd ~/movie-stats
 ls</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="4"><p>Number of CPU cores and amount of memory requested <input class="ans short" aria-label="Part 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Type <code>exit</code> twice. Which machine answers after the first <code>exit</code>? <textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Number of CPU cores and amount of memory requested <input class="ans short" aria-label="Section 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Type <code>exit</code> twice. Which machine answers after the first <code>exit</code>? <textarea class="ans" rows="2" aria-label="Section 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Container run<span class="time">6 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Container run<span class="time">6 min</span></h3>
 <ol>
 <li><p>Log in, launch, and run the lines below inside the container.</p>
 <pre><code>cd ~/movie-stats
 python stats.py data/ratings.csv</code></pre></li>
-<li data-key="6"><p>Copy the three printed lines. <textarea class="ans" rows="4" aria-label="Part 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Compare with the same program on the laptop. Same values? <input class="ans short" aria-label="Part 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Copy the three printed lines. <textarea class="ans" rows="4" aria-label="Section 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Compare with the same program on the laptop. Same values? <input class="ans short" aria-label="Section 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Type <code>exit</code> twice.</p></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="8"><p>Row count printed in the container <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Row count printed in the container <input class="ans short" aria-label="Section 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Long job<span class="time">6 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Long job<span class="time">6 min</span></h3>
 <ol>
 <li><p>On the laptop, create <code>week6/long_job.py</code> in <code>movie-stats</code> and save.</p>
 <pre class="python" data-language="Python"><code>import time
@@ -213,9 +213,9 @@ git push</code></pre></li>
 <pre><code>cd ~/movie-stats
 git pull
 ls week6</code></pre></li>
-<li data-key="9"><p>Number of lines in a finished output, and time from first to last <textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Number of lines in a finished output, and time from first to last <textarea class="ans" rows="2" aria-label="Section 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. tmux job<span class="time">5 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. tmux job<span class="time">5 min</span></h3>
 <p>Start on the DSMLP login machine.</p>
 <ol>
 <li><p>Run <code>tmux new -s job</code>, then the launch command.</p></li>
@@ -225,23 +225,23 @@ python stats.py data/ratings.csv &gt; week6/stats_output.txt
 cat week6/stats_output.txt
 cd week6
 python3 long_job.py &gt; job_output.txt</code></pre></li>
-<li data-key="10"><p>Hold Ctrl and press b, release, press d. Then type <code>exit</code>. Start time of the job <input class="ans short" aria-label="Part 6, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Hold Ctrl and press b, release, press d. Then type <code>exit</code>. Start time of the job <input class="ans short" aria-label="Section 6, item 3"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. First lab<span class="time">13 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. First lab<span class="time">13 min</span></h3>
 <ol>
 <li><p>On the laptop, in <code>movie-stats</code>, copy the finished file.</p>
 <pre><code>scp USERNAME@HOST:movie-stats/week6/stats_output.txt week6/</code></pre></li>
 <li><p>Add to <code>README.md</code> the commands <code>cd week6</code> and <code>python3 long_job.py &gt; job_output.txt</code>.</p></li>
-<li data-key="11"><p>Purpose of the sign <code>&gt;</code> <textarea class="ans" rows="2" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Reason for starting <code>tmux</code> before the launch command <textarea class="ans" rows="3" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Purpose of the sign <code>&gt;</code> <textarea class="ans" rows="2" aria-label="Section 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Reason for starting <code>tmux</code> before the launch command <textarea class="ans" rows="3" aria-label="Section 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>After ten minutes, log in and run <code>tmux attach -t job</code>. Then run <code>cat job_output.txt</code>.</p></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div><h3>8. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div><h3 id="s8">8. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="13"><p>Number of lines <input class="ans short" aria-label="Part 8, item 1"> First time <input class="ans short" aria-label="Part 8, item 1"> Last time <input class="ans short" aria-label="Part 8, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Number of lines <input class="ans short" aria-label="Section 8, item 1"> First time <input class="ans short" aria-label="Section 8, item 1"> Last time <input class="ans short" aria-label="Section 8, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="8">Check my answers, Part 8</button><span class="score mute" data-part="8" role="status"></span></div><h3>9. Second lab<span class="time">9 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="8">Check my answers, Section 8</button><span class="score mute" data-part="8" role="status"></span></div><h3 id="s9">9. Second lab<span class="time">9 min</span></h3>
 <ol>
 <li><p>On DSMLP, type <code>exit</code> to leave the container, <code>exit</code> to end the session and <code>exit</code> to leave the machine.</p></li>
 <li><p>On the laptop, run the lines below.</p>
@@ -251,14 +251,14 @@ cat week6/job_output.txt
 git add .
 git commit -m &quot;Add Week 6 outputs&quot;
 git push</code></pre></li>
-<li data-key="14"><p>Three files shown in <code>week6</code> on GitHub <textarea class="ans" rows="2" aria-label="Part 9, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>A classmate starts a long job in a plain SSH shell and closes the lid. Advice for the next run <textarea class="ans" rows="3" aria-label="Part 9, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Three files shown in <code>week6</code> on GitHub <textarea class="ans" rows="2" aria-label="Section 9, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>A classmate starts a long job in a plain SSH shell and closes the lid. Advice for the next run <textarea class="ans" rows="3" aria-label="Section 9, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
 <p>Run <code>head -n 3 week6/job_output.txt</code> on the laptop. Write the output. <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="9">Check my answers, Part 9</button><span class="score mute" data-part="9" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="9">Check my answers, Section 9</button><span class="score mute" data-part="9" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w06-tue.html"><span aria-hidden="true">&larr;</span> SSH and tmux</a><span class="pos">Meeting 12 of 20</span><a href="w07-tue.html">SQLite Queries <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

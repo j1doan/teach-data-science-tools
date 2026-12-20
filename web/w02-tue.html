@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. VS Code</a></li><li><a href="#s2">2. Checkpoint</a></li><li><a href="#s3">3. Virtual environment</a></li><li><a href="#s4">4. Checkpoint</a></li><li><a href="#s5">5. Script rewrite</a></li><li><a href="#s6">6. Lab</a></li><li><a href="#s7">7. Checkpoint</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -116,8 +116,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p><code>pip</code> installs a package into the Python that runs it. A virtual environment is a folder, here <code>.venv</code>, that holds a private Python and a private set of packages for one project. Activating the environment points <code>python</code> and <code>pip</code> at that folder, and the prompt shows <code>(.venv)</code> as a reminder.</p>
 <p>The command <code>pip freeze &gt; requirements.txt</code> writes the installed packages to a file. A second laptop rebuilds the same environment with <code>pip install -r requirements.txt</code>.</p>
@@ -193,40 +193,40 @@ if __name__ == "__main__":
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. VS Code<span class="time">10 min</span></h3>
+<h3 id="s1">1. VS Code<span class="time">10 min</span></h3>
 <ol>
 <li><p>Run the two lines below. VS Code opens the folder. If <code>code</code> is not found, use Open Folder in the File menu.</p>
 <pre><code>cd ~/movie-stats
 code .</code></pre></li>
-<li data-key="0"><p>Install the Python extension published by Microsoft<sup class="src"><a href="https://code.visualstudio.com/docs/languages/python" title="Source 1">1</a></sup>. Run <code>Python: Select Interpreter</code> from the Command Palette and pick a Python 3 entry<sup class="src"><a href="https://code.visualstudio.com/docs/python/environments" title="Source 2">2</a></sup>. Version shown <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>Open a terminal inside VS Code and run <code>pwd</code>. Last folder name <input class="ans short" aria-label="Part 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Run <code>ls</code>. Names listed <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Install the Python extension published by Microsoft<sup class="src"><a href="https://code.visualstudio.com/docs/languages/python" title="Source 1">1</a></sup>. Run <code>Python: Select Interpreter</code> from the Command Palette and pick a Python 3 entry<sup class="src"><a href="https://code.visualstudio.com/docs/python/environments" title="Source 2">2</a></sup>. Version shown <input class="ans short" aria-label="Section 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Open a terminal inside VS Code and run <code>pwd</code>. Last folder name <input class="ans short" aria-label="Section 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Run <code>ls</code>. Names listed <textarea class="ans" rows="2" aria-label="Section 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="3"><p>Run <code>python3 stats.py data/ratings.csv</code>. Copy the first two output lines.<textarea class="ans" rows="3" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Run <code>python3 stats.py data/ratings.csv</code>. Copy the first two output lines.<textarea class="ans" rows="3" aria-label="Section 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Virtual environment<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Virtual environment<span class="time">12 min</span></h3>
 <ol>
 <li data-key="4"><p>Run the four lines in order, in <code>movie-stats</code>.</p>
 <pre><code>python3 -m venv .venv
 source .venv/bin/activate
 pip install pandas
 pip freeze &gt; requirements.txt</code></pre>
-<p>What changed at the start of the prompt? <textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Run <code>cat requirements.txt</code>. Copy the line that starts with <code>pandas</code>.<textarea class="ans" rows="2" aria-label="Part 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Run <code>which python3</code>. Last four parts of the path <textarea class="ans" rows="2" aria-label="Part 3, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Run <code>deactivate</code>, then <code>which python3</code> again. How does the path differ?<textarea class="ans" rows="3" aria-label="Part 3, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p>What changed at the start of the prompt? <textarea class="ans" rows="2" aria-label="Section 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>cat requirements.txt</code>. Copy the line that starts with <code>pandas</code>.<textarea class="ans" rows="2" aria-label="Section 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Run <code>which python3</code>. Last four parts of the path <textarea class="ans" rows="2" aria-label="Section 3, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Run <code>deactivate</code>, then <code>which python3</code> again. How does the path differ?<textarea class="ans" rows="3" aria-label="Section 3, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Run <code>source .venv/bin/activate</code>. Then select the <code>.venv</code> interpreter in VS Code<sup class="src"><a href="https://code.visualstudio.com/docs/python/environments" title="Source 2">2</a></sup>.</p></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Checkpoint<span class="time">4 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Checkpoint<span class="time">4 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="8"><p>Run <code>which python3</code>. Does the path contain <code>.venv</code>? <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="9"><p>Run <code>cat requirements.txt</code>. Number of lines <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>which python3</code>. Does the path contain <code>.venv</code>? <input class="ans short" aria-label="Section 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Run <code>cat requirements.txt</code>. Number of lines <input class="ans short" aria-label="Section 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Script rewrite<span class="time">13 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Script rewrite<span class="time">13 min</span></h3>
 <p>The four notebook cells below are to become functions.</p>
 <pre class="python" data-language="Python" data-frame="single"><code>import pandas as pd
 ratings = pd.read_csv(&quot;data/ratings.csv&quot;)</code></pre>
@@ -266,10 +266,10 @@ def main():
 
 if __name__ == &quot;__main__&quot;:
     main()</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>Run <code>python3 stats.py data/ratings.csv</code>. Number of output lines <input class="ans short" aria-label="Part 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>In that command, what does <code>sys.argv[1]</code> hold?<textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Run <code>python3 stats.py data/ratings.csv</code>. Number of output lines <input class="ans short" aria-label="Section 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>In that command, what does <code>sys.argv[1]</code> hold?<textarea class="ans" rows="2" aria-label="Section 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Lab<span class="time">15 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Lab<span class="time">15 min</span></h3>
 <ol>
 <li data-key="13"><p>Create <code>try_import.py</code> next to <code>stats.py</code>, with the lines below. Predict the output, then run <code>python3 try_import.py</code>.</p>
 <pre class="python" data-language="Python"><code>import pandas as pd
@@ -279,20 +279,20 @@ from stats import mean_rating, row_count
 small = pd.DataFrame({&quot;rating&quot;: [4.0, 5.0, 3.0]})
 print(row_count(small))
 print(mean_rating(small))</code></pre>
-<p>Prediction <input class="ans short" aria-label="Part 6, item 1"></p>
-<p>Output <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>Why do the three lines of <code>stats.py</code> not appear?<textarea class="ans" rows="3" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>Run <code>python3 stats.py</code> with no file name. Copy the last line.<textarea class="ans" rows="2" aria-label="Part 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="16"><p>Run <code>python3 stats.py data/rating.csv</code>, with the name misspelled. Error type on the last line <textarea class="ans" rows="2" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="17"><p>Open a new terminal. Run <code>which python3</code> before activating. Activate and run it again. Explain the difference.<textarea class="ans" rows="3" aria-label="Part 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="18"><p>A classmate has your code and no <code>.venv</code>. Which file lets the classmate install the same packages?<textarea class="ans" rows="2" aria-label="Part 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="19"><p>Install a package tomorrow. Which command updates the list?<textarea class="ans" rows="2" aria-label="Part 6, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<p>Prediction <input class="ans short" aria-label="Section 6, item 1"></p>
+<p>Output <input class="ans short" aria-label="Section 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Why do the three lines of <code>stats.py</code> not appear?<textarea class="ans" rows="3" aria-label="Section 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>Run <code>python3 stats.py</code> with no file name. Copy the last line.<textarea class="ans" rows="2" aria-label="Section 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Run <code>python3 stats.py data/rating.csv</code>, with the name misspelled. Error type on the last line <textarea class="ans" rows="2" aria-label="Section 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Open a new terminal. Run <code>which python3</code> before activating. Activate and run it again. Explain the difference.<textarea class="ans" rows="3" aria-label="Section 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>A classmate has your code and no <code>.venv</code>. Which file lets the classmate install the same packages?<textarea class="ans" rows="2" aria-label="Section 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Install a package tomorrow. Which command updates the list?<textarea class="ans" rows="2" aria-label="Section 6, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently, with the environment active.</p>
 <ol>
-<li data-key="20"><p>Run <code>python3 stats.py data/ratings.csv</code>. Third output line <textarea class="ans" rows="2" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="21"><p>Run <code>python3 try_import.py</code>. Output <textarea class="ans" rows="2" aria-label="Part 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Run <code>python3 stats.py data/ratings.csv</code>. Third output line <textarea class="ans" rows="2" aria-label="Section 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="21"><p>Run <code>python3 try_import.py</code>. Output <textarea class="ans" rows="2" aria-label="Section 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
@@ -305,7 +305,7 @@ deactivate
 source .venv/bin/activate</code></pre>
 <p><textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://code.visualstudio.com/docs/languages/python">https://code.visualstudio.com/docs/languages/python</a></li><li><a href="https://code.visualstudio.com/docs/python/environments">https://code.visualstudio.com/docs/python/environments</a></li></ol></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w01-thu.html"><span aria-hidden="true">&larr;</span> Search and Statistics</a><span class="pos">Meeting 3 of 20</span><a href="w02-thu.html">Debugging and Notebooks <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

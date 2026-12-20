@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Repository access</a></li><li><a href="#s2">2. Fresh clone</a></li><li><a href="#s3">3. Checkpoint</a></li><li><a href="#s4">4. Program run</a></li><li><a href="#s5">5. Other commands</a></li><li><a href="#s6">6. Checkpoint</a></li><li><a href="#s7">7. Owner report</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -111,8 +111,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>A new teammate's first day is the test of a README. The teammate has only the clone and the README, so every missing step becomes a breakage. A breakage is any place where a new reader gets stuck, gets an error or has to guess.</p>
 <p>The task of the meeting is to record breakages in a partner's repository and not to repair them. The owner repairs them in the next meeting.</p>
@@ -160,15 +160,15 @@ Step 2      | pip install pandas | externally-managed-environment | Packages ins
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Repository access<span class="time">6 min</span></h3>
+<h3 id="s1">1. Repository access<span class="time">6 min</span></h3>
 <p>This setup step is done once for each partner. Menu names</p>
 <ol>
-<li data-key="0"><p>Partner’s GitHub user name <input class="ans short" aria-label="Part 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Partner’s GitHub user name <input class="ans short" aria-label="Section 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>As owner, open the repository page on GitHub, choose Settings, then the collaborators page, and invite the partner<sup class="src"><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository" title="Source 1">1</a></sup>.</p></li>
 <li><p>Accept the invitation sent to you, from email or GitHub notifications<sup class="src"><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository" title="Source 1">1</a></sup>.</p></li>
-<li data-key="1"><p>Address of the partner’s repository (Code button, HTTPS<sup class="src"><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository" title="Source 2">2</a></sup>) <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Address of the partner’s repository (Code button, HTTPS<sup class="src"><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository" title="Source 2">2</a></sup>) <textarea class="ans" rows="2" aria-label="Section 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Fresh clone<span class="time">10 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. Fresh clone<span class="time">10 min</span></h3>
 <p>Open a new terminal window. The prompt must not start with <code>(.venv)</code>. Replace <code>URL</code> and <code>USERNAME</code> with the partner’s. The option <code>-p</code> avoids an error if the folder exists.</p>
 <pre><code>mkdir -p ~/partner
 cd ~/partner
@@ -182,22 +182,22 @@ cat README.md</code></pre>
 <li><p>Do not edit, commit or push in the partner’s repository.</p></li>
 </ul>
 <ol>
-<li data-key="2"><p>First line printed by <code>git clone</code> <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="3"><p>Place named by the README for the data files, or the word missing <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>First line printed by <code>git clone</code> <input class="ans short" aria-label="Section 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Place named by the README for the data files, or the word missing <input class="ans short" aria-label="Section 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Copy the data into the clone. Use the command below if the README names a folder <code>data</code> or says nothing. The option <code>-r</code> copies a folder with its contents.</p>
 <pre><code>cp -r ~/movie-stats/data .</code></pre></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="4"><p>Run <code>pwd</code>. Last two folder names <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>Run <code>ls</code>. Is <code>data</code> listed? <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Run <code>pwd</code>. Last two folder names <input class="ans short" aria-label="Section 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>ls</code>. Is <code>data</code> listed? <input class="ans short" aria-label="Section 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Program run<span class="time">14 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Program run<span class="time">14 min</span></h3>
 <p>Follow the setup commands of the README, then the command for <code>stats.py</code>. A working program prints <code>rows: 100836</code>, a line of column names and the mean rating.</p>
 <ol>
-<li data-key="6"><p>Did the prompt show <code>(.venv)</code> after setup? <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Three lines printed by the program<textarea class="ans" rows="4" aria-label="Part 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Did the prompt show <code>(.venv)</code> after setup? <input class="ans short" aria-label="Section 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Three lines printed by the program<textarea class="ans" rows="4" aria-label="Section 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <h4 class="unnumbered" id="breakage-table">Breakage table</h4>
 <p>Use this table for every part of the meeting.</p>
@@ -249,7 +249,7 @@ cat README.md</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Other commands<span class="time">16 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Other commands<span class="time">16 min</span></h3>
 <p>Run each step only as the README writes it. In each row, write works, breaks, missing from README or not checked. Not checked is for a tool that does not run on your laptop.</p>
 <table style="width:30%;">
 <colgroup>
@@ -335,26 +335,26 @@ cat README.md</code></pre>
 </tr>
 </tbody>
 </table>
-<h3>6. Checkpoint<span class="time">3 min</span></h3>
+<h3 id="s6">6. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="8"><p>Run <code>git status</code> in the clone. Last line of the output <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>git status</code> in the clone. Last line of the output <input class="ans short" aria-label="Section 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Check that every step above has a result and every breakage has four fields.</p></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Owner report<span class="time">10 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div><h3 id="s7">7. Owner report<span class="time">10 min</span></h3>
 <ol>
 <li><p>Walk the owner through each entry.</p></li>
 <li><p>As owner, copy the list about your project into <code>NOTES.md</code> in your own <code>movie-stats</code> folder, under the heading <code>Breakages</code>, and save.</p></li>
-<li data-key="9"><p>Number of entries about your project <input class="ans short" aria-label="Part 7, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>Entry to fix first, and the reason<textarea class="ans" rows="3" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>A program runs for the owner and prints <code>No module named ’pandas’</code> in a fresh clone. Name two places to check.<textarea class="ans" rows="3" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Why does a fresh clone hold no <code>.venv</code> folder?<textarea class="ans" rows="3" aria-label="Part 7, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Number of entries about your project <input class="ans short" aria-label="Section 7, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Entry to fix first, and the reason<textarea class="ans" rows="3" aria-label="Section 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>A program runs for the owner and prints <code>No module named ’pandas’</code> in a fresh clone. Name two places to check.<textarea class="ans" rows="3" aria-label="Section 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Why does a fresh clone hold no <code>.venv</code> folder?<textarea class="ans" rows="3" aria-label="Section 7, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
 <p>In the partner’s clone, run <code>git log --oneline</code>. Write one commit message that states its change clearly.<textarea class="ans" rows="2" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Section 7</button><span class="score mute" data-part="7" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository</a></li><li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository</a></li></ol></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w07-thu.html"><span aria-hidden="true">&larr;</span> SQLite Joins</a><span class="pos">Meeting 15 of 20</span><a href="w08-thu.html">Final Submission <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

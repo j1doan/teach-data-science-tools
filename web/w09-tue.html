@@ -51,7 +51,7 @@ function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans
 function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
  const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// One check per section: each keyed item gets a green, amber or red result, like a w3schools exercise.
 // Open items (m "c") have no key terms, so the student marks them after Show answer.
 function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
@@ -100,7 +100,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li><li><ul class="sub"><li><a href="#s1">1. Repository as a visitor</a></li><li><a href="#s2">2. README front page</a></li><li><a href="#s3">3. Checkpoint</a></li><li><a href="#s4">4. Project bullets</a></li><li><a href="#s5">5. Checkpoint</a></li><li><a href="#s6">6. Lab, resume draft</a></li></ul></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -110,8 +110,8 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
 <li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
-<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one section at a time. They are saved on this computer while you type.</li>
+<li>Each section ends with Check my answers, which marks every box in that section. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>A resume is a movie trailer. It shows the best scenes of the project in a few lines and leaves the full film to the repository. A visitor opens the repository first, so the front page of <code>README.md</code> must state the purpose, the data source, the run command, the test command and the part done by the student.</p>
 <p>A project bullet has an action verb, an object and a method, and a result or purpose. Each claim must be true, and each tool named must be one the student can explain.</p>
@@ -173,15 +173,15 @@ git push</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<h3>1. Repository as a visitor<span class="time">8 min</span></h3>
+<h3 id="s1">1. Repository as a visitor<span class="time">8 min</span></h3>
 <p>Sign in to GitHub in the browser and open your <code>movie-stats-USERNAME</code> repository.</p>
 <ol>
-<li data-key="0"><p>Names in the file list <textarea class="ans" rows="3" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>The list must show no <code>data</code>, <code>.venv</code>, <code>.env</code> or <code>movies.db</code>. Result of the check <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="0"><p>Names in the file list <textarea class="ans" rows="3" aria-label="Section 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>The list must show no <code>data</code>, <code>.venv</code>, <code>.env</code> or <code>movies.db</code>. Result of the check <input class="ans short" aria-label="Section 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="2"><p>Circle the facts the front page already gives. Purpose, data source, run command, test command, own part.</p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="3"><p>One question a stranger could not answer from the page <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>One question a stranger could not answer from the page <textarea class="ans" rows="2" aria-label="Section 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. README front page<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Section 1</button><span class="score mute" data-part="1" role="status"></span></div><h3 id="s2">2. README front page<span class="time">12 min</span></h3>
 <ol>
 <li data-key="4"><p>Edit <code>README.md</code> in <code>movie-stats</code> so that the top gives the lines below in your own words. Keep the setup steps and commands from earlier weeks, and keep only true statements.</p>
 <pre><code># movie-stats
@@ -192,47 +192,47 @@ Data: MovieLens ml-latest-small, not included.
     python -m pytest
 
 My part: ...</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="5"><p>In the terminal, activate the environment with <code>source .venv/bin/activate</code>, then run both commands. First line printed by the program <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Last line printed by the tests <input class="ans short" aria-label="Part 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>In the terminal, activate the environment with <code>source .venv/bin/activate</code>, then run both commands. First line printed by the program <input class="ans short" aria-label="Section 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Last line printed by the tests <input class="ans short" aria-label="Section 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Save, then run the three commands below.</p>
 <pre><code>git add .
 git commit -m &quot;Describe project in README&quot;
 git push</code></pre></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Section 2</button><span class="score mute" data-part="2" role="status"></span></div><h3 id="s3">3. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Reload the repository page.</p>
 <ol>
-<li data-key="7"><p>First sentence of the README shown on GitHub <textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>First sentence of the README shown on GitHub <textarea class="ans" rows="2" aria-label="Section 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Project bullets<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Section 3</button><span class="score mute" data-part="3" role="status"></span></div><h3 id="s4">4. Project bullets<span class="time">12 min</span></h3>
 <p>A bullet has an action verb, an object and method, and a result or purpose. Example, <em>Wrote pytest tests that check empty input.</em></p>
 <ol>
-<li data-key="8"><p>Bullet A <textarea class="ans" rows="3" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="9"><p>Bullet B <textarea class="ans" rows="3" aria-label="Part 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="10"><p>Bullet C <textarea class="ans" rows="3" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>For each bullet, check that the work was done, each number can be counted, shared or AI-written work states your part, and each tool can be explained. Revisions <textarea class="ans" rows="3" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Letter of the strongest bullet and the file that proves it <textarea class="ans" rows="2" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Bullet A <textarea class="ans" rows="3" aria-label="Section 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Bullet B <textarea class="ans" rows="3" aria-label="Section 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Bullet C <textarea class="ans" rows="3" aria-label="Section 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>For each bullet, check that the work was done, each number can be counted, shared or AI-written work states your part, and each tool can be explained. Revisions <textarea class="ans" rows="3" aria-label="Section 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Letter of the strongest bullet and the file that proves it <textarea class="ans" rows="2" aria-label="Section 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Section 4</button><span class="score mute" data-part="4" role="status"></span></div><h3 id="s5">5. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
-<li data-key="13"><p>Copy the strongest bullet in its final form. <textarea class="ans" rows="3" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Copy the strongest bullet in its final form. <textarea class="ans" rows="3" aria-label="Section 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Lab, resume draft<span class="time">20 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Section 5</button><span class="score mute" data-part="5" role="status"></span></div><h3 id="s6">6. Lab, resume draft<span class="time">20 min</span></h3>
 <p>Work in a document outside the <code>movie-stats</code> folder. Sharing contact details is optional.</p>
 <ol>
-<li data-key="14"><p>Build one page with name and links, education, projects, experience and skills. One experience entry (any job, club or volunteer role) <textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="15"><p>Swap with a partner, or show only the project section. The partner reads for one minute, then writes what the project does. <textarea class="ans" rows="3" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="16"><p>The line the partner would ask about <textarea class="ans" rows="2" aria-label="Part 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="17"><p>Revise one thing. The change <textarea class="ans" rows="2" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="18"><p>Export a PDF. Select one sentence with the mouse. Result <input class="ans short" aria-label="Part 6, item 5"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="19"><p>Skill on the page that you would most like to be asked about, with a two-sentence answer <textarea class="ans" rows="4" aria-label="Part 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Build one page with name and links, education, projects, experience and skills. One experience entry (any job, club or volunteer role) <textarea class="ans" rows="2" aria-label="Section 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>Swap with a partner, or show only the project section. The partner reads for one minute, then writes what the project does. <textarea class="ans" rows="3" aria-label="Section 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>The line the partner would ask about <textarea class="ans" rows="2" aria-label="Section 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Revise one thing. The change <textarea class="ans" rows="2" aria-label="Section 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Export a PDF. Select one sentence with the mouse. Result <input class="ans short" aria-label="Section 6, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Skill on the page that you would most like to be asked about, with a two-sentence answer <textarea class="ans" rows="4" aria-label="Section 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
 <p>Draft a one-line profile bio and name the repository to show first. A public copy under a personal account needs the instructor’s OK and a check of course rules first. <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Section 6</button><span class="score mute" data-part="6" role="status"></span></div>
 <p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w08-thu.html"><span aria-hidden="true">&larr;</span> Final Submission</a><span class="pos">Meeting 17 of 20</span><a href="w09-thu.html">Behavioral and Technical Explanation <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

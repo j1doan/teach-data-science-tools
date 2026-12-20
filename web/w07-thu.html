@@ -10,7 +10,7 @@
 <div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w07-tue.html"><span aria-hidden="true">&larr;</span> SQLite Queries</a><span class="pos">Meeting 14 of 20</span><a href="w08-tue.html">Fresh Clone <span aria-hidden="true">&rarr;</span></a></nav></div></header>
 <noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
-<script>const KEYS=[{"m": "t", "t": ["movies.movie_id", "ratings.movie_id"], "a": "movies.movie_id is the primary key. ratings.movie_id is the foreign key.", "p": 2, "i": 1, "q": "Name the primary key of movies and the foreign key of ratings."}, {"m": "c", "a": "(A (2000), 5.0), (B (2001), 3.0) and (A (2000), 4.0), in any order.", "p": 2, "i": 2, "q": "On paper, write the title and rating pairs of an inner join of the two tables."}, {"m": "t", "t": ["-- 8 Titles and ratings of user 1"], "a": "The query is on the worksheet, below the comment -- 8 Titles and ratings of user 1.", "p": 2, "i": 3, "q": "Add question 8 to sql/queries.sql below question 7, with a comment line, and run the file. Question 8 asks for"}, {"m": "t", "t": ["('A (2000)', 5.0)", "('B (2001)', 3.0)"], "a": "('A (2000)', 5.0) and ('B (2001)', 3.0), in either order.", "p": 2, "i": 4, "q": "Write the rows question 8 returns on the practice tables."}, {"m": "c", "a": "A pair of a title and a rating. The values depend on the dataset.", "p": 3, "i": 1, "q": "First row printed under question 8"}, {"m": "t", "t": ["rating", "n"], "a": "rating and n.", "p": 4, "i": 1, "q": "Copy the supplied file read_sql.py into movie-stats and run python read_sql.py. Column names printed"}, {"m": "c", "a": "Question 5.", "p": 4, "i": 2, "q": "Which earlier question gives the same counts?"}, {"m": "t", "t": ["title", "n"], "a": "title and n.", "p": 4, "i": 3, "q": "Replace the query string with the join below, run, and write the column names. Then restore the original strin"}, {"m": "c", "a": "A pandas DataFrame.", "p": 4, "i": 4, "q": "Type of object returned by pd.read_sql"}, {"m": "t", "t": ["n"], "a": "n", "p": 5, "i": 1, "q": "Name of the second column"}, {"m": "t", "t": ["GROUP BY movies.movie_id"], "a": "GROUP BY movies.movie_id", "p": 6, "i": 1, "q": "Add question 9, the ten titles with the most ratings, with the counts. Write the line that groups the rows."}, {"m": "c", "a": "Query 10 is below, after query 9. -- 9 Ten titles with the most ratings SELECT movies.title, COUNT(*) AS n FROM ratings INNER JOIN movies ON ratings.movie_id = movies.movie_id GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10; -- 10 Ten titles with the highest mean rating SELECT movies.title, AVG(ratings.rating) AS mean FROM ratings INNER JOIN movies ON ratings.movie_id = movies.movie_id GROUP BY movies.movie_id ORDER BY mean DESC LIMIT 10;", "p": 6, "i": 2, "q": "Add question 10, the ten titles with the highest mean rating, with the means. Write the query."}, {"m": "c", "a": "Ten.", "p": 6, "i": 3, "q": "Run the whole file. Number of queries that print without an error"}, {"m": "c", "a": "Question 9 gives (A (2000), 2) and (B (2001), 1). Question 10 gives (A (2000), 4.5) and (B (2001), 3.0).", "p": 6, "i": 4, "q": "On the practice tables, write the results of questions 9 and 10."}, {"m": "c", "a": "The mean is 5.0. It rests on one rating and says little about how many people agree.", "p": 6, "i": 5, "q": "A movie has one rating, a 5.0. What is its mean, and why read question 10 with care?"}, {"m": "c", "a": "The seven commands on the worksheet. The image tag may differ if the student chose another.", "p": 7, "i": 1, "q": "In README.md, give the command for each part of the project."}, {"m": "c", "a": "A line reporting that the tests passed, with no failure. The reference project has eight student tests.", "p": 7, "i": 2, "q": "Run python -m pytest. Last line of the output"}, {"m": "t", "t": ["load_db.py"], "a": "The script load_db.py rebuilds the file from the CSV files.", "p": 7, "i": 5, "q": "Reason for leaving movies.db out of Git"}, {"m": "t", "t": ["nothing to commit, working tree clean"], "a": "nothing to commit, working tree clean", "p": 8, "i": 1, "q": "Last line of the output"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+<script>const KEYS=[{"m": "c", "a": "Any equivalent query, such as SELECT COUNT(*) FROM ratings WHERE rating = 5.0;", "p": 1, "i": 1, "q": "The number of rows with a rating of 5.0."}, {"m": "c", "a": "Any equivalent query, such as SELECT rating, COUNT(*) FROM ratings GROUP BY rating;", "p": 1, "i": 2, "q": "The number of rows for each rating value."}, {"m": "c", "a": "Any equivalent query, such as SELECT user_id, COUNT(*) FROM ratings WHERE rating >= 4 GROUP BY user_id;", "p": 1, "i": 3, "q": "For each user_id, the number of rows with a rating of at least 4."}, {"m": "t", "t": ["movies.movie_id", "ratings.movie_id"], "a": "movies.movie_id is the primary key. ratings.movie_id is the foreign key.", "p": 2, "i": 1, "q": "Name the primary key of movies and the foreign key of ratings."}, {"m": "c", "a": "(A (2000), 5.0), (B (2001), 3.0) and (A (2000), 4.0), in any order.", "p": 2, "i": 2, "q": "On paper, write the title and rating pairs of an inner join of the two tables."}, {"m": "t", "t": ["-- 8 Titles and ratings of user 1"], "a": "The query is on the worksheet, below the comment -- 8 Titles and ratings of user 1.", "p": 2, "i": 3, "q": "Add question 8 to sql/queries.sql below question 7, with a comment line, and run the file. Question 8 asks for"}, {"m": "t", "t": ["('A (2000)', 5.0)", "('B (2001)', 3.0)"], "a": "('A (2000)', 5.0) and ('B (2001)', 3.0), in either order.", "p": 2, "i": 4, "q": "Write the rows question 8 returns on the practice tables."}, {"m": "c", "a": "A pair of a title and a rating. The values depend on the dataset.", "p": 3, "i": 1, "q": "First row printed under question 8"}, {"m": "t", "t": ["rating", "n"], "a": "rating and n.", "p": 4, "i": 1, "q": "Copy the supplied file read_sql.py into movie-stats and run python read_sql.py. Column names printed"}, {"m": "c", "a": "Question 5.", "p": 4, "i": 2, "q": "Which earlier question gives the same counts?"}, {"m": "t", "t": ["title", "n"], "a": "title and n.", "p": 4, "i": 3, "q": "Replace the query string with the join below, run, and write the column names. Then restore the original strin"}, {"m": "c", "a": "A pandas DataFrame.", "p": 4, "i": 4, "q": "Type of object returned by pd.read_sql"}, {"m": "t", "t": ["n"], "a": "n", "p": 5, "i": 1, "q": "Name of the second column"}, {"m": "t", "t": ["GROUP BY movies.movie_id"], "a": "GROUP BY movies.movie_id", "p": 6, "i": 1, "q": "Add question 9, the ten titles with the most ratings, with the counts. Write the line that groups the rows."}, {"m": "c", "a": "Query 10 is below, after query 9. -- 9 Ten titles with the most ratings SELECT movies.title, COUNT(*) AS n FROM ratings INNER JOIN movies ON ratings.movie_id = movies.movie_id GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10; -- 10 Ten titles with the highest mean rating SELECT movies.title, AVG(ratings.rating) AS mean FROM ratings INNER JOIN movies ON ratings.movie_id = movies.movie_id GROUP BY movies.movie_id ORDER BY mean DESC LIMIT 10;", "p": 6, "i": 2, "q": "Add question 10, the ten titles with the highest mean rating, with the means. Write the query."}, {"m": "c", "a": "Ten.", "p": 6, "i": 3, "q": "Run the whole file. Number of queries that print without an error"}, {"m": "c", "a": "Question 9 gives (A (2000), 2) and (B (2001), 1). Question 10 gives (A (2000), 4.5) and (B (2001), 3.0).", "p": 6, "i": 4, "q": "On the practice tables, write the results of questions 9 and 10."}, {"m": "c", "a": "The mean is 5.0. It rests on one rating and says little about how many people agree.", "p": 6, "i": 5, "q": "A movie has one rating, a 5.0. What is its mean, and why read question 10 with care?"}, {"m": "c", "a": "The seven commands on the worksheet. The image tag may differ if the student chose another.", "p": 7, "i": 1, "q": "In README.md, give the command for each part of the project."}, {"m": "c", "a": "A line reporting that the tests passed, with no failure. The reference project has eight student tests.", "p": 7, "i": 2, "q": "Run python -m pytest. Last line of the output"}, {"m": "t", "t": ["load_db.py"], "a": "The script load_db.py rebuilds the file from the CSV files.", "p": 7, "i": 5, "q": "Reason for leaving movies.db out of Git"}, {"m": "t", "t": ["nothing to commit, working tree clean"], "a": "nothing to commit, working tree clean", "p": 8, "i": 1, "q": "Last line of the output"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const PAGE=location.pathname.split('/').pop();
 const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 // Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
@@ -184,9 +184,9 @@ python read_sql.py</pre>
 <h3>1. Warm Up<span class="time">10 min</span></h3>
 <p>Ungraded. Work alone with the laptop closed. Write each query on paper. The table <code>ratings</code> has the columns <code>user_id</code>, <code>movie_id</code>, <code>rating</code> and <code>rating_time</code>.</p>
 <ol>
-<li><p>The number of rows with a rating of 5.0.<textarea class="ans" rows="3" aria-label="Part 1, item 1"></textarea></p></li>
-<li><p>The number of rows for each rating value.<textarea class="ans" rows="4" aria-label="Part 1, item 2"></textarea></p></li>
-<li><p>For each <code>user_id</code>, the number of rows with a rating of at least 4.<textarea class="ans" rows="4" aria-label="Part 1, item 3"></textarea></p></li>
+<li data-key="0"><p>The number of rows with a rating of 5.0.<textarea class="ans" rows="3" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>The number of rows for each rating value.<textarea class="ans" rows="4" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>For each <code>user_id</code>, the number of rows with a rating of at least 4.<textarea class="ans" rows="4" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="keyidea">
 <p><strong>Analogy</strong></p>
@@ -248,43 +248,43 @@ python read_sql.py</pre>
 </tbody>
 </table>
 <ol>
-<li data-key="0"><p>Name the primary key of <code>movies</code> and the foreign key of <code>ratings</code>.<textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="1"><p>On paper, write the title and rating pairs of an inner join of the two tables.<textarea class="ans" rows="3" aria-label="Part 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="2"><p>Add question 8 to <code>sql/queries.sql</code> below question 7, with a comment line, and run the file. Question 8 asks for the title and rating of every row with <code>user_id</code> equal to 1.</p>
+<li data-key="3"><p>Name the primary key of <code>movies</code> and the foreign key of <code>ratings</code>.<textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>On paper, write the title and rating pairs of an inner join of the two tables.<textarea class="ans" rows="3" aria-label="Part 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Add question 8 to <code>sql/queries.sql</code> below question 7, with a comment line, and run the file. Question 8 asks for the title and rating of every row with <code>user_id</code> equal to 1.</p>
 <pre class="sql" data-language="SQL"><code>SELECT movies.title, ratings.rating
 FROM ratings
 INNER JOIN movies
   ON ratings.movie_id = movies.movie_id
 WHERE ratings.user_id = 1;</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="3"><p>Write the rows question 8 returns on the practice tables.<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Write the rows question 8 returns on the practice tables.<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <h3>3. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Run <code>python run_sql.py sql/queries.sql</code>.</p>
 <ol>
-<li data-key="4"><p>First row printed under question 8 <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>First row printed under question 8 <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <h3>4. Python<span class="time">7 min</span></h3>
 <ol>
-<li data-key="5"><p>Copy the supplied file <code>read_sql.py</code> into <code>movie-stats</code> and run <code>python read_sql.py</code>. Column names printed <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="6"><p>Which earlier question gives the same counts? <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="7"><p>Replace the query string with the join below, run, and write the column names. Then restore the original string.<textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p>
+<li data-key="8"><p>Copy the supplied file <code>read_sql.py</code> into <code>movie-stats</code> and run <code>python read_sql.py</code>. Column names printed <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Which earlier question gives the same counts? <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Replace the query string with the join below, run, and write the column names. Then restore the original string.<textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p>
 <pre class="python" data-language="Python"><code>&quot;&quot;&quot;SELECT movies.title, COUNT(*) AS n FROM ratings
 INNER JOIN movies ON ratings.movie_id = movies.movie_id
 GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10&quot;&quot;&quot;</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="8"><p>Type of object returned by <code>pd.read_sql</code> <input class="ans short" aria-label="Part 4, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Type of object returned by <code>pd.read_sql</code> <input class="ans short" aria-label="Part 4, item 4"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <h3>5. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Run <code>python read_sql.py</code>.</p>
 <ol>
-<li data-key="9"><p>Name of the second column <input class="ans short" aria-label="Part 5, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Name of the second column <input class="ans short" aria-label="Part 5, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <h3>6. Lab<span class="time">16 min</span></h3>
 <ol>
-<li data-key="10"><p>Add question 9, the ten titles with the most ratings, with the counts. Write the line that groups the rows.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="11"><p>Add question 10, the ten titles with the highest mean rating, with the means. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="5" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="12"><p>Run the whole file. Number of queries that print without an error <input class="ans short" aria-label="Part 6, item 3"></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="13"><p>On the practice tables, write the results of questions 9 and 10.<textarea class="ans" rows="3" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
-<li data-key="14"><p>A movie has one rating, a 5.0. What is its mean, and why read question 10 with care?<textarea class="ans" rows="3" aria-label="Part 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Add question 9, the ten titles with the most ratings, with the counts. Write the line that groups the rows.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Add question 10, the ten titles with the highest mean rating, with the means. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="5" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>Run the whole file. Number of queries that print without an error <input class="ans short" aria-label="Part 6, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>On the practice tables, write the results of questions 9 and 10.<textarea class="ans" rows="3" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>A movie has one rating, a 5.0. What is its mean, and why read question 10 with care?<textarea class="ans" rows="3" aria-label="Part 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <div class="taskbox">
 <p><strong>Stretch item</strong></p>
@@ -299,7 +299,7 @@ LIMIT 20;</code></pre>
 </div>
 <h3>7. README push<span class="time">9 min</span></h3>
 <ol>
-<li data-key="15"><p>In <code>README.md</code>, give the command for each part of the project.</p>
+<li data-key="18"><p>In <code>README.md</code>, give the command for each part of the project.</p>
 <pre><code>python stats.py data/ratings.csv
 python -m pytest
 docker build -t movie-stats:week5 .
@@ -307,18 +307,18 @@ docker run -v &quot;$(pwd)/data:/app/data&quot; movie-stats:week5
 python load_db.py
 python run_sql.py sql/queries.sql
 python read_sql.py</code></pre><div class="verdict" aria-live="polite"></div></li>
-<li data-key="16"><p>Run <code>python -m pytest</code>. Last line of the output <input class="ans short" aria-label="Part 7, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Run <code>python -m pytest</code>. Last line of the output <input class="ans short" aria-label="Part 7, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Run <code>git status</code>. Check that <code>movies.db</code> and <code>data/</code> are not listed.</p></li>
 <li><p>Run the commands.</p>
 <pre><code>git add .
 git commit -m &quot;Add SQLite queries&quot;
 git push</code></pre></li>
-<li data-key="17"><p>Reason for leaving <code>movies.db</code> out of Git<textarea class="ans" rows="3" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Reason for leaving <code>movies.db</code> out of Git<textarea class="ans" rows="3" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 <h3>8. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently. Run <code>git status</code>.</p>
 <ol>
-<li data-key="18"><p>Last line of the output <input class="ans short" aria-label="Part 8, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="21"><p>Last line of the output <input class="ans short" aria-label="Part 8, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
 
 <p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>

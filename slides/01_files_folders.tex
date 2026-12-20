@@ -17,12 +17,17 @@ A few announcements come first, and then we'll get going. You'll also need the w
 
 \begin{frame}{Course Overview}
 \centering
-\begin{tikzpicture}[node distance=7mm]
-  \node[hot] (a) {terminal};
-  \node[box,right=of a] (b) {Python\\tools};
-  \node[box,right=of b] (c) {Git and\\GitHub};
-  \node[box,right=of c] (d) {Docker and\\DSMLP};
-  \node[box,right=of d] (e) {SQL};
+\begin{tikzpicture}[node distance=5mm,card/.style={box,fill=white,minimum width=22mm,minimum height=14mm}]
+  \node[card,fill=ucgold,draw=ucnavy] (a) {terminal};
+  \node[card,right=of a] (b) {Python\\tools};
+  \node[card,right=of b] (c) {Git and\\GitHub};
+  \node[card,right=of c] (d) {Docker and\\DSMLP};
+  \node[card,right=of d] (e) {SQL};
+  \node[bigbadge,fill=ucnavy,anchor=south] at ([yshift=1mm]a.north) {>\_};
+  \node[bigbadge,anchor=south] at ([yshift=1mm]b.north) {Py};
+  \node[bigbadge,anchor=south] at ([yshift=1mm]c.north) {Git};
+  \node[bigbadge,anchor=south] at ([yshift=1mm]d.north) {Dk};
+  \node[bigbadge,anchor=south] at ([yshift=1mm]e.north) {SQL};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
 \end{tikzpicture}
 
@@ -38,11 +43,21 @@ Who has typed a command into a terminal before? Raise your hand. If your hand st
 
 \begin{frame}{Course Overview}
 \centering
-\begin{tikzpicture}[node distance=22mm]
-  \node[box] (a) {movie ratings\\two files};
-  \node[hot,right=of a] (b) {\ttfamily movie-stats\\your project};
-  \node[box,right=of b] (c) {statistics\\about movies};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}[node distance=14mm]
+  \node[file,minimum width=32mm] (a1) at (0,6mm) {\ttfamily ratings.csv};
+  \node[file,minimum width=32mm] (a2) at (0,-6mm) {\ttfamily movies.csv};
+  \node[hotfolder,minimum width=34mm,minimum height=13mm] (m) at (52mm,0) {\ttfamily movie-stats};
+  \begin{scope}[shift={(95mm,-7mm)}]
+    \fill[ucblue] (0,0) rectangle (4mm,6mm);
+    \fill[ucgold] (6mm,0) rectangle (10mm,12mm);
+    \fill[ucblue] (12mm,0) rectangle (16mm,9mm);
+    \fill[ucnavy] (18mm,0) rectangle (22mm,15mm);
+    \draw[ucnavy,very thick] (-2mm,0)--(24mm,0);
+    \node[font=\small,text=ucnavy,align=center,below=1mm] at (11mm,0) {statistics\\about movies};
+  \end{scope}
+  \draw[arr] (a1.east)--([yshift=3mm]m.west);
+  \draw[arr] (a2.east)--([yshift=-3mm]m.west);
+  \draw[arr] (m.east)--(91mm,0);
 \end{tikzpicture}
 
 \bigskip
@@ -61,11 +76,14 @@ Suppose you had 100836 ratings. What is one thing you'd want to know about them?
 
 \begin{frame}{Terminal Basics}
 \centering
-\begin{tikzpicture}[node distance=22mm]
-  \node[box] (a) {double-click\\\ttfamily hello.py};
-  \node[box,right=of a] (b) {window\\opens};
-  \node[hot,right=of b] (c) {window\\closes};
-  \draw[arr] (a)--(b); \draw[arr] (b)--node[above]{flash} (c);
+\begin{tikzpicture}
+  \node[file] (a) {\ttfamily hello.py};
+  \node[term,term title=Terminal,minimum width=28mm,minimum height=11mm,right=24mm of a] (b) {\ttfamily Hello!};
+  \node[draw=ucnavy,dashed,very thick,rounded corners=3pt,minimum width=28mm,minimum height=11mm,right=24mm of b,text=ucnavy] (c) {\small window gone};
+  \draw[arr] (a)--(b); \draw[arr] (b)--node[above=2mm]{flash} (c);
+  \node[below=4mm of a,align=center] {double-click};
+  \node[below=4mm of b,align=center] {window opens};
+  \node[below=4mm of c,align=center] {window closes};
 \end{tikzpicture}
 
 \bigskip
@@ -86,11 +104,14 @@ If a program fails, which window would you rather have, one that vanishes or one
   \item A shell is the program inside the terminal that reads each typed command and runs the command.
 \end{itemize}
 \centering
-\begin{tikzpicture}[node distance=20mm]
+\begin{tikzpicture}[node distance=14mm]
   \node[box] (a) {you type};
   \node[hot,right=of a] (b) {shell\\bash or zsh};
   \node[box,right=of b] (c) {result};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \begin{scope}[on background layer]
+    \node[term,fill=ucnavy!8,draw=ucnavy,term title=terminal,fit=(a)(b)(c),inner sep=4mm] {};
+  \end{scope}
 \end{tikzpicture}
 \note{Minutes 6 to 8.
 Picture one window on your screen. That window is the terminal. It takes typed commands and prints the results as text. Inside it sits the shell, which waits for your line, runs it and prints the answer. The shells in this course are \texttt{bash} and \texttt{zsh}.
@@ -184,12 +205,15 @@ When every hand is up, we move on to file paths.}
 
 \begin{frame}{File Paths}
 \centering
-\begin{tikzpicture}[level distance=13mm,
-    every node/.style={draw,rounded corners,font=\ttfamily},edge from parent/.style={draw,thick}]
-  \node {/home/maria}
-    child {node[fill=black!10] {movie-stats}
-      child {node {data}
-        child {node {ratings.csv}}}};
+\begin{tikzpicture}[every node/.append style={font=\ttfamily}]
+  \node[folder,minimum width=36mm,minimum height=8mm] (t0) {/home/maria};
+  \node[hotfolder,minimum width=36mm,minimum height=8mm,below=4.5mm of t0] (tree) {movie-stats};
+  \node[folder,minimum width=36mm,minimum height=8mm,below=4.5mm of tree] (t2) {data};
+  \node[file,minimum width=36mm,minimum height=8mm,below=4mm of t2] (f) {ratings.csv};
+  \draw[ucnavy,very thick] (t0.south)--(tree.north) (tree.south)--(t2.north) (t2.south)--(f.north);
+  \node[font=\bfseries\sffamily,text=ucblue,right=16mm of tree.east] (here) {you are here};
+  \draw[arr] (here)--(tree.east);
+  \node[font=\small\sffamily,right=12mm of f,align=left] {relative from here:\\{\ttfamily data/ratings.csv}};
 \end{tikzpicture}
 
 \medskip
@@ -208,9 +232,18 @@ Which folder directly holds \texttt{ratings.csv} in the picture? It's \texttt{da
 
 \begin{frame}{File Paths}
 \centering
-\begin{tikzpicture}[node distance=7mm]
-  \node[box,minimum width=120mm] (a) {absolute\quad\ttfamily /home/maria/movie-stats/data};
-  \node[hot,minimum width=120mm,below=of a] (r) {relative, from \texttt{movie-stats}\quad\ttfamily data};
+\begin{tikzpicture}[font=\small]
+  \foreach \i/\n in {1/home,2/maria,3/movie-stats,4/data} { \node[folder,minimum width=28mm] (p\i) at (\i*34mm,0) {\ttfamily\n}; }
+  \foreach \i in {1,2,3,4} { \node[font=\large\ttfamily,text=ucnavy] at (\i*34mm-17mm-1mm,0) {/}; }
+  \node[above=5mm of p1.north west,anchor=south west,font=\bfseries,text=ucnavy] {absolute: starts at the root /};
+  \begin{scope}[yshift=-26mm]
+    \foreach \i/\n in {1/home,2/maria} { \node[folder,minimum width=28mm,opacity=.25] at (\i*34mm,0) {\ttfamily\n}; }
+    \node[hotfolder,minimum width=28mm] (q3) at (102mm,0) {\ttfamily movie-stats};
+    \node[folder,minimum width=28mm] (q4) at (136mm,0) {\ttfamily data};
+    \node[below=1mm of q3,font=\bfseries,text=ucblue] {you are here};
+    \draw[arr] (q3.east)--(q4.west);
+    \node[above=5mm of q3.north west,anchor=south west,font=\bfseries,text=ucnavy,xshift=-68mm] {relative: starts at the folder you are in};
+  \end{scope}
 \end{tikzpicture}
 
 \bigskip
@@ -253,10 +286,10 @@ Quick question. You run \texttt{ls} and don't see the file you expected. What do
 
 \begin{frame}{File Commands}
 \centering
-\begin{tikzpicture}[node distance=34mm]
-  \node[box] (h) {\ttfamily \textasciitilde\\home};
-  \node[box,right=of h] (m) {\ttfamily movie-stats};
-  \node[hot,right=of m] (d) {\ttfamily data};
+\begin{tikzpicture}[node distance=31mm]
+  \node[folder,minimum width=18mm,minimum height=11mm] (h) {\ttfamily \textasciitilde\ home};
+  \node[folder,minimum height=11mm,right=of h] (m) {\ttfamily movie-stats};
+  \node[hotfolder,minimum width=18mm,minimum height=11mm,right=of m] (d) {\ttfamily data};
   \draw[arr] ([yshift=2mm]h.east)--node[above]{\ttfamily cd movie-stats} ([yshift=2mm]m.west);
   \draw[arr] ([yshift=2mm]m.east)--node[above]{\ttfamily cd data} ([yshift=2mm]d.west);
   \draw[arr] ([yshift=-2mm]d.west)--node[below]{\ttfamily cd ..} ([yshift=-2mm]m.east);
@@ -324,9 +357,10 @@ Say you ran \texttt{mkdir practice} while standing in the wrong folder. How woul
 \begin{frame}{File Commands}
 \centering
 \begin{tikzpicture}[node distance=34mm]
-  \node[box] (a) {\ttfamily note.txt};
-  \node[hot,right=of a] (b) {\ttfamily note.txt\\\ttfamily copy.txt};
-  \draw[arr] (a)--node[above]{\ttfamily cp} (b);
+  \node[file] (a) {\ttfamily note.txt};
+  \node[file,right=34mm of a,yshift=6mm] (b1) {\ttfamily note.txt};
+  \node[file,fill=ucgold,draw=ucnavy,below=3mm of b1] (b2) {\ttfamily copy.txt};
+  \draw[arr] (a.east) to[out=0,in=180] node[midway,above]{\ttfamily cp} (b2.west);
 \end{tikzpicture}
 
 \bigskip
@@ -370,8 +404,8 @@ When hands are up, we move on to the project folder.}
 \begin{frame}{Dataset Copy}
 \centering
 \begin{tikzpicture}[node distance=34mm]
-  \node[box] (a) {\ttfamily Downloads\\\ttfamily ml-latest-small};
-  \node[hot,right=of a] (b) {\ttfamily movie-stats\\\ttfamily data};
+  \node[folder] (a) {\ttfamily Downloads\\\ttfamily ml-latest-small};
+  \node[hotfolder,right=of a] (b) {\ttfamily movie-stats\\\ttfamily data};
   \draw[arr] (a)--node[above]{\ttfamily cp} (b);
 \end{tikzpicture}
 
@@ -429,12 +463,15 @@ When every hand is up, we wrap up the day.}
 \begin{frame}{File Paths}
 \centering
 \begin{tikzpicture}[node distance=9mm]
-  \node[box] (a) {\ttfamily pwd};
-  \node[box,right=of a] (b) {\ttfamily ls};
-  \node[box,right=of b] (c) {\ttfamily cd};
-  \node[box,right=of c] (d) {\ttfamily mkdir};
-  \node[hot,right=of d] (e) {\ttfamily cp};
+  \node[box,minimum width=17mm] (a) {\ttfamily pwd};
+  \node[box,minimum width=17mm,right=of a] (b) {\ttfamily ls};
+  \node[box,minimum width=17mm,right=of b] (c) {\ttfamily cd};
+  \node[box,minimum width=17mm,right=of c] (d) {\ttfamily mkdir};
+  \node[hot,minimum width=17mm,right=of d] (e) {\ttfamily cp};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+  \foreach \n/\t [count=\k] in {a/{where\\am I},b/{what is\\here},c/{move},d/{make\\folder},e/{copy}} {
+    \node[bigbadge,fill=ucnavy,anchor=south] at ([yshift=1mm]\n.north) {\k};
+    \node[below=2mm of \n,font=\small,align=center] {\t}; }
 \end{tikzpicture}
 
 \bigskip

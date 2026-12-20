@@ -18,10 +18,11 @@ By the time we're done today, your \texttt{movie-stats} folder will have a test 
 \begin{frame}{Empty Files}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {file with\\no ratings};
-  \node[box,right=20mm of a] (b) {\ttfamily mean\_rating};
-  \node[hot,right=20mm of b] (c) {crash};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \node[box,fill=white,minimum width=26mm,minimum height=14mm] (a) at (0mm,0mm) {file with\\no ratings};
+  \node[box,minimum width=32mm,minimum height=14mm] (b) at (52mm,0mm) {\ttfamily mean\_rating};
+  \boom{102mm}{0mm}
+  \node[font=\small\bfseries,text=ucnavy] at (102mm,0mm){crash};
+  \draw[arr] (a.east)--(b.west); \draw[arr] (b.east)--(88mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -65,10 +66,21 @@ Why does the freeze line have to come after the install, never before it? Becaus
 \begin{frame}{Test Files}
 \centering
 \begin{tikzpicture}
-  \node[box] (i) {known\\input};
-  \node[box,right=18mm of i] (f) {your\\function};
-  \node[hot,right=18mm of f] (a) {\ttfamily assert\\expected output};
-  \draw[arr] (i)--(f); \draw[arr] (f)--(a);
+  \node[box,minimum height=13mm] (i) at (0mm,0mm) {known\\input};
+  \node[box,minimum height=13mm] (f) at (40mm,0mm) {your\\function};
+  \begin{scope}[shift={(96mm,-2mm)},x=1mm,y=1mm]
+    \fill[ucnavy,rounded corners=1pt](-7,-10)rectangle(7,-8);\fill[ucnavy](-1,-8)rectangle(1,9);
+    \draw[ucnavy,line width=1.2mm,line cap=round](-14,9)--(14,9);
+    \foreach \s in {-14,14}{\draw[ucnavy,thick](\s,9)--({\s-6},1);\draw[ucnavy,thick](\s,9)--({\s+6},1);}
+    \draw[ucnavy,very thick,fill=ucblue!20](-20,1)--(-8,1)arc(0:-180:6mm and 4mm)--cycle;
+    \draw[ucnavy,very thick,fill=ucblue!20](8,1)--(20,1)arc(0:-180:6mm and 4mm)--cycle;
+    \draw[ucnavy,thick,fill=ucblue](-14,3.5)circle(2.5mm);\draw[ucnavy,thick,fill=ucgold](14,3.5)circle(2.5mm);
+    \fill[ucgold,draw=ucnavy,thick](0,9)circle(2mm);
+    \node[font=\ttfamily\bfseries,text=ucnavy] at (0,15){assert};
+    \node[font=\small,text=ucnavy,anchor=north] at (-14,-12){result};
+    \node[font=\small,text=ucnavy,anchor=north] at (14,-12){expected output};
+  \end{scope}
+  \draw[arr] (i.east)--(f.west); \draw[arr] (f.east)--(74mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -130,8 +142,10 @@ tests/test_stats.py ..                       [100%]
 
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily .  passed};
-  \node[hot,right=18mm of a] (b) {\ttfamily F  failed};
+  \node[box,minimum width=46mm,minimum height=13mm,align=right,inner xsep=5mm] (a) at (0mm,0mm) {\ttfamily .  passed};
+  \okic{-15mm}{0mm}
+  \node[hot,minimum width=46mm,minimum height=13mm,align=right,inner xsep=5mm] (b) at (62mm,0mm) {\ttfamily F  failed};
+  \noic{47mm}{0mm}
 \end{tikzpicture}
 \note{Minutes 10 to 12.
 From your \texttt{movie-stats} folder, with the environment active, type \texttt{python -m pytest}. That means the active Python runs the pytest package.
@@ -165,11 +179,13 @@ Hands down and eyes up. Next we read what a failure looks like.}
 
 \begin{frame}{Failure Reports}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[hot] (a) {bottom line\\test name};
-  \node[box,right=of a] (b) {\ttfamily E lines\\values};
-  \node[box,right=of b] (c) {\ttfamily > line\\failing check};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}
+  \node[term,term title=pytest,minimum width=42mm,minimum height=26mm] (t) at (0mm,0mm) {};
+  \foreach \ty/\tx in {8/{> ...},0/{E ...},-8/{FAILED ...}}{\node[font=\ttfamily\small,text=ucgold,anchor=west] at ([xshift=3mm,yshift=\ty mm]t.west){\tx};}
+  \foreach \ty/\tk/\tl in {-8/1/{{\bfseries bottom line} test name},0/2/{{\bfseries\ttfamily E lines} values},8/3/{{\bfseries\ttfamily > line} failing check}}{
+    \draw[ucblue,very thick,dotted](21mm,\ty mm)--(26.5mm,\ty mm);
+    \node[badge,minimum size=6.5mm] at (30mm,\ty mm){\tk};
+    \node[anchor=west,font=\small,text=ucnavy] at (34mm,\ty mm){\tl};}
 \end{tikzpicture}
 
 \bigskip
@@ -219,10 +235,9 @@ Open the Demonstration on the web page. Pick each version of \texttt{mean\_ratin
 \begin{frame}{Edge Cases}
 \centering
 \begin{tikzpicture}
-  \node[hot] (a) {zero rows};
-  \node[hot,right=18mm of a] (b) {one row};
-  \node[box,right=18mm of b] (c) {many rows};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \tbl{0mm}{0}{ucgold}\tbl{44mm}{1}{ucgold}\tbl{88mm}{3}{ucblue}
+  \node[hlab] at (13mm,-12mm){zero rows};\node[hlab] at (57mm,-12mm){one row};\node[lab] at (101mm,-12mm){many rows};
+  \draw[arr](28mm,9.5mm)--(42mm,9.5mm);\draw[arr](72mm,9.5mm)--(86mm,9.5mm);
 \end{tikzpicture}
 
 \bigskip
@@ -244,10 +259,13 @@ What should your program tell someone who hands it a file with no ratings? Pick 
 \begin{frame}{Edge Cases}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {zero rows};
-  \node[box,right=34mm of a,yshift=8mm] (b) {total / count\\\ttfamily ZeroDivisionError};
-  \node[hot,right=34mm of a,yshift=-8mm] (c) {pandas \ttfamily mean()\\\ttfamily nan};
-  \draw[arr] (a)--(b.west); \draw[arr] (a)--(c.west);
+  \begin{scope}[yshift=-7mm]\tbl{0mm}{0}{ucblue}\end{scope}
+  \node[lab] at (13mm,-12mm){zero rows};
+  \node[box,minimum width=58mm,minimum height=13mm,align=left,anchor=west] (b) at (48mm,11mm) {\hspace*{12mm}total / count\\\hspace*{12mm}\ttfamily ZeroDivisionError};
+  \noic{56mm}{11mm}
+  \node[hot,minimum width=58mm,minimum height=13mm,align=left,anchor=west] (c) at (48mm,-11mm) {\hspace*{12mm}pandas \ttfamily mean()\\\hspace*{12mm}\ttfamily nan};
+  \warnic{56mm}{-11mm}
+  \draw[arr] (28mm,0mm)--(b.west); \draw[arr] (28mm,0mm)--(c.west);
 \end{tikzpicture}
 
 \bigskip
@@ -363,9 +381,9 @@ Suppose a docstring says \texttt{returns a whole number} but the function return
 \begin{frame}{Code Names}
 \centering
 \begin{tikzpicture}
-  \node[box,align=left] (a) {\ttfamily def f(d):\\\ttfamily \ \ x = len(d)};
-  \node[hot,align=left,right=28mm of a] (b) {\ttfamily def row\_count(ratings):\\\ttfamily \ \ count = len(ratings)};
-  \draw[arr] (a)--node[above]{rename} (b);
+  \node[term,term title=before,font=\ttfamily\small,minimum width=34mm,minimum height=11mm] (a) at (0mm,0mm) {def f(d):\\\ \ x = len(d)};
+  \node[term,term title=after,draw=ucgold,font=\ttfamily\small,minimum width=56mm,minimum height=11mm] (b) at (78mm,0mm) {def row\_count(ratings):\\\ \ count = len(ratings)};
+  \draw[arr] (a.east)--node[above]{rename} (b.west);
 \end{tikzpicture}
 
 \bigskip

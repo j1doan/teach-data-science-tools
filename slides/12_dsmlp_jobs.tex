@@ -2,6 +2,7 @@
 % !LW recipe=latexmk (lualatex)
 \input{preamble}
 \title{DSMLP Jobs}
+\newcommand{\meter}[4]{\fill[ucblue!15,draw=ucnavy,thick](#1,#2)rectangle ++(#3,2.5mm);\fill[ucgold,draw=ucnavy,thick](#1,#2)rectangle ++(#4,2.5mm);}
 \begin{document}
 \begin{titleframe}
 \titlepage
@@ -33,11 +34,18 @@ Hands up when your check is green. When we've heard the answers, we'll talk abou
 
 \begin{frame}{Dinner Job}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {start the\\job};
-  \node[box,right=of a] (b) {leave for\\dinner};
-  \node[hot,right=of b] (c) {finished\\file};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}
+  \node[term,term title=Terminal,minimum width=24mm,minimum height=10mm] (t) at (0,0) {\$ \_};
+  \draw[ucnavy,very thick,fill=white] (48mm,0) circle(7mm);
+  \draw[ucnavy,thick,fill=ucgold!45] (48mm,0) circle(5.2mm);
+  \draw[ucnavy,very thick,line cap=round] (48mm,3.2mm)--(48mm,0)--(50.6mm,-1.5mm);
+  \node[file,minimum width=22mm,minimum height=14mm] (f) at (96mm,0) {};
+  \draw[ucblue,line width=1.2mm] (92mm,-.5mm)--(95mm,-3.5mm)--(101mm,3.5mm);
+  \draw[arr] (13.5mm,0)--(39mm,0);
+  \draw[arr] (57mm,0)--(84mm,0);
+  \node[lbl,anchor=north] at (0,-8.5mm) {start the\\job};
+  \node[lbl,anchor=north] at (48mm,-8.5mm) {leave for\\dinner};
+  \node[lbl,anchor=north] at (96mm,-8.5mm) {finished\\file};
 \end{tikzpicture}
 
 \bigskip
@@ -55,11 +63,15 @@ So here's a question for the room. In the dinner story, why write the results in
 \begin{frame}{DSMLP Containers}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop};
-  \node[box,right=20mm of a] (b) {login\\machine};
-  \node[hot,right=28mm of b] (c) {default\\container};
-  \draw[arr] (a)--node[above]{\ttfamily ssh} (b);
-  \draw[arr] (b)--node[above]{launch} (c);
+  \pic at (0,0) {iclaptop};
+  \fill[ucgold!35,rounded corners=3pt] (34mm,-10mm) rectangle (58mm,10mm);
+  \pic at (46mm,-8mm) {icserver};
+  \pic[ic=ucgold] at (98mm,0) {icctr};
+  \draw[arr] (14mm,0)--node[above]{\ttfamily ssh} (33mm,0);
+  \draw[arr] (59mm,0)--node[above]{launch} (85mm,0);
+  \node[lbl,anchor=north] at (0,-11.5mm) {laptop};
+  \node[lbl,anchor=north] at (46mm,-11.5mm) {login\\machine};
+  \node[lbl,anchor=north] at (98mm,-11.5mm) {default\\container};
 \end{tikzpicture}
 
 \bigskip
@@ -106,9 +118,14 @@ Quick check. Which machine do you type the launch command on? The login machine,
 \begin{frame}{DSMLP Containers}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {launch request\\CPU cores, memory};
-  \node[hot,right=34mm of a] (b) {container with\\those limits};
-  \draw[arr] (a)--node[above]{cluster} (b);
+  \node[file,minimum width=44mm,minimum height=14mm] (a) at (0,3mm) {launch request\\CPU cores, memory};
+  \meter{-14mm}{-9mm}{28mm}{18mm}
+  \meter{-14mm}{-13mm}{28mm}{12mm}
+  \pic[ic=ucgold] at (84mm,3mm) {icctr};
+  \meter{73mm}{-9mm}{22mm}{14mm}
+  \meter{73mm}{-13mm}{22mm}{9mm}
+  \draw[arr] (a.east)--node[above]{cluster} (71mm,3mm);
+  \node[lbl] at (84mm,-20mm) {container with\\those limits};
 \end{tikzpicture}
 
 \bigskip
@@ -222,11 +239,15 @@ The output file has seven lines. What does that tell you? Either the job is stil
 \begin{frame}{Long Job}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop};
-  \node[box,right=24mm of a] (b) {GitHub};
-  \node[hot,right=24mm of b] (c) {DSMLP};
-  \draw[arr] (a)--node[above]{\ttfamily push} (b);
-  \draw[arr] (b)--node[above]{\ttfamily pull} (c);
+  \pic at (0,0) {iclaptop};
+  \pic[ic=ucnavy] at (50mm,-1mm) {iccloud};
+  \fill[ucgold!35,rounded corners=3pt] (89mm,-10mm) rectangle (113mm,10mm);
+  \pic at (101mm,-8mm) {icserver};
+  \draw[arr] (14mm,0)--node[above]{\ttfamily push} (39mm,0);
+  \draw[arr] (61mm,0)--node[above]{\ttfamily pull} (88mm,0);
+  \node[lbl,anchor=north] at (0,-11.5mm) {laptop};
+  \node[lbl,anchor=north] at (50mm,-11.5mm) {GitHub};
+  \node[lbl,anchor=north] at (101mm,-11.5mm) {DSMLP};
 \end{tikzpicture}
 \note{Minutes 42 to 44.
 It's part of your project, so it travels through Git. Follow the arrows from left to right, from laptop to GitHub to DSMLP. On the laptop, in VS Code, make a folder named \texttt{week6} inside \texttt{movie-stats}, and in it a file named \texttt{long\_job.py}. Type the program from the web page and save.
@@ -259,9 +280,15 @@ Check indentation under the loop and under the condition. Please don't run the w
 \begin{frame}{Long Job}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {start inside\\tmux};
-  \node[hot,right=40mm of a] (b) {job keeps\\running};
-  \draw[arr] (a)--node[above]{detach} (b);
+  \node[term,term title=tmux,minimum width=36mm,minimum height=14mm] (t) at (0,0) {\$ job};
+  \fill[green!50!black] ([xshift=.5mm,yshift=.5mm]t.south west) rectangle ([xshift=-.5mm,yshift=3.5mm]t.south east);
+  \fill[ucblue,rounded corners=3pt] (59mm,-10mm) rectangle (83mm,10mm);
+  \fill[ucgold!35,rounded corners=3pt] (60mm,-9mm) rectangle (82mm,9mm);
+  \pic at (71mm,-8mm) {icserver};
+  \pic at (92mm,0mm) {icplay};
+  \draw[arr] (20mm,0)--node[above]{detach} (57mm,0);
+  \node[lbl,anchor=north] at (0,-11.5mm) {start inside\\tmux};
+  \node[lbl,anchor=north] at (71mm,-11.5mm) {job keeps\\running};
 \end{tikzpicture}
 
 \bigskip
@@ -328,9 +355,13 @@ TAs, every job should be running by minute 60. A late starter keeps going and re
 \begin{frame}[fragile]{Output Copies}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {DSMLP\\\ttfamily week6/};
-  \node[hot,right=34mm of a] (b) {laptop\\\ttfamily week6/};
-  \draw[arr] (a)--node[above]{\ttfamily scp} (b);
+  \fill[ucgold!35,rounded corners=3pt] (-12mm,-10mm) rectangle (12mm,10mm);
+  \pic at (0,-8mm) {icserver};
+  \pic at (80mm,0) {iclaptop};
+  \draw[arr] (16mm,0)--node[above]{\ttfamily scp} (64mm,0);
+  \pic at (35mm,-9mm) {icminifolder};
+  \node[lbl,anchor=north] at (0,-11.5mm) {DSMLP\\\ttfamily week6/};
+  \node[lbl,anchor=north] at (80mm,-11.5mm) {laptop\\\ttfamily week6/};
 \end{tikzpicture}
 
 \begin{lstlisting}
@@ -405,13 +436,15 @@ TAs, make sure no container or session is left running. A student whose job is u
 
 \begin{frame}{Dinner Job}
 \centering
-\begin{tikzpicture}[node distance=7mm]
-  \node[box] (s) {\ttfamily ssh};
-  \node[box,right=of s] (t) {\ttfamily tmux};
-  \node[box,right=of t] (l) {launch};
-  \node[box,right=of l] (r) {run};
-  \node[hot,right=of r] (c) {\ttfamily scp};
-  \draw[arr] (s)--(t); \draw[arr] (t)--(l); \draw[arr] (l)--(r); \draw[arr] (r)--(c);
+\begin{tikzpicture}
+  \draw[ucblue!30,line width=4mm,line cap=round] (0,0)--(112mm,0);
+  \foreach \x/\n in {0/1,28/2,56/3,84/4}{\node[badge] at (\x mm,0) {\n};}
+  \node[badge,fill=ucgold,draw=ucnavy,text=ucnavy] at (112mm,0) {5};
+  \node[lbl,font=\ttfamily\small] at (0,-9mm) {ssh};
+  \node[lbl,font=\ttfamily\small] at (28mm,-9mm) {tmux};
+  \node[lbl,font=\ttfamily\small] at (56mm,-9mm) {launch};
+  \node[lbl,font=\ttfamily\small] at (84mm,-9mm) {run};
+  \node[lbl,font=\ttfamily\small] at (112mm,-9mm) {scp};
 \end{tikzpicture}
 
 \bigskip

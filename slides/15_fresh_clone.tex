@@ -16,9 +16,11 @@ Hey everyone, good afternoon and welcome in. Today's all about the fresh clone. 
 \begin{frame}{New Teammate}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {author laptop\\the project runs};
-  \node[hot,right=36mm of a] (b) {teammate laptop\\the project stops};
-  \draw[arr] (a)--node[above]{share} (b);
+  \xlaptop{a}{0,0}{green!12}\xtick{a.center}
+  \xlaptop{b}{70mm,0}{red!10}\xcross{b.center}
+  \node[below=5mm of a,align=center] {author laptop\\the project runs};
+  \node[below=5mm of b,align=center] {teammate laptop\\the project stops};
+  \draw[arr] (a.east)--node[above]{share} (b.west);
 \end{tikzpicture}
 
 \bigskip
@@ -36,9 +38,11 @@ Today you find out. A partner downloads your repository and tries to run it with
 \begin{frame}{New Teammate}
 \centering
 \begin{tikzpicture}
-\node[box] (r) {\ttfamily README.md};
-  \node[hot,right=22mm of r] (t) {new\\teammate};
-  \node[box,right=22mm of t] (p) {running\\project};
+  \node[file,minimum width=26mm] (r) {\ttfamily README.md};
+  \node[minimum size=16mm,right=28mm of r] (t) {};
+  \fill[ucgold] (t.center) circle(8mm); \xperson{t.center}{ucnavy}
+  \node[below=0mm of t,align=center] {new\\teammate};
+  \node[term,term title=Terminal,right=28mm of t,minimum width=28mm,minimum height=10mm] (p) {running\\project};
   \draw[arr] (r)--node[above]{reads} (t);
   \draw[arr] (t)--node[above]{types} (p);
 \end{tikzpicture}
@@ -60,14 +64,16 @@ Here's a question for the room. On your first day with an unfamiliar project, wh
 \begin{frame}{Repository Access}
 \centering
 \begin{tikzpicture}
-\node[box] (o) {owner};
-  \node[hot,right=28mm of o] (g) {private\\repository};
-  \node[box,right=28mm of g] (p) {partner};
+  \node[minimum size=11mm] (o) {}; \xperson{o.center}{ucblue}
+  \node[below=1.5mm of o] {owner};
+  \node[hot,right=28mm of o,minimum width=26mm,minimum height=12mm] (g) {private\\repository};
+  \coordinate (lk) at ([yshift=5.5mm]g.north); \xlock{lk}
+  \node[minimum size=11mm,right=28mm of g] (p) {}; \xperson{p.center}{ucblue}
+  \node[below=1.5mm of p] {partner};
   \draw[arr] (o)--node[above]{invites} (g);
   \draw[arr] (p)--node[above]{accepts} (g);
 \end{tikzpicture}
 
-\bigskip
 Setup step before any clone\footnote{Source: \citeurl{github2026_invite}}\footnote{Source: \citeurl{github2026_git_clone}}\footnote{Source: \citeurl{github2026_troubleshooting_cloning}}
 \note{Minutes 4 to 6.
 Your repository on GitHub lives in the course organization, and your partner may not be able to see it yet. So we give them access. It's a setup step you do once for this partner, before any command.
@@ -98,10 +104,13 @@ While circulating, check that pairs are formed. If the room has an odd count, ma
 \begin{frame}{Fresh Clone}
 \centering
 \begin{tikzpicture}
-\node[box] (g) {GitHub\\repository};
-  \node[hot,right=34mm of g] (c) {partner laptop\\new folder};
-  \draw[arr] (g)--node[above]{\ttfamily git clone} (c);
-  \node[below=4mm of c] (m) {no \texttt{data/}, no \texttt{.venv/}};
+  \xcloud{g}{0,0}{ucblue}{white}{GitHub\\repository}
+  \xlaptop{c}{74mm,0}{white}
+  \filldraw[fill=ucgold,draw=ucnavy,thick] ([shift={(-4mm,-3mm)}]c.center) rectangle ++(8mm,5mm);
+  \fill[ucnavy] ([shift={(-4mm,2mm)}]c.center) rectangle ++(3mm,1mm);
+  \node[below=5mm of c,align=center] (l) {partner laptop\\new folder};
+  \node[below=1mm of l] (m) {no \texttt{data/}, no \texttt{.venv/}};
+  \draw[arr] (g.east)--node[above]{\ttfamily git clone} (c.west);
 \end{tikzpicture}
 
 \bigskip
@@ -144,11 +153,14 @@ Why use a separate folder instead of your own \texttt{movie-stats}? Two projects
 \begin{frame}{README Rules}
 \centering
 \begin{tikzpicture}
-\node[box] (r) {read the\\next line};
-  \node[box,right=14mm of r] (t) {run it as\\written};
-  \node[hot,right=14mm of t] (w) {record any\\breakage};
+  \node[file,minimum width=28mm] (r) {read the\\next line};
+  \node[term,right=14mm of r,minimum width=28mm] (t) {run it as\\written};
+  \node[hot,right=14mm of t,minimum width=28mm] (w) {record any\\breakage};
+  \node[badge,anchor=south] at ([yshift=1mm]r.north) {1};
+  \node[badge,anchor=south] at ([yshift=6.5mm]t.north) {2};
+  \node[badge,anchor=south,fill=ucnavy] at ([yshift=1mm]w.north) {3};
   \draw[arr] (r)--(t); \draw[arr] (t)--(w);
-  \draw[arr] (w.south) to[bend left=20] (r.south);
+  \draw[arr,dashed] (w.south) to[bend left=20] (r.south);
 \end{tikzpicture}
 
 \bigskip
@@ -172,11 +184,11 @@ Open the Demonstration on the web page. Untick items of the pretend README and s
 \begin{frame}{Breakage List}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {README\\step};
-  \node[box,right=8mm of a] (b) {command\\typed};
-  \node[box,right=8mm of b] (c) {last line\\of output};
-  \node[hot,right=8mm of c] (d) {what was\\expected};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \node[file,minimum width=24mm] (a) {README\\step};
+  \node[term,right=8mm of a,minimum width=24mm] (b) {command\\typed};
+  \node[term,right=8mm of b,minimum width=24mm] (c) {last line\\of output};
+  \node[hot,right=8mm of c,minimum width=24mm] (d) {what was\\expected};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--node[above=1mm,font=\bfseries]{=?} (d);
 \end{tikzpicture}
 
 \bigskip
@@ -287,10 +299,12 @@ While circulating, read a few entries, and where a student wrote a summary, ask 
 \begin{frame}{Expected Output}
 \centering
 \begin{tikzpicture}
-\node[box,align=left] (t) {\ttfamily python -m pytest\\no failed test};
-  \node[box,align=left,right=6mm of t] (d) {\ttfamily docker run\\the same three lines};
-  \node[hot,align=left,below=8mm of t] (l) {\ttfamily load\_db.py\\builds movies.db};
-  \node[hot,align=left,below=8mm of d] (q) {\ttfamily run\_sql.py\\queries and rows};
+  \node[term,term title=Terminal,minimum width=60mm,minimum height=11mm] (t) {python -m pytest\\no failed test};
+  \node[term,term title=Terminal,minimum width=60mm,minimum height=11mm,right=8mm of t] (d) {docker run\\the same three lines};
+  \coordinate (k1) at ([xshift=-6mm]t.east); \xtick{k1}
+  \coordinate (k2) at ([xshift=-6mm]d.east); \xtick{k2}
+  \node[file,fill=ucgold,minimum width=60mm,align=left,below=14mm of t] (l) {\ttfamily load\_db.py\\builds movies.db};
+  \node[file,fill=ucgold,minimum width=60mm,align=left,below=14mm of d] (q) {\ttfamily run\_sql.py\\queries and rows};
   \draw[arr] (l)--(q);
 \end{tikzpicture}
 \note{Minutes 52 to 54.
@@ -344,11 +358,16 @@ You have three minutes. Raise a hand when \texttt{git status} matches the slide 
 
 \begin{frame}{Common Breakages}
 \centering
-\begin{tikzpicture}
-\node[box,align=left] (a) {missing step\\in README};
-  \node[box,align=left,right=7mm of a] (b) {package absent from\\\ttfamily requirements.txt};
-  \node[box,align=left,below=7mm of a] (c) {file never\\committed};
-  \node[box,align=left,below=7mm of b] (d) {path that exists\\on one laptop};
+\begin{tikzpicture}[card/.style={box,fill=white,minimum width=60mm,minimum height=12mm,align=left,text width=40mm}]
+  \node[card] (a) at (0,0) {missing step\\in README};
+  \node[card] (b) at (64mm,0) {package absent from\\\ttfamily requirements.txt};
+  \node[card] (c) at (0,-18mm) {file never\\committed};
+  \node[card] (d) at (64mm,-18mm) {path that exists\\on one laptop};
+  \coordinate (p1) at ([xshift=5mm]a.west); \xpage{p1}{solid}
+  \filldraw[draw=ucnavy,thick,fill=ucgold] ([shift={(2mm,-2.5mm)}]b.west) rectangle ++(6mm,5mm); \draw[ucnavy,thick] ([shift={(5mm,-2.5mm)}]b.west)--++(0,5mm);
+  \coordinate (p3) at ([xshift=5mm]c.west); \xpage{p3}{dashed}
+  \draw[ucnavy,thick,fill=white] ([shift={(2.3mm,-1.5mm)}]d.west) rectangle ++(5.4mm,3.5mm); \fill[ucnavy] ([shift={(1.5mm,-2.5mm)}]d.west) rectangle ++(7mm,1mm);
+  \foreach \n in {a,b,c,d}{\coordinate (cx) at ([xshift=-4.5mm]\n.east); \xcross{cx}}
 \end{tikzpicture}
 \note{Minutes 73 to 75.
 Most entries tend to fall into a few kinds, and each has a sign you can spot. The four boxes show them.
@@ -379,9 +398,11 @@ While circulating, check that the list reaches the owner in writing. A photo of 
 \begin{frame}{Breakage List}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {partner\\finds};
-  \node[hot,right=18mm of a] (b) {list in\\\ttfamily NOTES.md};
-  \node[box,right=18mm of b] (c) {owner fixes\\Thursday};
+  \node[minimum size=11mm] (a) {}; \xperson{a.center}{ucblue}
+  \node[below=1.5mm of a,align=center] {partner\\finds};
+  \node[file,fill=ucgold,right=18mm of a] (b) {list in\\\ttfamily NOTES.md};
+  \node[minimum size=11mm,right=18mm of b] (c) {}; \xperson{c.center}{ucblue}
+  \node[below=1.5mm of c,align=center] {owner fixes\\Thursday};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 \note{Minutes 85 to 87.
@@ -399,9 +420,10 @@ Which single entry on your list would stop a new reader earliest? That's a good 
 \begin{frame}{New Teammate}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {\ttfamily clone};
-  \node[box,right=12mm of a] (b) {\ttfamily README.md};
-  \node[hot,right=12mm of b] (c) {breakage\\list};
+  \node[term,term title=Terminal,minimum width=26mm,minimum height=10mm] (a) {clone};
+  \node[file,right=12mm of a,minimum width=28mm] (b) {\ttfamily README.md};
+  \node[file,fill=ucgold,right=12mm of b,minimum width=26mm] (c) {breakage\\list};
+  \node[badge,anchor=south,fill=red!75!black] at ([yshift=1mm]c.north) {!};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 

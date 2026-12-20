@@ -38,8 +38,10 @@ To wrap this block up, open your laptops and activate \texttt{.venv}. Then we st
 \begin{frame}{Forum Post}
 \centering
 \begin{tikzpicture}
-  \node[box] (p) {``it doesn't work''};
-  \node[hot,right=30mm of p] (r) {which error?\\which line?\\what input?};
+  \node[bubL] (p) {``it doesn't work''};
+  \node[bubR,right=34mm of p] (r) {which error?\\which line?\\what input?};
+  \node[bigbadge,fill=ucnavy,anchor=south] at ([yshift=1mm]p.north) {!};
+  \node[bigbadge,anchor=south] at ([yshift=1mm]r.north) {?};
   \draw[arr] (p)--node[above]{reply} (r);
 \end{tikzpicture}
 
@@ -86,11 +88,14 @@ Open the Demonstration on the web page. The first box is a traceback. Click the 
 
 \begin{frame}{Tracebacks}
 \centering
-\begin{tikzpicture}[node distance=5mm]
-  \node[box,minimum width=62mm] (a) {3. line 5 passes \texttt{[]}};
-  \node[box,minimum width=62mm,below=of a] (b) {2. line 2 in your file};
-  \node[hot,minimum width=62mm,below=of b] (c) {1. \texttt{ZeroDivisionError}};
-  \draw[arr] (c)--(b); \draw[arr] (b)--(a);
+\begin{tikzpicture}[node distance=2mm,row/.style={box,minimum width=62mm,minimum height=8mm,inner sep=3pt}]
+  \node[row] (a) {3. line 5 passes \texttt{[]}};
+  \node[row,below=of a] (b) {2. line 2 in your file};
+  \node[row,hot,below=of b] (c) {1. \texttt{ZeroDivisionError}};
+  \begin{scope}[on background layer]
+    \foreach \k in {2,1,0} \node[draw=ucnavy,very thick,rounded corners=3pt,fill=white,inner sep=2.5mm,fit=(a)(b)(c),xshift={\k*1.6mm},yshift={-\k*1.6mm}] {};
+  \end{scope}
+  \draw[arr] ([xshift=-8mm]c.south west)--([xshift=-8mm]a.north west);
 \end{tikzpicture}
 
 \bigskip
@@ -158,10 +163,18 @@ When hands are up, we turn to the debugger.}
 \begin{frame}{Debugger}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {program\\runs};
-  \node[hot,right=22mm of a] (b) {paused at\\breakpoint};
-  \node[box,right=22mm of b] (c) {read\\variables};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \mini{a}{(0,0)}{ucblue!35,ucblue!35,ucblue!35,ucblue!35}
+  \mini{b}{(46mm,0)}{ucblue!35,ucblue!35,ucgold,ucblue!35}
+  \mini{c}{(92mm,0)}{ucblue!35,ucgold,ucblue!35,ucgold}
+  \fill[red!75] ([shift={(4mm,{-1mm-3*3.3mm})}]b.north west) circle(1.3mm);
+  \ibadge{ia}{a}{play}
+  \ibadge[ucnavy]{ib}{b}{pause}
+  \ibadge{ic}{c}{look}
+  \draw[arr] ([xshift=1mm]a.east)--([xshift=-1mm]b.west);
+  \draw[arr] ([xshift=1mm]b.east)--([xshift=-1mm]c.west);
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]a.south) {program\\runs};
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]b.south) {paused at\\breakpoint};
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]c.south) {read\\variables};
 \end{tikzpicture}
 
 \bigskip
@@ -212,10 +225,15 @@ Back in the Demonstration, find the stepper box. Press Step and watch the variab
 
 \begin{frame}{Debugger}
 \centering
-\begin{tikzpicture}[node distance=6mm and 24mm]
-  \node[box,minimum width=56mm] (c) {paused on the\\\ttfamily print \normalfont line};
+\begin{tikzpicture}[node distance=6mm and 22mm]
+  \node[box,minimum width=48mm] (c) {paused on the\\\ttfamily print \normalfont line};
   \node[hot,right=of c,yshift=9mm,minimum width=40mm] (i) {inside \texttt{top\_movies}};
   \node[box,right=of c,yshift=-9mm,minimum width=40mm] (o) {after the line};
+  \ibadge[ucnavy]{ic}{c}{pause}
+  \node[bigbadge,right=1.5mm of i] (bi) {};
+  \draw[white,line width=1.6pt,-{Stealth[length=1.6mm]}] ([yshift=4.5mm]bi.center)--([yshift=-3.5mm]bi.center);
+  \node[bigbadge,right=1.5mm of o] (bo) {};
+  \draw[white,line width=1.4pt,-{Stealth[length=1.6mm]}] ([shift={(-4mm,-2mm)}]bo.center) to[bend left=80] ([shift={(4mm,-2mm)}]bo.center);
   \draw[arr] (c)--node[above,sloped]{into} (i);
   \draw[arr] (c)--node[below,sloped]{over} (o);
 \end{tikzpicture}
@@ -291,10 +309,21 @@ When hands are up, we turn to asking for help.}
 
 \begin{frame}{Help Requests}
 \centering
-\begin{tikzpicture}[node distance=3mm]
-  \node[box,minimum width=60mm] (a) {minimal example};
-  \node[box,minimum width=60mm,below=of a] (b) {full traceback};
-  \node[box,minimum width=60mm,below=of b] (c) {expected output};
+\begin{tikzpicture}[node distance=2mm,row/.style={box,fill=white,minimum width=60mm,minimum height=8mm}]
+  \node[row] (a) {minimal example};
+  \node[row,below=of a] (b) {full traceback};
+  \node[row,below=of b] (c) {expected output};
+  \foreach \n in {a,b,c} {
+    \draw[ucnavy,very thick,fill=white,rounded corners=1pt] ([shift={(3mm,-2.5mm)}]\n.west) rectangle ++(5mm,5mm);
+    \draw[green!50!black,line width=1.8pt] ([shift={(3.8mm,0)}]\n.west)--++(1.2mm,-1.4mm)--++(2.4mm,3.4mm);}
+  \begin{scope}[on background layer]
+    \node[draw=ucnavy,very thick,rounded corners=3pt,fill=ucblue!8,inner sep=3mm,fit=(a)(b)(c)] (w) {};
+    \fill[ucnavy,rounded corners=3pt] (w.north west) rectangle ([yshift=5.5mm]w.north east);
+    \fill[red!75] ([shift={(3mm,2.75mm)}]w.north west) circle(.9mm);
+    \fill[ucgold] ([shift={(7mm,2.75mm)}]w.north west) circle(.9mm);
+    \fill[green!60!black] ([shift={(11mm,2.75mm)}]w.north west) circle(.9mm);
+    \node[white,font=\scriptsize\sffamily\bfseries,anchor=west] at ([shift={(14mm,2.75mm)}]w.north west) {Forum post};
+  \end{scope}
 \end{tikzpicture}
 
 \bigskip
@@ -362,9 +391,12 @@ When hands are up, we move to notebooks.}
 \begin{frame}{Notebooks}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {restart\\kernel};
-  \node[hot,right=20mm of a] (b) {run all\\cells};
-  \node[box,right=20mm of b] (c) {read every\\output};
+  \node[box,minimum width=30mm,minimum height=14mm] (a) {restart\\kernel};
+  \node[hot,minimum width=30mm,minimum height=14mm,right=18mm of a] (b) {run all\\cells};
+  \node[box,minimum width=30mm,minimum height=14mm,right=18mm of b] (c) {read every\\output};
+  \ibadge{ia}{a}{redo}
+  \ibadge[ucnavy]{ib}{b}{playall}
+  \ibadge{ic}{c}{eye}
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 
@@ -451,12 +483,16 @@ When every hand is up, we wrap up the day.}
 
 \begin{frame}{Forum Post}
 \centering
-\begin{tikzpicture}[node distance=9mm]
-  \node[box] (a) {read the\\last line};
-  \node[hot,right=of a] (b) {pause at a\\breakpoint};
-  \node[box,right=of b] (c) {ask with\\three items};
-  \node[box,right=of c] (d) {Restart and\\Run All};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\begin{tikzpicture}
+  \draw[ucblue,line width=3pt,-{Stealth[length=4mm]}] (0,0)--(124mm,0);
+  \node[bigbadge] (s1) at (0,0) {}; \pic[scale=1.25] at (s1.center) {eye};
+  \node[bigbadge,fill=ucnavy,draw=ucgold] (s2) at (36mm,0) {}; \pic[scale=1.25] at (s2.center) {pause};
+  \node[bigbadge] (s3) at (72mm,0) {}; \pic[scale=1.25] at (s3.center) {say};
+  \node[bigbadge] (s4) at (108mm,0) {}; \pic[scale=1.25] at (s4.center) {redo};
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]s1.south) {\strut read the\\last line};
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]s2.south) {\strut pause at a\\breakpoint};
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]s3.south) {\strut ask with\\three items};
+  \node[anchor=north,align=center] at ([yshift=-1.5mm]s4.south) {\strut Restart and\\Run All};
 \end{tikzpicture}
 
 \bigskip

@@ -32,8 +32,9 @@ While circulating, look for a double equals sign, a missing \texttt{GROUP BY} li
 \begin{frame}{Missing Titles}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily (10, 2)\\ \ttfamily (20, 1)};
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,nodes={minimum width=11mm}] (a) {\node[hcell]{};\&\node[hcell]{};\\ \node[tcell]{\ttfamily 10};\&\node[tcell]{\ttfamily 2};\\ \node[tcell]{\ttfamily 20};\&\node[tcell]{\ttfamily 1};\\};
   \node[hot,right=36mm of a] (b) {which films\\are these?};
+  \node[badge,fill=ucnavy,anchor=south] at ([yshift=1mm]b.north) {?};
   \draw[arr] (a)--(b);
 \end{tikzpicture}
 
@@ -52,8 +53,8 @@ Today you'll connect the tables through that column, call a query from Python, a
 \begin{frame}{Missing Titles}
 \centering
 \begin{tikzpicture}
-  \node (m) {\begin{tabular}{cl}\hline movie\_id & title\\\hline 10 & A (2000)\\ 20 & B (2001)\\\hline\end{tabular}};
-  \node[right=16mm of m] (r) {\begin{tabular}{ccc}\hline user\_id & movie\_id & rating\\\hline 1 & 10 & 5.0\\ 1 & 20 & 3.0\\ 2 & 10 & 4.0\\\hline\end{tabular}};
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,column 1/.style={nodes={minimum width=19mm}},column 2/.style={nodes={minimum width=24mm}}] (m) {\node[hcell]{\ttfamily movie\_id};\&\node[hcell]{\ttfamily title};\\ \node[kcell]{10};\&\node[tcell]{A (2000)};\\ \node[kcell]{20};\&\node[tcell]{B (2001)};\\};
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,at={([xshift=14mm]m.north east)},anchor=north west,column 1/.style={nodes={minimum width=16mm}},column 2/.style={nodes={minimum width=19mm}},column 3/.style={nodes={minimum width=15mm}}] (r) {\node[hcell]{\ttfamily user\_id};\&\node[hcell]{\ttfamily movie\_id};\&\node[hcell]{\ttfamily rating};\\ \node[tcell]{1};\&\node[kcell]{10};\&\node[tcell]{5.0};\\ \node[tcell]{1};\&\node[kcell]{20};\&\node[tcell]{3.0};\\ \node[tcell]{2};\&\node[kcell]{10};\&\node[tcell]{4.0};\\};
   \node[above=1mm of m] {\ttfamily movies};
   \node[above=1mm of r] {\ttfamily ratings};
 \end{tikzpicture}
@@ -112,10 +113,10 @@ So which column would you use to match a rating to its title? It's \texttt{movie
 \begin{frame}{Inner Join}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) at (0,1.4) {stub 10\\score 5.0};
-  \node[box] (b) at (0,0) {stub 20\\score 3.0};
-  \node[hot] (x) at (6,1.4) {seat 10\\A (2000)};
-  \node[hot] (y) at (6,0) {seat 20\\B (2001)};
+  \node[ticket,minimum width=26mm] (a) at (0,1.5) {stub 10\\score 5.0};
+  \node[ticket,minimum width=26mm] (b) at (0,0) {stub 20\\score 3.0};
+  \node[hticket,minimum width=26mm] (x) at (6,1.5) {seat 10\\A (2000)};
+  \node[hticket,minimum width=26mm] (y) at (6,0) {seat 20\\B (2001)};
   \draw[arr] (a)--node[above]{\ttfamily movie\_id} (x); \draw[arr] (b)--(y);
 \end{tikzpicture}
 
@@ -160,7 +161,8 @@ Open the Demonstration on the web page. Switch between no join, \texttt{INNER JO
 \begin{tikzpicture}
   \node[box] (a) {\ttfamily ratings\\3 rows};
   \node[box,right=20mm of a] (b) {match on\\ \ttfamily movie\_id};
-  \node[hot,right=20mm of b] (c) {\ttfamily (A (2000), 5.0)\\ \ttfamily (B (2001), 3.0)\\ \ttfamily (A (2000), 4.0)};
+  \coordinate (kk) at ([shift={(-3.5mm,5.5mm)}]b.north); \xkey{kk}
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,right=20mm of b,column 1/.style={nodes={minimum width=22mm}},column 2/.style={nodes={minimum width=12mm}}] (c) {\node[hcell]{title};\&\node[hcell]{rating};\\ \node[kcell]{A (2000)};\&\node[kcell]{5.0};\\ \node[kcell]{B (2001)};\&\node[kcell]{3.0};\\ \node[kcell]{A (2000)};\&\node[kcell]{4.0};\\};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 \note{Minutes 25 to 27.
@@ -240,8 +242,9 @@ While circulating, look for a missing \texttt{ON} line, a column name without it
 \begin{frame}{Checkpoint}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {query 8};
-  \node[hot,right=30mm of a] (b) {rows of\\title and rating};
+  \node[term,term title=SQL,minimum width=30mm,minimum height=9mm] (a) {query 8};
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,right=30mm of a,nodes={minimum width=17mm}] (b) {\node[hcell]{title};\&\node[hcell]{rating};\\ \node[tcell]{\dots};\&\node[tcell]{\dots};\\ \node[tcell]{\dots};\&\node[tcell]{\dots};\\};
+  \node[below=1mm of b,align=center] {rows of\\title and rating};
   \draw[arr] (a)--node[above]{run} (b);
 \end{tikzpicture}
 
@@ -285,9 +288,12 @@ This works for any query you saved this week. Change only the query string and l
 \begin{frame}{Python Queries}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily movies.db};
+  \node[minimum width=18mm,minimum height=18mm] (a) {}; \xdb{a.center}
+  \node[below=1mm of a] {\ttfamily movies.db};
   \node[box,right=24mm of a] (b) {\ttfamily pd.read\_sql};
-  \node[hot,right=24mm of b] (c) {DataFrame};
+  \node[badge,anchor=south] at ([yshift=1mm]b.north) {Py};
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,right=24mm of b,nodes={minimum width=9mm}] (c) {\node[hcell]{};\&\node[hcell]{};\&\node[hcell]{};\\ \node[tcell]{};\&\node[tcell]{};\&\node[tcell]{};\\ \node[tcell]{};\&\node[tcell]{};\&\node[tcell]{};\\};
+  \node[below=1mm of c,font=\bfseries] {DataFrame};
   \draw[arr] (a)--node[above]{query} (b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 
@@ -324,8 +330,12 @@ While circulating, look for a query pasted without quotation marks, a Comedy tes
 \begin{frame}{Checkpoint}
 \centering
 \begin{tikzpicture}
-  \node (t) {\begin{tabular}{ccc}\hline & rating & n\\\hline 0 & \dots & \dots\\ 1 & \dots & \dots\\\hline\end{tabular}};
+  \matrix[ampersand replacement=\&,row sep=-0.4pt,column sep=-0.4pt,column 1/.style={nodes={minimum width=8mm}},column 2/.style={nodes={minimum width=14mm}},column 3/.style={nodes={minimum width=10mm}}] (t) {\node[hcell]{};\&\node[hcell]{rating};\&\node[hcell]{n};\\ \node[tcell]{0};\&\node[tcell]{\dots};\&\node[tcell]{\dots};\\ \node[tcell]{1};\&\node[tcell]{\dots};\&\node[tcell]{\dots};\\};
   \node[hot,right=24mm of t] (r) {one row per\\rating value};
+  \begin{scope}[shift={([xshift=-6mm,yshift=3mm]r.north)}]
+    \fill[ucblue] (0,0) rectangle (3mm,4mm); \fill[ucgold] (4mm,0) rectangle (7mm,7mm);
+    \fill[ucblue] (8mm,0) rectangle (11mm,5.5mm); \fill[ucnavy] (12mm,0) rectangle (15mm,3mm);
+  \end{scope}
   \draw[arr] (t)--(r);
 \end{tikzpicture}
 
@@ -398,10 +408,14 @@ You have three minutes. Raise a hand when the last line of \texttt{git status} m
 \begin{frame}{Missing Titles}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily ratings\\numbers};
-  \node[box,right=20mm of a] (b) {\ttfamily INNER JOIN\\ \ttfamily movies};
-  \node[hot,right=20mm of b] (c) {titles and\\counts};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \fill[ucblue!12] (0,0) circle(11mm) (14mm,0) circle(11mm);
+  \begin{scope}\clip (0,0) circle(11mm); \fill[ucgold] (14mm,0) circle(11mm);\end{scope}
+  \draw[ucblue,very thick] (0,0) circle(11mm) (14mm,0) circle(11mm);
+  \node[font=\scriptsize\ttfamily,align=center,text=ucnavy] at (-4.5mm,0) {ratings\\numbers};
+  \node[font=\scriptsize\ttfamily,text=ucnavy] at (18.5mm,0) {movies};
+  \node[font=\ttfamily\small\bfseries,text=ucnavy,anchor=south] at (7mm,10.5mm) {INNER JOIN};
+  \node[hot] (c) at (50mm,0) {titles and\\counts};
+  \draw[arr] (27mm,0)--(c.west);
 \end{tikzpicture}
 
 \bigskip

@@ -19,10 +19,12 @@ We've got a few announcements first, and then we'll jump into a story about an a
 
 \begin{frame}{Dress Rehearsal}
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm}]
   \node[box] (a) {a list of\\Docker words};
   \node[hot,right=36mm of a] (b) {recipe\\and meal};
   \draw[arr] (a)--node[above]{retry} (b);
+  \ico{([yshift=8mm]a.north)}{\gList}
+  \ico{([yshift=8mm]b.north)}{\gChat}
 \end{tikzpicture}
 
 \bigskip
@@ -39,11 +41,14 @@ Here's something to chew on before the first practice round. Which tool from thi
 
 \begin{frame}{Dress Rehearsal}
 \centering
-\begin{tikzpicture}[node distance=14mm]
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm},node distance=14mm]
   \node[box] (a) {answer\\aloud};
-  \node[box,right=of a] (b) {hear the\\gap};
-  \node[hot,right=of b] (c) {fix it before\\opening night};
+  \node[box,right=14mm of a] (b) {hear the\\gap};
+  \node[hot,right=14mm of b] (c) {fix it before\\opening night};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \ico{([yshift=8mm]a.north)}{\gChat}
+  \ico{([yshift=8mm]b.north)}{\gLens}
+  \ico{([yshift=8mm]c.north)}{\gTick}
 \end{tikzpicture}
 
 \bigskip
@@ -62,11 +67,14 @@ What do you think the difference is between knowing a command and explaining it?
 
 \begin{frame}{Answer Shape}
 \centering
-\begin{tikzpicture}[node distance=14mm]
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm},node distance=14mm]
   \node[box] (a) {What it\\does};
-  \node[box,right=of a] (b) {A command\\or file};
-  \node[hot,right=of b] (c) {A time it\\helped};
+  \node[box,right=14mm of a] (b) {A command\\or file};
+  \node[hot,right=14mm of b] (c) {A time it\\helped};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \ico{([yshift=8mm]a.north)}{\gBulb}
+  \ico{([yshift=8mm]b.north)}{\gTerm}
+  \ico{([yshift=8mm]c.north)}{\gTick}
 \end{tikzpicture}
 
 \bigskip
@@ -121,11 +129,17 @@ Suppose you saw a tool in a demonstration but never ran it yourself. Which branc
 \begin{frame}{Docker Answer}
 \centering
 \begin{tikzpicture}
-  \node[box] (f) {\ttfamily Dockerfile};
-  \node[box,right=22mm of f] (i) {image\\recipe};
+  \node[file] (f) {\ttfamily Dockerfile};
+  \node[box,minimum width=24mm,minimum height=14mm,right=22mm of f] (i) {image\\recipe};
   \node[hot,right=22mm of i] (c) {container\\cooked meal};
+  \begin{scope}[on background layer]
+    \foreach \o in {3.2,1.6}{\draw[ucblue,very thick,rounded corners=3pt,fill=ucblue!25] ([shift={(\o mm,\o mm)}]i.south west) rectangle ([shift={(\o mm,\o mm)}]i.north east);}
+  \end{scope}
+  \begin{scope}[shift={([yshift=1mm]c.north)},x=1mm,y=1mm]
+    \foreach \dx in {-6,0,6}{\draw[ucblue,line width=1.3pt,line cap=round] (\dx,0) .. controls (\dx-2.5,2) and (\dx+2.5,4) .. (\dx,7);}
+  \end{scope}
   \draw[arr] (f)--node[above]{build}(i);
-  \draw[arr] (i)--node[above]{run}(c);
+  \draw[arr] ([xshift=3.2mm]i.east)--node[above]{run}(c);
 \end{tikzpicture}
 
 \bigskip
@@ -167,11 +181,11 @@ What follow-up would you ask after hearing the bottom answer? You might ask why 
 
 \begin{frame}{Tool Cards}
 \centering
-\begin{tikzpicture}
-  \node[box,minimum width=34mm] (a) {terminal};
-  \node[box,minimum width=34mm,below=5mm of a] (b) {virtual\\environment};
+\begin{tikzpicture}[box/.append style={minimum height=11mm}]
+  \node[term,term title=terminal,minimum width=34mm,minimum height=11mm] (a) {terminal};
+  \node[folder,minimum width=34mm,below=9mm of a] (b) {virtual\\environment};
   \node[hot,minimum width=52mm,right=22mm of a] (x) {\ttfamily pwd, ls, cd};
-  \node[hot,minimum width=52mm,right=22mm of b] (y) {\ttfamily requirements.txt};
+  \node[file,fill=ucgold!35,minimum width=52mm,right=22mm of b] (y) {\ttfamily requirements.txt};
   \draw[arr] (a)--(x); \draw[arr] (b)--(y);
 \end{tikzpicture}
 \note{Minutes 13 to 15.
@@ -194,12 +208,15 @@ Open the Demonstration on the web page. Press Draw a card, answer aloud in the a
 
 \begin{frame}{Tool Cards}
 \centering
-\begin{tikzpicture}[node distance=22mm]
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm},node distance=22mm]
   \node[box] (a) {Git\\commit};
   \node[box,right=of a] (b) {GitHub\\push};
   \node[hot,right=of b] (c) {pytest\\test};
   \draw[arr] (a)--node[above]{upload}(b);
   \draw[arr] (b)--node[above]{check}(c);
+  \ico{([yshift=8mm]a.north)}{\gGit}
+  \ico{([yshift=8mm]b.north)}{\gCloud}
+  \ico{([yshift=8mm]c.north)}{\gTick}
 \end{tikzpicture}
 \note{Minutes 15 to 17.
 Group two is about saving your work and checking it.
@@ -217,11 +234,14 @@ Here's one for you. After a push, what protects you if your laptop breaks? The c
 
 \begin{frame}{Tool Cards}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {tests as\\answer key};
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm},node distance=14mm]
+  \node[file] (a) {tests as\\answer key};
   \node[hot,right=of a] (b) {AI-written\\function};
   \node[box,right=of b] (c) {read the\\diff};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \ico{([yshift=8mm]a.north)}{\gTick}
+  \ico{([yshift=8mm]b.north)}{\gGear}
+  \ico{([yshift=8mm]c.north)}{\gLens}
 \end{tikzpicture}
 
 \bigskip
@@ -246,12 +266,15 @@ Why do you think we write the tests before asking for the function? That way you
 
 \begin{frame}{Tool Cards}
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm}]
   \node[box] (l) {laptop};
   \node[box,right=34mm of l] (r) {remote machine\\\ttfamily tmux};
   \node[hot,below=8mm of l] (d) {\ttfamily movies.db};
   \draw[arr] (l)--node[above]{\ttfamily ssh, scp}(r);
   \draw[arr] (l)--node[right]{SQL}(d);
+  \ico{([yshift=8mm]l.north)}{\gLaptop}
+  \ico{([yshift=8mm]r.north)}{\gServer}
+  \ico{([xshift=-8mm]d.west)}{\gDb}
 \end{tikzpicture}
 \note{Minutes 19 to 21.
 Last group, the remote machine and the database. Start at the laptop. One arrow goes right to the remote machine, and the other goes down to \texttt{movies.db}.
@@ -320,12 +343,15 @@ Quick one for the room. What's the closest tool you know to a spreadsheet databa
 
 \begin{frame}{Follow-up Questions}
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[box/.append style={minimum width=24mm,minimum height=13mm}]
   \node[box] (q) {answer};
   \node[hot,right=22mm of q] (f) {follow-up};
   \node[box,right=22mm of f] (d) {detail};
   \draw[arr] (q)--(f); \draw[arr] (f)--(d);
-  \node[below=8mm of f,align=center] {What did you type?\\How did you know it worked?\\What went wrong?};
+  \node[ask,below=6mm of f,align=center] {What did you type?\\How did you know it worked?\\What went wrong?};
+  \ico{([yshift=8mm]q.north)}{\gChat}
+  \ico{([yshift=8mm]f.north)}{\gAsk}
+  \ico{([yshift=8mm]d.north)}{\gLens}
 \end{tikzpicture}
 \note{Minutes 36 to 39.
 What happens after your first answer? The interviewer asks one follow-up. Look underneath the follow-up box for the three standard ones. What did you type? How did you know it worked? What went wrong?
@@ -415,11 +441,14 @@ As you circulate, nudge vague actions toward something that fits in an hour, suc
 
 \begin{frame}{Dress Rehearsal}
 \centering
-\begin{tikzpicture}[node distance=9mm]
-  \node[box] (a) {this\\course};
-  \node[hot,right=of a] (b) {your next-step\\card};
-  \node[box,right=of b] (c) {opening\\night};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[line width=5mm,ucnavy,line cap=round] (0,0)--(112,0);
+  \draw[ucgold,very thick,dash pattern=on 4mm off 3mm] (0,0)--(112,0);
+  \fill[ucgold,draw=ucnavy] (112,-4.5)--(122,0)--(112,4.5)--cycle;
+  \node[box,anchor=south,minimum width=26mm,minimum height=13mm] (a) at (16,8) {this\\course};
+  \node[hot,anchor=south,minimum width=26mm,minimum height=13mm] (b) at (62,8) {your next-step\\card};
+  \node[box,anchor=south,minimum width=26mm,minimum height=13mm] (c) at (108,8) {opening\\night};
+  \foreach \n in {a,b,c}{\draw[ucnavy,very thick] (\n.south)--(\n.south |- 0,0);\filldraw[fill=ucgold,draw=ucnavy,thick] (\n.south |- 0,0) circle(2);}
 \end{tikzpicture}
 \note{Minutes 87 to 90.
 Think back one last time to that Docker answer. You knew the material on the first try. The second try arranged it around one comparison and one real file, then left room for a question. Today you've done that with the tools in your own project.

@@ -37,9 +37,14 @@ Pens down and eyes up. Let's see why one copy is not enough.}
 \begin{frame}{Backup Copy}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop with\\every commit};
-  \node[hot,right=36mm of a] (b) {laptop will\\not start};
-  \draw[arr] (a)--node[above]{night before} node[below]{deadline} (b);
+  \lap{0mm}{0mm}{ucblue!12}
+  \draw[ucblue,very thick](-4.5mm,1.3mm)--(4.5mm,1.3mm);
+  \foreach \x in {-4.5,0,4.5}{\node[dot,minimum size=2.8mm] at (\x mm,1.3mm){};}
+  \lap{70mm}{0mm}{ucnavy}
+  \noic{70mm}{1.5mm}
+  \node[lab] at (0mm,-9.5mm) {laptop with\\every commit};
+  \node[hlab] at (70mm,-9.5mm) {laptop will\\not start};
+  \draw[arr] (15mm,0mm)--node[above]{night before} node[below]{deadline} (55mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -59,9 +64,15 @@ You'd want a second copy somewhere else, and you'd have to make it before the tr
 \begin{frame}{Backup Copy}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop\\repository};
-  \node[hot,right=36mm of a] (b) {GitHub\\repository};
-  \draw[arr] (a)--node[above]{\ttfamily push} (b);
+  \lap{0mm}{0mm}{ucblue!12}
+  \draw[ucblue,very thick](-4.5mm,1.3mm)--(4.5mm,1.3mm);
+  \foreach \x in {-4.5,0,4.5}{\node[dot,minimum size=2.8mm] at (\x mm,1.3mm){};}
+  \cld{70mm}{0mm}{ucgold}
+  \draw[ucnavy,very thick](65.5mm,-1.5mm)--(74.5mm,-1.5mm);
+  \foreach \x in {65.5,70,74.5}{\node[dot,minimum size=2.8mm] at (\x mm,-1.5mm){};}
+  \node[lab] at (0mm,-9.5mm) {laptop\\repository};
+  \node[hlab] at (70mm,-10.5mm) {GitHub\\repository};
+  \draw[arr] (15mm,0mm)--node[above]{\ttfamily push} (54mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -113,12 +124,15 @@ Do you need to do this before every push? Nope, your laptop remembers. What you 
 \begin{frame}{GitHub Setup}
 \centering
 \begin{tikzpicture}
-  \node[box] (o) {course\\organization};
-  \node[hot,right=24mm of o] (r) {\ttfamily movie-stats-USERNAME\\empty repository};
-  \draw[arr] (o)--node[above]{holds} (r);
+  \draw[ucblue,very thick,fill=ucblue!8,rounded corners=3pt](-14mm,-8mm)rectangle(14mm,9mm);
+  \begin{scope}[x=1mm,y=1mm]\foreach \x in {-8,0,8}{\draw[ucnavy,thick,fill=ucblue](\x,2.8)circle(2.2mm);
+    \draw[ucnavy,thick,fill=ucblue]({\x-3.8},-4)arc(180:0:3.8mm)--cycle;}\end{scope}
+  \node[lab] at (0mm,-9.8mm) {course\\organization};
+  \node[hotfolder,minimum height=14mm] (r) at (70mm,0mm) {\ttfamily movie-stats-USERNAME\\empty repository};
+  \draw[arr] (16mm,0mm)--node[above]{holds} (r.west);
 \end{tikzpicture}
 
-\bigskip
+\medskip
 \begin{itemize}
   \item Your GitHub name replaces \texttt{USERNAME}\footnote{Source: \citeurl{github2026_new_repo}}
   \item No README, \texttt{.gitignore} or license\footnote{Source: \citeurl{github2026_new_repo}}
@@ -205,11 +219,14 @@ Hands down. Next we make the push a daily habit.}
 \begin{frame}{Daily Push}
 \centering
 \begin{tikzpicture}
-  \node[box] (e) {saved\\edit};
-  \node[box,right=18mm of e] (c) {new\\commit};
-  \node[hot,right=18mm of c] (g) {copy on\\GitHub};
-  \draw[arr] (e)--node[above]{\ttfamily add} node[below]{\ttfamily commit} (c);
-  \draw[arr] (c)--node[above]{\ttfamily push} (g);
+  \node[box,fill=white,minimum width=20mm,minimum height=14mm] (e) at (0mm,0mm) {saved\\edit};
+  \node[dot,minimum size=9mm] (c) at (48mm,0mm) {};
+  \draw[white,line width=1mm,line cap=round,line join=round](44.5mm,0mm)--(47mm,-2.2mm)--(51.5mm,2.4mm);
+  \cld{100mm}{0mm}{ucgold}
+  \node[lab] at (48mm,-7.5mm) {new\\commit};
+  \node[hlab] at (100mm,-10.5mm) {copy on\\GitHub};
+  \draw[arr] (e.east)--node[above]{\ttfamily add} node[below]{\ttfamily commit} (c.west);
+  \draw[arr] (c.east)--node[above]{\ttfamily push} (86mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -252,9 +269,16 @@ So where did \texttt{git remote add} go? That was setup, and the address is alre
 \begin{frame}{README File}
 \centering
 \begin{tikzpicture}
-  \node[box] (f) {\ttfamily README.md};
-  \node[hot,right=30mm of f] (p) {repository\\front page};
-  \draw[arr] (f)--node[above]{shown to visitors} (p);
+  \node[box,fill=white,minimum width=34mm,minimum height=12mm] (f) at (0mm,0mm) {\ttfamily README.md};
+  \begin{scope}[shift={(84mm,0mm)},x=1mm,y=1mm]
+    \draw[ucblue,very thick,fill=white,rounded corners=3pt](-20,-11)rectangle(20,10);
+    \fill[ucblue,rounded corners=2pt](-20,5)rectangle(20,10);
+    \fill[red!75](-16,7.5)circle(.8mm);\fill[ucgold](-12.5,7.5)circle(.8mm);\fill[green!60!black](-9,7.5)circle(.8mm);
+    \fill[ucnavy](-16,1)rectangle(-2,3);
+    \fill[ucblue!30](-16,-3)rectangle(14,-1);\fill[ucblue!30](-16,-7)rectangle(8,-5);
+  \end{scope}
+  \node[hlab] at (84mm,-13mm) {repository\\front page};
+  \draw[arr] (19mm,0mm)--node[above]{shown to visitors} (61mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -313,11 +337,15 @@ Hands down. Next we make a second copy of the project.}
 \begin{frame}{Clone and Pull}
 \centering
 \begin{tikzpicture}
-  \node[hot] (g) {GitHub\\repository};
-  \node[box,above right=1mm and 40mm of g] (a) {\ttfamily movie-stats};
-  \node[box,below right=1mm and 40mm of g] (b) {\ttfamily movie-stats-copy};
-  \draw[arr] (g)--node[above,sloped]{\ttfamily git pull} (a);
-  \draw[arr] (g)--node[below,sloped]{\ttfamily git clone} (b);
+  \cld{0mm}{0mm}{ucgold}
+  \node[font=\small\bfseries,text=ucnavy,align=center] at (0mm,-.5mm) {GitHub\\repository};
+  \begin{scope}[x=1mm,y=1mm]\foreach \y in {10,-10}{\lap{66mm}{\y mm}{ucblue!12}
+    \draw[ucblue,very thick](61.5,{\y+1.3})--(70.5,{\y+1.3});
+    \foreach \x in {61.5,66,70.5}{\node[dot,minimum size=2.8mm] at (\x,{\y+1.3}){};}}\end{scope}
+  \node[lab,anchor=west] at (80mm,10mm) {\ttfamily movie-stats};
+  \node[lab,anchor=west] at (80mm,-10mm) {\ttfamily movie-stats-copy};
+  \draw[arr] (14mm,2mm)--node[above,sloped]{\ttfamily git pull} (51mm,10mm);
+  \draw[arr] (14mm,-2mm)--node[below,sloped]{\ttfamily git clone} (51mm,-10mm);
 \end{tikzpicture}
 
 \bigskip
@@ -359,12 +387,15 @@ Hands down and eyes up. Next we watch what happens when two copies disagree.}
 \begin{frame}{Merge Conflict}
 \centering
 \begin{tikzpicture}
-  \node[box] (base) {\ttfamily Ratings project};
-  \node[box,above right=1mm and 14mm of base] (a) {\ttfamily Movie ratings};
-  \node[box,below right=1mm and 14mm of base] (b) {\ttfamily Rating statistics};
-  \node[hot,right=66mm of base] (q) {which\\line?};
-  \draw[arr] (base)--(a); \draw[arr] (base)--(b);
-  \draw[arr] (a)--(q); \draw[arr] (b)--(q);
+  \draw[ucblue,very thick,-{Stealth[length=3mm]}](0mm,0mm)to[out=0,in=180](28mm,8mm)--(52mm,8mm)to[out=0,in=180](87.5mm,1.5mm);
+  \draw[ucblue,very thick,-{Stealth[length=3mm]}](0mm,0mm)to[out=0,in=180](28mm,-8mm)--(52mm,-8mm)to[out=0,in=180](87.5mm,-1.5mm);
+  \foreach \x in {28,52}{\node[dot] at (\x mm,8mm){};\node[dot] at (\x mm,-8mm){};}
+  \node[dot,minimum size=6mm,fill=ucnavy] at (0mm,0mm){};
+  \node[font=\ttfamily\small,anchor=north] at (0mm,-4.5mm){Ratings project};
+  \node[font=\ttfamily\small] at (40mm,12.5mm){Movie ratings};
+  \node[font=\ttfamily\small] at (40mm,-13.5mm){Rating statistics};
+  \node[hot,circle,minimum size=15mm,inner sep=0pt,font=\small] at (96mm,0mm){which\\line?};
+  \warnic{96mm}{14mm}
 \end{tikzpicture}
 
 \bigskip
@@ -458,11 +489,13 @@ After that push, what should \texttt{demo-a} run to get the result? It's \texttt
 
 \begin{frame}{Backup Copy}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {\ttfamily add .};
-  \node[box,right=of a] (c) {\ttfamily commit -m};
-  \node[hot,right=of c] (p) {\ttfamily push};
-  \draw[arr] (a)--(c); \draw[arr] (c)--(p);
+\begin{tikzpicture}
+  \node[term,term title=1,font=\ttfamily\small,minimum width=32mm,minimum height=7mm] (a) at (0mm,0mm) {git add .};
+  \node[term,term title=2,font=\ttfamily\small,minimum width=36mm,minimum height=7mm] (b) at (53mm,0mm) {git commit -m};
+  \cld{100mm}{0mm}{ucgold}
+  \node[font=\ttfamily\bfseries\small,text=ucnavy] at (100mm,-.5mm){push};
+  \draw[arr] (a.east)--(b.west);
+  \draw[arr] (b.east)--(87mm,0mm);
 \end{tikzpicture}
 
 \bigskip

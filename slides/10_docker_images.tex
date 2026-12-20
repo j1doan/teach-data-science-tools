@@ -32,11 +32,20 @@ Hands up when your check is green. Ask everyone to open Docker Desktop now. Then
 \begin{frame}{Written Recipe}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {one cook\\knows the dish};
-  \node[hot,right=22mm of a] (r) {written\\recipe};
-  \node[box,right=22mm of r] (b) {friend\\cooks it};
-  \draw[arr] (a)--node[above]{write} (r);
-  \draw[arr] (r)--node[above]{follow} (b);
+  \pic[ic=ucblue] at (0,0) {icperson};
+  \fill[white,draw=ucnavy,thick,rounded corners=1.5pt] (-2.5mm,5mm) rectangle (2.5mm,8.5mm);
+  \node[file,fill=ucgold!40,minimum width=22mm,minimum height=15mm] (r) at (44mm,0) {written\\recipe};
+  \pic[ic=ucnavy] at (88mm,0) {icperson};
+  \begin{scope}[shift={(100mm,-2mm)}]
+    \fill[ucblue,rounded corners=2pt] (-5mm,-3mm) rectangle (5mm,3mm);
+    \draw[ucnavy,very thick] (-6mm,3mm)--(6mm,3mm);
+    \draw[ucgold,thick] (-2mm,4.5mm) .. controls (-3.5mm,6mm) and (-.5mm,7mm) .. (-2mm,8.5mm);
+    \draw[ucgold,thick] (2mm,4.5mm) .. controls (.5mm,6mm) and (3.5mm,7mm) .. (2mm,8.5mm);
+  \end{scope}
+  \draw[arr] (8mm,0)--node[above]{write} (r.west);
+  \draw[arr] (r.east)--node[above]{follow} (80mm,0);
+  \node[lbl] at (0,-14mm) {one cook\\knows the dish};
+  \node[lbl] at (94mm,-14mm) {friend\\cooks it};
 \end{tikzpicture}
 
 \bigskip
@@ -57,11 +66,14 @@ A Dockerfile is a text file that lists the steps Docker follows to build an imag
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (d) {\ttfamily Dockerfile};
-  \node[hot,right=20mm of d] (i) {image};
-  \node[box,right=20mm of i] (c) {container};
-  \draw[arr] (d)--node[above]{\ttfamily build} (i);
-  \draw[arr] (i)--node[above]{\ttfamily run} (c);
+  \node[file,minimum width=28mm,minimum height=13mm] (d) at (0,0) {\ttfamily Dockerfile};
+  \pic[ic=ucgold] at (52mm,-8mm) {icstack};
+  \pic[ic=ucblue] at (98mm,0) {icctr};
+  \pic at (98mm,0) {icplay};
+  \draw[arr] (d.east)--node[above]{\ttfamily build} (38mm,0);
+  \draw[arr] (66mm,0)--node[above]{\ttfamily run} (86mm,0);
+  \node[lbl] at (52mm,-14mm) {image};
+  \node[lbl] at (98mm,-14mm) {container};
 \end{tikzpicture}
 
 \medskip
@@ -112,9 +124,11 @@ When you type it, go slowly the first time, compare each line with the screen, a
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (p) {official\\Python image};
-  \node[hot,right=26mm of p] (w) {folder\\\ttfamily /app};
-  \draw[arr] (p)--node[above]{\ttfamily WORKDIR} (w);
+  \pic[ic=ucgold] at (0,-8mm) {icstack};
+  \node[badge,anchor=south] at (0,9.5mm) {Py};
+  \node[lbl] at (0,-14mm) {official\\Python image};
+  \node[hotfolder,minimum width=26mm,minimum height=14mm] (w) at (62mm,0) {folder\\\ttfamily /app};
+  \draw[arr] (15mm,0)--node[above]{\ttfamily WORKDIR} (w.west);
 \end{tikzpicture}
 \note{Minutes 17 to 19.
 Up top, \texttt{FROM python:3.12-slim} names the image you start from. It's an official Python image, a relative of the \texttt{python} image you ran on Tuesday. The part after the colon is called a tag, and it picks the version, here Python 3.12. Slim means a smaller variant with fewer extras. Writing the number keeps the choice fixed, so a build next month won't silently jump to a newer Python.
@@ -129,9 +143,12 @@ Quick one. After \texttt{WORKDIR /app}, where does a file land when line three c
 \begin{frame}{Dockerfile Lines}
 \centering
 \begin{tikzpicture}
-\node[box] (b) {during build\\\ttfamily COPY\\ \ttfamily RUN};
-  \node[hot,right=36mm of b] (s) {at each start\\\ttfamily CMD};
-  \draw[arr] (b)--node[above]{image} (s);
+  \node[slab] (c) at (0,0) {COPY};
+  \node[slab] (r) at (0,6.5mm) {RUN};
+  \node[lbl] at (0,-9mm) {during build};
+  \node[term,term title=container,minimum width=26mm,minimum height=10mm] (t) at (62mm,0) {CMD};
+  \node[lbl] at (62mm,-10mm) {at each start};
+  \draw[arr] (15mm,3mm)--node[above]{image} (t.west|-0,3mm);
 \end{tikzpicture}
 
 \bigskip
@@ -176,9 +193,10 @@ docker build -t movie-stats:week5 .
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (f) {project folder};
-  \node[hot,right=30mm of f] (i) {image\\name and tag};
-  \draw[arr] (f)--node[above]{build} (i);
+  \node[folder,minimum width=32mm,minimum height=12mm] (f) at (0,3mm) {project folder};
+  \pic[ic=ucgold] at (62mm,-5mm) {icstack};
+  \node[hot,font=\small,minimum height=8mm,inner sep=3pt] at (62mm,-14mm) {image\\name and tag};
+  \draw[arr] (f.east)--node[above]{build} (47mm,3mm);
 \end{tikzpicture}
 \note{Minutes 29 to 32.
 Time to build. The command is \texttt{docker build -t movie-stats:week5 .} and it has four pieces. \texttt{docker build} asks for a build. \texttt{-t} gives the result a name. \texttt{movie-stats:week5} is that name, with the tag \texttt{week5} after the colon. Last, after a space, comes a single dot. It means the current folder, where Docker looks for the \texttt{Dockerfile} and the files to copy.
@@ -258,9 +276,12 @@ A mount makes a folder on the laptop appear as a folder inside a container.
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (h) {laptop\\\ttfamily movie-stats/data};
-  \node[hot,right=30mm of h] (c) {container\\\ttfamily /app/data};
-  \draw[{Stealth}-{Stealth},thick] (h)--node[above]{\ttfamily -v} (c);
+  \pic at (0,0) {iclaptop};
+  \node[lbl] at (0,-14mm) {laptop\\\ttfamily movie-stats/data};
+  \draw[ucblue,very thick,rounded corners=4pt,fill=ucblue!8] (62mm,-10mm) rectangle (106mm,12mm);
+  \node[font=\small\bfseries,text=ucnavy] at (84mm,8.5mm) {container};
+  \node[hotfolder,minimum width=30mm,minimum height=9mm] at (84mm,-2mm) {\ttfamily /app/data};
+  \draw[{Stealth}-{Stealth},very thick,ucblue] (13mm,0)--node[above]{\ttfamily -v} (61mm,0);
 \end{tikzpicture}
 \note{Minutes 48 to 50.
 So you've got an image with Python, the packages and \texttt{stats.py}. What it doesn't have is the ratings file. Start a container from it with no extra help, and there's no data to read.
@@ -338,10 +359,18 @@ Hands up when your first line says \texttt{rows: 100836}. When most hands are up
 \begin{frame}{Image Rebuild}
 \centering
 \begin{tikzpicture}
-\node[box] (e) {edit\\\ttfamily stats.py};
-  \node[hot,right=22mm of e] (b) {build\\again};
-  \node[box,right=22mm of b] (r) {run\\again};
-  \draw[arr] (e)--(b); \draw[arr] (b)--(r);
+  \node[file,minimum width=26mm,minimum height=11mm] (e) at (0,0) {\ttfamily stats.py};
+  \pic[ic=ucgold] at (45mm,-8mm) {icstack};
+  \pic[ic=ucblue] at (90mm,0) {icctr};
+  \pic at (90mm,0) {icplay};
+  \node[badge,anchor=south] at (0,11mm) {1};
+  \node[badge,anchor=south] at (45mm,11mm) {2};
+  \node[badge,anchor=south] at (90mm,11mm) {3};
+  \draw[arr] (e.east)--(31mm,0);
+  \draw[arr] (59mm,0)--(77mm,0);
+  \node[lbl] at (0,-14mm) {edit\\\ttfamily stats.py};
+  \node[lbl] at (45mm,-14mm) {build\\again};
+  \node[lbl] at (90mm,-14mm) {run\\again};
 \end{tikzpicture}
 
 \bigskip
@@ -391,10 +420,12 @@ git push
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (l) {laptop\\repository};
-  \node[hot,right=30mm of l] (g) {GitHub};
-  \draw[arr] (l)--node[above]{\ttfamily push} (g);
-\end{tikzpicture}\footnote{Source: \citeurl{git2026_push}}
+  \pic at (0,0) {iclaptop};
+  \pic[ic=ucnavy] at (60mm,-1mm) {iccloud};
+  \draw[arr] (14mm,0)--node[above]{\ttfamily push} (50mm,0);
+  \node[lbl] at (0,-14mm) {laptop\\repository};
+  \node[lbl] at (60mm,-14mm) {GitHub\footnotemark};
+\end{tikzpicture}\footnotetext{Source: \citeurl{git2026_push}}
 \note{Minutes 79 to 81.
 Your Dockerfile is part of the project, so it belongs in the history and on GitHub. These are your Week 3 commands, with one look first.
 
@@ -428,10 +459,14 @@ Anyone behind should finish the build and the mounted run first, since the commi
 \begin{frame}{Written Recipe}
 \centering
 \begin{tikzpicture}
-\node[box] (d) {\ttfamily Dockerfile};
-  \node[box,right=18mm of d] (b) {\ttfamily docker\\ \ttfamily build};
-  \node[hot,right=18mm of b] (r) {\ttfamily docker\\ \ttfamily run -v};
-  \draw[arr] (d)--(b); \draw[arr] (b)--(r);
+  \node[file,minimum width=26mm,minimum height=13mm] (d) at (0,0) {\ttfamily Dockerfile};
+  \pic[ic=ucgold] at (50mm,-8mm) {icstack};
+  \pic[ic=ucblue] at (100mm,0) {icctr};
+  \pic at (100mm,0) {icplay};
+  \draw[arr] (d.east)--node[above,align=center]{\ttfamily docker\\ \ttfamily build} (36mm,0);
+  \draw[arr] (64mm,0)--node[above,align=center]{\ttfamily docker\\ \ttfamily run -v} (88mm,0);
+  \node[lbl] at (50mm,-14mm) {image};
+  \node[lbl] at (100mm,-14mm) {container};
 \end{tikzpicture}
 
 \bigskip

@@ -16,9 +16,13 @@ Hi everyone, welcome back. Today's all about virtual environments and scripts. F
 \begin{frame}{Wrong Interpreter}
 \centering
 \begin{tikzpicture}
-  \node[box] (y) {yesterday\\pandas works};
-  \node[hot,right=36mm of y] (t) {today\\\ttfamily ModuleNotFoundError};
-  \draw[arr] (y)--node[above]{new terminal} (t);
+  \node[term,term title=yesterday,minimum width=40mm] (y) {pandas works\\ \strut};
+  \node[term,term title=today,minimum width=54mm,right=32mm of y] (t) {ModuleNotFoundError\\ \strut};
+  \node[circle,fill=green!50!black,draw=white,very thick,minimum size=7mm,inner sep=0pt] (ok) at (y.south east) {};
+  \draw[white,line width=1.5pt] ([shift={(-1.8mm,.2mm)}]ok.center)--++(1.2mm,-1.5mm)--++(2.6mm,3.2mm);
+  \node[circle,fill=red!75,draw=white,very thick,minimum size=7mm,inner sep=0pt] (no) at (t.south east) {};
+  \draw[white,line width=1.5pt] ([shift={(-1.6mm,-1.6mm)}]no.center)--++(3.2mm,3.2mm) ([shift={(-1.6mm,1.6mm)}]no.center)--++(3.2mm,-3.2mm);
+  \draw[arr] (y.east)--node[above]{new terminal} (t.west);
 \end{tikzpicture}
 
 \bigskip
@@ -52,13 +56,25 @@ So which of the two reads your file and carries out its lines? The interpreter. 
 
 \begin{frame}{VS Code}
 \centering
-\begin{tikzpicture}
-  \node[box,minimum height=24mm] (f) {file list\\\ttfamily movie-stats};
-  \node[box,right=4mm of f,minimum width=58mm,minimum height=24mm] (e) {editor\\\ttfamily stats.py};
-  \node[hot,below=3mm of e,minimum width=58mm] (t) {built-in terminal};
+\begin{tikzpicture}[scale=.85,transform shape]
+  \node[box,fill=ucnavy!8,minimum width=30mm,minimum height=24mm,anchor=north west] (s) at (0,0) {};
+  \node[anchor=north west,inner sep=2mm] at (s.north west) {\small file list};
+  \node[folder,font=\ttfamily\scriptsize,minimum width=25mm,minimum height=6mm,inner sep=2pt,anchor=north] at ([yshift=-9.5mm]s.north) {movie-stats};
+  \foreach \y/\w in {19.5/10} \draw[ucblue!40,line width=1.6pt,line cap=round] ([shift={(5mm,-\y mm)}]s.north west)--++(\w mm,0);
+  \node[box,fill=white,minimum width=58mm,minimum height=8mm,anchor=north west] (e) at ([xshift=2mm]s.north east) {};
+  \node[anchor=north west,inner sep=2mm] at (e.north west) {\small editor \texttt{stats.py}};
+  \node[term,term title=built-in terminal,font=\ttfamily\small,minimum width=58mm,anchor=north west] (t) at ([yshift=-7mm]e.south west) {\$ \_};
+  \begin{scope}[on background layer]
+    \node[draw=ucnavy,very thick,rounded corners=3pt,fill=ucblue!10,inner sep=2.5mm,fit=(s)(e)(t)] (w) {};
+    \fill[ucnavy,rounded corners=3pt] (w.north west) rectangle ([yshift=5.5mm]w.north east);
+    \fill[red!75] ([shift={(3mm,2.75mm)}]w.north west) circle(.9mm);
+    \fill[ucgold] ([shift={(7mm,2.75mm)}]w.north west) circle(.9mm);
+    \fill[green!60!black] ([shift={(11mm,2.75mm)}]w.north west) circle(.9mm);
+    \node[white,font=\scriptsize\sffamily\bfseries,anchor=west] at ([shift={(14mm,2.75mm)}]w.north west) {VS Code};
+  \end{scope}
 \end{tikzpicture}
 
-\bigskip
+\medskip
 Open the folder, add the Python extension, select the interpreter.\footnote{Source: \citeurl{microsoft2026_vscode_wsl}}\footnote{Source: \citeurl{visualstudio2026_mac_setup}}\footnote{Source: \citeurl{microsoft2026_vscode_python}}\footnote{Source: \citeurl{microsoft2026_vscode_python_envs}}\footnote{Source: \citeurl{microsoft2026_vscode_terminal}}
 \note{Minutes 4 to 7.
 You'll use three areas. The file list is on the left, the editor sits to its right, and underneath the editor is the built-in terminal.
@@ -113,9 +129,9 @@ When every hand is up, we move on to virtual environments.}
 \begin{frame}{Virtual Environments}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {class project A\\packages A};
-  \node[hot,right=14mm of a] (b) {\ttfamily movie-stats\\\ttfamily .venv};
-  \node[box,right=14mm of b] (c) {class project C\\packages C};
+  \room{a}{(0,0)}{box}{ucblue,ucgold,white}{class project A}{packages A}
+  \room{b}{(46mm,0)}{hot}{white,ucblue,ucblue!40}{\ttfamily movie-stats}{\ttfamily .venv}
+  \room{c}{(92mm,0)}{box}{ucgold,ucblue!40,ucblue}{class project C}{packages C}
 \end{tikzpicture}
 
 \bigskip
@@ -181,11 +197,13 @@ A likely slip is running line three before line two. pip then installs somewhere
 \begin{frame}{Virtual Environments}
 \centering
 \begin{tikzpicture}
-  \node[box] (t) {\ttfamily python3};
-  \node[hot,right=30mm of t,yshift=8mm] (a) {\ttfamily .venv\\has pandas};
-  \node[box,right=30mm of t,yshift=-8mm] (b) {system Python\\other packages};
-  \draw[arr] (t)--node[above,sloped]{active} (a);
-  \draw[arr] (t)--node[below,sloped]{inactive} (b);
+  \node[term,term title=Terminal] (t) {python3};
+  \node[hot,dashed,right=34mm of t,yshift=10mm,minimum width=40mm] (a) {\ttfamily .venv\\has pandas};
+  \node[box,dashed,right=34mm of t,yshift=-10mm,minimum width=40mm,fill=ucnavy!10,draw=ucnavy!50,text=ucnavy!70] (b) {system Python\\other packages};
+  \node[circle,fill=green!60!black,draw=white,very thick,minimum size=5mm] at ([xshift=5mm]a.east) {};
+  \node[circle,fill=gray!50,draw=white,very thick,minimum size=5mm] at ([xshift=5mm]b.east) {};
+  \draw[arr] (t.east)--node[above,sloped]{active} (a.west);
+  \draw[arr,dashed,ucnavy!45] (t.east)--node[below,sloped]{inactive} (b.west);
 \end{tikzpicture}
 
 \bigskip
@@ -245,9 +263,13 @@ When every hand is up, we turn the program into functions.}
 \begin{frame}{Script Functions}
 \centering
 \begin{tikzpicture}
-  \node[box,align=left] (c) {cell 1 load\\cell 2 count\\cell 3 average};
-  \node[hot,right=34mm of c,align=left] (f) {\ttfamily load\_ratings\\\ttfamily row\_count\\\ttfamily mean\_rating};
-  \draw[arr] (c)--node[above]{rewrite} (f);
+  \foreach \l [count=\i] in {cell 1 load,cell 2 count,cell 3 average} {
+    \node[box,fill=white,minimum width=36mm,minimum height=8mm,anchor=north west,align=left,inner xsep=4.5mm] (c\i) at (0,{-(\i-1)*10mm}) {\l};
+    \fill[ucblue,rounded corners=1pt] (c\i.north west) rectangle ([xshift=2.5mm]c\i.south west);}
+  \node[file,minimum width=52mm,minimum height=34mm,anchor=north west] (f) at (74mm,2mm) {};
+  \foreach \l [count=\i] in {load\_ratings,row\_count,mean\_rating}
+    \node[chip,fill=ucgold,text=ucnavy,minimum width=34mm] at ([yshift={-10mm-(\i-1)*8.5mm}]f.north) {\l};
+  \draw[arr] (38mm,-14mm)--node[above]{rewrite} (72mm,-14mm);
 \end{tikzpicture}
 
 \bigskip
@@ -345,11 +367,13 @@ When hands are up, we look at imports.}
 
 \begin{frame}{Script Imports}
 \centering
-\begin{tikzpicture}[node distance=6mm and 22mm]
-  \node[box,minimum width=48mm] (r) {\ttfamily python3 stats.py};
-  \node[box,minimum width=48mm,below=of r] (i) {\ttfamily from stats import};
+\begin{tikzpicture}[node distance=8mm and 22mm]
+  \node[term,term title=Terminal,minimum width=48mm] (r) {\$ python3 stats.py};
+  \node[file,minimum width=48mm,below=of r] (i) {\ttfamily from stats import};
   \node[hot,right=of r,minimum width=36mm] (y) {\ttfamily main \normalfont runs};
-  \node[hot,right=of i,minimum width=36mm] (n) {\ttfamily main \normalfont waits};
+  \node[box,right=of i,minimum width=36mm,fill=ucnavy!10] (n) {\ttfamily main \normalfont waits};
+  \node[bigbadge,right=2mm of y] (p1) {}; \pic at (p1.center) {play};
+  \node[bigbadge,fill=ucnavy,right=2mm of n] (p2) {}; \pic at (p2.center) {pause};
   \draw[arr] (r)--(y); \draw[arr] (i)--(n);
 \end{tikzpicture}
 \note{Minutes 65 to 67.
@@ -431,13 +455,11 @@ When every hand is up, we wrap up the day.}
 
 \begin{frame}{Wrong Interpreter}
 \centering
-\begin{tikzpicture}[node distance=7mm]
-  \node[box] (a) {\ttfamily venv};
-  \node[hot,right=of a] (b) {\ttfamily activate};
-  \node[box,right=of b] (c) {\ttfamily pip install};
-  \node[box,right=of c] (d) {\ttfamily pip freeze};
-  \node[box,right=of d] (e) {run script};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\begin{tikzpicture}
+  \draw[ucblue,line width=3pt,-{Stealth[length=4mm]}] (0,0)--(124mm,0);
+  \foreach \i/\l/\f/\t in {1/\ttfamily venv/ucblue/white,2/\ttfamily activate/ucgold/ucnavy,3/\ttfamily pip install/ucblue/white,4/\ttfamily pip freeze/ucblue/white,5/run script/ucblue/white} {
+    \node[bigbadge,fill=\f,text=\t] (s\i) at ({(\i-1)*27mm},0) {\i};
+    \node[anchor=north,font=\small] at ([yshift=-1.5mm]s\i.south) {\strut\l};}
 \end{tikzpicture}
 
 \bigskip

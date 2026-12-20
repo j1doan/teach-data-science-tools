@@ -37,11 +37,12 @@ Once the answers are read out, we move to the first lecture picture.}
 
 \begin{frame}{Terminal Messages}
 \centering
-\begin{tikzpicture}[node distance=44mm]
-  \node[box] (a) {you};
-  \node[hot,right=of a] (b) {computer};
-  \draw[arr] ([yshift=2mm]a.east)--node[above]{command} ([yshift=2mm]b.west);
-  \draw[arr] ([yshift=-2mm]b.west)--node[below]{reply} ([yshift=-2mm]a.east);
+\begin{tikzpicture}
+  \pic at (0,0) {person};
+  \node[anchor=north] at (0,-8mm) {you};
+  \node[term,term title=computer,anchor=west,minimum width=36mm] (b) at (62mm,0) {\$ \_\\ \strut};
+  \draw[arr] (12mm,3mm)--node[above]{command} ([yshift=3mm]b.west);
+  \draw[arr] ([yshift=-3mm]b.west)--node[below]{reply} (12mm,-3mm);
 \end{tikzpicture}
 
 \bigskip
@@ -62,11 +63,14 @@ So say the computer texts back \texttt{command not found}. Which part of your me
 
 \begin{frame}{Terminal Messages}
 \centering
-\begin{tikzpicture}[node distance=20mm]
-  \node[box] (a) {100,000\\ratings};
-  \node[box,right=of a] (b) {one typed\\line};
-  \node[hot,right=of b] (c) {average};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}
+  \pic at (0,0) {table};
+  \node[anchor=north,align=center] at (11mm,-1mm) {100,000\\ratings};
+  \node[term,term title=Terminal,font=\ttfamily\small,anchor=south west] (t) at (36mm,0) {\$ python3 stats.py};
+  \node[anchor=north,align=center] at ([yshift=-1mm]t.south) {one typed\\line};
+  \node[hot,anchor=south west] (c) at ([xshift=12mm]t.south east) {average};
+  \draw[arr] (24mm,5mm)--([yshift=5mm]t.south west);
+  \draw[arr] ([yshift=5mm]t.south east)--([yshift=5mm]c.south west);
 \end{tikzpicture}
 
 \bigskip
@@ -108,10 +112,12 @@ So which command shows the names inside \texttt{data}, and which shows the text 
 
 \begin{frame}{Reading Files}
 \centering
-\begin{tikzpicture}[node distance=24mm]
-  \node[box,minimum height=32mm,minimum width=34mm] (a) {large file\\\ttfamily ratings.csv};
-  \node[hot,right=of a] (b) {first\\10 lines};
-  \draw[arr] (a)--node[above]{\ttfamily head} (b);
+\begin{tikzpicture}
+  \sheet{a}{(0,0)}{30mm}{ucgold,ucgold,ucblue!35,ucblue!35,ucblue!35,ucblue!35}
+  \sheet{b}{(60mm,6mm)}{18mm}{ucgold,ucgold,ucgold}
+  \draw[arr] (14mm,6mm)--node[above]{\ttfamily head} (46mm,6mm);
+  \node[anchor=north,align=center] at (0,-16mm) {large file\\\ttfamily ratings.csv};
+  \node[anchor=north,align=center] at ([yshift=-1mm]b.south) {first\\10 lines};
 \end{tikzpicture}
 
 \bigskip
@@ -133,11 +139,15 @@ Here's a puzzle. The header takes one line and there are 100836 ratings, one per
 
 \begin{frame}{Reading Files}
 \centering
-\begin{tikzpicture}[node distance=16mm]
-  \node[box] (a) {all lines of\\\ttfamily movies.csv};
-  \node[hot,right=of a] (g) {\ttfamily grep Comedy};
-  \node[box,right=of g] (b) {matching\\lines};
-  \draw[arr] (a)--(g); \draw[arr] (g)--(b);
+\begin{tikzpicture}
+  \sheet{a}{(0,0)}{26mm}{ucblue!35,ucgold,ucblue!35,ucblue!35,ucgold}
+  \draw[fill=ucgold,draw=ucnavy,very thick,rounded corners=1pt] (28mm,5mm)--(52mm,5mm)--(43mm,-4mm)--(43mm,-9mm)--(37mm,-9mm)--(37mm,-4mm)--cycle;
+  \node[anchor=south] at (40mm,6mm) {\ttfamily grep Comedy};
+  \sheet{b}{(68mm,0)}{14mm}{ucgold,ucgold}
+  \draw[arr] (14mm,0)--(31mm,0);
+  \draw[arr] (44mm,-6mm)--(54mm,-6mm);
+  \node[anchor=north,align=center] at (0,-14mm) {all lines of\\\ttfamily movies.csv};
+  \node[anchor=north,align=center] at (68mm,-8mm) {matching\\lines};
 \end{tikzpicture}
 
 \bigskip
@@ -193,11 +203,13 @@ When every hand is up, we look at how to look things up.}
 
 \begin{frame}{Program Documentation}
 \centering
-\begin{tikzpicture}[node distance=8mm and 26mm]
-  \node[box] (s) {shell command};
-  \node[box,below=of s] (p) {Python name};
-  \node[hot,right=of s] (a) {\ttfamily --help, man};
-  \node[hot,right=of p] (b) {\ttfamily help()};
+\begin{tikzpicture}
+  \node[box,minimum width=34mm,minimum height=13mm] (s) {shell command};
+  \node[box,minimum width=34mm,minimum height=13mm,below=8mm of s] (p) {Python name};
+  \node[file,fill=ucgold!45,minimum width=40mm,minimum height=13mm,right=30mm of s] (a) {\ttfamily --help, man};
+  \node[file,fill=ucgold!45,minimum width=40mm,minimum height=13mm,right=30mm of p] (b) {\ttfamily help()};
+  \node[bigbadge,fill=ucnavy,anchor=east] at ([xshift=-1.5mm]s.west) {>\_};
+  \node[bigbadge,anchor=east] at ([xshift=-1.5mm]p.west) {Py};
   \draw[arr] (s)--(a); \draw[arr] (p)--(b);
 \end{tikzpicture}
 
@@ -259,13 +271,16 @@ When hands are up, we start on the project program.}
 
 \begin{frame}{Script Arguments}
 \centering
-\begin{tikzpicture}[node distance=5mm]
-  \node[box] (a) {\ttfamily python3};
-  \node[box,right=of a] (b) {\ttfamily stats.py};
-  \node[hot,right=of b] (c) {\ttfamily data/ratings.csv};
-  \node[below=3mm of a] {program};
-  \node[below=3mm of b] {\ttfamily sys.argv[0]};
-  \node[below=3mm of c] {\ttfamily sys.argv[1]};
+\begin{tikzpicture}
+  \node[chip] (a) {python3};
+  \node[chip,right=9mm of a] (b) {stats.py};
+  \node[chip,right=9mm of b,fill=ucgold,text=ucnavy] (c) {data/ratings.csv};
+  \begin{scope}[on background layer]
+    \node[term,term title=Terminal,fit=(a)(b)(c),inner xsep=3mm,inner ysep=3mm] (t) {};
+  \end{scope}
+  \foreach \n/\l in {a/program,b/\ttfamily sys.argv[0],c/\ttfamily sys.argv[1]} {
+    \draw[ucblue,very thick,-{Stealth[length=2mm]}] ([yshift=-3.5mm]\n.south |- t.south)--(\n.south |- t.south);
+    \node[anchor=north] at ([yshift=-3.5mm]\n.south |- t.south) {\strut\l};}
 \end{tikzpicture}
 
 \bigskip
@@ -447,10 +462,13 @@ When hands are up, we wrap up the day.}
 
 \begin{frame}{Terminal Messages}
 \centering
-\begin{tikzpicture}[node distance=12mm]
-  \node[box] (a) {read\\\ttfamily cat, head, grep};
-  \node[box,right=of a] (b) {look up\\\ttfamily --help, man};
-  \node[hot,right=of b] (c) {run\\\ttfamily python3 stats.py};
+\begin{tikzpicture}[node distance=7mm,card/.style={box,minimum width=39mm,minimum height=17mm,font=\small}]
+  \node[card] (a) {read\\\ttfamily cat, head, grep};
+  \node[card,right=of a] (b) {look up\\\ttfamily --help, man};
+  \node[card,hot,minimum width=39mm,minimum height=17mm,right=of b] (c) {run\\\ttfamily python3 stats.py};
+  \ibadge{ia}{a}{eye}
+  \ibadge{ib}{b}{look}
+  \ibadge[ucnavy]{ic}{c}{play}
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 

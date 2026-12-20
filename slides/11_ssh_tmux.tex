@@ -20,9 +20,16 @@ Announcements come first. Open the web folder, double-click \texttt{w06-tue.html
 \begin{frame}{Closed Lid}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {two-hour job\\on a laptop};
-  \node[hot,right=40mm of a] (b) {job ends\\unfinished};
-  \draw[arr] (a)--node[above]{lid closes} (b);
+  \pic at (0,6mm) {iclaptop};
+  \draw[ucnavy,thick,fill=ucblue!10] (-11mm,-8mm) rectangle (11mm,-4mm);
+  \fill[ucgold,draw=ucnavy,thick] (-11mm,-8mm) rectangle (7mm,-4mm);
+  \fill[ucnavy,rounded corners=1pt] (59mm,-1mm) rectangle (81mm,1.5mm);
+  \fill[ucblue,rounded corners=1pt] (60.5mm,1.5mm) rectangle (79.5mm,3.5mm);
+  \draw[ucnavy,thick,fill=ucblue!10] (59mm,-8mm) rectangle (81mm,-4mm);
+  \fill[ucgold,draw=ucnavy,thick] (59mm,-8mm) rectangle (67mm,-4mm);
+  \draw[arr] (14mm,0)--node[above]{lid closes} (55mm,0);
+  \node[lbl] at (0,-14mm) {two-hour job\\on a laptop};
+  \node[lbl] at (70mm,-14mm) {job ends\\unfinished};
 \end{tikzpicture}
 
 \bigskip
@@ -55,11 +62,15 @@ So which remote machine are we using, and what kind of system is it part of?}
 \begin{frame}{Remote Machines}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop};
-  \node[hot,right=26mm of a] (b) {DSMLP\\login machine};
-  \node[box,right=20mm of b] (c) {cluster\\computers};
-  \draw[arr] (a)--node[above]{SSH} (b);
-  \draw[arr] (b)--(c);
+  \pic at (0,0) {iclaptop};
+  \fill[ucgold!35,rounded corners=3pt] (35mm,-10mm) rectangle (59mm,10mm);
+  \pic at (47mm,-8mm) {icserver};
+  \foreach \x in {86,98,110}{\pic[scale=.6] at (\x mm,-8mm) {icserver};}
+  \draw[arr] (14mm,0)--node[above]{SSH} (33mm,0);
+  \draw[arr] (60mm,0)--(79mm,0);
+  \node[lbl,anchor=north] at (0,-11.5mm) {laptop};
+  \node[lbl,anchor=north] at (47mm,-11.5mm) {DSMLP\\login machine};
+  \node[lbl,anchor=north] at (98mm,-11.5mm) {cluster\\computers};
 \end{tikzpicture}
 
 \bigskip
@@ -82,9 +93,13 @@ Why do you think a course would use a shared cluster instead of asking everyone 
 \begin{frame}{SSH Login}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {your laptop\\buttons};
-  \node[hot,right=40mm of a] (b) {remote machine\\does the work};
-  \draw[arr] (a)--node[above]{SSH} (b);
+  \pic at (0,0) {iclaptop};
+  \fill[ucgold!35,rounded corners=3pt] (59mm,-10mm) rectangle (83mm,10mm);
+  \pic at (71mm,-8mm) {icserver};
+  \draw[ucblue!25,line width=6mm,line cap=round] (17mm,0)--(50mm,0);
+  \draw[arr,ucnavy,dashed] (17mm,0)--node[above=4mm,text=ucblue]{SSH} (50mm,0);
+  \node[lbl,anchor=north] at (0,-11.5mm) {your laptop\\buttons};
+  \node[lbl,anchor=north] at (71mm,-11.5mm) {remote machine\\does the work};
 \end{tikzpicture}
 
 \bigskip
@@ -146,11 +161,15 @@ TAs, ask each student to point at the prompt and name the computer. If an accoun
 \begin{frame}{Project Clone}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop\\\ttfamily movie-stats};
-  \node[box,right=22mm of a] (b) {GitHub\\copy};
-  \node[hot,right=22mm of b] (c) {DSMLP\\\ttfamily movie-stats};
-  \draw[arr] (a)--node[above]{\ttfamily push} (b);
-  \draw[arr] (b)--node[above]{\ttfamily clone} (c);
+  \pic at (0,0) {iclaptop};
+  \pic[ic=ucnavy] at (50mm,-1mm) {iccloud};
+  \fill[ucgold!35,rounded corners=3pt] (89mm,-10mm) rectangle (113mm,10mm);
+  \pic at (101mm,-8mm) {icserver};
+  \draw[arr] (14mm,0)--node[above]{\ttfamily push} (39mm,0);
+  \draw[arr] (61mm,0)--node[above]{\ttfamily clone} (88mm,0);
+  \node[lbl,anchor=north] at (0,-11.5mm) {laptop\\\ttfamily movie-stats};
+  \node[lbl,anchor=north] at (50mm,-11.5mm) {GitHub\\copy};
+  \node[lbl,anchor=north] at (101mm,-11.5mm) {DSMLP\\\ttfamily movie-stats};
 \end{tikzpicture}
 \note{Minutes 18 to 20.
 Now your code has to get over there, and you've already built half the route. Back in Week 3 you pushed your \texttt{movie-stats} repository to GitHub, so GitHub has a copy with the full history. The remote machine can download it with one command, \texttt{git clone}.
@@ -173,10 +192,10 @@ Cloning into 'movie-stats'...
  ...
 $ cd movie-stats
 $ ls
-\end{lstlisting}\footnote{Source: \citeurl{github2026_git_clone}}
+\end{lstlisting}
 
-\bigskip
-GitHub sign-in on DSMLP\footnote{Source: \citeurl{github2021_password_auth}}
+\medskip
+GitHub sign-in on DSMLP\footnote{Source: \citeurl{github2026_git_clone}}\textsuperscript{,}\footnote{Source: \citeurl{github2021_password_auth}}
 \note{Minutes 20 to 22.
 Log in first, so these run on the remote machine. The two lines starting at \texttt{git clone} are really one command, and the backslash at the end of the first line says it keeps going. You've got \texttt{git clone}, your repository's address, then the folder name \texttt{movie-stats}. Replace \texttt{ORG} with the course organization name from the board and \texttt{USERNAME} with your GitHub user name, which might not match your campus account name.
 
@@ -231,10 +250,13 @@ Hands up when your message matches. When most hands are up, we'll talk about cop
 \begin{frame}{File Copies}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {laptop\\\ttfamily data/};
-  \node[hot,right=44mm of a] (b) {DSMLP\\\ttfamily movie-stats/};
-  \draw[arr] (a) to[bend left=15] node[above]{\ttfamily scp -r} (b);
-  \draw[arr] (b) to[bend left=15] node[below]{\ttfamily scp} (a);
+  \pic at (0,0) {iclaptop};
+  \fill[ucgold!35,rounded corners=3pt] (69mm,-10mm) rectangle (93mm,10mm);
+  \pic at (81mm,-8mm) {icserver};
+  \draw[arr] (14mm,2mm) to[bend left=15] node[above]{\ttfamily scp -r} (66mm,2mm);
+  \draw[arr] (66mm,-2mm) to[bend left=15] node[below]{\ttfamily scp} (14mm,-2mm);
+  \node[lbl,anchor=north] at (0,-11.5mm) {laptop\\\ttfamily data/};
+  \node[lbl,anchor=north] at (81mm,-11.5mm) {DSMLP\\\ttfamily movie-stats/};
 \end{tikzpicture}
 \note{Minutes 30 to 32.
 Your program made it over, but the dataset is still at home. To move files over SSH we use \texttt{scp}, short for secure copy. It works like \texttt{cp} from Week 1, with the source first and the destination second.
@@ -289,9 +311,15 @@ TAs, ask each student which side of the command is the source. Nobody needs to o
 \begin{frame}{Tmux Sessions}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {start the\\washer};
-  \node[hot,right=40mm of a] (b) {laundry\\keeps running};
-  \draw[arr] (a)--node[above]{walk away} (b);
+  \foreach \x in {0,78}{
+    \draw[ucnavy,thick,fill=ucblue!25,rounded corners=2pt] (\x mm,0)++(-8mm,-8mm) rectangle ++(16mm,16mm);
+    \fill[ucgold,draw=ucnavy,thick] (\x mm,0)++(-5mm,5mm)circle(1mm);
+    \draw[ucnavy,very thick,fill=white] (\x mm,-1.5mm) circle(4.5mm);}
+  \draw[ucgold,very thick,-{Stealth}] (78mm,-1.5mm)++(150:2.4mm) arc(150:400:2.4mm);
+  \pic at (40mm,-4mm) {icperson};
+  \draw[arr] (10mm,4mm)--node[above]{walk away} (68mm,4mm);
+  \node[lbl] at (0,-14mm) {start the\\washer};
+  \node[lbl] at (78mm,-14mm) {laundry\\keeps running};
 \end{tikzpicture}
 
 \bigskip
@@ -415,12 +443,16 @@ Hands up when both times are written. When everyone's done, we'll wrap up.}
 
 \begin{frame}{Closed Lid}
 \centering
-\begin{tikzpicture}[node distance=7mm]
-  \node[box] (s) {\ttfamily ssh};
-  \node[box,right=of s] (g) {\ttfamily git clone};
-  \node[box,right=of g] (c) {\ttfamily scp};
-  \node[hot,right=of c] (t) {\ttfamily tmux};
-  \draw[arr] (s)--(g); \draw[arr] (g)--(c); \draw[arr] (c)--(t);
+\begin{tikzpicture}
+  \draw[ucblue!30,line width=4mm,line cap=round] (0,0)--(102mm,0);
+  \node[badge] at (0,0) {1};
+  \node[badge] at (34mm,0) {2};
+  \node[badge] at (68mm,0) {3};
+  \node[badge,fill=ucgold,draw=ucnavy,text=ucnavy] at (102mm,0) {4};
+  \node[lbl,font=\ttfamily\small] at (0,-9mm) {ssh};
+  \node[lbl,font=\ttfamily\small] at (34mm,-9mm) {git clone};
+  \node[lbl,font=\ttfamily\small] at (68mm,-9mm) {scp};
+  \node[lbl,font=\ttfamily\small] at (102mm,-9mm) {tmux};
 \end{tikzpicture}
 
 \bigskip

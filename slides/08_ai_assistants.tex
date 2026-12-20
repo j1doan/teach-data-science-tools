@@ -36,9 +36,15 @@ The cue that we're done is that every pen is down. Then open your laptop, activa
 \begin{frame}{Confident Classmate}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {fast, confident\\classmate};
-  \node[hot,right=34mm of a] (b) {answer key};
-  \draw[arr] (a)--node[above]{answer} node[below]{checked by} (b);
+  \person{0mm}{0mm}{ucblue}
+  \begin{scope}[shift={(78mm,0mm)},x=1mm,y=1mm]
+    \draw[ucnavy,very thick,fill=ucgold,rounded corners=2pt](-10,-9)rectangle(10,10);
+    \fill[ucnavy,rounded corners=1pt](-4,8)rectangle(4,12);
+    \foreach \cy in {4,-1,-6}{\draw[ucnavy,very thick,line cap=round,line join=round](-7,\cy)--(-5.8,{\cy-1.4})--(-3.6,{\cy+1.6});\draw[ucnavy,thick,line cap=round](-1,\cy)--(7,\cy);}
+  \end{scope}
+  \node[lab] at (0mm,-9.5mm) {fast, confident\\classmate};
+  \node[hlab] at (78mm,-12mm) {answer key};
+  \draw[arr] (11mm,0mm)--node[above]{answer} node[below]{checked by} (65mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -63,10 +69,13 @@ An AI coding assistant is a program inside VS Code that writes code or explains 
 \bigskip
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {typed\\request};
-  \node[box,right=18mm of a] (b) {assistant};
-  \node[hot,right=18mm of b] (c) {code or\\explanation};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \draw[ucblue,very thick,fill=ucblue!8,rounded corners=4pt,line join=round,drop shadow={shadow xshift=.6mm,shadow yshift=-.6mm,fill=ucnavy!35}](-12mm,-6.5mm)--(-12mm,6.5mm)--(12mm,6.5mm)--(12mm,-6.5mm)--(-3mm,-6.5mm)--(-7mm,-11.5mm)--(-8mm,-6.5mm)--cycle;
+  \node[align=center] at (0mm,0mm) {typed\\request};
+  \robot{46mm}{0mm}{ucblue}
+  \node[lab] at (46mm,-9.5mm) {assistant};
+  \draw[ucnavy,very thick,fill=ucgold,rounded corners=4pt,line join=round,drop shadow={shadow xshift=.6mm,shadow yshift=-.6mm,fill=ucnavy!35}](83mm,-6.5mm)--(83mm,-2.5mm)--(77mm,0mm)--(83mm,2.5mm)--(83mm,6.5mm)--(113mm,6.5mm)--(113mm,-6.5mm)--cycle;
+  \node[align=center] at (98mm,0mm) {code or\\explanation};
+  \draw[arr] (13mm,0mm)--(34mm,0mm); \draw[arr] (59mm,0mm)--(75mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -106,12 +115,22 @@ Which detail is missing from the request \texttt{make my code better}? Pretty mu
 
 \begin{frame}{Assistant Requests}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {read};
-  \node[box,right=of a] (b) {run};
-  \node[box,right=of b] (c) {compare};
-  \node[hot,right=of c] (d) {keep or undo};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\begin{tikzpicture}
+  \foreach \cx/\cstyle/\ct/\ck in {0mm/wbox/{read}/1,33mm/wbox/{run}/2,66mm/wbox/{compare}/3,99mm/hot/{keep or undo}/4}{
+    \node[\cstyle,minimum width=26mm,minimum height=18mm](c\ck)at(\cx,0mm){};
+    \node[font=\small,align=center,text=ucnavy]at(\cx,-5.8mm){\ct};}
+  \begin{scope}[shift={(0mm,2.5mm)},x=1mm,y=1mm]
+    \draw[ucnavy,very thick](-7,0)..controls(-3,5.5)and(3,5.5)..(7,0)..controls(3,-5.5)and(-3,-5.5)..(-7,0);
+    \draw[ucnavy,thick,fill=ucblue](0,0)circle(2.4mm);\fill[white](.8,.8)circle(.6mm);
+  \end{scope}
+  \begin{scope}[shift={(33mm,2.5mm)},x=1mm,y=1mm]
+    \draw[ucnavy,very thick,fill=ucblue](0,0)circle(4mm);\fill[white](-1.5,-2.3)--(2.6,0)--(-1.5,2.3)--cycle;
+  \end{scope}
+  \begin{scope}[shift={(66mm,2.5mm)},x=1mm,y=1mm]
+    \fill[ucnavy,rounded corners=.5pt](-6,1.2)rectangle(6,2.8);\fill[ucnavy,rounded corners=.5pt](-6,-2.8)rectangle(6,-1.2);
+  \end{scope}
+  \okic{94mm}{2.5mm}\noic{104mm}{2.5mm}
+  \draw[arr](c1)--(c2);\draw[arr](c2)--(c3);\draw[arr](c3)--(c4);
 \end{tikzpicture}
 
 \bigskip
@@ -131,9 +150,17 @@ Suppose it says \texttt{RATINGS.head(1)} holds one column. How would you check? 
 \begin{frame}{Private Text}
 \centering
 \begin{tikzpicture}
-  \node[box,align=left] (a) {passwords and keys\\the \texttt{data} folder\\other people's details};
-  \node[hot,right=30mm of a] (b) {assistant};
-  \draw[arr] (a)--node[above]{\Large$\times$}(b);
+  \node[box,align=left,font=\small,minimum height=24mm,minimum width=58mm] (a) at (0mm,0mm) {\hspace*{14mm}passwords and keys\\\hspace*{14mm}the \texttt{data} folder\\\hspace*{14mm}other people's details};
+  \begin{scope}[shift={(-21mm,0mm)},x=1mm,y=1mm]
+    \draw[ucnavy,line width=1.1mm](-3,0)--(-3,3)arc(180:0:3mm)--(3,0);
+    \draw[ucnavy,very thick,fill=ucgold,rounded corners=1.5pt](-5,-6)rectangle(5,0);\fill[ucnavy](0,-3)circle(.9mm);
+  \end{scope}
+  \robot{96mm}{0mm}{ucgold}
+  \node[lab] at (96mm,-9.5mm) {assistant};
+  \draw[arr] (a.east)--(84mm,0mm);
+  \begin{scope}[shift={(62mm,0mm)},x=1mm,y=1mm]
+    \fill[white](0,0)circle(6.5mm);\draw[red!75!black,line width=1.6mm](0,0)circle(5.5mm);\draw[red!75!black,line width=1.6mm](-3.9,3.9)--(3.9,-3.9);
+  \end{scope}
 \end{tikzpicture}
 
 \bigskip
@@ -257,12 +284,13 @@ $ git diff
  ...
 \end{lstlisting}
 
-\bigskip
+\medskip
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {last commit};
-  \node[hot,right=36mm of a] (b) {file now};
-  \draw[<->,thick] (a)--node[above]{\ttfamily git diff} (b);
+  \pg{0mm}{red!65}\pg{75mm}{green!60!black}
+  \node[lab,minimum height=8mm] at (0mm,-12.5mm) {last commit};
+  \node[hlab,minimum height=8mm] at (75mm,-12.5mm) {file now};
+  \draw[<->,very thick,ucblue] (15mm,0mm)--node[above]{\ttfamily git diff} (60mm,0mm);
 \end{tikzpicture}
 \note{Minutes 36 to 38.
 You've met \texttt{git diff} in the Git meetings. As the arrow shows, it compares your saved files with what Git last recorded, and lines starting with a plus sign are new. Since you committed the tests a moment ago, the diff shows the new answer and nothing else of yours. The dots stand for header lines the slide leaves out. If a viewer stays open, press \texttt{q}.
@@ -285,9 +313,10 @@ git status
 \bigskip
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {changed\\\ttfamily stats.py};
-  \node[hot,right=36mm of a] (b) {last committed\\\ttfamily stats.py};
-  \draw[arr] (a)--node[above]{\ttfamily restore} (b);
+  \pg{0mm}{red!65}\pg{75mm}{ucblue!30}
+  \node[lab,minimum width=27mm] at (0mm,-13.5mm) {changed\\\ttfamily stats.py};
+  \node[hlab,minimum width=27mm] at (75mm,-13.5mm) {last committed\\\ttfamily stats.py};
+  \draw[arr] (15mm,0mm)--node[above]{\ttfamily restore} (60mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -360,9 +389,17 @@ Change no other code.
 
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {name and input};
-  \node[box,right=8mm of a] (b) {return value};
-  \node[hot,right=8mm of b] (c) {limits};
+  \foreach \cx/\cstyle/\ct in {0mm/wbox/{name and\\input},43mm/wbox/{return\\value},86mm/hot/{limits}}{
+    \node[\cstyle,minimum width=38mm,minimum height=12mm]at(\cx,0mm){};
+    \node[anchor=east,align=right,font=\small,text=ucnavy]at({\cx+16mm},0mm){\ct};}
+  \node[draw=ucnavy,very thick,fill=ucgold,rounded corners=2pt,font=\ttfamily\bfseries\small,inner sep=2pt,text=ucnavy] at (-10.5mm,0mm){f(x)};
+  \begin{scope}[shift={(32.5mm,0mm)},x=1mm,y=1mm]
+    \draw[ucnavy,very thick,fill=ucblue,rounded corners=1pt](-6,-2.5)rectangle(-1,2.5);\draw[-{Stealth[length=2.2mm]},ucnavy,very thick](1,0)--(6,0);
+  \end{scope}
+  \begin{scope}[shift={(75.5mm,0mm)},x=1mm,y=1mm]
+    \draw[ucnavy,very thick,fill=white,rounded corners=1pt](-6.5,-2.5)rectangle(6.5,2.5);
+    \foreach \rt in {-4,-1.3,1.4,4}{\draw[ucnavy,thick](\rt,2.5)--(\rt,.3);}
+  \end{scope}
 \end{tikzpicture}
 \note{Minutes 50 to 52.
 Now for the request you'll really send. Compare it with something like \texttt{count ratings}, and notice what each line settles.
@@ -476,13 +513,13 @@ Hands down and eyes up. Let's finish with the review routine.}
 
 \begin{frame}{Confident Classmate}
 \centering
-\begin{tikzpicture}[node distance=9mm]
-  \node[box] (t) {tests};
-  \node[box,right=of t] (q) {request};
-  \node[box,right=of q] (d) {\ttfamily git diff};
-  \node[box,right=of d] (p) {\ttfamily pytest};
-  \node[hot,right=of p] (k) {commit or\\\ttfamily restore};
-  \draw[arr] (t)--(q); \draw[arr] (q)--(d); \draw[arr] (d)--(p); \draw[arr] (p)--(k);
+\begin{tikzpicture}
+  \draw[ucblue!40,line width=2.2mm,line cap=round](0mm,0mm)--(96mm,0mm);
+  \foreach \cx/\cn/\ct in {0mm/1/{tests},24mm/2/{request},48mm/3/{\ttfamily git diff},72mm/4/{\ttfamily pytest},96mm/5/{commit or\\\ttfamily restore}}{
+    \node[badge,minimum size=10mm](n\cn)at(\cx,0mm){\cn};
+    \node[font=\small,align=center,text=ucnavy,anchor=north]at(\cx,-7.5mm){\ct};}
+  \node[badge,minimum size=10mm,fill=ucgold,text=ucnavy,draw=ucnavy] at (96mm,0mm){5};
+  \draw[arr,dashed](n5.north).. controls +(0,14mm) and +(0,14mm) ..(n1.north);
 \end{tikzpicture}
 
 \bigskip

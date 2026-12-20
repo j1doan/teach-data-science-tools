@@ -18,9 +18,11 @@ Keep your laptop charged, since some downloads take a while, and keep it close, 
 \begin{frame}{Machine Differences}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {Laptop A\\program runs};
-  \node[hot,right=36mm of a] (b) {Laptop B\\program stops};
-  \draw[arr] (a)--node[above]{same code} (b);
+  \lap{0mm}{0mm}{ucblue!12}\okic{0mm}{2mm}
+  \lap{70mm}{0mm}{ucblue!12}\noic{70mm}{2mm}
+  \node[labs] at (0mm,-8mm) {Laptop A\\program runs};
+  \node[hlabs] at (70mm,-8mm) {Laptop B\\program stops};
+  \draw[arr] (15mm,0mm)--node[above]{same code} (55mm,0mm);
 \end{tikzpicture}
 
 \bigskip
@@ -106,11 +108,12 @@ Hands up once the check turns green. When most hands are up, we'll move on to wh
 \begin{frame}{Recipe and Meal}
 \centering
 \begin{tikzpicture}
-\node[hot] (i) {recipe\\image};
-  \node[box,right=34mm of i] (b) {meal 2\\container};
-  \node[box,above=3mm of b] (a) {meal 1\\container};
-  \node[box,below=3mm of b] (c) {meal 3\\container};
-  \draw[arr] (i)--(a); \draw[arr] (i)--(b); \draw[arr] (i)--(c);
+  \layers{0mm}{0mm}{1}
+  \node[hlabs] at (0mm,-9mm) {recipe\\image};
+  \foreach \cy/\cn in {12/1,0/2,-12/3}{
+    \ctr{62mm}{\cy mm}{ucblue}{5}
+    \node[font=\small,anchor=west,align=left,text=ucnavy] at (78mm,\cy mm){meal \cn\\container};
+    \draw[arr](11mm,0mm)--(48.5mm,\cy mm);}
 \end{tikzpicture}
 
 \medskip
@@ -135,9 +138,15 @@ A container is one running copy of an image.
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (i) {image\\stays on disk};
-  \node[hot,right=30mm of i] (c) {container\\runs, then stops};
-  \draw[arr] (i)--node[above]{\ttfamily run} (c);
+  \fill[ucnavy,rounded corners=1pt](-13mm,-10.5mm)rectangle(13mm,-8.3mm);
+  \layers{0mm}{0mm}{1}
+  \node[labs] at (0mm,-11.5mm) {image\\stays on disk};
+  \ctr{70mm}{0mm}{ucblue}{6}
+  \begin{scope}[shift={(70mm,0mm)},x=1mm,y=1mm]
+    \fill[ucgold](-8,-3)--(-2,0)--(-8,3)--cycle;\fill[ucgold](3,-3)rectangle(9,3);
+  \end{scope}
+  \node[hlabs] at (70mm,-8mm) {container\\runs, then stops};
+  \draw[arr] (16mm,0mm)--node[above]{\ttfamily run} (55mm,0mm);
 \end{tikzpicture}
 \note{Minutes 22 to 25.
 It fits in one line. A container is one running copy of an image. You make that copy with \texttt{docker run} followed by the image's name, which is the arrow in the picture.
@@ -165,9 +174,11 @@ docker images
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (r) {download\\site};
-  \node[hot,right=30mm of r] (l) {images on\\your laptop};
-  \draw[arr] (r)--node[above]{\ttfamily pull} (l);
+  \cld{0mm}{0mm}{ucblue!25}
+  \node[labs] at (0mm,-9mm) {download\\site};
+  \lap{70mm}{0mm}{ucblue!12}\layers{70mm}{2mm}{.5}
+  \node[hlabs] at (70mm,-9mm) {images on\\your laptop};
+  \draw[arr] (14mm,0mm)--node[above]{\ttfamily pull} (56mm,0mm);
 \end{tikzpicture}
 \note{Minutes 25 to 28.
 To find out, type \texttt{docker images}. It lists the images stored on your laptop. You should see an entry for \texttt{hello-world} with a name, a short identifier and a size. Look for that name. This command only looks, so it changes nothing.
@@ -224,8 +235,10 @@ One meal. The recipe's still on your disk. Run the command as often as you like.
 \begin{frame}{Container Runs}
 \centering
 \begin{tikzpicture}
-\node[box] (t) {terminal prompt\\docker commands};
-  \node[hot,right=34mm of t] (p) {\ttfamily >{}>{}> \normalfont prompt\\Python code};
+  \node[term,term title=Terminal,minimum width=34mm,minimum height=13mm] (t) at (0mm,0mm) {\$ \_};
+  \node[term,term title=python,minimum width=34mm,minimum height=13mm] (p) at (88mm,0mm) {>{}>{}> \_};
+  \node[labs] at (0mm,-9mm) {terminal prompt\\docker commands};
+  \node[hlabs] at (88mm,-9mm) {\ttfamily >{}>{}> \normalfont prompt\\Python code};
   \draw[arr] ([yshift=3mm]t.east)--node[above]{\ttfamily run -it} ([yshift=3mm]p.west);
   \draw[arr] ([yshift=-3mm]p.west)--node[below]{\ttfamily exit()} ([yshift=-3mm]t.east);
 \end{tikzpicture}
@@ -252,12 +265,19 @@ docker ps -a
 \bigskip
 Running containers, then all containers\footnote{Source: \citeurl{docker2026_container_ls}; \citeurl{docker2026_container_run}}
 
-\bigskip
+\medskip
 \centering
 \begin{tikzpicture}
-\node[hot] (r) {running};
-  \node[box,right=30mm of r] (s) {stopped};
-  \draw[arr] (r)--node[above]{program ends} (s);
+  \foreach \cx/\cstyle/\ct/\ck in {0mm/hot/running/1,66mm/wbox/stopped/2}{
+    \node[\cstyle,minimum width=28mm,minimum height=22mm](s\ck)at(\cx,0mm){};
+    \node[font=\small,text=ucnavy]at(\cx,-7.5mm){\ct};}
+  \begin{scope}[shift={(0mm,3.5mm)},x=1mm,y=1mm]
+    \fill[ucnavy](0,0)circle(5mm);\fill[white](-1.8,-2.8)--(3.2,0)--(-1.8,2.8)--cycle;
+  \end{scope}
+  \begin{scope}[shift={(66mm,3.5mm)},x=1mm,y=1mm]
+    \fill[ucnavy](0,0)circle(5mm);\fill[white,rounded corners=.5pt](-2.5,-2.5)rectangle(2.5,2.5);
+  \end{scope}
+  \draw[arr](s1)--node[above]{program ends}(s2);
 \end{tikzpicture}
 \note{Minutes 43 to 45.
 How do you see containers? \texttt{docker ps} lists the ones running right now. Add \texttt{-a}, for all, and you get the stopped ones too. Each entry shows an identifier, the image it came from, the command, a status and a name. If you don't give a name, Docker invents one.
@@ -295,12 +315,23 @@ Instructor demonstration\footnote{Source: \citeurl{docker2026_container_logs}}
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[hot] (r) {running};
-  \node[box,right=26mm of r] (s) {stopped};
-  \node[box,right=26mm of s] (g) {removed};
+  \tikzset{cb/.append style={minimum width=33mm,minimum height=13mm}}
+  \node[hot,cb] (r) at (0mm,0mm) {};
+  \node[box,cb] (s) at (47mm,0mm) {};
+  \node[box,cb,dashed] (g) at (94mm,0mm) {};
+  \node[box,cb] (l) at (0mm,-22mm) {};
+  \foreach \nn/\tt in {r/running,s/stopped,g/removed}{\node[anchor=east,text=ucnavy] at ([xshift=-3mm]\nn.east){\tt};}
+  \node[anchor=east,align=right,font=\small,text=ucnavy] at ([xshift=-3mm]l.east){printed\\output};
+  \foreach \ix in {0,47}{\fill[ucnavy](\ix mm-9mm,0)circle(4mm);}
+  \fill[white](-10.3mm,-2mm)--(-6.8mm,0)--(-10.3mm,2mm)--cycle;
+  \fill[white,rounded corners=.5pt](36mm,-2mm)rectangle(40mm,2mm);
+  \begin{scope}[shift={(85mm,0mm)},x=1mm,y=1mm]\draw[ucnavy,very thick,dashed](0,0)circle(4mm);\draw[ucnavy,very thick,line cap=round](-1.8,-1.8)--(1.8,1.8);\draw[ucnavy,very thick,line cap=round](-1.8,1.8)--(1.8,-1.8);\end{scope}
+  \begin{scope}[shift={(-9mm,-22mm)},x=1mm,y=1mm]
+    \draw[ucnavy,very thick,fill=white,rounded corners=.6pt](-3.5,-4.5)rectangle(3.5,4.5);
+    \draw[ucblue,thick](-2,2.5)--(2,2.5);\draw[ucblue,thick](-2,0)--(2,0);\draw[ucblue,thick](-2,-2.5)--(1,-2.5);
+  \end{scope}
   \draw[arr] (r)--node[above]{\ttfamily stop} (s);
   \draw[arr] (s)--node[above]{\ttfamily rm} (g);
-  \node[box,below=6mm of r] (l) {printed output};
   \draw[arr] (r)--node[right]{\ttfamily logs} (l);
 \end{tikzpicture}
 \note{Minutes 55 to 58.
@@ -323,9 +354,13 @@ A mount makes a folder on the laptop appear as a folder inside a container.
 \bigskip
 \centering
 \begin{tikzpicture}
-\node[box] (h) {laptop folder};
-  \node[hot,right=34mm of h] (c) {container folder};
-  \draw[{Stealth}-{Stealth},thick] (h)--node[above]{\ttfamily -v} (c);
+  \lap{0mm}{0mm}{ucblue!12}
+  \draw[ucnavy,thick,fill=ucgold](-4mm,-.5mm)rectangle(4mm,5.5mm);\fill[ucnavy](-4mm,5.5mm)rectangle(-.5mm,6.7mm);
+  \ctr{74mm}{0mm}{ucblue}{6}
+  \draw[ucnavy,thick,fill=ucgold](70mm,-3mm)rectangle(78mm,3mm);\fill[ucnavy](70mm,3mm)rectangle(73.5mm,4.2mm);
+  \node[labs] at (0mm,-8mm) {laptop folder};
+  \node[hlabs] at (74mm,-8mm) {container folder};
+  \draw[{Stealth[length=3mm]}-{Stealth[length=3mm]},very thick,ucblue] (15mm,0mm)--node[above]{\ttfamily -v} (59mm,0mm);
 \end{tikzpicture}
 \note{Minutes 58 to 60.
 Up to now, a container only sees the files in its image, and yours stay on your laptop. What connects the two is called a mount. Here's the sentence on the slide. A mount makes a folder on the laptop appear as a folder inside a container.
@@ -425,12 +460,14 @@ Hands up when your check is green. We'll warn the room at minute 84, then close 
 \begin{frame}{Recipe and Meal}
 \centering
 \begin{tikzpicture}
-\node[box] (v) {\ttfamily -{}-version};
-  \node[box,right=6mm of v] (h) {\ttfamily run\\ \ttfamily hello-world};
-  \node[hot,right=6mm of h] (p) {\ttfamily run -it\\ \ttfamily python};
-  \node[box,right=6mm of p] (s) {\ttfamily ps};
-  \node[box,right=6mm of s] (i) {\ttfamily images};
+  \tikzset{rb/.style={minimum width=21mm,minimum height=12mm,font=\ttfamily\small,inner sep=2pt}}
+  \node[box,rb] (v) at (0mm,0mm) {-{}-version};
+  \node[box,rb,right=5mm of v,yshift=3mm] (h) {run\\ hello-world};
+  \node[hot,rb,right=5mm of h,yshift=3mm] (p) {run -it\\ python};
+  \node[box,rb,right=5mm of p,yshift=3mm] (s) {ps};
+  \node[box,rb,right=5mm of s,yshift=3mm] (i) {images};
   \draw[arr] (v)--(h); \draw[arr] (h)--(p); \draw[arr] (p)--(s); \draw[arr] (s)--(i);
+  \foreach \cn/\ck in {v/1,h/2,p/3,s/4,i/5}{\node[badge,anchor=south]at([yshift=1mm]\cn.north){\ck};}
 \end{tikzpicture}
 
 \bigskip

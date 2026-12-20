@@ -18,10 +18,15 @@ A few announcements first, then we'll dive in. Open the web folder, double-click
 \begin{frame}{GitHub Profile}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {resume\\link};
-  \node[box,right=20mm of a] (b) {profile\\page};
-  \node[hot,right=20mm of b] (c) {empty\\repository};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \xsheet{a}{0,0}{white}
+  \node[term,fill=white,term title=profile,minimum width=28mm,minimum height=22mm] (b) at (42mm,0) {};
+  \fill[ucblue] ([shift={(-8mm,3mm)}]b.center) circle(3.5mm);
+  \draw[ghost] ([shift={(-2mm,5mm)}]b.center)--++(10mm,0) ([shift={(-2mm,1.5mm)}]b.center)--++(7mm,0) ([shift={(-10mm,-4mm)}]b.center)--++(20mm,0) ([shift={(-10mm,-7mm)}]b.center)--++(14mm,0);
+  \node[hotfolder,minimum width=28mm,minimum height=18mm] (c) at (84mm,0) {};
+  \node[anchor=north,align=center] at (0,-14mm) {resume\\link};
+  \node[anchor=north,align=center] at (42mm,-14mm) {profile\\page};
+  \node[anchor=north,align=center] at (84mm,-14mm) {empty\\repository};
+  \draw[arr] (a.east)--(b.west); \draw[arr] (b.east)--(c.west);
 \end{tikzpicture}
 
 \bigskip
@@ -38,12 +43,16 @@ Nothing you write today has to be sent to anyone. Keep your project folder open,
 
 \begin{frame}{Interview Stages}
 \centering
-\begin{tikzpicture}[node distance=7mm]
-  \node[hot] (a) {application};
-  \node[box,right=of a] (b) {online\\assessment};
-  \node[box,right=of b] (c) {technical\\interview};
-  \node[box,right=of c] (d) {behavioral\\interview};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\begin{tikzpicture}
+  \draw[ucblue,line width=2.5pt,-{Stealth[length=3.5mm]}] (-8mm,0)--(124mm,0);
+  \node[badge,fill=ucgold,text=ucnavy,draw=ucnavy] (a) at (0,0) {1};
+  \node[badge] (b) at (34mm,0) {2};
+  \node[badge] (c) at (68mm,0) {3};
+  \node[badge] (d) at (102mm,0) {4};
+  \node[below=2mm of a,font=\bfseries] {application};
+  \node[below=2mm of b,align=center] {online\\assessment};
+  \node[below=2mm of c,align=center] {technical\\interview};
+  \node[below=2mm of d,align=center] {behavioral\\interview};
 \end{tikzpicture}
 
 \bigskip
@@ -86,9 +95,12 @@ Quick question. Which of the four can happen before anyone has heard your voice?
 \begin{frame}{Resume Trailer}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {resume\\a few lines};
-  \node[hot,right=30mm of a] (b) {repository\\full work};
-  \draw[arr] (a)--node[above]{link} (b);
+  \xsheet{a}{0,0}{white}
+  \node[hotfolder,minimum width=36mm,minimum height=24mm] (b) at (64mm,0) {};
+  \foreach \dx in {-12,-3.5,5}{\filldraw[draw=ucnavy,thick,fill=white] ([shift={(\dx mm,-6mm)}]b.center) rectangle ++(7mm,10mm); \draw[ghost,line width=1pt] ([shift={(\dx mm,0mm)}]b.center)++(1mm,0)--++(5mm,0);}
+  \node[anchor=north,align=center] at (0,-14mm) {resume\\a few lines};
+  \node[anchor=north,align=center] at (64mm,-14mm) {repository\\full work};
+  \draw[arr] (a.east)--node[above]{link} (b.west);
 \end{tikzpicture}
 
 \bigskip
@@ -108,9 +120,15 @@ Back to our empty repository story. What did the trailer promise, and what was i
 \begin{frame}{GitHub Profile}
 \centering
 \begin{tikzpicture}
-  \node[box,minimum width=36mm] (n) {name and\\one-line bio};
-  \node[hot,minimum width=62mm,right=10mm of n] (r) {pinned \texttt{movie-stats}};
-  \node[box,minimum width=62mm,below=5mm of r] (o) {other work you can explain};
+  \node[box,minimum width=36mm] (n) at (0,-5mm) {name and\\one-line bio};
+  \node[minimum size=12mm,left=2mm of n] (av) {}; \xperson{av.center}{ucnavy}
+  \node[hot,minimum width=62mm,minimum height=8mm,right=10mm of n,yshift=5mm] (r) {pinned \texttt{movie-stats}};
+  \coordinate (pn) at ([xshift=-5mm,yshift=2mm]r.north east);
+  \fill[red!75!black] (pn) circle(1.8mm); \draw[ucnavy,thick] (pn)--++(0,-3.5mm);
+  \node[box,minimum width=62mm,minimum height=8mm,below=3mm of r] (o) {other work you can explain};
+  \begin{scope}[on background layer]
+    \node[term,fill=ucnavy!8,draw=ucnavy,term title=profile,fit=(av)(n)(r)(o),inner sep=4mm] {};
+  \end{scope}
 \end{tikzpicture}
 
 \bigskip
@@ -155,9 +173,12 @@ Open the Demonstration on the web page. Use the README front page check, and edi
 \begin{frame}{Secret Recap}
 \centering
 \begin{tikzpicture}
-  \node[hot] (e) {\texttt{.env}\\stays local};
-  \node[box,right=28mm of e] (g) {repository\\code and text};
-  \node[box,below=7mm of e] (i) {\texttt{.gitignore}\\lists \texttt{.env}};
+  \node[file,fill=ucgold,minimum width=26mm,minimum height=13mm] (e) at (0,0) {\texttt{.env}\\stays local};
+  \coordinate (lk) at ([xshift=-7mm,yshift=1mm]e.west); \xlockbig{lk}
+  \xcloudB{g}{72mm,0}{ucblue}{white}{repository\\code and text}
+  \node[box,below=8mm of e] (i) {\texttt{.gitignore}\\lists \texttt{.env}};
+  \draw[ucnavy,dashed,line width=1.4pt] (35mm,9mm)--(35mm,-22mm);
+  \coordinate (wm) at (35mm,0); \xno{wm}
   \draw[arr,dashed] (i)--(e);
 \end{tikzpicture}
 
@@ -193,11 +214,11 @@ While you circulate, look for sign-in trouble, anyone looking at their local fol
 
 \begin{frame}{README Front Page}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (e) {edit\\\texttt{README.md}};
-  \node[box,right=of e] (a) {\texttt{git add .}};
-  \node[box,right=of a] (c) {\texttt{git commit -m}};
-  \node[hot,right=of c] (p) {\texttt{git push}};
+\begin{tikzpicture}
+  \node[file,minimum width=27mm] (e) {edit\\\texttt{README.md}};
+  \node[term,term title=step 1,minimum width=26mm,minimum height=11mm,right=8mm of e] (a) {git add .};
+  \node[term,term title=step 2,minimum width=32mm,minimum height=11mm,right=8mm of a] (c) {git commit -m};
+  \node[term,term title=step 3,minimum width=26mm,minimum height=11mm,right=8mm of c,draw=ucgold] (p) {git push};
   \draw[arr] (e)--(a); \draw[arr] (a)--(c); \draw[arr] (c)--(p);
 \end{tikzpicture}
 \note{Minutes 23 to 25.
@@ -243,12 +264,17 @@ You have three minutes. Raise a hand when the first sentence of your README show
 
 \begin{frame}{Resume Layout}
 \centering
-\begin{tikzpicture}[node distance=2mm,every node/.append style={minimum width=70mm,minimum height=7mm}]
-  \node[box] (a) {name, email, GitHub link};
-  \node[box,below=of a] (b) {education};
-  \node[hot,below=of b] (c) {projects};
-  \node[box,below=of c] (d) {experience};
-  \node[box,below=of d] (e) {skills};
+\begin{tikzpicture}[lab/.style={box,minimum width=50mm,minimum height=6.5mm,inner ysep=2pt}]
+  \node[lab] (a) {name, email, GitHub link};
+  \node[lab,below=1.6mm of a] (b) {education};
+  \node[lab,hot,below=1.6mm of b] (c) {projects};
+  \node[lab,below=1.6mm of c] (d) {experience};
+  \node[lab,below=1.6mm of d] (e) {skills};
+  \coordinate (rt) at ([xshift=32mm]a.east);
+  \foreach \n in {b,c,d,e}{\draw[ghost] ([shift={(4mm,1.2mm)}]\n.east)--++(22mm,0) ([shift={(4mm,-1.2mm)}]\n.east)--++(16mm,0);}
+  \begin{scope}[on background layer]
+    \node[file,fit=(a)(e)(rt),inner xsep=4mm,inner ysep=3mm] {};
+  \end{scope}
 \end{tikzpicture}
 \note{Minutes 40 to 42.
 Time for the trailer itself. The stack on the slide is one possible order for a student with a short work history, on one page, in one column. It's a starting layout, so if a posting gives different instructions, follow those.
@@ -291,7 +317,11 @@ Which of your skills would you most like to be asked about? Hold that thought, b
   \node[box] (a) {action verb};
   \node[box,right=of a] (b) {object and\\method};
   \node[hot,right=of b] (c) {result or\\purpose};
+  \coordinate (dt) at ([xshift=-5mm]a.west); \fill[ucnavy] (dt) circle(1.5mm);
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \begin{scope}[on background layer]
+    \node[file,fit=(dt)(a)(c),inner xsep=6mm,inner ysep=6mm] {};
+  \end{scope}
 \end{tikzpicture}
 
 \bigskip
@@ -399,10 +429,13 @@ While you circulate, suggest leaving phone numbers off shared screens, check tha
 
 \begin{frame}{Resume Trailer}
 \centering
-\begin{tikzpicture}[node distance=12mm]
-  \node[box] (a) {README\\pushed};
-  \node[box,right=of a] (b) {bullet\\checked};
-  \node[hot,right=of b] (c) {resume\\draft};
+\begin{tikzpicture}
+  \node[file,minimum width=28mm,minimum height=14mm] (a) at (0,0) {README\\pushed};
+  \xokbadge{a}
+  \node[box,minimum width=28mm,minimum height=14mm] (b) at (44mm,0) {bullet\\checked};
+  \xokbadge{b}
+  \xsheet{c}{86mm,0}{ucgold!35}
+  \node[below=1mm of c,align=center] {resume\\draft};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 

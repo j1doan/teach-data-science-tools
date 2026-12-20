@@ -18,9 +18,11 @@ A few announcements come first, and after that we'll dive right in. Open the web
 \begin{frame}{Save Point}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {long game\\session};
-  \node[hot,right=24mm of a] (b) {save};
-  \node[box,right=24mm of b] (c) {close the\\game};
+  \node[box] (a) {long game\\session};
+  \node[minimum size=30mm,right=22mm of a] (b) {};
+  \fill[ucgold] (b.center) circle(15mm); \xfloppy[1.2]{b.center}
+  \node[below=1mm of b] {save};
+  \node[term,term title=game,right=24mm of b,minimum width=26mm,minimum height=10mm] (c) {close the\\game};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
 \end{tikzpicture}
 
@@ -41,11 +43,14 @@ Today's finish line is that your fixes are committed and pushed, and a fresh clo
 \begin{frame}{Save Point}
 \centering
 \begin{tikzpicture}
-\node[box] (e) {edit\\and test};
-  \node[box,right=20mm of e] (c) {local\\save point};
-  \node[hot,right=20mm of c] (g) {copy on\\GitHub};
-  \draw[arr] (e)--node[above]{\ttfamily commit} (c);
-  \draw[arr] (c)--node[above]{\ttfamily push} (g);
+  \xlaptop{e}{0,0}{white}
+  \draw[ghost] ([shift={(-6mm,3mm)}]e.center)--++(12mm,0) ([shift={(-6mm,0mm)}]e.center)--++(8mm,0) ([shift={(-6mm,-3mm)}]e.center)--++(10mm,0);
+  \node[below=5mm of e,align=center] {edit\\and test};
+  \node[minimum size=18mm] (c) at (46mm,0) {}; \xfloppy[1.5]{c.center}
+  \node[below=1mm of c,align=center] {local\\save point};
+  \xcloud{g}{92mm,0}{ucgold}{ucnavy}{copy on\\GitHub}
+  \draw[arr] (e.east)--node[above]{\ttfamily commit} (c.west);
+  \draw[arr] (c.east)--node[above]{\ttfamily push} (g.west);
 \end{tikzpicture}
 
 \bigskip
@@ -65,11 +70,18 @@ So why not make all your fixes first and commit once at the very end? Any guesse
 \begin{frame}{Breakage List}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {clone};
-  \node[hot,right=10mm of a] (b) {setup};
-  \node[box,right=10mm of b] (c) {program};
-  \node[box,right=10mm of c] (d) {tests, image,\\queries};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \node[draw=ucnavy,very thick,fill=ucblue!12,anchor=south west,minimum width=28mm,minimum height=12mm] (a) at (0,0) {};
+  \node[draw=ucnavy,very thick,fill=ucgold,anchor=south west,minimum width=28mm,minimum height=16mm] (b) at (29mm,0) {};
+  \node[draw=ucnavy,very thick,fill=ucblue!25,anchor=south west,minimum width=28mm,minimum height=20mm] (c) at (58mm,0) {};
+  \node[draw=ucnavy,very thick,fill=ucblue!40,anchor=south west,minimum width=28mm,minimum height=24mm] (d) at (87mm,0) {};
+  \node[anchor=north,text=ucnavy] at ([yshift=-2mm]a.north) {clone};
+  \node[anchor=north,text=ucnavy] at ([yshift=-2mm]b.north) {setup};
+  \node[anchor=north,text=ucnavy] at ([yshift=-2mm]c.north) {program};
+  \node[anchor=north,text=ucnavy,align=center] at ([yshift=-2mm]d.north) {tests, image,\\queries};
+  \node[badge,anchor=south] at ([yshift=1mm]a.north) {1};
+  \node[badge,anchor=south,fill=ucnavy] at ([yshift=1mm]b.north) {2};
+  \node[badge,anchor=south] at ([yshift=1mm]c.north) {3};
+  \node[badge,anchor=south] at ([yshift=1mm]d.north) {4};
 \end{tikzpicture}
 
 \bigskip
@@ -203,12 +215,13 @@ Suppose you swapped the last two lines. Which one fails first on a laptop withou
 \begin{frame}{Common Fixes}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {missing\\package};
-  \node[box,below=6mm of a] (b) {missing\\file};
-  \node[box,below=6mm of b] (c) {private file\\listed};
-  \node[hot,right=20mm of a] (x) {\ttfamily pip freeze > requirements.txt};
-  \node[hot,right=20mm of b] (y) {\ttfamily git add .};
-  \node[hot,right=20mm of c] (z) {\ttfamily .gitignore};
+  \node[box,minimum width=32mm] (a) {missing\\package};
+  \node[box,minimum width=32mm,below=9mm of a] (b) {missing\\file};
+  \node[box,minimum width=32mm,below=9mm of b] (c) {private file\\listed};
+  \node[term,term title=fix,minimum width=72mm,minimum height=9mm,right=20mm of a] (x) {pip freeze > requirements.txt};
+  \node[term,term title=fix,minimum width=72mm,minimum height=9mm,right=20mm of b] (y) {git add .};
+  \node[term,term title=fix,minimum width=72mm,minimum height=9mm,right=20mm of c] (z) {.gitignore};
+  \foreach \n in {a,b,c}{\coordinate (cx) at ([xshift=-5mm]\n.west); \xcross{cx}}
   \draw[arr] (a)--(x); \draw[arr] (b)--(y); \draw[arr] (c)--(z);
 \end{tikzpicture}
 \note{Minutes 20 to 22.
@@ -274,9 +287,13 @@ While circulating, suggest better wording for messages like \texttt{fix} or \tex
 \begin{frame}{Recheck Clone}
 \centering
 \begin{tikzpicture}
-\node[box] (o) {owner\\\ttfamily push};
-  \node[hot,right=18mm of o] (g) {GitHub};
-  \node[box,right=18mm of g] (p) {partner\\second clone};
+  \xlaptop{o}{0,0}{white}
+  \draw[ghost] ([shift={(-6mm,2mm)}]o.center)--++(12mm,0) ([shift={(-6mm,-1mm)}]o.center)--++(8mm,0);
+  \node[below=5mm of o,align=center] {owner\\\ttfamily push};
+  \xcloud{g}{50mm,0}{ucgold}{ucnavy}{GitHub}
+  \xlaptop{p}{100mm,0}{white}
+  \draw[ghost] ([shift={(-6mm,2mm)}]p.center)--++(12mm,0) ([shift={(-6mm,-1mm)}]p.center)--++(8mm,0);
+  \node[below=5mm of p,align=center] {partner\\second clone};
   \draw[arr] (o)--(g); \draw[arr] (g)--(p);
 \end{tikzpicture}
 \note{Minutes 53 to 55.
@@ -354,8 +371,8 @@ You have three minutes. Raise a hand when the first line of the output is on you
 \begin{frame}{Final Layout}
 \centering
 \begin{tikzpicture}
-\node[box,align=left] (a) {\ttfamily README.md\ \ NOTES.md\\\ttfamily .gitignore\ \ requirements.txt\\\ttfamily stats.py\ \ top\_movies.py\\\ttfamily explore.ipynb\ \ Dockerfile};
-  \node[hot,align=left,right=8mm of a] (b) {\ttfamily load\_db.py\\\ttfamily run\_sql.py\\\ttfamily read\_sql.py\\\ttfamily sql/\ tests/\ week6/};
+  \node[term,fill=white,text=ucnavy,align=left] (a) {\ttfamily README.md\ \ NOTES.md\\\ttfamily .gitignore\ \ requirements.txt\\\ttfamily stats.py\ \ top\_movies.py\\\ttfamily explore.ipynb\ \ Dockerfile};
+  \node[term,fill=ucgold!35,text=ucnavy,align=left,right=8mm of a] (b) {\ttfamily load\_db.py\\\ttfamily run\_sql.py\\\ttfamily read\_sql.py\\\ttfamily sql/\ tests/\ week6/};
 \end{tikzpicture}
 
 \bigskip
@@ -379,9 +396,10 @@ Open the Demonstration on the web page. The checklist matches the names on this 
 \begin{frame}{Final Layout}
 \centering
 \begin{tikzpicture}
-\node[box,align=left] (a) {\ttfamily data/\\\ttfamily .venv/\\\ttfamily .env\\\ttfamily movies.db};
-  \node[hot,right=24mm of a] (b) {absent from\\GitHub};
-  \draw[arr] (a)--(b);
+  \node[term,fill=white,text=ucnavy,align=left] (a) {\ttfamily data/\\\ttfamily .venv/\\\ttfamily .env\\\ttfamily movies.db};
+  \xcloud{b}{80mm,0}{ucblue}{white}{absent from\\GitHub}
+  \draw[arr] (a.east)--node[pos=.5,inner sep=0] (m) {} (b.west);
+  \xno{m}
 \end{tikzpicture}
 
 \bigskip
@@ -417,10 +435,10 @@ While circulating, confirm on screen that the newest commit message shows up on 
 \begin{frame}{Save Point}
 \centering
 \begin{tikzpicture}
-\node[box] (a) {\ttfamily status\\\ttfamily diff};
-  \node[box,right=12mm of a] (b) {\ttfamily add .};
-  \node[box,right=12mm of b] (c) {\ttfamily commit -m};
-  \node[hot,right=12mm of c] (d) {\ttfamily push};
+  \node[term,term title=1,minimum width=24mm,minimum height=11mm] (a) {status\\diff};
+  \node[term,term title=2,minimum width=24mm,minimum height=11mm,right=10mm of a] (b) {add .};
+  \node[term,term title=3,minimum width=26mm,minimum height=11mm,right=10mm of b] (c) {commit -m};
+  \node[term,term title=4,minimum width=24mm,minimum height=11mm,right=10mm of c,draw=ucgold] (d) {push};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
 \end{tikzpicture}
 

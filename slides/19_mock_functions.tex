@@ -18,9 +18,14 @@ Keep the web page handy. A few announcements first, and then we'll dive in. Open
 \begin{frame}{Dress Rehearsal}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {silent\\coding};
-  \node[hot,right=36mm of a] (b) {coding\\aloud};
-  \draw[arr] (a)--node[above]{retry} (b);
+  \who{(0,0)}{ucnavy}
+  \node[box,anchor=west] (a) at (11mm,-4mm) {silent\\coding};
+  \who{(66mm,0)}{ucblue}
+  \begin{scope}[shift={(71mm,0)},x=1mm,y=1mm]
+    \foreach \r in {3,5.5,8}{\draw[ucblue,line width=1.4pt,line cap=round] (-40:\r) arc(-40:40:\r);}
+  \end{scope}
+  \node[hot,anchor=west] (b) at (83mm,-4mm) {coding\\aloud};
+  \draw[arr] (a.east)--node[above]{retry} (60mm,-4mm);
 \end{tikzpicture}
 
 \bigskip
@@ -40,10 +45,13 @@ Today you'll practice speaking while you code, using functions you already wrote
 \begin{frame}{Dress Rehearsal}
 \centering
 \begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {rehearse};
-  \node[box,right=of a] (b) {notice\\a problem};
-  \node[hot,right=of b] (c) {fix it before\\opening night};
+  \node[box,minimum height=13mm] (a) {rehearse};
+  \node[box,minimum height=13mm,right=14mm of a] (b) {notice\\a problem};
+  \node[hot,minimum height=13mm,right=14mm of b] (c) {fix it before\\opening night};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \ico{([yshift=8mm]a.north)}{\gChat}
+  \ico{([yshift=8mm]b.north)}{\gLens}
+  \ico{([yshift=8mm]c.north)}{\gTick}
 \end{tikzpicture}
 
 \bigskip
@@ -85,11 +93,13 @@ Which of the three roles sounds least comfortable to you? Give that one your ful
 
 \begin{frame}{Round Format}
 \centering
-\begin{tikzpicture}[x=9mm]
-  \foreach \a/\b/\l/\s in {0/2/Open/box,2/9/Code and test/hot,9/12/Feedback/box}{
-    \node[\s,anchor=west,minimum width=9mm*(\b-\a),inner sep=0pt] at (\a,0) {\l};
-    \node[below=7mm] at (\a,0) {\a};}
-  \node[below=7mm] at (12,0) {12};
+\begin{tikzpicture}[x=9mm,y=1mm]
+  \node[box,anchor=west,minimum width=9mm*2,inner sep=0pt] at (0,0) {Open};
+  \node[hot,anchor=west,minimum width=9mm*7,inner sep=0pt] at (2,0) {Code and test};
+  \node[box,anchor=west,minimum width=9mm*3,inner sep=0pt] at (9,0) {Feedback};
+  \draw[ucnavy,very thick] (0,-6)--(12,-6);
+  \foreach \t in {0,2,9,12}{\draw[ucnavy,very thick] (\t,-4.5)--(\t,-7.5);\node[anchor=north] at (\t,-8) {\t};}
+  \ico{(1,12)}{\gClock}
 \end{tikzpicture}
 
 \bigskip
@@ -116,12 +126,15 @@ Open the Demonstration on the web page. The round clock and the four buttons are
 
 \begin{frame}{Candidate Opening}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {Restate};
-  \node[box,right=of a] (b) {Ask};
-  \node[box,right=of b] (c) {Example};
-  \node[hot,right=of c] (d) {Plan};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box,anchor=south west,minimum width=26mm,minimum height=9mm] (n0) at (0,0) {Restate};
+  \node[badge,anchor=south] at ([yshift=2.5mm]n0.north) {1};
+  \node[box,anchor=south west,minimum width=26mm,minimum height=13mm] (n1) at (34,0) {Ask};
+  \node[badge,anchor=south] at ([yshift=2.5mm]n1.north) {2};
+  \node[box,anchor=south west,minimum width=26mm,minimum height=17mm] (n2) at (68,0) {Example};
+  \node[badge,anchor=south] at ([yshift=2.5mm]n2.north) {3};
+  \node[hot,anchor=south west,minimum width=26mm,minimum height=21mm] (n3) at (102,0) {Plan};
+  \node[badge,anchor=south] at ([yshift=2.5mm]n3.north) {4};
 \end{tikzpicture}
 
 \bigskip
@@ -223,14 +236,17 @@ So what would you test first?}
 
 \begin{frame}{Worked Mock}
 \centering
-\begin{tikzpicture}[node distance=4mm]
-  \node[box,minimum width=40mm] (a) {ratings 4, 5, 3};
-  \node[box,minimum width=40mm,below=of a] (b) {one rating of 4};
-  \node[box,minimum width=40mm,below=of b] (c) {zero rows};
-  \node[hot,minimum width=32mm,right=24mm of a] (x) {4.0};
-  \node[hot,minimum width=32mm,right=24mm of b] (y) {4.0};
-  \node[hot,minimum width=32mm,right=24mm of c] (z) {\ttfamily ValueError};
-  \draw[arr] (a)--(x); \draw[arr] (b)--(y); \draw[arr] (c)--(z);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box,minimum width=40mm] (a) at (0,0) {ratings 4, 5, 3};
+  \node[box,minimum width=40mm] (b) at (0,-13) {one rating of 4};
+  \node[box,minimum width=40mm] (c) at (0,-26) {zero rows};
+  \draw[ucnavy,fill=ucnavy,rounded corners=4pt] (34,-32) rectangle (50,6);
+  \ico{(42,-13)}{\gGear}
+  \node[hot,minimum width=32mm,anchor=west] (x) at (64,0) {4.0};
+  \node[hot,minimum width=32mm,anchor=west] (y) at (64,-13) {4.0};
+  \node[hot,minimum width=32mm,anchor=west] (z) at (64,-26) {\ttfamily ValueError};
+  \foreach \n/\r in {a/0,b/-13,c/-26}{\draw[arr] (\n.east)--(34,\r);}
+  \foreach \n/\r in {x/0,y/-13,z/-26}{\draw[arr] (50,\r)--(\n.west);\ico{([xshift=7mm]\n.east)}{\gTick}}
 \end{tikzpicture}
 \note{Minutes 18 to 20.
 Three tests cover this function, and we decide every expected result ahead of time. Inputs are on the left, results on the right.
@@ -290,11 +306,15 @@ Why start with the lightest hint? It leaves the candidate the most work to do. A
 \begin{frame}{Stuck Moments}
 \centering
 \begin{tikzpicture}[node distance=9mm]
-  \node[hot] (a) {Say what\\is unclear};
-  \node[box,right=of a] (b) {Work one\\example};
-  \node[box,right=of b] (c) {Check one\\line};
-  \node[box,right=of c] (d) {Ask for\\a hint};
+  \node[hot,minimum width=24mm,minimum height=13mm] (a) {Say what\\is unclear};
+  \node[box,minimum width=24mm,minimum height=13mm,right=9mm of a] (b) {Work one\\example};
+  \node[box,minimum width=24mm,minimum height=13mm,right=9mm of b] (c) {Check one\\line};
+  \node[box,minimum width=24mm,minimum height=13mm,right=9mm of c] (d) {Ask for\\a hint};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \ico{([yshift=8mm]a.north)}{\gChat}
+  \ico{([yshift=8mm]b.north)}{\gList}
+  \ico{([yshift=8mm]c.north)}{\gLens}
+  \ico{([yshift=8mm]d.north)}{\gBulb}
 \end{tikzpicture}
 \note{Minutes 30 to 32.
 Everybody gets stuck in a rehearsal. If you've got a routine, being stuck still gives your interviewer something to follow. Follow the boxes from left to right.
@@ -332,11 +352,16 @@ You have three minutes. Raise a hand when both outputs are on your sheet. Once e
 
 \begin{frame}{Feedback Sheet}
 \centering
-\begin{tikzpicture}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ucnavy,very thick,rounded corners=4pt,fill=white] (-40,-37) rectangle (58,4);
+  \filldraw[fill=ucgold,draw=ucnavy,very thick,rounded corners=2pt] (-10,1.5) rectangle (10,8);
+  \fill[ucnavy] (0,5.5) circle(1.2);
+  \node at (38,-0.5) {minute seen};
   \foreach \t [count=\i] in {Restated the question,Gave an example,Planned before typing,Predicted a test result}{
-    \node[draw,minimum width=60mm,minimum height=8mm] at (0,-\i*0.8) {\t};
-    \node[draw,fill=black!10,minimum width=24mm,minimum height=8mm] at (4.2,-\i*0.8) {};}
-  \node at (4.2,0) {minute seen};
+    \filldraw[fill=ucgold!30,draw=ucnavy,thick] (-37,-8*\i-2) rectangle (-33,-8*\i+2);
+    \draw[ucnavy,line width=1pt] (-36.3,-8*\i)--(-35.2,-8*\i-1.3)--(-33.7,-8*\i+1.4);
+    \node[anchor=west] at (-30,-8*\i) {\t};
+    \filldraw[fill=ucblue!12,draw=ucblue,thick,rounded corners=2pt] (22,-8*\i-3) rectangle (54,-8*\i+3);}
 \end{tikzpicture}
 \note{Minutes 35 to 37.
 Observers, this table's yours. The behaviors run down the left, and in the box on the right you write the minute each one first shows up. If it never does, leave it blank. A blank is something to talk about in feedback, and it's no score.
@@ -428,11 +453,14 @@ While circulating, ask candidates which change they're practicing. If a group fi
 
 \begin{frame}{Dress Rehearsal}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {Today\\functions};
-  \node[hot,right=of a] (b) {Write one\\change};
-  \node[box,right=of b] (c) {Thursday\\tools};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[line width=5mm,ucnavy,line cap=round] (0,0)--(112,0);
+  \draw[ucgold,very thick,dash pattern=on 4mm off 3mm] (0,0)--(112,0);
+  \fill[ucgold,draw=ucnavy] (112,-4.5)--(122,0)--(112,4.5)--cycle;
+  \node[box,anchor=south,minimum width=24mm,minimum height=13mm] (a) at (14,8) {Today\\functions};
+  \node[hot,anchor=south,minimum width=24mm,minimum height=13mm] (b) at (62,8) {Write one\\change};
+  \node[box,anchor=south,minimum width=24mm,minimum height=13mm] (c) at (108,8) {Thursday\\tools};
+  \foreach \n in {a,b,c}{\draw[ucnavy,very thick] (\n.south)--(\n.south |- 0,0);\filldraw[fill=ucgold,draw=ucnavy,thick] (\n.south |- 0,0) circle(2);}
 \end{tikzpicture}
 \note{Minutes 87 to 90.
 Remember that practice interview from the start? On the silent try, the interviewer couldn't help. On the spoken try, one missing detail could be filled in. You just ran that second try several times, on functions from your own project.

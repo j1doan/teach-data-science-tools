@@ -18,9 +18,14 @@ A few announcements come first, and then we'll get going. Open the web folder, d
 \begin{frame}{Saved Versions}
 \centering
 \begin{tikzpicture}
-  \node[box,align=left] (a) {\ttfamily final\\ \ttfamily final2\\ \ttfamily final\_REAL};
-  \node[hot,right=32mm of a] (b) {one file name\\plus a history};
-  \draw[arr] (a)--node[above]{Git} (b);
+  \node[box,fill=white,font=\ttfamily\small,minimum width=36mm,minimum height=7mm] at (0,8mm) {final};
+  \node[box,fill=white,font=\ttfamily\small,minimum width=36mm,minimum height=7mm] at (4mm,0) {final2};
+  \node[box,fill=white,font=\ttfamily\small,minimum width=36mm,minimum height=7mm] at (1mm,-8mm) {final\_REAL};
+  \node[file,fill=ucgold,minimum width=38mm,minimum height=16mm] (b) at (66mm,0) {one file name\\plus a history};
+  \begin{scope}[on background layer]
+    \foreach \k in {3,2,1} \draw[ucnavy,very thick,fill=ucblue!25,rounded corners=3pt] ([shift={(\k*2mm,\k*2mm)}]b.south west) rectangle ([shift={(\k*2mm,\k*2mm)}]b.north east);
+  \end{scope}
+  \draw[arr] (24mm,0)--node[above]{Git} (45mm,0);
 \end{tikzpicture}
 
 \bigskip
@@ -95,10 +100,14 @@ Hands down and eyes up. Next we decide what Git should leave out.}
 \begin{frame}{Ignored Files}
 \centering
 \begin{tikzpicture}
-  \node[box] (p) {\ttfamily movie-stats/};
-  \node[box,below left=12mm and 6mm of p] (a) {\ttfamily stats.py\\ \ttfamily requirements.txt};
-  \node[hot,below right=12mm and 6mm of p] (b) {\ttfamily data/ .venv/\\ \ttfamily .env};
-  \draw[arr] (p)--(a); \draw[arr] (p)--(b);
+  \node[folder,minimum width=36mm] (p) {\ttfamily movie-stats/};
+  \node[box,fill=white,minimum width=40mm,below left=12mm and 2mm of p] (a) {\ttfamily stats.py\\ \ttfamily requirements.txt};
+  \node[box,fill=ucgold!35,dashed,minimum width=40mm,below right=12mm and 2mm of p] (b) {\ttfamily data/ .venv/\\ \ttfamily .env \_\_pycache\_\_/};
+  \node[circle,fill=green!50!black,draw=white,very thick,minimum size=7mm,inner sep=0pt] (ok) at ([xshift=6mm]a.east) {};
+  \draw[white,line width=1.5pt] ([shift={(-1.8mm,.2mm)}]ok.center)--++(1.2mm,-1.5mm)--++(2.6mm,3.2mm);
+  \node[circle,draw=red!75!black,line width=2pt,minimum size=7mm,inner sep=0pt] (no) at ([xshift=6mm]b.east) {};
+  \draw[red!75!black,line width=2pt] (no.135)--(no.315);
+  \draw[arr] ([xshift=-5mm]p.south)--(a.north); \draw[arr] ([xshift=5mm]p.south)--(b.north);
   \node[below=1mm of a] {record};
   \node[below=1mm of b] {leave out};
 \end{tikzpicture}
@@ -138,11 +147,14 @@ The \texttt{.gitignore} file is part of your work too, so Git records it along w
 \begin{frame}{First Commit}
 \centering
 \begin{tikzpicture}
-  \node[box] (w) {project\\files};
-  \node[box,right=24mm of w] (s) {packed\\box};
-  \node[hot,right=24mm of s] (h) {save\\point};
-  \draw[arr] (w)--node[above]{\ttfamily add} (s);
-  \draw[arr] (s)--node[above]{\ttfamily commit} (h);
+  \pic at (0,0) {docs};
+  \pic at (50mm,0) {pack};
+  \pic at (100mm,0) {chain};
+  \draw[arr] (20mm,7mm)--node[above]{\ttfamily add} (48mm,7mm);
+  \draw[arr] (72mm,7mm)--node[above]{\ttfamily commit} (97mm,7mm);
+  \node[anchor=north,align=center] at (8.5mm,-1mm) {project\\files};
+  \node[anchor=north,align=center] at (59mm,-1mm) {packed\\box};
+  \node[anchor=north,align=center] at (113mm,-1.6mm) {save\\point};
 \end{tikzpicture}
 
 \bigskip
@@ -183,9 +195,24 @@ Read that list carefully. You want \texttt{.gitignore}, \texttt{stats.py} and yo
 \begin{frame}{Notebook Outputs}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {code cells\\plus outputs};
-  \node[hot,right=36mm of a] (b) {code cells\\only};
-  \draw[arr] (a)--node[above]{clear} node[below]{save} (b);
+  \begin{scope}
+    \draw[draw=ucnavy,very thick,fill=white,rounded corners=2pt] (0,10mm) rectangle (34mm,19mm);
+    \fill[ucblue] (0,10mm) rectangle (3mm,19mm);
+    \draw[ucblue!35,line width=1.6pt,line cap=round] (7mm,16mm)--(26mm,16mm) (7mm,13mm)--(20mm,13mm);
+    \draw[draw=ucnavy!50,very thick,fill=ucnavy!8,rounded corners=2pt] (0,-6mm) rectangle (34mm,8mm);
+    \fill[ucgold] (8mm,-4mm) rectangle (12mm,1mm);
+    \fill[ucblue] (15mm,-4mm) rectangle (19mm,5mm);
+    \fill[ucgold] (22mm,-4mm) rectangle (26mm,3mm);
+  \end{scope}
+  \begin{scope}[xshift=78mm]
+    \draw[draw=ucnavy,very thick,fill=white,rounded corners=2pt] (0,10mm) rectangle (34mm,19mm);
+    \fill[ucblue] (0,10mm) rectangle (3mm,19mm);
+    \draw[ucblue!35,line width=1.6pt,line cap=round] (7mm,16mm)--(26mm,16mm) (7mm,13mm)--(20mm,13mm);
+    \draw[dashed,ucnavy!40,very thick,rounded corners=2pt] (0,-6mm) rectangle (34mm,8mm);
+  \end{scope}
+  \draw[arr] (38mm,6mm)--node[above]{clear} node[below]{save} (74mm,6mm);
+  \node[anchor=north,align=center] at (17mm,-7mm) {code cells\\plus outputs};
+  \node[anchor=north,align=center] at (95mm,-7mm) {code cells\\only};
 \end{tikzpicture}
 
 \bigskip
@@ -268,9 +295,11 @@ Hands down. Now we look at what changed inside a file.}
 \begin{frame}{Reading Diffs}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {last\\commit};
-  \node[hot,right=36mm of a] (b) {saved file\\with edits};
-  \draw[<->,thick] (a)--node[above]{\ttfamily git diff} (b);
+  \sheet{a}{(0,0)}{26mm}{ucblue!35,ucblue!35,red!60,ucblue!35,ucblue!35}
+  \sheet{b}{(64mm,0)}{26mm}{ucblue!35,ucblue!35,green!60!black,ucblue!35,ucblue!35}
+  \draw[{Stealth[length=3mm]}-{Stealth[length=3mm]},very thick,ucblue] (15mm,0)--node[above]{\ttfamily git diff} (49mm,0);
+  \node[anchor=north,align=center] at (0,-14mm) {last\\commit};
+  \node[anchor=north,align=center] at (64mm,-14mm) {saved file\\with edits};
 \end{tikzpicture}
 
 \bigskip
@@ -342,9 +371,13 @@ Which of these lines only look and never change anything? It's the status, the d
 \begin{frame}{Commit History}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily Add project files};
-  \node[hot,right=14mm of a] (b) {\ttfamily Add comment to main};
-  \draw[arr] (a)--node[above]{next} (b);
+  \draw[ucnavy!40,very thick,dashed] (-14mm,0)--(0,0);
+  \node[circle,draw=ucnavy,very thick,fill=ucblue,minimum size=9mm] (c1) at (0,0) {};
+  \node[circle,draw=ucnavy,very thick,fill=ucgold,minimum size=9mm] (c2) at (70mm,0) {};
+  \node[box] (m1) at (0,-16mm) {\ttfamily Add project files};
+  \node[hot] (m2) at (70mm,-16mm) {\ttfamily Add comment to main};
+  \draw[ucnavy,very thick] (c1)--(m1); \draw[ucnavy,very thick] (c2)--(m2);
+  \draw[arr] (c1)--node[above]{next} (c2);
 \end{tikzpicture}
 
 \bigskip
@@ -421,13 +454,11 @@ Hands down and eyes up. Let's finish with the whole workflow.}
 
 \begin{frame}{Saved Versions}
 \centering
-\begin{tikzpicture}[node distance=9mm]
-  \node[box] (i) {\ttfamily .gitignore};
-  \node[box,right=of i] (n) {\ttfamily init};
-  \node[box,right=of n] (a) {\ttfamily add .};
-  \node[box,right=of a] (c) {\ttfamily commit -m};
-  \node[hot,right=of c] (l) {\ttfamily log};
-  \draw[arr] (i)--(n); \draw[arr] (n)--(a); \draw[arr] (a)--(c); \draw[arr] (c)--(l);
+\begin{tikzpicture}
+  \draw[ucblue,line width=3pt,-{Stealth[length=4mm]}] (-8mm,0)--(124mm,0);
+  \foreach \i/\l/\f/\t in {1/.gitignore/ucblue/white,2/init/ucblue/white,3/add ./ucblue/white,4/commit -m/ucblue/white,5/log/ucgold/ucnavy} {
+    \node[badge,fill=\f,text=\t] (s\i) at ({(\i-1)*27mm},0) {\i};
+    \node[anchor=north,font=\ttfamily\small] at ([yshift=-1.5mm]s\i.south) {\l};}
 \end{tikzpicture}
 
 \bigskip

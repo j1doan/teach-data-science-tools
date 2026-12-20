@@ -17,10 +17,12 @@ You can keep your laptop closed for now. We'll open the web page when we get to 
 
 \begin{frame}{Behavioral Questions}
 \centering
-\begin{tikzpicture}[node distance=20mm]
-  \node[box] (a) {``Tell me about\\a bug.''};
-  \node[hot,right=of a] (b) {the Week 2\\debugger hunt};
+\begin{tikzpicture}
+  \who{(0,0)}{ucnavy}
+  \node[bubble,anchor=west] (a) at (11mm,-4mm) {``Tell me about\\a bug.''};
+  \node[hot,right=22mm of a] (b) {the Week 2\\debugger hunt};
   \draw[arr] (a)--(b);
+  \ico{([yshift=6.5mm]b.north)}{\gBug}
 \end{tikzpicture}
 
 \bigskip
@@ -60,15 +62,16 @@ Which of the four worries you most? Point to it for a neighbor. Now let's give y
 
 \begin{frame}{STAR Story}
 \centering
-\begin{tikzpicture}[node distance=8mm,every node/.append style={minimum width=26mm}]
-  \node[box] (s) {Situation};
-  \node[box,right=of s] (t) {Task};
-  \node[hot,right=of t] (a) {Action};
-  \node[box,right=of a] (r) {Result};
-  \draw[arr] (s)--(t); \draw[arr] (t)--(a); \draw[arr] (a)--(r);
-  \node[below=2mm of s,xshift=17mm] {beginning};
-  \node[below=2mm of a] {middle};
-  \node[below=2mm of r] {end};
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box,anchor=south west,minimum width=26mm,minimum height=9mm] (n0) at (0,0) {Situation};
+  \node[badge,anchor=south] at ([yshift=1mm]n0.north) {S};
+  \node[box,anchor=south west,minimum width=26mm,minimum height=13mm] (n1) at (34,0) {Task};
+  \node[badge,anchor=south] at ([yshift=1mm]n1.north) {T};
+  \node[hot,anchor=south west,minimum width=26mm,minimum height=17mm] (n2) at (68,0) {Action};
+  \node[badge,anchor=south] at ([yshift=1mm]n2.north) {A};
+  \node[box,anchor=south west,minimum width=26mm,minimum height=21mm] (n3) at (102,0) {Result};
+  \node[badge,anchor=south] at ([yshift=1mm]n3.north) {R};
+  \foreach \x/\y/\l in {0/60/beginning,68/94/middle,102/128/end}{\draw[ucblue,very thick] (\x,-2)--(\y,-2);\node[anchor=north] at ({(\x+\y)/2},-3) {\l};}
 \end{tikzpicture}
 
 \bigskip
@@ -116,11 +119,13 @@ If you only had one minute, which part would you cut first? Trim the beginning a
 
 \begin{frame}{STAR Story}
 \centering
-\begin{tikzpicture}[x=1mm]
-  \foreach \a/\b/\l/\s in {0/25/setup/box,25/90/action/hot,90/120/result/box}{
-    \node[\s,anchor=west,minimum width=1mm*(\b-\a),inner sep=0pt] at (\a,0) {\l};
-    \node[below=7mm] at (\a,0) {\a};}
-  \node[below=7mm] at (120,0) {120};
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[box,anchor=west,minimum width=1mm*25,inner sep=0pt] at (0,0) {setup};
+  \node[hot,anchor=west,minimum width=1mm*65,inner sep=0pt] at (25,0) {action};
+  \node[box,anchor=west,minimum width=1mm*30,inner sep=0pt] at (90,0) {result};
+  \draw[ucnavy,very thick] (0,-6)--(120,-6);
+  \foreach \t in {0,25,90,120}{\draw[ucnavy,very thick] (\t,-4.5)--(\t,-7.5);\node[anchor=north] at (\t,-8) {\t};}
+  \ico{(4,13)}{\gClock}
 \end{tikzpicture}
 
 \bigskip
@@ -170,12 +175,16 @@ Why would a test with only one movie miss this bug? Because with one movie, both
 
 \begin{frame}{Debugger Hunt}
 \centering
-\begin{tikzpicture}[node distance=5mm,every node/.append style={minimum height=20mm,minimum width=30mm}]
-  \node[box] (s) {planted bug\\in exercise};
-  \node[box,right=of s] (t) {find wrong\\top list};
-  \node[hot,right=of t] (a) {breakpoint,\\inspect,\\fix sort};
-  \node[box,right=of a] (r) {largest first,\\line noted};
+\begin{tikzpicture}[node distance=6mm,cell/.style={minimum height=18mm,minimum width=27mm,inner sep=3pt}]
+  \node[box,cell] (s) {planted bug\\in exercise};
+  \node[box,cell,right=of s] (t) {find wrong\\top list};
+  \node[hot,cell,right=of t] (a) {breakpoint,\\inspect,\\fix sort};
+  \node[box,cell,right=of a] (r) {largest first,\\line noted};
   \draw[arr] (s)--(t); \draw[arr] (t)--(a); \draw[arr] (a)--(r);
+  \ico{([yshift=6.5mm]s.north)}{\gBug}
+  \ico{([yshift=6.5mm]t.north)}{\gLens}
+  \ico{([yshift=6.5mm]a.north)}{\gDot}
+  \ico{([yshift=6.5mm]r.north)}{\gTick}
 \end{tikzpicture}
 
 \bigskip
@@ -195,10 +204,12 @@ Which sentence would you cut to make it shorter? Lots of people can drop the one
 
 \begin{frame}{Action Statements}
 \centering
-\begin{tikzpicture}[node distance=18mm]
-  \node[box] (w) {``We fixed it.''};
-  \node[hot,right=of w] (i) {``I set a breakpoint\\after the sort.''};
-  \draw[arr] (w)--(i);
+\begin{tikzpicture}
+  \who{(0,0)}{ucblue}
+  \node[bubble,anchor=west] (w) at (9mm,-4mm) {``We fixed it.''};
+  \who{(65mm,0)}{ucblue}
+  \node[hotbubble,anchor=west] (i) at (74mm,-4mm) {``I set a breakpoint\\after the sort.''};
+  \draw[arr] (w.east)--(57mm,-4mm);
 \end{tikzpicture}
 
 \bigskip
@@ -267,11 +278,13 @@ You have three minutes. Raise a hand when your result line says what changed. On
 
 \begin{frame}{Layered Explanation}
 \centering
-\begin{tikzpicture}[node distance=4mm]
-  \node[hot,minimum width=40mm] (a) {one sentence};
-  \node[box,minimum width=70mm,below=of a] (b) {thirty seconds};
-  \node[box,minimum width=100mm,below=of b] (c) {two minutes};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ucblue,very thick,rounded corners=4pt,fill=ucblue!6] (-50,0) rectangle (50,34);
+  \draw[ucblue,very thick,rounded corners=4pt,fill=ucblue!14] (-36,3) rectangle (36,25);
+  \node[text=ucnavy,font=\bfseries] at (0,29.5) {two minutes};
+  \node[text=ucnavy,font=\bfseries] at (0,21) {thirty seconds};
+  \node[hot,minimum width=40mm,minimum height=9mm] at (0,10.5) {one sentence};
+  \ico{(-43,14)}{\gClock}
 \end{tikzpicture}
 
 \bigskip
@@ -371,10 +384,14 @@ What if the table has rows but no column named \texttt{rating}? Python raises a 
 \centering
 \begin{tikzpicture}[node distance=7mm]
   \node[box] (a) {say what\\you know};
-  \node[box,right=of a] (b) {mark the\\boundary};
-  \node[box,right=of b] (c) {reason from\\there};
-  \node[hot,right=of c] (d) {say how to\\check};
+  \node[box,right=7mm of a] (b) {mark the\\boundary};
+  \node[box,right=7mm of b] (c) {reason from\\there};
+  \node[hot,right=7mm of c] (d) {say how to\\check};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+  \ico{([yshift=6.5mm]a.north)}{\gTick}
+  \ico{([yshift=6.5mm]b.north)}{\gFlag}
+  \ico{([yshift=6.5mm]c.north)}{\gGear}
+  \ico{([yshift=6.5mm]d.north)}{\gLens}
 \end{tikzpicture}
 
 \bigskip
@@ -441,11 +458,14 @@ You have twenty-three minutes. The cue is the rotation call, since each round en
 
 \begin{frame}{STAR Story}
 \centering
-\begin{tikzpicture}[node distance=14mm]
-  \node[box] (a) {beginning\\S and T};
-  \node[hot,right=of a] (b) {middle\\A};
-  \node[box,right=of b] (c) {end\\R};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[arr] (0,0) .. controls (30,0) and (20,12) .. (50,12) .. controls (80,12) and (75,3) .. (94,3);
+  \filldraw[fill=ucnavy,draw=ucnavy] (0,0) circle(1.8);
+  \filldraw[fill=ucgold,draw=ucnavy,thick] (50,12) circle(2.4);
+  \filldraw[fill=ucnavy,draw=ucnavy] (100,3) circle(1.8);
+  \node[box,anchor=south,minimum width=26mm] at (0,4) {beginning\\S and T};
+  \node[hot,anchor=south,minimum width=26mm] at (50,17) {middle\\A};
+  \node[box,anchor=south,minimum width=26mm] at (100,7) {end\\R};
 \end{tikzpicture}
 
 \bigskip

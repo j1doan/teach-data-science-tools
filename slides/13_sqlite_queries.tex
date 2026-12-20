@@ -18,10 +18,21 @@ Announcements first, then we'll dive in. Open the web folder, double-click \text
 \begin{frame}{Ratings Questions}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {club officer\\one question};
-  \node[box,right=18mm of a] (b) {\ttfamily ratings.csv\\100836 rows};
-  \node[hot,right=18mm of b] (c) {which movie\\got the most?};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \pic[ic=ucblue,scale=1.3] at (0,0) {icperson};
+  \node[badge,fill=ucgold,text=ucnavy,draw=ucnavy,minimum size=12mm] at (12mm,12mm) {?};
+  \pic at (48mm,0) {ictable};
+  \begin{scope}[shift={(98mm,-8mm)}]
+    \fill[ucblue] (-10mm,0) rectangle ++(4mm,6mm);
+    \fill[ucblue] (-4mm,0) rectangle ++(4mm,10mm);
+    \fill[ucblue] (2mm,0) rectangle ++(4mm,8mm);
+    \fill[ucgold,draw=ucnavy] (8mm,0) rectangle ++(4mm,15mm);
+    \draw[ucnavy,very thick] (-12mm,0)--(14mm,0);
+  \end{scope}
+  \draw[arr] (13mm,0)--(34mm,0);
+  \draw[arr] (62mm,0)--(82mm,0);
+  \node[lbl] at (0,-16mm) {club officer\\one question};
+  \node[lbl] at (48mm,-16mm) {\ttfamily ratings.csv\\100836 rows};
+  \node[lbl] at (98mm,-16mm) {which movie\\got the most?};
 \end{tikzpicture}
 
 \bigskip
@@ -83,10 +94,15 @@ Which column shows up in both tables? It's \texttt{movie\_id}, and you'll use it
 \begin{frame}{Database Setup}
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily data/*.csv\\ \ttfamily sql/schema.sql};
-  \node[box,right=22mm of a] (b) {\ttfamily load\_db.py};
-  \node[hot,right=22mm of b] (c) {\ttfamily movies.db};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c);
+  \node[file,minimum width=38mm,minimum height=8mm,inner sep=2pt] (a1) at (0,6mm) {\ttfamily data/*.csv};
+  \node[file,minimum width=38mm,minimum height=8mm,inner sep=2pt] (a2) at (0,-6mm) {\ttfamily sql/schema.sql};
+  \pic at (64mm,0) {iccog};
+  \pic[ic=ucblue] at (104mm,0) {iccyl};
+  \draw[arr] (a1.east)--(57mm,2mm);
+  \draw[arr] (a2.east)--(57mm,-2mm);
+  \draw[arr] (71mm,0)--(93mm,0);
+  \node[lbl] at (64mm,-10.5mm) {\ttfamily load\_db.py};
+  \node[lbl] at (104mm,-10.5mm) {\ttfamily movies.db};
 \end{tikzpicture}
 
 \bigskip
@@ -219,9 +235,19 @@ How would you ask for ratings below 2? You'd write \texttt{WHERE rating < 2}. Le
 \begin{frame}{Row Filters}
 \centering
 \begin{tikzpicture}
-  \node (t) {\begin{tabular}{ccc}\hline user\_id & movie\_id & rating\\\hline 1 & 10 & 5.0\\ 1 & 20 & 3.0\\ 2 & 10 & 4.0\\\hline\end{tabular}};
-  \node[hot,right=34mm of t] (r) {\ttfamily (1, 10)\\ \ttfamily (2, 10)};
-  \draw[arr] (t)--node[above]{\ttfamily rating >= 4} (r);
+  \node[cell,fill=ucnavy,text=white,font=\small\bfseries] at (-17mm,9mm) {user\_id};
+  \node[cell,fill=ucnavy,text=white,font=\small\bfseries] at (0,9mm) {movie\_id};
+  \node[cell,fill=ucnavy,text=white,font=\small\bfseries] at (17mm,9mm) {rating};
+  \foreach \y/\a/\b/\c/\f/\g in {3/1/10/5.0/ucgold!45/ucnavy,-3/1/20/3.0/white/ucnavy!45,-9/2/10/4.0/ucgold!45/ucnavy}{
+    \node[cell,fill=\f,text=\g] at (-17mm,\y mm) {\a};
+    \node[cell,fill=\f,text=\g] at (0,\y mm) {\b};
+    \node[cell,fill=\f,text=\g] at (17mm,\y mm) {\c};}
+  \pic[ic=ucblue] at (52mm,0) {icfunnel};
+  \draw[arr] (28mm,0)--(42mm,0);
+  \draw[arr] (62mm,0)--(79mm,0);
+  \node[lbl,font=\ttfamily\small] at (52mm,11mm) {rating >= 4};
+  \node[hot,minimum width=20mm,minimum height=6mm,inner sep=2pt,font=\ttfamily\small] at (90mm,4.5mm) {(1, 10)};
+  \node[hot,minimum width=20mm,minimum height=6mm,inner sep=2pt,font=\ttfamily\small] at (90mm,-4.5mm) {(2, 10)};
 \end{tikzpicture}
 
 \bigskip
@@ -278,9 +304,11 @@ Open w07-tue, section 4
 \bigskip
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {query 2\\10 rows, 4 values};
-  \node[hot,right=24mm of a] (b) {query 7\\at most 20 titles};
-  \draw[arr] (a)--node[above]{then} (b);
+  \pic at (0,0) {ictable};
+  \pic at (56mm,0) {iclist};
+  \draw[arr] (14mm,0)--node[above]{then} (45mm,0);
+  \node[lbl] at (0,-15mm) {query 2\\10 rows, 4 values};
+  \node[lbl] at (56mm,-15mm) {query 7\\at most 20 titles};
 \end{tikzpicture}
 
 \bigskip
@@ -296,9 +324,12 @@ Hands up when your check is green. When most hands are up, we'll move on to coun
 \begin{frame}{Aggregate Functions}
 \centering
 \begin{tikzpicture}
-  \node (t) {\begin{tabular}{c}\hline rating\\\hline 5.0\\ 3.0\\ 4.0\\\hline\end{tabular}};
-  \node[hot,right=36mm of t] (r) {\ttfamily COUNT(*) 3\\ \ttfamily AVG(rating) 4.0};
-  \draw[arr] (t)--node[above]{many rows} node[below]{one row} (r);
+  \node[cell,fill=ucnavy,text=white,font=\small\bfseries,minimum width=20mm] at (0,9mm) {rating};
+  \foreach \y/\t in {3/5.0,-3/3.0,-9/4.0}{\node[cell,minimum width=20mm] at (0,\y mm) {\t};}
+  \pic[ic=ucblue] at (40mm,0) {icfunnel};
+  \draw[arr] (12mm,0)--node[above]{many rows} (30mm,0);
+  \draw[arr] (50mm,0)--node[below]{one row} (66mm,0);
+  \node[hot,font=\ttfamily\small] at (92mm,0) {COUNT(*) 3\\AVG(rating) 4.0};
 \end{tikzpicture}
 \note{Minutes 55 to 58.
 So far, every answer row came from one stored row. An aggregate function works differently. It reads many rows and returns one value, which is what the arrow in the picture shows.
@@ -338,11 +369,18 @@ All of these give one number for the whole table. What if you want one number fo
 
 \begin{frame}{Grouped Counts}
 \centering
-\begin{tikzpicture}
-  \node[box] (a) {\ttfamily 10, 20, 10\\mixed cards};
-  \node[box,right=24mm of a,yshift=7mm] (b) {pile 10\\two cards};
-  \node[box,right=24mm of a,yshift=-7mm] (c) {pile 20\\one card};
-  \draw[arr] (a)--(b); \draw[arr] (a)--(c);
+\begin{tikzpicture}[card/.style={draw=ucnavy,thick,rounded corners=2pt,minimum width=9mm,minimum height=12mm,inner sep=0pt,font=\ttfamily\small\bfseries,text=ucnavy}]
+  \node[card,fill=ucblue!30] at (-11mm,0) {10};
+  \node[card,fill=ucgold!55] at (0,0) {20};
+  \node[card,fill=ucblue!30] at (11mm,0) {10};
+  \node[card,fill=ucblue!30] at (58mm,10mm) {};
+  \node[card,fill=ucblue!30] at (59.5mm,11.5mm) {10};
+  \node[card,fill=ucgold!55] at (58mm,-10mm) {20};
+  \draw[arr] (18mm,2mm)--(48mm,10mm);
+  \draw[arr] (18mm,-2mm)--(48mm,-10mm);
+  \node[lbl,anchor=west,align=left] at (68mm,10mm) {pile 10\\two cards};
+  \node[lbl,anchor=west,align=left] at (68mm,-10mm) {pile 20\\one card};
+  \node[lbl,font=\ttfamily\small] at (0,-12mm) {10, 20, 10\\mixed cards};
 \end{tikzpicture}
 
 \bigskip
@@ -408,9 +446,14 @@ Open w07-tue, section 6
 \bigskip
 \centering
 \begin{tikzpicture}
-  \node[box] (a) {\ttfamily queries.sql\\seven queries};
-  \node[hot,right=28mm of a] (b) {seven answers\\no error};
-  \draw[arr] (a)--node[above]{run} (b);
+  \node[file,minimum width=34mm,minimum height=10mm] (f) at (0,0) {\ttfamily queries.sql};
+  \pic[scale=1.4] at (44mm,0) {icplay};
+  \node[term,term title=Terminal,minimum width=32mm,minimum height=12mm] (t) at (88mm,0) {};
+  \draw[ucgold,line width=1.4mm] (83mm,0)--(86mm,-3mm)--(94mm,3.5mm);
+  \draw[arr] (f.east)--(38.2mm,0);
+  \draw[arr] (49.8mm,0)--node[above]{run} (t.west);
+  \node[lbl] at (0,-12mm) {seven queries};
+  \node[lbl] at (88mm,-12mm) {seven answers\\no error};
 \end{tikzpicture}
 
 \bigskip
@@ -425,13 +468,27 @@ Hands up when your check is green. When most hands are up, we'll wrap up.}
 
 \begin{frame}{Ratings Questions}
 \centering
-\begin{tikzpicture}[node distance=9mm]
-  \node[box] (a) {\ttfamily SELECT\\ \ttfamily FROM};
-  \node[box,right=of a] (b) {\ttfamily WHERE};
-  \node[box,right=of b] (c) {\ttfamily GROUP BY};
-  \node[box,right=of c] (d) {\ttfamily ORDER BY};
-  \node[hot,right=of d] (e) {\ttfamily LIMIT};
-  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e);
+\begin{tikzpicture}
+  \foreach \x in {0,26,52,78}{\fill[ucblue!12] (\x mm,0) circle(8.5mm);}
+  \fill[ucgold!45] (104mm,0) circle(8.5mm);
+  \pic[scale=.55] at (0,0) {ictable};
+  \pic[ic=ucblue,scale=.8] at (26mm,0) {icfunnel};
+  \begin{scope}[shift={(52mm,0)}]
+    \draw[ucnavy,thick,fill=ucblue!60] (-6mm,-4mm) rectangle (-1mm,2mm);
+    \draw[ucnavy,thick,fill=ucblue!60] (-5mm,-2.5mm) rectangle (0,3.5mm);
+    \draw[ucnavy,thick,fill=ucgold] (2mm,-4mm) rectangle (7mm,2mm);
+  \end{scope}
+  \foreach \x/\h in {-6.5/3,-3/5,.5/7}{\fill[ucblue,draw=ucnavy] (78mm,0)++(\x mm,-5mm) rectangle ++(2.5mm,\h mm);}
+  \fill[ucgold,draw=ucnavy] (78mm,0)++(4mm,-5mm) rectangle ++(2.5mm,9mm);
+  \draw[ucgold,thick,fill=ucgold] (104mm,0)++(-6mm,2mm) rectangle ++(12mm,3mm);
+  \draw[ucgold,thick,fill=ucgold] (104mm,0)++(-6mm,-2mm) rectangle ++(12mm,3mm);
+  \draw[ucnavy,dashed] (104mm,0)++(-6mm,-6mm) rectangle ++(12mm,3mm);
+  \foreach \x in {0,26,52,78}{\draw[arr] (\x mm,0)++(9.5mm,0)--++(7mm,0);}
+  \node[lbl,font=\ttfamily\small] at (0,-12mm) {SELECT\\FROM};
+  \node[lbl,font=\ttfamily\small] at (26mm,-12mm) {WHERE};
+  \node[lbl,font=\ttfamily\small] at (52mm,-12mm) {GROUP BY};
+  \node[lbl,font=\ttfamily\small] at (78mm,-12mm) {ORDER BY};
+  \node[lbl,font=\ttfamily\small] at (104mm,-12mm) {LIMIT};
 \end{tikzpicture}
 
 \bigskip

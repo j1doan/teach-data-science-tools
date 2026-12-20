@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 6, Thursday, DSMLP Jobs</title><meta name="description" content="DSMLP default container, long_job.py in tmux, scp of output">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 6, Thursday &middot; Th Feb 11</p>
+<h1>DSMLP Jobs</h1><p class="sub">DSMLP default container, <code>long_job.py</code> in <code>tmux</code>, <code>scp</code> of output</p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w06-tue.html"><span aria-hidden="true">&larr;</span> SSH and tmux</a><span class="pos">Meeting 12 of 20</span><a href="w07-tue.html">SQLite Queries <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "t", "t": ["ssh USERNAME@HOST"], "a": "ssh USERNAME@HOST", "p": 1, "i": 1, "q": "Command that logs in to DSMLP"}, {"m": "t", "t": ["scp -r data USERNAME@HOST:movie-stats/"], "a": "scp -r data USERNAME@HOST:movie-stats/, typed on the laptop.", "p": 1, "i": 2, "q": "Command that copies the data folder into movie-stats on DSMLP. On which computer is it typed?"}, {"m": "t", "t": ["tmux attach -t job"], "a": "Ctrl-b, then d. tmux attach -t job", "p": 1, "i": 3, "q": "Keys that detach from tmux, and the command that attaches to session job"}, {"m": "c", "a": "Yes, if the Tuesday copy finished.", "p": 2, "i": 2, "q": "Inside the container, run the lines below. Is the data folder listed?"}, {"m": "c", "a": "The values from the board.", "p": 2, "i": 3, "q": "Number of CPU cores and amount of memory requested"}, {"m": "c", "a": "The login machine.", "p": 2, "i": 4, "q": "Type exit twice. Which machine answers after the first exit?"}, {"m": "t", "t": ["rows: 100836", "columns: userId, movieId, rating, timestamp", "mean rating:"], "a": "rows: 100836, then columns: userId, movieId, rating, timestamp, then mean rating: with two decimals.", "p": 3, "i": 2, "q": "Copy the three printed lines."}, {"m": "c", "a": "Yes.", "p": 3, "i": 3, "q": "Compare with the same program on the laptop. Same values?"}, {"m": "c", "a": "100836", "p": 4, "i": 1, "q": "Row count printed in the container"}, {"m": "c", "a": "Twenty lines, 9 minutes 30 seconds.", "p": 5, "i": 4, "q": "Number of lines in a finished output, and time from first to last"}, {"m": "c", "a": "The start time from the student clock.", "p": 6, "i": 3, "q": "Hold Ctrl and press b, release, press d. Then type exit. Start time of the job"}, {"m": "c", "a": "It sends printed text into a file and replaces an existing file of that name.", "p": 7, "i": 3, "q": "Purpose of the sign >"}, {"m": "c", "a": "tmux keeps the session that holds the container and the job after the SSH connection closes .", "p": 7, "i": 4, "q": "Reason for starting tmux before the launch command"}, {"m": "c", "a": "20 lines. The two times are 9 minutes 30 seconds apart, possibly a second or so more.", "p": 8, "i": 1, "q": "Number of lines First time Last time"}, {"m": "t", "t": ["long_job.py", "stats_output.txt", "job_output.txt"], "a": "long_job.py, stats_output.txt and job_output.txt", "p": 9, "i": 3, "q": "Three files shown in week6 on GitHub"}, {"m": "t", "t": ["tmux"], "a": "Start tmux first, then the container and the job, and detach before leaving.", "p": 9, "i": 4, "q": "A classmate starts a long job in a plain SSH shell and closes the lid. Advice for the next run"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>Laundry that keeps running</p>
+</div>
+<h3 class="unnumbered" id="terms-defined-in-week-6">Terms defined in Week 6</h3>
+<p>A cluster is a group of computers managed as one system.</p>
+<p>DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.</p>
+<p>A remote machine is a computer in another location that the student controls from the laptop over the network.</p>
+<p>tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects.</p>
+<p>Names from the board. <code>USERNAME</code> <input class="ans short" aria-label="Answer"> <code>HOST</code> <input class="ans short" aria-label="Answer"></p>
+<p>Launch command with CPU and memory options <textarea class="ans" rows="2" aria-label="Answer"></textarea></p>
+<div class="callout story"><b class="k">Example story</b><p>A student starts a job, leaves for dinner and returns to a finished file.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>The remote container on DSMLP has the same commands as the laptop. A long job runs in tmux so that dinner does not stop it. The program writes lines with <code>flush=True</code>, so each line reaches the output file at once, and a student who returns sees how far the job went.</p>
+<p>The output file is copied back with <code>scp</code>, and the copy is committed and pushed like any other project file.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>A long job and a closed terminal</h3>
+<p class="mute">One output line stands for 30 seconds of the job, and one second of this page stands for 30 seconds.</p>
+<div class="row"><label><input type="checkbox" id="j-tm"> run inside tmux</label><button id="j-go">python3 long_job.py &gt; job_output.txt</button><button class="alt" id="j-x">Close the terminal</button><button class="alt" id="j-r">Reset</button></div>
+<div class="box"><h4 id="j-h">job_output.txt</h4><pre id="j-o" style="min-height:3em;max-height:180px;overflow:auto"></pre></div><p id="j-m" class="mute"></p></div>
+<script>
+(()=>{let i,run,tm,iv,L,gone;const rst=()=>{clearInterval(iv);i=0;run=false;L=[];gone=false;$('#j-o').textContent='';$('#j-m').textContent='';$('#j-go').disabled=false};rst();
+ const tick=()=>{if(i>=20){clearInterval(iv);run=false;$('#j-m').textContent='The job finished with 20 lines.';return}
+  const s=i*30;L.push('18:'+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));i++;$('#j-o').textContent=L.join('\n');$('#j-h').textContent='job_output.txt ('+i+' lines)'};
+ $('#j-go').onclick=()=>{rst();tm=$('#j-tm').checked;run=true;$('#j-go').disabled=true;tick();iv=setInterval(tick,1000)};
+ $('#j-x').onclick=()=>{if(!run){$('#j-m').textContent=i>=20?'The job had already finished.':'No job is running.';return}
+  if(tm){$('#j-m').textContent='The terminal closed. The tmux session keeps the job running. Attach later to see the rest.'}
+  else{clearInterval(iv);run=false;$('#j-m').textContent='The terminal closed and the job ended at line '+i+'. The file stays short.'}};
+ $('#j-r').onclick=rst})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p><code>week6/long_job.py</code>. It prints a time stamp every 30 seconds for ten minutes.</p>
+<pre>import time
+
+for i in range(20):
+    print(time.strftime("%H:%M:%S"), flush=True)
+    if i &lt; 19:
+        time.sleep(30)</pre>
+<p>Run the job in tmux, copy the output back and push it. The first block runs on the remote machine and the second on the laptop.</p>
+<div class="fills"><input class="fill" data-k="USERNAME" placeholder="USERNAME" aria-label="User name"><input class="fill" data-k="HOST" placeholder="HOST" aria-label="Host name"></div>
+<pre>tmux new -s job
+cd ~/movie-stats/week6
+python3 long_job.py &gt; job_output.txt
+# Ctrl-b, then d</pre>
+<pre>cd ~/movie-stats
+scp <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:movie-stats/week6/job_output.txt week6/
+cat week6/job_output.txt
+git add .
+git commit -m "Add Week 6 outputs"
+git push</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. Warm up<span class="time">10 min</span></h3>
+<p>Ungraded. Answer alone with the laptop closed, then compare with a neighbor.</p>
+<ol>
+<li data-key="0"><p>Command that logs in to DSMLP <textarea class="ans" rows="2" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Command that copies the <code>data</code> folder into <code>movie-stats</code> on DSMLP. On which computer is it typed? <textarea class="ans" rows="3" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Keys that detach from tmux, and the command that attaches to session <code>job</code> <textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>2. Container launch<span class="time">9 min</span></h3>
+<ol>
+<li><p>Run <code>ssh USERNAME@HOST</code>, then the launch command from the board.</p></li>
+<li data-key="3"><p>Inside the container, run the lines below. Is the <code>data</code> folder listed? <input class="ans short" aria-label="Part 2, item 2"></p>
+<pre><code>cd ~/movie-stats
+ls</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Number of CPU cores and amount of memory requested <input class="ans short" aria-label="Part 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Type <code>exit</code> twice. Which machine answers after the first <code>exit</code>? <textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>3. Container run<span class="time">6 min</span></h3>
+<ol>
+<li><p>Log in, launch, and run the lines below inside the container.</p>
+<pre><code>cd ~/movie-stats
+python stats.py data/ratings.csv</code></pre></li>
+<li data-key="6"><p>Copy the three printed lines. <textarea class="ans" rows="4" aria-label="Part 3, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Compare with the same program on the laptop. Same values? <input class="ans short" aria-label="Part 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Type <code>exit</code> twice.</p></li>
+</ol>
+<h3>4. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="8"><p>Row count printed in the container <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. Long job<span class="time">6 min</span></h3>
+<ol>
+<li><p>On the laptop, create <code>week6/long_job.py</code> in <code>movie-stats</code> and save.</p>
+<pre class="python" data-language="Python"><code>import time
+
+for i in range(20):
+    print(time.strftime(&quot;%H:%M:%S&quot;), flush=True)
+    if i &lt; 19:
+        time.sleep(30)</code></pre></li>
+<li><p>Run on the laptop.</p>
+<pre><code>git add .
+git commit -m &quot;Add long job&quot;
+git push</code></pre></li>
+<li><p>Run on the DSMLP login machine, then confirm the file.</p>
+<pre><code>cd ~/movie-stats
+git pull
+ls week6</code></pre></li>
+<li data-key="9"><p>Number of lines in a finished output, and time from first to last <textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. tmux job<span class="time">5 min</span></h3>
+<p>Start on the DSMLP login machine.</p>
+<ol>
+<li><p>Run <code>tmux new -s job</code>, then the launch command.</p></li>
+<li><p>Inside the container, run the lines below. The sign <code>&gt;</code> sends printed text into a file and replaces an existing file of that name. The last line shows no prompt for about ten minutes.</p>
+<pre><code>cd ~/movie-stats
+python stats.py data/ratings.csv &gt; week6/stats_output.txt
+cat week6/stats_output.txt
+cd week6
+python3 long_job.py &gt; job_output.txt</code></pre></li>
+<li data-key="10"><p>Hold Ctrl and press b, release, press d. Then type <code>exit</code>. Start time of the job <input class="ans short" aria-label="Part 6, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>7. First lab<span class="time">13 min</span></h3>
+<ol>
+<li><p>On the laptop, in <code>movie-stats</code>, copy the finished file.</p>
+<pre><code>scp USERNAME@HOST:movie-stats/week6/stats_output.txt week6/</code></pre></li>
+<li><p>Add to <code>README.md</code> the commands <code>cd week6</code> and <code>python3 long_job.py &gt; job_output.txt</code>.</p></li>
+<li data-key="11"><p>Purpose of the sign <code>&gt;</code> <textarea class="ans" rows="2" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Reason for starting <code>tmux</code> before the launch command <textarea class="ans" rows="3" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>After ten minutes, log in and run <code>tmux attach -t job</code>. Then run <code>cat job_output.txt</code>.</p></li>
+</ol>
+<h3>8. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="13"><p>Number of lines <input class="ans short" aria-label="Part 8, item 1"> First time <input class="ans short" aria-label="Part 8, item 1"> Last time <input class="ans short" aria-label="Part 8, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>9. Second lab<span class="time">9 min</span></h3>
+<ol>
+<li><p>On DSMLP, type <code>exit</code> to leave the container, <code>exit</code> to end the session and <code>exit</code> to leave the machine.</p></li>
+<li><p>On the laptop, run the lines below.</p>
+<pre><code>cd ~/movie-stats
+scp USERNAME@HOST:movie-stats/week6/job_output.txt week6/
+cat week6/job_output.txt
+git add .
+git commit -m &quot;Add Week 6 outputs&quot;
+git push</code></pre></li>
+<li data-key="14"><p>Three files shown in <code>week6</code> on GitHub <textarea class="ans" rows="2" aria-label="Part 9, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>A classmate starts a long job in a plain SSH shell and closes the lid. Advice for the next run <textarea class="ans" rows="3" aria-label="Part 9, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Run <code>head -n 3 week6/job_output.txt</code> on the laptop. Write the output. <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+</div>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w06-tue.html"><span aria-hidden="true">&larr;</span> SSH and tmux</a><span class="pos">Meeting 12 of 20</span><a href="w07-tue.html">SQLite Queries <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

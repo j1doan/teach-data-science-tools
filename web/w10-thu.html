@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 10, Thursday, Mock Interviews on Tools</title><meta name="description" content="Mock interviews on project tools">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 10, Thursday &middot; Th Mar 11</p>
+<h1>Mock Interviews on Tools</h1><p class="sub">Mock interviews on project tools</p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w10-tue.html"><span aria-hidden="true">&larr;</span> Mock Interviews on Functions</a><span class="pos">Meeting 20 of 20</span><span></span></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "t", "t": ["test_sql.py"], "a": "The commits are listed newest first, and pytest ends with a summary of passed tests. A project with the eight required tests reports 8 passed. The reference folder reports 9, since it also holds test_sql.py.", "p": 1, "i": 1, "q": "Run the lines one at a time and keep the output on screen."}, {"m": "c", "a": "Cards vary. Each has a purpose sentence, a real command or file, and a true experience or none.", "p": 1, "i": 2, "q": "Draft three tool cards in note form, a few words per line, and say each aloud to a partner."}, {"m": "c", "a": "A short identifier followed by the message of the newest commit.", "p": 2, "i": 1, "q": "Newest commit line from git log --oneline"}, {"m": "c", "a": "A line reporting passed tests and no failures. The count depends on the student's project.", "p": 2, "i": 2, "q": "Last line of the output of python -m pytest"}, {"m": "c", "a": "Any of the three follow-ups, or a related one.", "p": 3, "i": 1, "q": "The follow-up you received"}, {"m": "c", "a": "Any sentence that stated a purpose, command or true experience.", "p": 4, "i": 1, "q": "One sentence from your answer that worked"}, {"m": "c", "a": "One sentence of purpose.", "p": 5, "i": 1, "q": "What the tool does"}, {"m": "c", "a": "A command or file that exists.", "p": 5, "i": 2, "q": "A command or file"}, {"m": "c", "a": "A real moment, or the word none.", "p": 5, "i": 3, "q": "A true time it helped, or the word none"}, {"m": "c", "a": "A claim tied to something the student did.", "p": 6, "i": 1, "q": "One claim you could support after a follow-up"}, {"m": "c", "a": "One skill, such as explaining joins.", "p": 7, "i": 1, "q": "One skill"}, {"m": "c", "a": "An action that fits in about an hour.", "p": 7, "i": 2, "q": "One small action"}, {"m": "c", "a": "A specific date.", "p": 7, "i": 3, "q": "One date"}, {"m": "c", "a": "A named person or role, such as a classmate.", "p": 7, "i": 4, "q": "One person to tell"}, {"m": "c", "a": "An image is a packaged file with the program and what it needs. A container is one running copy of the image.", "p": 7, "i": 5, "q": "Explain an image and a container in two sentences."}, {"m": "c", "a": "That the tool is unfamiliar, the closest tool known and a next check.", "p": 7, "i": 6, "q": "What do you say when a tool is unfamiliar?"}, {"m": "c", "a": "The pause lets the listener choose the follow-up.", "p": 7, "i": 7, "q": "Why does each answer end with a pause?"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>A mock interview is a dress rehearsal.</p>
+</div>
+<div class="callout"><b class="k">Docker comparison</b>
+<p>An image is a recipe, a container is the cooked meal.</p>
+</div>
+<div class="callout story"><b class="k">Example story</b><p>A candidate explains Docker with the recipe and meal.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>A tool answer has a fixed shape. Say what the tool does in one sentence. Name one command or file. Describe a true time it helped, if there is one. Stop. For an unfamiliar tool, say so, name the closest known tool and name a next check.</p>
+<p>Each tool of the course has one analogy, and the analogy keeps the same wording in every handout.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Tool card draw</h3>
+<p>Draw a card, say the answer aloud in the fixed shape, then reveal the analogy.</p>
+<div class="row"><button id="d-go">Draw a card</button><button class="alt" id="d-rev" disabled>Reveal the analogy</button></div>
+<div class="box"><h4>Tool</h4><div id="d-t" style="font-size:1.2rem;font-weight:600">Press Draw a card.</div><div id="d-a" style="margin-top:6px"></div></div>
+<div class="row"><label style="flex:1">What it does <input id="d-w" style="width:100%"></label><label style="flex:1">Command or file <input id="d-c" style="width:100%"></label></div>
+<label>Time it helped <input id="d-h" style="width:100%"></label><pre id="d-out" style="white-space:pre-wrap"></pre></div>
+<script>
+(()=>{const A=[["Files and Folders", "A path is a home address, a relative path is \u201ctwo doors down\u201d."], ["Search and Statistics", "A terminal is texting the computer."], ["Virtual Environments and Scripts", "A virtual environment is one backpack per class, requirements are the packing list."], ["Debugging and Notebooks", "The debugger is pausing a movie, the last traceback line is the headline."], ["Git Local History", "add packs the box, commit seals and labels it like a game save point."], ["GitHub Push", "push uploads the backup."], ["Tests and Docstrings", "A test is tasting food before serving it."], ["AI Coding Assistants", "The assistant is a fast, confident classmate, tests are the answer key."], ["Docker Containers", "An image is a recipe, a container is the cooked meal."], ["Docker Images", "An image is a recipe, a container is the cooked meal."], ["SSH and tmux", "SSH is a remote control, tmux is laundry that keeps running."], ["DSMLP Jobs", "Laundry that keeps running"], ["SQLite Queries", "GROUP BY sorts cards into piles and counts each pile."], ["SQLite Joins", "A join matches ticket stubs to seats by movieId."], ["Fresh Clone", "A new teammate's first day."], ["Final Submission", "Game save point."], ["Internships, Profile and Resume", "A resume is a movie trailer."], ["Behavioral and Technical Explanation", "STAR is a short story with a beginning, middle and end."], ["Mock Interviews on Functions", "A mock interview is a dress rehearsal."]];let c=null;
+ $('#d-go').onclick=()=>{c=A[Math.floor(Math.random()*A.length)];$('#d-t').textContent=c[0];$('#d-a').textContent='';$('#d-rev').disabled=false};
+ $('#d-rev').onclick=()=>{if(c)$('#d-a').textContent=c[1]};
+ const f=()=>$('#d-out').textContent=[$('#d-w').value,$('#d-c').value&&'Example: '+$('#d-c').value,$('#d-h').value&&$('#d-h').value].filter(Boolean).join(' ');
+ ['#d-w','#d-c','#d-h'].forEach(s=>$(s).addEventListener('input',f))})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Tool card in note form.</p>
+<pre>Tool:
+What it does:
+Command or file:
+Time it helped:</pre>
+<p>Unfamiliar tool.</p>
+<pre>This tool is unfamiliar.
+The closest known tool is TOOL, which ... .
+A next check is ... .</pre>
+<p>Commands of the guided practice.</p>
+<pre>cd ~/movie-stats
+source .venv/bin/activate
+git log --oneline
+python -m pytest</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>Course terms</h3>
+<p>A terminal is a program that accepts typed commands and prints the results as text.</p>
+<p>A virtual environment is a folder that holds the packages for one project, separate from the packages of every other project. A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.</p>
+<p>Git is a program that records snapshots of a project folder. Each snapshot is called a commit. GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes.</p>
+<p>A test is a Python function that calls another function with a known input and checks the output with an assert statement. pytest is a Python package that finds every test in a project, runs each test, and reports which tests failed and why. An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request.</p>
+<p>An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images. A container is one running copy of an image. A Dockerfile is a text file that lists the steps Docker follows to build an image. A mount makes a folder on the laptop appear as a folder inside a container.</p>
+<p>SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection. tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.</p>
+<p>A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record. SQL is Structured Query Language, the language used to create tables and to request rows from tables. A join is a query that combines rows from two tables by matching a foreign key to a primary key.</p>
+<h3>Answer shape</h3>
+<p>Say what the tool does in one sentence. Name one command or file. Describe a true time it helped, if there is one. Stop. For an unfamiliar tool, say so, name the closest tool you know and name a next check.</p>
+<h3>1. Guided practice<span class="time">10 min</span></h3>
+<ol>
+<li data-key="0"><p>Run the lines one at a time and keep the output on screen.</p>
+<pre><code>cd ~/movie-stats
+source .venv/bin/activate
+git log --oneline
+python -m pytest</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Draft three tool cards in note form, a few words per line, and say each aloud to a partner.</p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;"></th>
+<th scope="col" style="text-align: left;">Card 1</th>
+<th scope="col" style="text-align: left;">Card 2</th>
+<th scope="col" style="text-align: left;">Card 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tool</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">What it does</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Command or file</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Time it helped</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+</tbody>
+</table>
+<h3>2. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="2"><p>Newest commit line from <code>git log --oneline</code> <textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Last line of the output of <code>python -m pytest</code> <textarea class="ans" rows="2" aria-label="Part 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>Roles</h3>
+<p>Groups of 3. Each turn lasts 4 minutes, with 3 minutes of questions and 1 minute of observer notes. Member 1 is candidate with Set A, member 2 with Set B and member 3 with Set C. The next member interviews, and the third observes. In a group of 4, turns last 3 minutes and member 4 takes Set A again. The observer writes on the candidate’s worksheet.</p>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Observer notes on your candidate turn</th>
+<th scope="col" style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Answered the question asked</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Own action was clear</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Claim survived the follow-up</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Keep one thing</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Change one thing</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+</tbody>
+</table>
+<h3>3. Round 1<span class="time">12 min</span></h3>
+<details class="example"><summary>Round 1. Terminal, Git and pytest</summary>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Set</th>
+<th scope="col" style="text-align: left;">Questions, asked in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">What does a terminal do? What is a commit? Have you used Kubernetes?</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">How are Git and GitHub different? What does pytest do? Have you used Apache Spark?</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Why write a test for an empty table? What happens between editing a file and seeing it on GitHub? Have you used Tableau?</td>
+</tr>
+</tbody>
+</table>
+<p>After each answer, ask one of these. What did you type? How did you know it worked? What went wrong?</p>
+</details>
+<ol>
+<li data-key="4"><p>The follow-up you received <textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. Round 2<span class="time">12 min</span></h3>
+<details class="example"><summary>Round 2. Docker and remote machines</summary>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Set</th>
+<th scope="col" style="text-align: left;">Questions, asked in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">What is Docker? What does SSH do?</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">How are an image and a container different? Why run a job inside tmux?</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">Why does the project image leave out the data folder? How does a file get from the remote machine to the laptop?</td>
+</tr>
+</tbody>
+</table>
+<p>After each answer, ask one of these. What did you type? How did you know it worked? What went wrong?</p>
+</details>
+<ol>
+<li data-key="5"><p>One sentence from your answer that worked <textarea class="ans" rows="2" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently. Rewrite your weakest answer so far.</p>
+<ol>
+<li data-key="6"><p>What the tool does <textarea class="ans" rows="2" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>A command or file <textarea class="ans" rows="2" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>A true time it helped, or the word none <textarea class="ans" rows="2" aria-label="Part 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Round 3<span class="time">12 min</span></h3>
+<details class="example"><summary>Round 3. Environments, SQL and AI assistants</summary>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Set</th>
+<th scope="col" style="text-align: left;">Questions, asked in order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;">Why use a virtual environment? What does GROUP BY do?</td>
+</tr>
+<tr>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">What is a join, and why does the project need one? How do you check code written by an AI assistant?</td>
+</tr>
+<tr>
+<td style="text-align: left;">C</td>
+<td style="text-align: left;">How does another person install the same packages? How would you undo an unwanted change to a file before committing it?</td>
+</tr>
+</tbody>
+</table>
+<p>After each answer, ask one of these. What did you type? How did you know it worked? What went wrong?</p>
+</details>
+<ol>
+<li data-key="9"><p>One claim you could support after a follow-up <textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>7. Next steps<span class="time">9 min</span></h3>
+<ol>
+<li data-key="10"><p>One skill <textarea class="ans" rows="2" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>One small action <textarea class="ans" rows="2" aria-label="Part 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>One date <textarea class="ans" rows="2" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>One person to tell <textarea class="ans" rows="2" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>Explain an image and a container in two sentences.<textarea class="ans" rows="3" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>What do you say when a tool is unfamiliar?<textarea class="ans" rows="3" aria-label="Part 7, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Why does each answer end with a pause?<textarea class="ans" rows="2" aria-label="Part 7, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Pick the tool on your card. Write a follow-up question that needs more detail, and your answer.<textarea class="ans" rows="2" aria-label="Answer"></textarea></p>
+</div>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w10-tue.html"><span aria-hidden="true">&larr;</span> Mock Interviews on Functions</a><span class="pos">Meeting 20 of 20</span><span></span></nav></div></footer>
+<script>startPage()</script></body></html>

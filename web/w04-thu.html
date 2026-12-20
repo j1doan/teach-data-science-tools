@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 4, Thursday, AI Coding Assistants</title><meta name="description" content="Two tests, AI-written ratings_per_movie, pytest, git diff, git restore">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 4, Thursday &middot; Th Jan 28</p>
+<h1>AI Coding Assistants</h1><p class="sub">Two tests, AI-written <code>ratings_per_movie</code>, <code>pytest</code>, <code>git diff</code>, <code>git restore</code></p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w04-tue.html"><span aria-hidden="true">&larr;</span> Tests and Docstrings</a><span class="pos">Meeting 8 of 20</span><a href="w05-tue.html">Docker Containers <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "t", "t": ["test_"], "a": "Files and functions whose names start with test_.", "p": 1, "i": 1, "q": "Which file names and function names does pytest search for?"}, {"m": "c", "a": "The compared values or the reason for the failure.", "p": 1, "i": 2, "q": "In a failure report, what do the lines that begin with E show?"}, {"m": "t", "t": ["ValueError"], "a": "When the code inside the block raises ValueError.", "p": 1, "i": 3, "q": "When does a test with with pytest.raises(ValueError): pass?"}, {"m": "t", "t": ["ValueError: no ratings"], "a": "ValueError: no ratings", "p": 2, "i": 1, "q": "Run the lines below. The second line ends in a traceback on purpose. Last line of the traceback"}, {"m": "t", "t": ["if len(ratings) == 0:", "raise"], "a": "One example claim is that the table has zero rows. The line if len(ratings) == 0: and the raise below it confirm the claim.", "p": 2, "i": 2, "q": "Ask the assistant to explain the traceback. One claim from the answer and the line of stats.py that confirms o"}, {"m": "t", "t": ["pd.read_csv"], "a": "One example is that the function takes a file path and returns a DataFrame. Reading the call to pd.read_csv or the pandas documentation checks it.", "p": 2, "i": 3, "q": "Paste load_ratings and ask what it takes and returns. One sentence of the answer and a way to check it"}, {"m": "t", "t": ["max"], "a": "Answers differ. A correct answer may call max.", "p": 2, "i": 4, "q": "Ask for a function highest_rating(ratings) that returns the largest value of the rating column. Ask for the an"}, {"m": "t", "t": ["ImportError", "1 error"], "a": "ImportError. The report ends with 1 error.", "p": 3, "i": 2, "q": "Run python -m pytest. Name of the error"}, {"m": "t", "t": ["AttributeError: 'DataFrame' object has no attribute 'count_by'"], "a": "Two failed, four passed. The reason is AttributeError: 'DataFrame' object has no attribute 'count_by'.", "p": 3, "i": 5, "q": "Run python -m pytest. Number failed Number passed"}, {"m": "t", "t": ["+def ratings_per_movie(ratings):", "return"], "a": "+def ratings_per_movie(ratings): or the return line with its plus sign.", "p": 3, "i": 6, "q": "Run git diff. Copy one added line."}, {"m": "c", "a": "Nothing, since the file matches the last commit.", "p": 3, "i": 7, "q": "Run git restore stats.py, then git diff. What is printed?"}, {"m": "t", "t": ["nothing to commit, working tree clean", "1 error"], "a": "nothing to commit, working tree clean, and a summary line with 1 error.", "p": 4, "i": 1, "q": "Run git status and python -m pytest. Last line of each"}, {"m": "c", "a": "The expected answer is that only the new function and possibly blank lines changed.", "p": 5, "i": 2, "q": "Run git diff. Did anything else change?"}, {"m": "t", "t": ["6 passed"], "a": "6 passed followed by a time.", "p": 5, "i": 3, "q": "Run python -m pytest. Last line"}, {"m": "c", "a": "For example, the sentence that the result is a Series indexed by movieId.", "p": 5, "i": 4, "q": "If the diff or a test is wrong, run git restore stats.py, add the missing detail to the request and repeat. De"}, {"m": "t", "t": ["groupby(\"movieId\")", "size()", "RATINGS"], "a": "For the reference line, groupby(\"movieId\") makes one group per movie and size() counts the rows of each group. A check by hand on RATINGS gives 2 for movie 10 and 1 for movie 20.", "p": 5, "i": 5, "q": "One line of the diff checked by hand, and how it was checked"}, {"m": "t", "t": ["Add ratings_per_movie"], "a": "Six passed. The newest message is Add ratings_per_movie.", "p": 6, "i": 1, "q": "Run python -m pytest and git log --oneline. Number passed Newest message"}, {"m": "c", "a": "Eight.", "p": 7, "i": 2, "q": "Run python -m pytest. Number passed"}, {"m": "t", "t": ["Return value: a list of column names.", "instructor/movie-stats/stats.py"], "a": "One example is Return value: a list of column names. The four docstrings are in instructor/movie-stats/stats.py.", "p": 7, "i": 3, "q": "Give load_ratings, row_count, column_names and mean_rating a docstring with the purpose, the argument and the "}, {"m": "t", "t": ["ratings_per_movie was written by an AI coding assistant. Checked by hand: return ratings.groupby(\"movieId\").size()"], "a": "One example is ratings_per_movie was written by an AI coding assistant. Checked by hand: return ratings.groupby(\"movieId\").size()", "p": 7, "i": 4, "q": "In NOTES.md, state that ratings_per_movie was written by an AI coding assistant, and copy the line of the diff"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>The assistant is a fast, confident classmate, tests are the answer key.</p>
+</div>
+<h3 class="unnumbered" id="terms-defined-in-week-4">Terms defined in Week 4</h3>
+<p>An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request.</p>
+<div class="notebox">
+<p><strong>Course policy</strong></p>
+<p>Each UC San Diego course sets a separate rule on AI-written submissions. Students read the syllabus of each course before using an AI coding assistant on graded work.</p>
+</div>
+<p>Assistant used in this course, sign-in steps and student price <input class="ans short" aria-label="Answer"></p>
+<div class="callout story"><b class="k">Example story</b><p>The assistant confidently calls a pandas function that does not exist, and a test catches the call.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>An AI coding assistant is a fast, confident classmate. The answer arrives quickly and sounds sure, whether or not the code is right. Tests are the answer key. Write the tests first, commit them, and then ask for the function. A passing test is evidence, and a confident explanation is not.</p>
+<p>A request works best when it names the file, the function, the input, the output and the limit on the change. <code>git diff</code> shows every changed line, and <code>git restore stats.py</code> returns the file to the last commit.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Request builder</h3>
+<div class="row">File <input id="r-f" value="stats.py" size="10"> Function <input id="r-fn" value="ratings_per_movie(ratings)" size="26"></div>
+<div class="row">Input <input id="r-i" value="the DataFrame from load_ratings" size="34"></div>
+<div class="row">Output <input id="r-o" value="a pandas Series with the number of ratings for each movieId, indexed by movieId" size="60"></div>
+<div class="row">Limit <input id="r-l" value="Change no other code." size="30"></div>
+<pre id="r-p"></pre></div>
+<div class="demo"><h3>Checking the answer</h3>
+<p>The assistant returned this body. Run the two tests, then choose a different body.</p>
+<div class="row"><select id="c-s"><option value="x">ratings.count_by("movieId")</option><option value="g">ratings.groupby("movieId").size()</option><option value="v">ratings["movieId"].value_counts()</option><option value="c">ratings.count("movieId")</option></select><button id="c-run">python -m pytest</button></div>
+<div class="term"><div id="c-out" style="white-space:pre-wrap">Press the button.</div></div></div>
+<script>
+(()=>{const f=()=>$('#r-p').textContent='In '+$('#r-f').value+', write '+$('#r-fn').value+'.\n'+$('#r-fn').value.split('(')[1].replace(')','')+' is '+$('#r-i').value+'.\nReturn '+$('#r-o').value+'.\n'+$('#r-l').value;
+ ['#r-f','#r-fn','#r-i','#r-o','#r-l'].forEach(s=>$(s).addEventListener('input',()=>{try{f()}catch(e){}}));f();
+ const E={x:'AttributeError: \'DataFrame\' object has no attribute \'count_by\'',c:'ValueError: No axis named movieId for object type DataFrame'};
+ $('#c-run').onclick=()=>{const k=$('#c-s').value;$('#c-out').textContent=E[k]?'FF\n\nE   '+E[k]+'\n\n2 failed':'..\n\n2 passed'};})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Request to an assistant. Replace each line with the facts of the task.</p>
+<pre>In FILE, write FUNCTION(ARGUMENTS).
+ARGUMENT is DESCRIPTION OF THE INPUT.
+Return DESCRIPTION OF THE OUTPUT.
+Change no other code.</pre>
+<p>The two tests written before the request.</p>
+<pre>def test_ratings_per_movie():
+    assert ratings_per_movie(RATINGS)[10] == 2
+
+
+def test_ratings_per_movie_total():
+    assert ratings_per_movie(RATINGS).sum() == 3</pre>
+<p>The review cycle for any assistant answer.</p>
+<pre>git status
+python -m pytest
+git diff
+git add .
+git commit -m "Add ratings_per_movie"
+# when the answer is wrong and the tests stay red:
+git restore stats.py</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. Warm-up<span class="time">10 min</span></h3>
+<p>Answer alone with the laptop closed. Nothing is graded.</p>
+<ol>
+<li data-key="0"><p>Which file names and function names does pytest search for?<textarea class="ans" rows="2" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>In a failure report, what do the lines that begin with <code>E</code> show?<textarea class="ans" rows="2" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>When does a test with <code>with pytest.raises(ValueError):</code> pass?<textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>2. Assistant requests<span class="time">10 min</span></h3>
+<p>Never paste a password, a key, rows from <code>data</code> or details about people.</p>
+<ol>
+<li data-key="3"><p>Run the lines below. The second line ends in a traceback on purpose.</p>
+<pre><code>git status
+python -c &quot;import pandas as pd; from stats import mean_rating; mean_rating(pd.DataFrame({&#39;rating&#39;: []}))&quot;</code></pre>
+<p>Last line of the traceback <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="4"><p>Ask the assistant to explain the traceback. One claim from the answer and the line of <code>stats.py</code> that confirms or rejects it<textarea class="ans" rows="3" aria-label="Part 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Paste <code>load_ratings</code> and ask what it takes and returns. One sentence of the answer and a way to check it<textarea class="ans" rows="3" aria-label="Part 2, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Ask for a function <code>highest_rating(ratings)</code> that returns the largest value of the <code>rating</code> column. Ask for the answer in the chat only. Change no file. One name after a dot in the answer<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>3. Tests first<span class="time">7 min</span></h3>
+<ol>
+<li><p>Add <code>ratings_per_movie</code> to the <code>from stats import</code> line of <code>tests/test_stats.py</code>. Add the tests below and save.</p>
+<pre class="python" data-language="Python"><code>def test_ratings_per_movie():
+    assert ratings_per_movie(RATINGS)[10] == 2
+
+
+def test_ratings_per_movie_total():
+    assert ratings_per_movie(RATINGS).sum() == 3</code></pre></li>
+<li data-key="7"><p>Run <code>python -m pytest</code>. Name of the error <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Commit the tests.</p>
+<pre><code>git add .
+git commit -m &quot;Add tests for ratings_per_movie&quot;</code></pre></li>
+<li><p>Type the wrong answer below, written for this course, into <code>stats.py</code> above <code>def main():</code>. Save.</p>
+<pre class="python" data-language="Python"><code>def ratings_per_movie(ratings):
+    return ratings.count_by(&quot;movieId&quot;)</code></pre></li>
+<li data-key="8"><p>Run <code>python -m pytest</code>. Number failed <input class="ans short" aria-label="Part 3, item 5"> Number passed <input class="ans short" aria-label="Part 3, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Run <code>git diff</code>. Copy one added line.<textarea class="ans" rows="2" aria-label="Part 3, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Run <code>git restore stats.py</code>, then <code>git diff</code>. What is printed?<textarea class="ans" rows="2" aria-label="Part 3, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="11"><p>Run <code>git status</code> and <code>python -m pytest</code>. Last line of each <textarea class="ans" rows="3" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. New function<span class="time">16 min</span></h3>
+<ol>
+<li><p>Send the request below to the assistant. Put the answer in <code>stats.py</code> above <code>def main():</code> and save.</p>
+<pre><code>In stats.py, write ratings_per_movie(ratings).
+ratings is the DataFrame from load_ratings.
+Return a pandas Series with the number of
+ratings for each movieId, indexed by movieId.
+Change no other code.</code></pre></li>
+<li data-key="12"><p>Run <code>git diff</code>. Did anything else change?<textarea class="ans" rows="2" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Run <code>python -m pytest</code>. Last line <input class="ans short" aria-label="Part 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>If the diff or a test is wrong, run <code>git restore stats.py</code>, add the missing detail to the request and repeat. Detail added, if any<textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>One line of the diff checked by hand, and how it was checked<textarea class="ans" rows="3" aria-label="Part 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Commit.</p>
+<pre><code>git add .
+git commit -m &quot;Add ratings_per_movie&quot;</code></pre></li>
+</ol>
+<h3>6. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="16"><p>Run <code>python -m pytest</code> and <code>git log --oneline</code>. Number passed <input class="ans short" aria-label="Part 6, item 1"> Newest message <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>7. Project part<span class="time">14 min</span></h3>
+<ol>
+<li><p>Add <code>column_names</code> to the import line. Add the two tests below and save.</p>
+<pre class="python" data-language="Python"><code>def test_row_count_empty():
+    assert row_count(RATINGS.head(0)) == 0
+
+
+def test_column_names():
+    assert column_names(RATINGS) == [&quot;userId&quot;, &quot;movieId&quot;, &quot;rating&quot;, &quot;timestamp&quot;]</code></pre></li>
+<li data-key="17"><p>Run <code>python -m pytest</code>. Number passed <input class="ans short" aria-label="Part 7, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Give <code>load_ratings</code>, <code>row_count</code>, <code>column_names</code> and <code>mean_rating</code> a docstring with the purpose, the argument and the return value. Write the docstring line for the return value of <code>column_names</code>.<textarea class="ans" rows="2" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>In <code>NOTES.md</code>, state that <code>ratings_per_movie</code> was written by an AI coding assistant, and copy the line of the diff checked by hand.</p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Run the lines in order.</p>
+<pre><code>python -m pytest
+git status
+git diff
+git add .
+git commit -m &quot;Finish tests, docstrings and note&quot;
+git push</code></pre></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Write a test for <code>highest_rating</code> on <code>RATINGS</code> before asking the assistant for the function. Expected value and a reason<textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+</div>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w04-tue.html"><span aria-hidden="true">&larr;</span> Tests and Docstrings</a><span class="pos">Meeting 8 of 20</span><a href="w05-tue.html">Docker Containers <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

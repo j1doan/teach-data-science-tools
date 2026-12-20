@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 6, Tuesday, SSH and tmux</title><meta name="description" content="ssh, git clone, scp for data, tmux start, detach, attach">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 6, Tuesday &middot; Tu Feb 9</p>
+<h1>SSH and tmux</h1><p class="sub"><code>ssh</code>, <code>git clone</code>, <code>scp</code> for data, <code>tmux</code> start, detach, attach</p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w05-thu.html"><span aria-hidden="true">&larr;</span> Docker Images</a><span class="pos">Meeting 11 of 20</span><a href="w06-thu.html">DSMLP Jobs <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "c", "a": "A laptop path that ends in the student home folder.", "p": 1, "i": 1, "q": "Output of pwd on the laptop"}, {"m": "c", "a": "A home folder path on the remote machine.", "p": 1, "i": 2, "q": "Output of pwd on the remote machine"}, {"m": "c", "a": "The prompt shows the remote user and machine names after you log in.", "p": 1, "i": 3, "q": "What changes in the prompt after login?"}, {"m": "c", "a": "Any two of data/, .venv/, .env, __pycache__/ and movies.db.", "p": 2, "i": 3, "q": "Name two items of the laptop folder that are absent from the clone."}, {"m": "c", "a": "The newest commit message pushed from the laptop.", "p": 3, "i": 1, "q": "Run git log --oneline. Newest message"}, {"m": "t", "t": ["requirements.txt", "USERNAME@HOST:"], "a": "Source requirements.txt, destination USERNAME@HOST:.", "p": 4, "i": 1, "q": "In the second line, circle the source and underline the destination."}, {"m": "c", "a": "ratings.csv and movies.csv, plus any other file in the laptop folder.", "p": 4, "i": 2, "q": "Log in and run ls movie-stats/data. File names listed"}, {"m": "c", "a": "It copies a folder with everything inside.", "p": 4, "i": 3, "q": "Purpose of -r"}, {"m": "c", "a": "|scp USERNAME@HOST:movie-stats/NOTES.md /|", "p": 4, "i": 4, "q": "Write the command that fetches movie-stats/NOTES.md into the laptop home folder."}, {"m": "c", "a": "A tmux status bar.", "p": 5, "i": 1, "q": "tmux new -s job. What appears at the bottom of the screen?"}, {"m": "t", "t": ["[detached (from session job)]"], "a": "[detached (from session job)]", "p": 5, "i": 2, "q": "Run date. Hold Ctrl and press b, release, then press d. Message printed"}, {"m": "t", "t": ["job"], "a": "job", "p": 5, "i": 3, "q": "Run tmux ls. Session name listed"}, {"m": "c", "a": "Yes.", "p": 5, "i": 4, "q": "Run tmux attach -t job. Is the earlier date still visible?"}, {"m": "c", "a": "A message that no session exists or that job cannot be found. Wording depends on the tmux version.", "p": 5, "i": 6, "q": "Type exit inside the session. What does tmux attach -t job print now?"}, {"m": "t", "t": ["job:"], "a": "A line that begins job: and reports one window.", "p": 6, "i": 1, "q": "Run tmux new -s job, then date, detach, tmux ls and attach. Line printed by tmux ls"}, {"m": "c", "a": "Any sentence stating that the session keeps running after the person disconnects, as laundry runs after the owner leaves.", "p": 7, "i": 3, "q": "While waiting, explain tmux to a partner with the laundry picture. Write one sentence."}, {"m": "t", "t": ["ssh", "tmux", "exit"], "a": "Log in with ssh. Start tmux and run the command. Detach with Ctrl-b, d. Type exit. Log in again and attach.", "p": 7, "i": 4, "q": "While waiting, write the five steps of a long remote job in order."}, {"m": "c", "a": "Two times about ten minutes apart.", "p": 7, "i": 5, "q": "After ten minutes, run ssh USERNAME@HOST and tmux attach -t job. First time Second time"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>SSH is a remote control, tmux is laundry that keeps running.</p>
+</div>
+<h3 class="unnumbered" id="terms-defined-in-week-6">Terms defined in Week 6</h3>
+<p>A remote machine is a computer in another location that the student controls from the laptop over the network.</p>
+<p>SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection.</p>
+<p>tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects.</p>
+<p>A cluster is a group of computers managed as one system.</p>
+<p>DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.</p>
+<p>Names from the board. <code>USERNAME</code> <input class="ans short" aria-label="Answer"> <code>HOST</code> <input class="ans short" aria-label="Answer"></p>
+<div class="callout story"><b class="k">Example story</b><p>A closed lid ends a two-hour job.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>SSH is a remote control. <code>ssh USERNAME@HOST</code> opens a terminal on another machine, and everything typed there runs on that machine. <code>scp</code> copies a file between the two machines.</p>
+<p>A closed laptop ends the connection, and a job started in a plain remote terminal ends with it. tmux is laundry that keeps running. A job started inside a tmux session continues after the laptop disconnects, and <code>tmux attach -t job</code> returns to the session.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Remote terminal with tmux</h3>
+<p class="mute">Try <code>sleep 600</code> before logging in to tmux, press Close lid, and compare with a job started after <code>tmux new -s job</code>. The machine names are invented.</p>
+<div id="t6"></div><div class="row" style="margin-top:8px"><button class="alt" id="lid">Close the laptop lid</button></div></div>
+<script>
+(()=>{let login,cur,S,plain,clk;const rst=()=>{login=false;cur=null;S={};plain=false;clk=0};rst();
+ const when=()=>{const m=40+clk++;return'Tue Jan 12 15:'+String(m).padStart(2,'0')+':00 PST 2027'};
+ const t=term($('#t6'),{prompt:()=>login?(cur?'['+cur+'] ':'')+'maria@remote:~$':'maria@laptop:~$',reset:rst,
+  chips:['ssh maria@remote','tmux new -s job','date','sleep 600','Ctrl-b d','tmux ls','tmux attach -t job','exit'],
+  run:c=>{
+   if(c.startsWith('ssh ')){login=true;return'Connected to the remote machine.'}
+   if(c==='exit'){if(cur){delete S[cur];cur=null;return'[exited]'}if(login){login=false;plain=false;return'Connection closed.'}return''}
+   if(c==='Ctrl-b d'){if(!cur)return'(nothing to detach from)';const s=cur;cur=null;return'[detached (from session '+s+')]'}
+   if(!login)return c.startsWith('tmux')?'tmux is installed on the remote machine. Log in first.':undefined;
+   if(c.startsWith('tmux new -s ')){cur=c.slice(12);S[cur]=[];return'(a green status bar appears at the bottom)'}
+   if(c==='tmux ls'){const k=Object.keys(S);return k.length?k.map(x=>x+': 1 windows'+(x===cur?' (attached)':'')).join('\n'):'no server running on /tmp/tmux-1000/default'}
+   if(c.startsWith('tmux attach -t ')){const s=c.slice(15);if(!S[s])return"can't find session: "+s;cur=s;return S[s].join('\n')}
+   if(c==='date'){const d=when();if(cur)S[cur].push(d);return d}
+   if(c==='sleep 600'){if(cur){S[cur].push('sleep 600 (running)');return'(the job runs inside tmux)'}plain=true;return'(the job runs in this plain terminal)'}}});
+ $('#lid').onclick=()=>{if(!login){t.say('Nothing to close. No remote login is open.');return}
+  const k=Object.keys(S);t.say(plain?'The connection dropped and the job in the plain terminal ended with it.':k.length?'The connection dropped. Session '+k.join(', ')+' keeps running on the remote machine.':'The connection dropped. Nothing was running.');login=false;cur=null;plain=false;t.go('')}})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Enter the two values once and the commands below update.</p>
+<div class="fills"><input class="fill" data-k="USERNAME" placeholder="USERNAME" aria-label="User name"><input class="fill" data-k="HOST" placeholder="HOST" aria-label="Host name"></div>
+<pre>ssh <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>
+cd ~/movie-stats
+scp requirements.txt <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:
+scp <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:requirements.txt ~/
+scp -r data <span class="ph" data-k="USERNAME">USERNAME</span>@<span class="ph" data-k="HOST">HOST</span>:movie-stats/</pre>
+<p>The tmux cycle. Detach with Ctrl and b together, then d.</p>
+<pre>tmux new -s job
+date; sleep 600; date
+# Ctrl-b, then d
+tmux ls
+tmux attach -t job</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. SSH login<span class="time">7 min</span></h3>
+<p>Run <code>pwd</code> on the laptop, then the lines below with your own names. A password stays invisible while typed.</p>
+<pre><code>ssh USERNAME@HOST
+pwd
+ls
+exit</code></pre>
+<ol>
+<li data-key="0"><p>Output of <code>pwd</code> on the laptop <input class="ans short" aria-label="Part 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Output of <code>pwd</code> on the remote machine <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>What changes in the prompt after login? <textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Log in again and stay logged in for Part 2.</p></li>
+</ol>
+<h3>2. Project clone<span class="time">5 min</span></h3>
+<ol>
+<li><p>On the laptop, run <code>git status</code> in <code>movie-stats</code>. If changes are listed, run <code>git add .</code>, <code>git commit -m "message"</code> and <code>git push</code>.</p></li>
+<li><p>On the remote machine, run the lines below. The first two lines are one command. <code>ORG</code> is the course organization. GitHub sign-in steps follow the instructor demonstration.</p>
+<pre><code>git clone https://github.com/ORG/movie-stats-USERNAME.git \
+    movie-stats
+cd movie-stats
+ls</code></pre></li>
+<li data-key="3"><p>Name two items of the laptop folder that are absent from the clone. <textarea class="ans" rows="2" aria-label="Part 2, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>3. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently on the remote machine, inside <code>movie-stats</code>.</p>
+<ol>
+<li data-key="4"><p>Run <code>git log --oneline</code>. Newest message <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. File copies<span class="time">10 min</span></h3>
+<p>Type every <code>scp</code> line on the laptop.</p>
+<pre><code>cd ~/movie-stats
+scp requirements.txt USERNAME@HOST:
+scp USERNAME@HOST:requirements.txt ~/
+scp -r data USERNAME@HOST:movie-stats/</code></pre>
+<ol>
+<li data-key="5"><p>In the second line, circle the source and underline the destination. <textarea class="ans" rows="2" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Log in and run <code>ls movie-stats/data</code>. File names listed <textarea class="ans" rows="2" aria-label="Part 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Purpose of <code>-r</code> <textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Write the command that fetches <code>movie-stats/NOTES.md</code> into the laptop home folder. <textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. tmux practice<span class="time">15 min</span></h3>
+<p>Run these on the remote machine.</p>
+<ol>
+<li data-key="9"><p><code>tmux new -s job</code>. What appears at the bottom of the screen? <textarea class="ans" rows="2" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Run <code>date</code>. Hold Ctrl and press b, release, then press d. Message printed <textarea class="ans" rows="2" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Run <code>tmux ls</code>. Session name listed <input class="ans short" aria-label="Part 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Run <code>tmux attach -t job</code>. Is the earlier date still visible? <input class="ans short" aria-label="Part 5, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Detach, type <code>exit</code>, log in with <code>ssh</code> and attach again.</p></li>
+<li data-key="13"><p>Type <code>exit</code> inside the session. What does <code>tmux attach -t job</code> print now? <textarea class="ans" rows="2" aria-label="Part 5, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="14"><p>Run <code>tmux new -s job</code>, then <code>date</code>, detach, <code>tmux ls</code> and attach. Line printed by <code>tmux ls</code> <textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>7. Ten-minute job<span class="time">17 min</span></h3>
+<p>Start the job by minute 74.</p>
+<ol>
+<li><p>Inside the session <code>job</code>, run the line below. It prints the time, waits 600 seconds and prints the time again.</p>
+<pre><code>date; sleep 600; date</code></pre></li>
+<li><p>Detach, type <code>exit</code>, and close the laptop lid for one minute.</p></li>
+<li data-key="15"><p>While waiting, explain tmux to a partner with the laundry picture. Write one sentence. <textarea class="ans" rows="3" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>While waiting, write the five steps of a long remote job in order. <textarea class="ans" rows="6" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>After ten minutes, run <code>ssh USERNAME@HOST</code> and <code>tmux attach -t job</code>. First time <input class="ans short" aria-label="Part 7, item 5"> Second time <input class="ans short" aria-label="Part 7, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Type <code>exit</code> to end the session, then <code>exit</code> to leave the machine.</p></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Create a second session named <code>extra</code>, detach and run <code>tmux ls</code>. Write the output, then end the session. <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+</div>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w05-thu.html"><span aria-hidden="true">&larr;</span> Docker Images</a><span class="pos">Meeting 11 of 20</span><a href="w06-thu.html">DSMLP Jobs <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

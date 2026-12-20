@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 1, Tuesday, Files and Folders</title><meta name="description" content="Install, pwd, ls, cd, mkdir">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 1, Tuesday &middot; Tu Jan 5</p>
+<h1>Files and Folders</h1><p class="sub">Install, <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir</code></p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><span></span><span class="pos">Meeting 1 of 20</span><a href="w01-thu.html">Search and Statistics <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "c", "a": "The student's own Linux user name.", "p": 1, "i": 2, "q": "Open the Ubuntu app @@SRC:microsoft2026_wsl_install@@. Create a Linux user name and password. The password sta"}, {"m": "t", "t": ["2"], "a": "2", "p": 1, "i": 3, "q": "In PowerShell, run wsl -l -v. Number in the version column for Ubuntu"}, {"m": "c", "a": "Python followed by a version number that starts with 3. The number differs between laptops.", "p": 1, "i": 4, "q": "All laptops. In the terminal (Ubuntu on Windows), run the command below. Output"}, {"m": "t", "t": ["Python"], "a": "Python", "p": 2, "i": 1, "q": "Run python3 --version again. First word of the output"}, {"m": "c", "a": "The home folder, such as /home/maria on Linux or /Users/maria on macOS.", "p": 3, "i": 1, "q": "Run cd and then pwd. Output"}, {"m": "c", "a": "Any two names shown. A new Ubuntu home folder may give none.", "p": 3, "i": 2, "q": "Run ls. Two names from the output, or the word none"}, {"m": "c", "a": "The home path without its last part.", "p": 3, "i": 3, "q": "Predict the output of pwd after cd ... Prediction"}, {"m": "t", "t": ["/home", "/Users"], "a": "/home on Ubuntu and Linux, /Users on macOS.", "p": 3, "i": 4, "q": "Run cd .. and pwd. Output"}, {"m": "c", "a": "The home folder.", "p": 3, "i": 5, "q": "Run cd and pwd. Which folder is this?"}, {"m": "t", "t": ["note.txt"], "a": "note.txt", "p": 4, "i": 1, "q": "Run the lines one at a time. In nano, type one sentence, press Ctrl-O, Enter and Ctrl-X. Output of ls"}, {"m": "t", "t": ["ls", "backup", "copy.txt", "note.txt", "ls backup", "copy.txt"], "a": "ls prints backup, copy.txt and note.txt. ls backup prints copy.txt.", "p": 4, "i": 2, "q": "Run the lines below. Names printed by ls Names printed by ls backup"}, {"m": "c", "a": "The output of pwd followed by /backup/copy.txt. An example is /home/maria/practice/backup/copy.txt.", "p": 4, "i": 3, "q": "Run pwd. Write the absolute path of the file copy.txt inside backup."}, {"m": "t", "t": ["backup/copy.txt"], "a": "backup/copy.txt", "p": 4, "i": 4, "q": "Write the relative path of the same file, starting in practice."}, {"m": "t", "t": ["practice"], "a": "The parent folder, here practice.", "p": 4, "i": 5, "q": "Run cd backup and then ls ... What do the two dots name?"}, {"m": "t", "t": ["cp ../note.txt .", "cp ../note.txt note.txt"], "a": "cp ../note.txt . The single dot names the current folder. The form cp ../note.txt note.txt also works.", "p": 4, "i": 6, "q": "From backup, copy note.txt of the folder above into backup. Write the command."}, {"m": "c", "a": "Its content is replaced without a question.", "p": 4, "i": 7, "q": "What happens to an existing destination file when cp copies onto it?"}, {"m": "t", "t": ["movie", "stats"], "a": "Two, named movie and stats, because a space separates the parts of a command.", "p": 4, "i": 8, "q": "How many folders does mkdir movie stats create? Reason"}, {"m": "c", "a": "The path differs between laptops. Examples are ~/Downloads/ml-latest-small and /mnt/c/Users/NAME/Downloads/ml-latest-small. Check for an extra nested folder of the same name.", "p": 5, "i": 3, "q": "Find the unzipped files. Use ls ~/Downloads on macOS and Linux. On Windows, run ls /mnt/c/Users and then list "}, {"m": "t", "t": ["data/ratings.csv"], "a": "data/ratings.csv", "p": 5, "i": 5, "q": "From movie-stats, write the relative path of the ratings file."}, {"m": "t", "t": ["data"], "a": "data", "p": 6, "i": 1, "q": "Run cd ~/movie-stats and ls. Output"}, {"m": "t", "t": ["movies.csv", "ratings.csv"], "a": "movies.csv and ratings.csv", "p": 6, "i": 2, "q": "Run ls data. Output"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>A path is a home address, a relative path is “two doors down”.</p>
+</div>
+<h3 class="unnumbered" id="terms-defined-in-week-1">Terms defined in Week 1</h3>
+<p>A terminal is a program that accepts typed commands and prints the results as text.</p>
+<p>A shell is the program inside the terminal that reads each typed command and runs the command. The shells used in this course are bash and zsh.</p>
+<p>WSL2 is Windows Subsystem for Linux version 2. WSL2 runs a Linux operating system inside Windows, so Windows students type the same commands as macOS and Linux students.</p>
+<p>A path is the text that gives the location of a file or folder, such as <code>/home/maria/project/stats.py</code>.</p>
+<div class="callout story"><b class="k">Example story</b><p>A double-clicked <code>.py</code> file flashes and closes.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>A terminal shows one folder at a time, the current folder. Every command that names a file starts from that folder unless the name begins with <code>/</code> or <code>~</code>.</p>
+<p>The path <code>/home/maria/movie-stats/data/ratings.csv</code> is absolute, so it works from any folder. The path <code>data/ratings.csv</code> is relative, so it works only from <code>movie-stats</code>. Two dots, <code>..</code>, name the folder above.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Practice terminal</h3>
+<p class="mute">An invented laptop for Maria. Type a command or press a button. Commands known here are <code>pwd</code>, <code>ls</code>, <code>cd</code> and <code>mkdir</code>.</p>
+<div id="t1"></div><div class="box" style="margin-top:10px"><h4>Folder tree</h4><pre id="tree" style="background:none;color:inherit;padding:0"></pre></div></div>
+<script>
+(()=>{const H=['home','maria'],mk=()=>({home:{maria:{Downloads:{'ml-latest-small':{'ratings.csv':1,'movies.csv':1}},practice:{'note.txt':1}}}});
+let fs=mk(),cwd=[...H];
+const isDir=n=>typeof n==='object';
+const walk=a=>a.reduce((n,k)=>n&&isDir(n)?n[k]:undefined,fs);
+const parse=(p,start)=>{let a=p.startsWith('/')?[]:p.startsWith('~')?[...H]:[...start];p=p.replace(/^~?\/?/,'');
+ for(const s of p.split('/').filter(Boolean)){if(s==='..')a.pop();else if(s!=='.')a.push(s)}return a};
+const draw=()=>{const L=[];const go=(n,pre,here)=>Object.keys(n).sort().forEach(k=>{const p=[...here,k],cur=p.join('/')===cwd.join('/');
+ L.push(pre+(isDir(n[k])?k+'/':k)+(cur?'   <-- you are here':''));if(isDir(n[k]))go(n[k],pre+'  ',p)});L.unshift('/'+(cwd.length?'':'   <-- you are here'));go(fs,'  ',[]);$('#tree').textContent=L.join('\n')};
+term($('#t1'),{prompt:()=>'maria@laptop:'+(cwd.join('/')===H.join('/')?'~':'/'+cwd.join('/'))+'$',
+ chips:['pwd','ls','cd practice','cd ..','cd ~','ls Downloads','mkdir movie-stats','cd movie-stats'],
+ reset:()=>{fs=mk();cwd=[...H];draw()},
+ run:c=>{const[a,...r]=c.split(/\s+/),arg=r[0]||'';
+  if(a==='pwd')return'/'+cwd.join('/');
+  if(a==='ls'){const n=walk(arg?parse(arg,cwd):cwd);return!n?'ls: cannot access \''+arg+'\': No such file or directory':isDir(n)?Object.keys(n).join('  '):arg}
+  if(a==='cd'){const p=arg?parse(arg,cwd):[...H],n=walk(p);if(!n)return'bash: cd: '+arg+': No such file or directory';if(!isDir(n))return'bash: cd: '+arg+': Not a directory';cwd=p;draw();return''}
+  if(a==='mkdir'){if(!arg)return'mkdir: missing operand';const n=walk(cwd);if(n[arg])return'mkdir: cannot create directory \''+arg+'\': File exists';n[arg]={};draw();return''}}});
+draw()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Project folder, the starting point of every later week. Replace <code>FOLDER</code> with the folder that holds <code>ratings.csv</code>.</p>
+<pre>cd
+mkdir movie-stats
+cd movie-stats
+mkdir data
+cp FOLDER/ratings.csv data/
+cp FOLDER/movies.csv data/</pre>
+<p>Check list for a stuck command. Each line is one question to answer before asking for help.</p>
+<pre>pwd            # which folder is the terminal in
+ls             # is the file listed here
+ls data        # is the file one folder down</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. Install<span class="time">14 min</span></h3>
+<p>Windows only. Skip items 1 to 3 on macOS and Linux.</p>
+<ol>
+<li><p>Open PowerShell with Run as administrator<sup class="src"><a href="https://learn.microsoft.com/en-us/windows/wsl/install" title="Source 1">1</a></sup> and run the command below. Restart the laptop when it finishes.</p>
+<pre><code>wsl --install</code></pre></li>
+<li data-key="0"><p>Open the Ubuntu app<sup class="src"><a href="https://learn.microsoft.com/en-us/windows/wsl/install" title="Source 1">1</a></sup>. Create a Linux user name and password. The password stays invisible while typed. User name <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>In PowerShell, run <code>wsl -l -v</code>. Number in the version column for Ubuntu <input class="ans short" aria-label="Part 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>All laptops. In the terminal (Ubuntu on Windows), run the command below. Output <input class="ans short" aria-label="Part 1, item 4"></p>
+<pre><code>python3 --version</code></pre><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<p>If Ubuntu or Linux answers <code>command not found</code>, run <code>sudo apt update</code> and then <code>sudo apt install python3</code>.</p>
+<h3>2. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="3"><p>Run <code>python3 --version</code> again. First word of the output <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>3. Moving around<span class="time">7 min</span></h3>
+<ol>
+<li data-key="4"><p>Run <code>cd</code> and then <code>pwd</code>. Output <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>ls</code>. Two names from the output, or the word none <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Predict the output of <code>pwd</code> after <code>cd ..</code>. Prediction <input class="ans short" aria-label="Part 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Run <code>cd ..</code> and <code>pwd</code>. Output <input class="ans short" aria-label="Part 3, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Run <code>cd</code> and <code>pwd</code>. Which folder is this? <input class="ans short" aria-label="Part 3, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. New folders<span class="time">18 min</span></h3>
+<ol>
+<li data-key="9"><p>Run the lines one at a time. In nano, type one sentence, press Ctrl-O, Enter and Ctrl-X.</p>
+<pre><code>cd
+mkdir practice
+cd practice
+nano note.txt
+ls</code></pre>
+<p>Output of <code>ls</code> <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Run the lines below.</p>
+<pre><code>cp note.txt copy.txt
+mkdir backup
+cp copy.txt backup/
+ls
+ls backup</code></pre>
+<p>Names printed by <code>ls</code> <input class="ans short" aria-label="Part 4, item 2"></p>
+<p>Names printed by <code>ls backup</code> <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Run <code>pwd</code>. Write the absolute path of the file <code>copy.txt</code> inside <code>backup</code>.<textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Write the relative path of the same file, starting in <code>practice</code>.<textarea class="ans" rows="2" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Run <code>cd backup</code> and then <code>ls ..</code>. What do the two dots name?<textarea class="ans" rows="2" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>From <code>backup</code>, copy <code>note.txt</code> of the folder above into <code>backup</code>. Write the command.<textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Part 4, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>What happens to an existing destination file when <code>cp</code> copies onto it?<textarea class="ans" rows="2" aria-label="Part 4, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>How many folders does <code>mkdir movie stats</code> create? Reason <textarea class="ans" rows="2" aria-label="Part 4, item 8"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Run <code>cd ~/practice</code> and <code>cp -r backup backup2</code>. Run <code>ls backup2</code> and state what <code>-r</code> copied.<textarea class="ans" rows="2" aria-label="Answer"></textarea></p>
+</div>
+<h3>5. Project folder<span class="time">12 min</span></h3>
+<ol>
+<li><p>Download <code>ml-latest-small.zip</code> from the GroupLens MovieLens page<sup class="src"><a href="https://grouplens.org/datasets/movielens/latest/" title="Source 2">2</a></sup> and unzip it in the Downloads folder.</p></li>
+<li><p>Create the project folders.</p>
+<pre><code>cd
+mkdir movie-stats
+cd movie-stats
+mkdir data</code></pre></li>
+<li data-key="17"><p>Find the unzipped files. Use <code>ls ~/Downloads</code> on macOS and Linux. On Windows, run <code>ls /mnt/c/Users</code> and then list <code>/mnt/c/Users/NAME/Downloads</code>, with the Windows user folder in place of <code>NAME</code>. Path of the folder that holds <code>ratings.csv</code> <textarea class="ans" rows="2" aria-label="Part 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Copy the two files, with that path in place of <code>FOLDER</code>. Leave the files unchanged.</p>
+<pre><code>cp FOLDER/ratings.csv data/
+cp FOLDER/movies.csv data/</code></pre></li>
+<li data-key="18"><p>From <code>movie-stats</code>, write the relative path of the ratings file.<textarea class="ans" rows="2" aria-label="Part 5, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="19"><p>Run <code>cd ~/movie-stats</code> and <code>ls</code>. Output <input class="ans short" aria-label="Part 6, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="20"><p>Run <code>ls data</code>. Output <input class="ans short" aria-label="Part 6, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://learn.microsoft.com/en-us/windows/wsl/install">https://learn.microsoft.com/en-us/windows/wsl/install</a></li><li><a href="https://grouplens.org/datasets/movielens/latest/">https://grouplens.org/datasets/movielens/latest/</a></li></ol></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><span></span><span class="pos">Meeting 1 of 20</span><a href="w01-thu.html">Search and Statistics <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

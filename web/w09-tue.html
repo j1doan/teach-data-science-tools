@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 9, Tuesday, Internships, Profile and Resume</title><meta name="description" content="Internship interviews, GitHub profile, resume">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 9, Tuesday &middot; Tu Mar 2</p>
+<h1>Internships, Profile and Resume</h1><p class="sub">Internship interviews, GitHub profile, resume</p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w08-thu.html"><span aria-hidden="true">&larr;</span> Final Submission</a><span class="pos">Meeting 17 of 20</span><a href="w09-thu.html">Behavioral and Technical Explanation <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "t", "t": [".gitignore", "README.md", "stats.py", "top_movies.py", "requirements.txt", "NOTES.md", "explore.ipynb", "tests", "Dockerfile", "week6", "sql"], "a": "Typical entries are .gitignore, README.md, stats.py, top_movies.py, requirements.txt, NOTES.md, explore.ipynb, tests, and from later weeks Dockerfile, week6 and sql with the supplied scripts.", "p": 1, "i": 1, "q": "Names in the file list"}, {"m": "c", "a": "None of the four names appears.", "p": 1, "i": 2, "q": "The list must show no data, .venv, .env or movies.db. Result of the check"}, {"m": "c", "a": "Depends on the student's README.", "p": 1, "i": 3, "q": "Circle the facts the front page already gives. Purpose, data source, run command, test command, own part."}, {"m": "c", "a": "Any gap, such as what data is needed or how to run the tests.", "p": 1, "i": 4, "q": "One question a stranger could not answer from the page"}, {"m": "c", "a": "A README with true statements. No written answer.", "p": 2, "i": 1, "q": "Edit README.md in movie-stats so that the top gives the lines below in your own words. Keep the setup steps an"}, {"m": "t", "t": ["rows: 100836"], "a": "rows: 100836 for the full ratings file.", "p": 2, "i": 2, "q": "In the terminal, activate the environment with source .venv/bin/activate, then run both commands. First line p"}, {"m": "c", "a": "A line reporting passed tests. The reference project has eight tests in tests/test_stats.py, and the count differs between copies.", "p": 2, "i": 3, "q": "Last line printed by the tests"}, {"m": "c", "a": "The student's purpose sentence, matching the local file.", "p": 3, "i": 1, "q": "First sentence of the README shown on GitHub"}, {"m": "c", "a": "Reported the mean rating of 100836 movie ratings with a Python and pandas program.", "p": 4, "i": 1, "q": "Bullet A"}, {"m": "c", "a": "Wrote pytest tests that check empty input.", "p": 4, "i": 2, "q": "Bullet B"}, {"m": "c", "a": "Fixed a planted sort bug using the VS Code debugger.", "p": 4, "i": 3, "q": "Bullet C"}, {"m": "c", "a": "Revisions remove undone work and uncounted numbers, and state the student's part in shared or AI-written code.", "p": 4, "i": 4, "q": "For each bullet, check that the work was done, each number can be counted, shared or AI-written work states yo"}, {"m": "t", "t": ["tests/test_stats.py"], "a": "Example, bullet B proved by tests/test_stats.py.", "p": 4, "i": 5, "q": "Letter of the strongest bullet and the file that proves it"}, {"m": "c", "a": "One bullet that passes the four checks.", "p": 5, "i": 1, "q": "Copy the strongest bullet in its final form."}, {"m": "c", "a": "Any real entry, such as a cafe shift or a club role.", "p": 6, "i": 1, "q": "Build one page with name and links, education, projects, experience and skills. One experience entry (any job,"}, {"m": "c", "a": "A correct purpose, such as a program that reports statistics on movie ratings.", "p": 6, "i": 2, "q": "Swap with a partner, or show only the project section. The partner reads for one minute, then writes what the "}, {"m": "c", "a": "Any line of the draft.", "p": 6, "i": 3, "q": "The line the partner would ask about"}, {"m": "c", "a": "One concrete change.", "p": 6, "i": 4, "q": "Revise one thing. The change"}, {"m": "c", "a": "The sentence can be selected and copied.", "p": 6, "i": 5, "q": "Export a PDF. Select one sentence with the mouse. Result"}, {"m": "c", "a": "Example for Git. Git records snapshots of a project folder. Each commit has a message, and a push sends the commits to GitHub.", "p": 6, "i": 6, "q": "Skill on the page that you would most like to be asked about, with a two-sentence answer"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>A resume is a movie trailer.</p>
+</div>
+<div class="callout story"><b class="k">Example story</b><p>A recruiter opens a profile and finds an empty repository.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>A resume is a movie trailer. It shows the best scenes of the project in a few lines and leaves the full film to the repository. A visitor opens the repository first, so the front page of <code>README.md</code> must state the purpose, the data source, the run command, the test command and the part done by the student.</p>
+<p>A project bullet has an action verb, an object and a method, and a result or purpose. Each claim must be true, and each tool named must be one the student can explain.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Bullet check</h3>
+<textarea id="b-in" rows="2">Wrote pytest tests that check empty input.</textarea>
+<table id="b-res"></table></div>
+<div class="demo"><h3>README front page check</h3>
+<textarea id="m-in" rows="9" style="font-family:var(--mono)"># movie-stats
+Python program that reports statistics on movie ratings.
+Data: MovieLens ml-latest-small, not included.
+
+    python3 stats.py data/ratings.csv
+    python -m pytest
+
+My part: wrote the tests and the Dockerfile.</textarea>
+<table id="m-res"></table></div>
+<script>
+(()=>{const V='added analyzed automated built configured containerized created debugged designed documented fixed implemented packaged pushed queried reduced tested wrote'.split(' '),
+ T=/pytest|pandas|docker|sql|sqlite|git|github|tmux|python|csv|readme|venv|notebook|debugger/i;
+ const tb=(rows)=>'<tr><th scope="col">Check</th><th scope="col">Result</th></tr>'+rows.map(([n,p,h])=>'<tr><td>'+n+'</td><td><span class="pill '+(p?'ok':'bad')+'">'+(p?'yes':'no')+'</span> <span class="mute">'+(p?'':h)+'</span></td></tr>').join('');
+ const b=()=>{const s=$('#b-in').value.trim(),w=s.split(/\s+/).filter(Boolean);
+  $('#b-res').innerHTML=tb([['Starts with an action verb',V.includes((w[0]||'').toLowerCase()),'Begin with a verb such as Wrote, Built or Fixed.'],
+   ['Names a tool or file',T.test(s),'Name the tool or the file.'],
+   ['States a result or purpose',/\b(that|so|to|which|for)\b|\d/.test(s),'Add what the work checks, finds or produces.'],
+   ['Avoids vague phrases',!/worked on|helped|responsible for|\bwe\b|\bi\b/i.test(s),'Replace vague words with one action.'],
+   ['At most 25 words ('+w.length+')',w.length>0&&w.length<=25,'Shorten the line.']])};
+ const m=()=>{const s=$('#m-in').value;$('#m-res').innerHTML=tb([['Purpose',/program|reports|analy/i.test(s),'State what the project does.'],['Data source',/data:|movielens/i.test(s),'Name the data and how to get it.'],['Run command',/python3? \S+\.py/.test(s),'Give the run command.'],['Test command',/pytest/.test(s),'Give the test command.'],['Own part',/my part|my role/i.test(s),'State what the student did.']])};
+ $('#b-in').addEventListener('input',b);$('#m-in').addEventListener('input',m);b();m()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Project bullet. One sentence, one action.</p>
+<pre>ACTION VERB + OBJECT + METHOD + RESULT OR PURPOSE.
+Wrote pytest tests that check empty input.</pre>
+<p>README front page.</p>
+<pre># movie-stats
+Python program that reports statistics on movie ratings.
+Data: MovieLens ml-latest-small, not included.
+
+    python3 stats.py data/ratings.csv
+    python -m pytest
+
+My part: ...</pre>
+<p>Resume sections for the one-page draft.</p>
+<pre>Name and links
+Education
+Projects
+Experience
+Skills</pre>
+<p>Commit after editing the README.</p>
+<pre>git add .
+git commit -m "Describe project in README"
+git push</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. Repository as a visitor<span class="time">8 min</span></h3>
+<p>Sign in to GitHub in the browser and open your <code>movie-stats-USERNAME</code> repository.</p>
+<ol>
+<li data-key="0"><p>Names in the file list <textarea class="ans" rows="3" aria-label="Part 1, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>The list must show no <code>data</code>, <code>.venv</code>, <code>.env</code> or <code>movies.db</code>. Result of the check <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Circle the facts the front page already gives. Purpose, data source, run command, test command, own part.</p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>One question a stranger could not answer from the page <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>2. README front page<span class="time">12 min</span></h3>
+<ol>
+<li data-key="4"><p>Edit <code>README.md</code> in <code>movie-stats</code> so that the top gives the lines below in your own words. Keep the setup steps and commands from earlier weeks, and keep only true statements.</p>
+<pre><code># movie-stats
+Python program that reports statistics on movie ratings.
+Data: MovieLens ml-latest-small, not included.
+
+    python3 stats.py data/ratings.csv
+    python -m pytest
+
+My part: ...</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>In the terminal, activate the environment with <code>source .venv/bin/activate</code>, then run both commands. First line printed by the program <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Last line printed by the tests <input class="ans short" aria-label="Part 2, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Save, then run the three commands below.</p>
+<pre><code>git add .
+git commit -m &quot;Describe project in README&quot;
+git push</code></pre></li>
+</ol>
+<h3>3. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently. Reload the repository page.</p>
+<ol>
+<li data-key="7"><p>First sentence of the README shown on GitHub <textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. Project bullets<span class="time">12 min</span></h3>
+<p>A bullet has an action verb, an object and method, and a result or purpose. Example, <em>Wrote pytest tests that check empty input.</em></p>
+<ol>
+<li data-key="8"><p>Bullet A <textarea class="ans" rows="3" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="9"><p>Bullet B <textarea class="ans" rows="3" aria-label="Part 4, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>Bullet C <textarea class="ans" rows="3" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>For each bullet, check that the work was done, each number can be counted, shared or AI-written work states your part, and each tool can be explained. Revisions <textarea class="ans" rows="3" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Letter of the strongest bullet and the file that proves it <textarea class="ans" rows="2" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="13"><p>Copy the strongest bullet in its final form. <textarea class="ans" rows="3" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Lab, resume draft<span class="time">20 min</span></h3>
+<p>Work in a document outside the <code>movie-stats</code> folder. Sharing contact details is optional.</p>
+<ol>
+<li data-key="14"><p>Build one page with name and links, education, projects, experience and skills. One experience entry (any job, club or volunteer role) <textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="15"><p>Swap with a partner, or show only the project section. The partner reads for one minute, then writes what the project does. <textarea class="ans" rows="3" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>The line the partner would ask about <textarea class="ans" rows="2" aria-label="Part 6, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="17"><p>Revise one thing. The change <textarea class="ans" rows="2" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="18"><p>Export a PDF. Select one sentence with the mouse. Result <input class="ans short" aria-label="Part 6, item 5"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="19"><p>Skill on the page that you would most like to be asked about, with a two-sentence answer <textarea class="ans" rows="4" aria-label="Part 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Draft a one-line profile bio and name the repository to show first. A public copy under a personal account needs the instructor’s OK and a check of course rules first. <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+</div>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w08-thu.html"><span aria-hidden="true">&larr;</span> Final Submission</a><span class="pos">Meeting 17 of 20</span><a href="w09-thu.html">Behavioral and Technical Explanation <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

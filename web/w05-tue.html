@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 5, Tuesday, Docker Containers</title><meta name="description" content="docker run hello-world, docker run -it python">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 5, Tuesday &middot; Tu Feb 2</p>
+<h1>Docker Containers</h1><p class="sub"><code>docker run hello-world</code>, <code>docker run -it python</code></p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w04-thu.html"><span aria-hidden="true">&larr;</span> AI Coding Assistants</a><span class="pos">Meeting 9 of 20</span><a href="w05-thu.html">Docker Images <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "t", "t": ["Docker version"], "a": "Docker version followed by numbers that differ between laptops.", "p": 1, "i": 1, "q": "Output of the first command"}, {"m": "t", "t": ["Hello from Docker!"], "a": "Hello from Docker!", "p": 1, "i": 2, "q": "The line of the second output that begins with Hello"}, {"m": "c", "a": "Blank if no error occurred.", "p": 1, "i": 3, "q": "Any error message, copied from its last line"}, {"m": "c", "a": "No download, since the image is already on the laptop.", "p": 2, "i": 1, "q": "Run docker run hello-world again. Was anything downloaded this time?"}, {"m": "t", "t": ["hello-world"], "a": "At least hello-world. Laptops used before may list more.", "p": 3, "i": 1, "q": "Run docker images. Names of the images listed"}, {"m": "c", "a": "One entry. A second run adds a container and no image.", "p": 3, "i": 2, "q": "Run docker run hello-world, then docker images again. Number of entries for hello-world"}, {"m": "c", "a": "The stored download is the recipe. One run is a meal.", "p": 3, "i": 3, "q": "Write recipe or meal beside each. The stored hello-world download One run of hello-world"}, {"m": "c", "a": "An image is the stored file, and a container is one running copy of it.", "p": 3, "i": 4, "q": "Difference between an image and a container, in your own words"}, {"m": "c", "a": "Any one of Python version, installed packages, package versions or operating system.", "p": 3, "i": 5, "q": "One difference between two laptops that can make the same program fail on one of them"}, {"m": "t", "t": ["Python 3", "2 + 2", "4"], "a": "A version line starting with Python 3. The output of 2 + 2 is 4.", "p": 4, "i": 1, "q": "In window A, start Python in a container. Then type 2 + 2 at the Python prompt. Python version printed inside "}, {"m": "t", "t": ["python"], "a": "python", "p": 4, "i": 2, "q": "In window B, run docker ps. Image name in the entry"}, {"m": "c", "a": "The Python container is no longer listed.", "p": 4, "i": 3, "q": "In window A, type exit(). In window B, run docker ps again. What changed?"}, {"m": "t", "t": ["Exited"], "a": "Exited", "p": 4, "i": 4, "q": "Run docker ps -a. Status word at the start of the status of the Python container"}, {"m": "c", "a": "It connects the keyboard and terminal to the program in the container.", "p": 4, "i": 5, "q": "Purpose of -it"}, {"m": "t", "t": ["exit()"], "a": "The line went to Python. Type exit() or use the other window.", "p": 4, "i": 6, "q": "A SyntaxError appears after typing docker ps at the >>> prompt. Reason and fix"}, {"m": "t", "t": ["True", "write", "2"], "a": "True. The write line also prints 2, the number of characters.", "p": 5, "i": 1, "q": "Start docker run -it python and type the lines below. Output of the last line import os open(\"note.txt\", \"w\")."}, {"m": "c", "a": "It does not exist, since the new container starts from the image, which never received the file.", "p": 5, "i": 3, "q": "Before checking, predict whether note.txt exists in this new container, and give a reason."}, {"m": "t", "t": ["False"], "a": "False", "p": 6, "i": 1, "q": "Run the lines below, then exit(). Output of the second line import os os.path.exists(\"note.txt\")"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>An image is a recipe, a container is the cooked meal.</p>
+</div>
+<h3 class="unnumbered" id="terms-defined-in-week-5">Terms defined in Week 5</h3>
+<p>An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images.</p>
+<p>A container is one running copy of an image.</p>
+<p>A mount makes a folder on the laptop appear as a folder inside a container.</p>
+<div class="callout story"><b class="k">Example story</b><p>&quot;Works on my machine&quot;.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>An image is a recipe. A container is the cooked meal: one running copy made from the image. Every <code>docker run</code> cooks a new meal from the same recipe, so a file written inside one container is missing from the next one.</p>
+<p>The option <code>-v "$(pwd):/work"</code> shares a folder of the laptop with the container. Files written in the shared folder stay on the laptop after the container ends.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Recipe and meals</h3>
+<div class="row"><button id="k-run">docker run python</button><label><input type="checkbox" id="k-m"> add <code>-v</code>, share the folder <code>work</code></label><button class="alt" id="k-reset">Reset</button></div>
+<div class="grid2"><div class="box"><h4>Image</h4><span class="chip">python</span> <span class="mute">stored once</span></div><div class="box"><h4>Laptop folder work</h4><div id="k-host"></div></div></div>
+<div class="box" style="margin-top:10px"><h4>Containers</h4><div id="k-list"></div></div><p id="k-msg" class="mute"></p></div>
+<script>
+(()=>{let C,host,n;const rst=()=>{C=[];host=new Set;n=0};rst();
+ const say=m=>$('#k-msg').textContent=m;
+ const draw=()=>{$('#k-host').innerHTML=[...host].map(f=>'<span class="chip">'+f+'</span>').join('')||'<span class="mute">empty</span>';
+  const L=$('#k-list');L.innerHTML='';if(!C.length)L.innerHTML='<span class="mute">none yet</span>';
+  C.forEach((c,i)=>{const d=document.createElement('div');d.className='row';d.innerHTML='<code>container '+c.id+'</code> <span class="pill idle">'+(c.m?'-v work':'no mount')+'</span>';
+   [['Write note.txt',()=>{(c.m?host:c.files).add('note.txt');say('Container '+c.id+' wrote note.txt'+(c.m?' into the shared folder.':' inside itself.'))}],
+    ['Check note.txt',()=>say('Container '+c.id+': note.txt '+(c.files.has('note.txt')||(c.m&&host.has('note.txt'))?'exists.':'is missing.'))],
+    ['Remove',()=>{C.splice(i,1);say('docker rm removed container '+c.id+' and every file inside it.')}]].forEach(([t,f])=>{const b=document.createElement('button');b.className='alt';b.textContent=t;b.onclick=()=>{f();draw()};d.append(b)});L.append(d)})};
+ $('#k-run').onclick=()=>{C.push({id:++n,m:$('#k-m').checked,files:new Set});say('A new container started from the same image.');draw()};
+ $('#k-reset').onclick=()=>{rst();say('');draw()};draw()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Commands of the Docker meeting, in the order of the worksheet.</p>
+<pre>docker --version
+docker run hello-world
+docker run -it python
+docker run -v "$(pwd):/work" python ls /work
+docker run -d --name web python python -u -m http.server
+docker logs web
+docker stop web
+docker rm web
+docker ps -a</pre>
+<p>Checking a file inside a container, typed at the Python prompt.</p>
+<pre>import os
+open("note.txt", "w").write("hi")
+os.path.exists("note.txt")</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. Docker install<span class="time">10 min</span></h3>
+<p>Install Docker Desktop if it is missing and open it <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. On Windows, use the Ubuntu terminal.</p>
+<pre><code>docker --version
+docker run hello-world</code></pre>
+<ol>
+<li data-key="0"><p>Output of the first command <input class="ans short" aria-label="Part 1, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>The line of the second output that begins with <code>Hello</code> <input class="ans short" aria-label="Part 1, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Any error message, copied from its last line <textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>2. Checkpoint<span class="time">4 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="3"><p>Run <code>docker run hello-world</code> again. Was anything downloaded this time? <textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>3. Images<span class="time">9 min</span></h3>
+<ol>
+<li data-key="4"><p>Run <code>docker images</code>. Names of the images listed <textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="5"><p>Run <code>docker run hello-world</code>, then <code>docker images</code> again. Number of entries for <code>hello-world</code> <input class="ans short" aria-label="Part 3, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Write <em>recipe</em> or <em>meal</em> beside each. The stored <code>hello-world</code> download <input class="ans short" aria-label="Part 3, item 3"> One run of <code>hello-world</code> <input class="ans short" aria-label="Part 3, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Difference between an image and a container, in your own words <textarea class="ans" rows="3" aria-label="Part 3, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>One difference between two laptops that can make the same program fail on one of them <textarea class="ans" rows="2" aria-label="Part 3, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. Running containers<span class="time">10 min</span></h3>
+<p>Open two terminal windows.</p>
+<ol>
+<li data-key="9"><p>In window A, start Python in a container. Then type <code>2 + 2</code> at the Python prompt.</p>
+<pre><code>docker run -it python</code></pre>
+<p>Python version printed inside the container <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>In window B, run <code>docker ps</code>. Image name in the entry <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>In window A, type <code>exit()</code>. In window B, run <code>docker ps</code> again. What changed? <textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Run <code>docker ps -a</code>. Status word at the start of the status of the Python container <input class="ans short" aria-label="Part 4, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>Purpose of <code>-it</code> <textarea class="ans" rows="2" aria-label="Part 4, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>A <code>SyntaxError</code> appears after typing <code>docker ps</code> at the <code>&gt;&gt;&gt;</code> prompt. Reason and fix <textarea class="ans" rows="3" aria-label="Part 4, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. Container files<span class="time">8 min</span></h3>
+<ol>
+<li data-key="15"><p>Start <code>docker run -it python</code> and type the lines below. Output of the last line <input class="ans short" aria-label="Part 5, item 1"></p>
+<pre class="python" data-language="Python"><code>import os
+open(&quot;note.txt&quot;, &quot;w&quot;).write(&quot;hi&quot;)
+os.path.exists(&quot;note.txt&quot;)</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li><p>Type <code>exit()</code>, then start <code>docker run -it python</code> again.</p></li>
+<li data-key="16"><p>Before checking, predict whether <code>note.txt</code> exists in this new container, and give a reason. <textarea class="ans" rows="3" aria-label="Part 5, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Checkpoint<span class="time">4 min</span></h3>
+<p>Work silently, in the new container.</p>
+<ol>
+<li data-key="17"><p>Run the lines below, then <code>exit()</code>. Output of the second line <input class="ans short" aria-label="Part 6, item 1"></p>
+<pre class="python" data-language="Python"><code>import os
+os.path.exists(&quot;note.txt&quot;)</code></pre><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>7. Guided practice<span class="time">12 min</span></h3>
+<ol>
+<li><p>From memory, write the command that starts Python in a container. <textarea class="ans code" data-lang="bash" placeholder="Type your bash here" rows="2" aria-label="Part 7, item 1"></textarea></p></li>
+<li><p>Run it and type the function below. Press Enter on an empty line to end the definition. Output of the last line <input class="ans short" aria-label="Part 7, item 2"></p>
+<pre class="python" data-language="Python"><code>def mean(values):
+    return sum(values) / len(values)
+
+mean([1, 2, 6])</code></pre></li>
+<li><p>Run <code>import pandas</code>. Last line of the output <input class="ans short" aria-label="Part 7, item 3"></p></li>
+<li><p>Type <code>exit()</code> and run <code>python3 --version</code> on the laptop. Compare with the version inside the container. <textarea class="ans" rows="2" aria-label="Part 7, item 4"></textarea></p></li>
+<li><p>Explain to a partner what each command does, then write one sentence for each.</p>
+<p><code>docker run hello-world</code> <textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea><code>docker images</code> <textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea><code>docker ps</code> <textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea></p></li>
+<li><p>In the example story, a partner gets an error and the student answers that the program works on the student’s machine. How could an image help? <textarea class="ans" rows="3" aria-label="Part 7, item 6"></textarea></p></li><li><p>In the example story, a partner gets an error and the student answers that the program works on the student’s machine. How could an image help? <textarea class="ans" rows="3" aria-label="Part 7, item 7"></textarea></p></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item. Folder mount</strong></p>
+<p>Make a new folder with <code>mkdir ~/mount-practice</code>, move there with <code>cd</code>, and save a text file <code>hello.txt</code> in it with VS Code. Run the command and write the output. <textarea class="ans" rows="2" aria-label="Part 7, item 7"></textarea></p>
+<pre><code>docker run -v &quot;$(pwd):/work&quot; python ls /work</code></pre>
+</div>
+<div class="taskbox">
+<p><strong>Stretch item. Background container</strong></p>
+<p>Run the lines in order. Write what <code>docker ps -a</code> shows for <code>web</code> after the last line. <textarea class="ans" rows="2" aria-label="Part 7, item 7"></textarea></p>
+<pre><code>docker run -d --name web python python -u -m http.server
+docker logs web
+docker stop web
+docker rm web
+docker ps -a</code></pre>
+</div>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr />
+<ol>
+<li id="fn1"><p>Source: ;<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w04-thu.html"><span aria-hidden="true">&larr;</span> AI Coding Assistants</a><span class="pos">Meeting 9 of 20</span><a href="w05-thu.html">Docker Images <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

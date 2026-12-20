@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 7, Thursday, SQLite Joins</title><meta name="description" content="INNER JOIN, pandas.read_sql with sqlite3">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 7, Thursday &middot; Th Feb 18</p>
+<h1>SQLite Joins</h1><p class="sub"><code>INNER JOIN</code>, <code>pandas.read_sql</code> with <code>sqlite3</code></p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w07-tue.html"><span aria-hidden="true">&larr;</span> SQLite Queries</a><span class="pos">Meeting 14 of 20</span><a href="w08-tue.html">Fresh Clone <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "t", "t": ["movies.movie_id", "ratings.movie_id"], "a": "movies.movie_id is the primary key. ratings.movie_id is the foreign key.", "p": 2, "i": 1, "q": "Name the primary key of movies and the foreign key of ratings."}, {"m": "c", "a": "(A (2000), 5.0), (B (2001), 3.0) and (A (2000), 4.0), in any order.", "p": 2, "i": 2, "q": "On paper, write the title and rating pairs of an inner join of the two tables."}, {"m": "t", "t": ["-- 8 Titles and ratings of user 1"], "a": "The query is on the worksheet, below the comment -- 8 Titles and ratings of user 1.", "p": 2, "i": 3, "q": "Add question 8 to sql/queries.sql below question 7, with a comment line, and run the file. Question 8 asks for"}, {"m": "t", "t": ["('A (2000)', 5.0)", "('B (2001)', 3.0)"], "a": "('A (2000)', 5.0) and ('B (2001)', 3.0), in either order.", "p": 2, "i": 4, "q": "Write the rows question 8 returns on the practice tables."}, {"m": "c", "a": "A pair of a title and a rating. The values depend on the dataset.", "p": 3, "i": 1, "q": "First row printed under question 8"}, {"m": "t", "t": ["rating", "n"], "a": "rating and n.", "p": 4, "i": 1, "q": "Copy the supplied file read_sql.py into movie-stats and run python read_sql.py. Column names printed"}, {"m": "c", "a": "Question 5.", "p": 4, "i": 2, "q": "Which earlier question gives the same counts?"}, {"m": "t", "t": ["title", "n"], "a": "title and n.", "p": 4, "i": 3, "q": "Replace the query string with the join below, run, and write the column names. Then restore the original strin"}, {"m": "c", "a": "A pandas DataFrame.", "p": 4, "i": 4, "q": "Type of object returned by pd.read_sql"}, {"m": "t", "t": ["n"], "a": "n", "p": 5, "i": 1, "q": "Name of the second column"}, {"m": "t", "t": ["GROUP BY movies.movie_id"], "a": "GROUP BY movies.movie_id", "p": 6, "i": 1, "q": "Add question 9, the ten titles with the most ratings, with the counts. Write the line that groups the rows."}, {"m": "c", "a": "Query 10 is below, after query 9. -- 9 Ten titles with the most ratings SELECT movies.title, COUNT(*) AS n FROM ratings INNER JOIN movies ON ratings.movie_id = movies.movie_id GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10; -- 10 Ten titles with the highest mean rating SELECT movies.title, AVG(ratings.rating) AS mean FROM ratings INNER JOIN movies ON ratings.movie_id = movies.movie_id GROUP BY movies.movie_id ORDER BY mean DESC LIMIT 10;", "p": 6, "i": 2, "q": "Add question 10, the ten titles with the highest mean rating, with the means. Write the query."}, {"m": "c", "a": "Ten.", "p": 6, "i": 3, "q": "Run the whole file. Number of queries that print without an error"}, {"m": "c", "a": "Question 9 gives (A (2000), 2) and (B (2001), 1). Question 10 gives (A (2000), 4.5) and (B (2001), 3.0).", "p": 6, "i": 4, "q": "On the practice tables, write the results of questions 9 and 10."}, {"m": "c", "a": "The mean is 5.0. It rests on one rating and says little about how many people agree.", "p": 6, "i": 5, "q": "A movie has one rating, a 5.0. What is its mean, and why read question 10 with care?"}, {"m": "c", "a": "The seven commands on the worksheet. The image tag may differ if the student chose another.", "p": 7, "i": 1, "q": "In README.md, give the command for each part of the project."}, {"m": "c", "a": "A line reporting that the tests passed, with no failure. The reference project has eight student tests.", "p": 7, "i": 2, "q": "Run python -m pytest. Last line of the output"}, {"m": "t", "t": ["load_db.py"], "a": "The script load_db.py rebuilds the file from the CSV files.", "p": 7, "i": 5, "q": "Reason for leaving movies.db out of Git"}, {"m": "t", "t": ["nothing to commit, working tree clean"], "a": "nothing to commit, working tree clean", "p": 8, "i": 1, "q": "Last line of the output"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout story"><b class="k">Example story</b><p>A list of top movies shows only ID numbers, with titles in another file.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>A join matches ticket stubs to seats by <code>movie_id</code>. The table <code>ratings</code> knows only the number of a movie, and the table <code>movies</code> knows the title. <code>INNER JOIN</code> keeps the rows that find a match on both sides. <code>LEFT JOIN</code> keeps every row of the left table, with an empty value where no match exists.</p>
+<p>The standard library module <code>sqlite3</code> sends a query to the database file, and <code>pandas.read_sql</code> returns the result as a DataFrame.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Matching by movie_id</h3>
+<div class="grid2"><div><b>ratings</b> (invented)<table id="j-r"></table></div><div><b>movies</b> (invented)<table id="j-m"></table></div></div>
+<div class="row"><label><input type="radio" name="jm" value="none" checked> no join</label> <label><input type="radio" name="jm" value="inner"> <code>INNER JOIN</code></label> <label><input type="radio" name="jm" value="left"> <code>LEFT JOIN</code> from movies</label></div>
+<pre id="j-sql"></pre><table id="j-res"></table><p id="j-note" class="mute"></p></div>
+<script>
+(()=>{const R=[[1,10,4.0],[1,20,5.0],[2,10,3.0],[2,30,2.0],[3,30,4.0],[4,30,3.0]],M=[[10,'Example One'],[20,'Example Two'],[30,'Example Three'],[40,'Example Four']];
+ const tb=(h,r)=>'<tr>'+h.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('');
+ $('#j-r').innerHTML=tb(['user_id','movie_id','rating'],R);$('#j-m').innerHTML=tb(['movie_id','title'],M);
+ const cnt=id=>R.filter(x=>x[1]===id).length;
+ const f=()=>{const m=$('input[name=jm]:checked').value;let s,h,r,n;
+  if(m==='none'){s='SELECT movie_id, COUNT(*) AS n\nFROM ratings\nGROUP BY movie_id;';h=['movie_id','n'];r=M.map(x=>x[0]).filter(i=>cnt(i)).map(i=>[i,cnt(i)]);n='Only numbers appear. The titles are in the other table.'}
+  else if(m==='inner'){s='SELECT movies.title, COUNT(*) AS n\nFROM ratings\nINNER JOIN movies\n  ON ratings.movie_id = movies.movie_id\nGROUP BY movies.movie_id;';h=['title','n'];r=M.filter(x=>cnt(x[0])).map(x=>[x[1],cnt(x[0])]);n='Titles appear, and Example Four is missing because no rating matches it.'}
+  else{s='SELECT movies.title, COUNT(ratings.movie_id) AS n\nFROM movies\nLEFT JOIN ratings\n  ON ratings.movie_id = movies.movie_id\nGROUP BY movies.movie_id\nORDER BY n;';h=['title','n'];r=M.map(x=>[x[1],cnt(x[0])]).sort((a,b)=>a[1]-b[1]);n='Example Four appears with 0, so a movie without ratings is visible.'}
+  $('#j-sql').textContent=s;$('#j-res').innerHTML=tb(h,r);$('#j-note').textContent=n};
+ $$('input[name=jm]').forEach(e=>e.addEventListener('change',f));f()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Join query of the lab.</p>
+<pre>SELECT movies.title, ratings.rating
+FROM ratings
+INNER JOIN movies
+  ON ratings.movie_id = movies.movie_id
+WHERE ratings.user_id = 1;</pre>
+<p><code>read_sql.py</code> reads a query into pandas. The query is a string, and the connection closes after the read.</p>
+<pre>import sqlite3
+
+import pandas as pd
+
+QUERY = """SELECT movies.title, COUNT(*) AS n FROM ratings
+INNER JOIN movies ON ratings.movie_id = movies.movie_id
+GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10"""
+
+with sqlite3.connect("movies.db") as conn:
+    print(pd.read_sql(QUERY, conn))</pre>
+<p>The five commands of the final README.</p>
+<pre>python stats.py data/ratings.csv
+python -m pytest
+python load_db.py
+python run_sql.py sql/queries.sql
+python read_sql.py</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>1. Warm Up<span class="time">10 min</span></h3>
+<p>Ungraded. Work alone with the laptop closed. Write each query on paper. The table <code>ratings</code> has the columns <code>user_id</code>, <code>movie_id</code>, <code>rating</code> and <code>rating_time</code>.</p>
+<ol>
+<li><p>The number of rows with a rating of 5.0.<textarea class="ans" rows="3" aria-label="Part 1, item 1"></textarea></p></li>
+<li><p>The number of rows for each rating value.<textarea class="ans" rows="4" aria-label="Part 1, item 2"></textarea></p></li>
+<li><p>For each <code>user_id</code>, the number of rows with a rating of at least 4.<textarea class="ans" rows="4" aria-label="Part 1, item 3"></textarea></p></li>
+</ol>
+<div class="keyidea">
+<p><strong>Analogy</strong></p>
+<p>A join matches ticket stubs to seats by <code>movieId</code>.</p>
+</div>
+<p>In the database, the column <code>movieId</code> is named <code>movie_id</code>.</p>
+<h4 class="unnumbered" id="terms-defined-in-week-7">Terms defined in Week 7</h4>
+<p>A primary key is a column whose value is different in every row, so the value identifies one row.</p>
+<p>A foreign key is a column in one table that holds primary key values from a second table.</p>
+<p>A join is a query that combines rows from two tables by matching a foreign key to a primary key.</p>
+<h3>2. Joins<span class="time">10 min</span></h3>
+<p>Practice tables <code>movies</code> (left) and <code>ratings</code> (right), typed by hand.</p>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: center;"><code>movie_id</code></th>
+<th scope="col" style="text-align: left;"><code>title</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">A (2000)</td>
+</tr>
+<tr>
+<td style="text-align: center;">20</td>
+<td style="text-align: left;">B (2001)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: center;"><code>user_id</code></th>
+<th scope="col" style="text-align: center;"><code>movie_id</code></th>
+<th scope="col" style="text-align: center;"><code>rating</code></th>
+<th scope="col" style="text-align: center;"><code>rating_time</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">5.0</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">3.0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">4.0</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li data-key="0"><p>Name the primary key of <code>movies</code> and the foreign key of <code>ratings</code>.<textarea class="ans" rows="2" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>On paper, write the title and rating pairs of an inner join of the two tables.<textarea class="ans" rows="3" aria-label="Part 2, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Add question 8 to <code>sql/queries.sql</code> below question 7, with a comment line, and run the file. Question 8 asks for the title and rating of every row with <code>user_id</code> equal to 1.</p>
+<pre class="sql" data-language="SQL"><code>SELECT movies.title, ratings.rating
+FROM ratings
+INNER JOIN movies
+  ON ratings.movie_id = movies.movie_id
+WHERE ratings.user_id = 1;</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li data-key="3"><p>Write the rows question 8 returns on the practice tables.<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>3. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently. Run <code>python run_sql.py sql/queries.sql</code>.</p>
+<ol>
+<li data-key="4"><p>First row printed under question 8 <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. Python<span class="time">7 min</span></h3>
+<ol>
+<li data-key="5"><p>Copy the supplied file <code>read_sql.py</code> into <code>movie-stats</code> and run <code>python read_sql.py</code>. Column names printed <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="6"><p>Which earlier question gives the same counts? <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Replace the query string with the join below, run, and write the column names. Then restore the original string.<textarea class="ans" rows="2" aria-label="Part 4, item 3"></textarea></p>
+<pre class="python" data-language="Python"><code>&quot;&quot;&quot;SELECT movies.title, COUNT(*) AS n FROM ratings
+INNER JOIN movies ON ratings.movie_id = movies.movie_id
+GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10&quot;&quot;&quot;</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li data-key="8"><p>Type of object returned by <code>pd.read_sql</code> <input class="ans short" aria-label="Part 4, item 4"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently. Run <code>python read_sql.py</code>.</p>
+<ol>
+<li data-key="9"><p>Name of the second column <input class="ans short" aria-label="Part 5, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Lab<span class="time">16 min</span></h3>
+<ol>
+<li data-key="10"><p>Add question 9, the ten titles with the most ratings, with the counts. Write the line that groups the rows.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Add question 10, the ten titles with the highest mean rating, with the means. Write the query.<textarea class="ans code" data-lang="sql" placeholder="Type your sql here" rows="5" aria-label="Part 6, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Run the whole file. Number of queries that print without an error <input class="ans short" aria-label="Part 6, item 3"></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>On the practice tables, write the results of questions 9 and 10.<textarea class="ans" rows="3" aria-label="Part 6, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="14"><p>A movie has one rating, a 5.0. What is its mean, and why read question 10 with care?<textarea class="ans" rows="3" aria-label="Part 6, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>A <code>LEFT JOIN</code> keeps every row of the table written before it. In <code>sql/check.sql</code>, list every movie with its number of ratings, including zero, smallest first, limited to 20.</p>
+<pre class="sql" data-language="SQL"><code>SELECT movies.title, COUNT(ratings.movie_id) AS n
+FROM movies
+LEFT JOIN ratings ON ratings.movie_id = movies.movie_id
+GROUP BY movies.movie_id
+ORDER BY n
+LIMIT 20;</code></pre>
+<p>Add a movie 30 with no ratings to the practice table on paper. What is its row in the result?<textarea class="ans" rows="2" aria-label="Answer"></textarea></p>
+</div>
+<h3>7. README push<span class="time">9 min</span></h3>
+<ol>
+<li data-key="15"><p>In <code>README.md</code>, give the command for each part of the project.</p>
+<pre><code>python stats.py data/ratings.csv
+python -m pytest
+docker build -t movie-stats:week5 .
+docker run -v &quot;$(pwd)/data:/app/data&quot; movie-stats:week5
+python load_db.py
+python run_sql.py sql/queries.sql
+python read_sql.py</code></pre><div class="verdict" aria-live="polite"></div></li>
+<li data-key="16"><p>Run <code>python -m pytest</code>. Last line of the output <input class="ans short" aria-label="Part 7, item 2"></p><div class="verdict" aria-live="polite"></div></li>
+<li><p>Run <code>git status</code>. Check that <code>movies.db</code> and <code>data/</code> are not listed.</p></li>
+<li><p>Run the commands.</p>
+<pre><code>git add .
+git commit -m &quot;Add SQLite queries&quot;
+git push</code></pre></li>
+<li data-key="17"><p>Reason for leaving <code>movies.db</code> out of Git<textarea class="ans" rows="3" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>8. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently. Run <code>git status</code>.</p>
+<ol>
+<li data-key="18"><p>Last line of the output <input class="ans short" aria-label="Part 8, item 1"></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w07-tue.html"><span aria-hidden="true">&larr;</span> SQLite Queries</a><span class="pos">Meeting 14 of 20</span><a href="w08-tue.html">Fresh Clone <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

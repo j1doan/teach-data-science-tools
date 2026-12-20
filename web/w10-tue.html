@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Week 10, Tuesday, Mock Interviews on Functions</title><meta name="description" content="Mock interviews on project functions">
+<meta name="theme-color" content="#182B49"><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">Skip to the content</a>
+<header class="hero"><div class="wrap"><p class="eyebrow">Data Science Tools and Skills &middot; Week 10, Tuesday &middot; Tu Mar 9</p>
+<h1>Mock Interviews on Functions</h1><p class="sub">Mock interviews on project functions</p>
+<p class="progress" id="progress" role="status"></p></div>
+<div class="progressbar" role="progressbar" aria-label="Answer boxes filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<div class="wrap"><nav class="pager" aria-label="Meetings, top"><a href="w09-thu.html"><span aria-hidden="true">&larr;</span> Behavioral and Technical Explanation</a><span class="pos">Meeting 19 of 20</span><a href="w10-thu.html">Mock Interviews on Tools <span aria-hidden="true">&rarr;</span></a></nav></div></header>
+<noscript><div class="wrap"><p>The demonstrations and the answer checker need JavaScript. The explanations, templates and questions still work.</p></div></noscript>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script>const KEYS=[{"m": "c", "a": "Any small table and count, such as three rows giving 3.", "p": 1, "i": 3, "q": "Give the spoken opening for row_count(ratings), which returns the number of rows. Write your example and its a"}, {"m": "t", "t": ["6"], "a": "6", "p": 1, "i": 4, "q": "Write the function below the table, add a print call on RATINGS, predict the output, save and run python3 prac"}, {"m": "t", "t": ["['userId', 'movieId', 'rating', 'timestamp']"], "a": "['userId', 'movieId', 'rating', 'timestamp']", "p": 1, "i": 5, "q": "Swap partners\u2019 roles. Repeat for column_names(ratings), which returns the column names as a list. Predicted ou"}, {"m": "t", "t": ["6", "['userId', 'movieId', 'rating', 'timestamp']"], "a": "6, then ['userId', 'movieId', 'rating', 'timestamp'].", "p": 2, "i": 1, "q": "Run python3 practice.py. Copy the two output lines."}, {"m": "c", "a": "Any question that was asked, such as the type of the result or the empty table.", "p": 3, "i": 1, "q": "Candidate or observer, write one clarifying question that was asked."}, {"m": "c", "a": "Any prediction from Packet 2, such as movie 30 with 3 before movie 10 with 2.", "p": 4, "i": 1, "q": "Write the first test result that was predicted aloud."}, {"m": "c", "a": "The line depends on the last print call. Member 2 sees the result of the last Round 2 test that was printed. Member 3 sees the list of column names.", "p": 5, "i": 1, "q": "Run python3 practice.py. Copy the last line of output."}, {"m": "c", "a": "One concrete change or observation.", "p": 5, "i": 2, "q": "Write the change from your feedback. Before your candidate round, write one thing seen in another round."}, {"m": "t", "t": ["3 passed"], "a": "A line reporting 3 passed, followed by a run time.", "p": 6, "i": 1, "q": "Last line of the pytest output"}, {"m": "c", "a": "The change named in feedback.", "p": 7, "i": 1, "q": "Each member takes about 3 minutes to repeat the opening and plan from that member\u2019s round, applying one change"}, {"m": "c", "a": "Whether it appeared, with the moment.", "p": 7, "i": 2, "q": "The listener\u2019s note on whether the change appeared"}, {"m": "c", "a": "Any two of saying what is unclear, working a tiny case, checking one line and asking for a hint.", "p": 7, "i": 3, "q": "Name two things to do after getting stuck."}, {"m": "c", "a": "A prediction made first shows what correct means and keeps the output from being accepted just because it appeared.", "p": 7, "i": 4, "q": "Why is a result predicted before the code runs?"}, {"m": "c", "a": "One example is \u201cWhat are you thinking right now?\u201d", "p": 7, "i": 5, "q": "A candidate has typed in silence for a minute. What can the interviewer ask without using a hint?"}];const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PAGE=location.pathname.split('/').pop();
+const mem={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// Copy buttons on every code block; placeholders (.ph) follow the .fill inputs.
+function initCode(){$$('pre').forEach(p=>{p.tabIndex=0;const w=document.createElement('div');w.className='codewrap';p.replaceWith(w);w.append(p);
+ const b=document.createElement('button');b.className='copy';b.textContent='Copy';b.onclick=()=>{
+  const t=p.textContent,done=()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1200)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{});else{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove();done()}};w.append(b)});
+$$('.fill').forEach(i=>i.addEventListener('input',()=>$$('.ph[data-k="'+i.dataset.k+'"]').forEach(s=>s.textContent=i.value||i.dataset.k)))}
+// Practice terminal. o.run(cmd) returns the output text, or undefined for an unknown command.
+function term(root,o){root.classList.add('term');
+ root.innerHTML='<div class="out"></div><form><span class="pr"></span><input autocomplete="off" spellcheck="false" aria-label="Command"></form><div class="chips"></div>';
+ const out=$('.out',root);out.setAttribute('role','log');const inp=$('input',root),pr=$('.pr',root),chips=$('.chips',root);
+ const P=()=>pr.textContent=(o.prompt?o.prompt():'$')+' ';
+ const say=(t,c)=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;out.append(d);out.scrollTop=1e9};
+ const go=c=>{c=c.trim();if(!c){P();return}say(P()+c);const r=o.run(c);
+  if(r===undefined)say('bash: '+c.split(' ')[0]+': command not found. This practice terminal only knows the commands on the buttons below.','e');else if(r!=='')say(r);P()};
+ root.querySelector('form').onsubmit=e=>{e.preventDefault();go(inp.value);inp.value=''};
+ (o.chips||[]).forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(c);chips.append(b)});
+ const r=document.createElement('button');r.type='button';r.className='alt';r.textContent='Reset';r.onclick=()=>{out.innerHTML='';o.reset&&o.reset();P()};chips.append(r);
+ P();return{say,go}}
+// Saved answers: every .ans element is stored in localStorage under this page's name.
+function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('.progress');
+ const n=()=>{const f=els.filter(e=>e.type==='checkbox'?e.checked:e.value.trim()).length;const pc=els.length?Math.round(100*f/els.length):0;if(bar){bar.style.width=pc+'%';bar.parentNode.setAttribute('aria-valuenow',pc)}drawRing(pc);if(pg)pg.textContent=f+' of '+els.length+' boxes filled'};
+ els.forEach((e,i)=>{const k='dst:'+PAGE+':'+i,v=mem.get(k);if(v!==null){if(e.type==='checkbox')e.checked=v==='1';else e.value=v}
+  e.addEventListener('input',()=>{mem.set(k,e.type==='checkbox'?(e.checked?'1':'0'):e.value);n()})});
+ const c=$('#clear');if(c)c.onclick=()=>{if(confirm('Erase every answer on this page? This cannot be undone.')){els.forEach((e,i)=>{if(e.type==='checkbox')e.checked=false;else e.value='';mem.set('dst:'+PAGE+':'+i,e.type==='checkbox'?'0':'')});renderCode();n()}};n()}
+// ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
+const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
+const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
+function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
+ const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
+// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
+function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
+ const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
+ while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return{A,B,da,db}}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
+function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
+ const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
+function review(){
+ const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
+ const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
+ rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
+ const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
+ const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
+ $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
+ const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
+ head.append(h,el('span','mute',sum),x);rev.append(head);
+ if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
+ const stat=el('div','stat');rev.append(stat);
+ const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
+ parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
+ const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
+ diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
+ rows.filter(r=>r.st!=='blank').forEach(r=>{
+  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
+  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
+  const yours=r.vals.join(' ');
+  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
+  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
+ const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
+ rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
+// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
+function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
+ const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
+  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
+   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
+  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
+  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
+  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
+   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
+ draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// Sidebar ring of boxes filled. Drawn again after d3 has loaded.
+let lastPc=0;
+function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
+ const svg=d3.select(b).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 88 88').attr('width',88).attr('height',88);
+ const g=svg.selectAll('g').data([0]).join('g').attr('transform','translate(44,44)');
+ g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
+ g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
+ g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
+function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+// Contents list: mark the section in view.
+function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
+ secs.forEach(s=>s&&io.observe(s))}
+function startPage(){[initCode,initCodeBoxes,initAnswers,initChecker,spy].forEach(f=>{try{f()}catch(e){console.error(f.name,e);
+  const m=$('main');if(m&&!$('.fail')){const b=el('p','fail','Part of this page did not load ('+f.name+': '+e.message+'). Reload the page. The questions still work.');b.setAttribute('role','alert');m.prepend(b)}}});
+ addEventListener('load',()=>drawRing(lastPc))}
+// Syntax highlighting for code answers only. One regex per language, groups: comment, string, keyword, number, function or flag.
+const LANGS={
+ python:{f:'g',com:'#.*',kw:'\\b(?:def|return|import|from|as|if|elif|else|for|while|in|not|and|or|with|raise|assert|class|try|except|lambda|pass|None|True|False)\\b',fn:'\\b(?:print|len|sum|float|int|str|list|range|open|max|min|sorted|pytest)\\b|\\b[A-Za-z_]\\w*(?=\\()'},
+ sql:{f:'gi',com:'--.*',kw:'\\b(?:SELECT|FROM|WHERE|GROUP BY|ORDER BY|LIMIT|INNER JOIN|LEFT JOIN|JOIN|ON|AS|DESC|ASC|AND|OR|NOT|IN|LIKE|DISTINCT|HAVING)\\b',fn:'\\b(?:COUNT|AVG|SUM|MIN|MAX)(?=\\s*\\()'},
+ bash:{f:'g',com:'#.*',kw:'(?:^|[;&|]\\s*|\\n)(?:git|cd|ls|cp|mkdir|cat|grep|head|pwd|python3?|pip|docker|ssh|scp|tmux|source|sudo|nano|echo|man|exit|deactivate|pytest|sleep|date|wsl|code|gh|tmux)\\b',fn:'(?:\\s)--?[A-Za-z][\\w-]*|\\$\\w+|\\$\\(.*?\\)'}};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function highlight(src,lang){const L=LANGS[lang];if(!L)return esc(src);
+ const re=new RegExp('('+L.com+')|("(?:[^"\\\\\\n]|\\\\.)*"?|\'(?:[^\'\\\\\\n]|\\\\.)*\'?)|('+L.kw+')|(\\b\\d+(?:\\.\\d+)?\\b)|('+L.fn+')',L.f+'m');
+ let o='',i=0,m;while((m=re.exec(src))){if(m[0]==='')break;o+=esc(src.slice(i,m.index));const c=m[1]?'com':m[2]?'str':m[3]?'kw':m[4]?'num':'fn';
+  if(c==='kw'&&lang==='bash'){const lead=m[0].match(/^[^A-Za-z]*/)[0];o+=esc(lead)+'<span class="s-kw">'+esc(m[0].slice(lead.length))+'</span>'}
+  else o+='<span class="s-'+c+'">'+esc(m[0])+'</span>';i=m.index+m[0].length}
+ return o+esc(src.slice(i))}
+function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.createElement('div'),p=document.createElement('pre');w.className='codebox';p.setAttribute('aria-hidden','true');
+  t.replaceWith(w);w.append(p,t);t.rows=1;t.spellcheck=false;t.setAttribute('autocapitalize','off');
+  const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
+function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
+</script>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<main id="main" tabindex="-1">
+<section id="overview"><h2>Overview</h2>
+<div class="callout"><b class="k">Analogy</b>
+<p>A mock interview is a dress rehearsal.</p>
+</div>
+<div class="notebox">
+<p><strong>Packets</strong></p>
+<p>The last three pages are interviewer packets. Read a packet only when you are the interviewer for that round.</p>
+</div>
+<div class="callout story"><b class="k">Example story</b><p>A candidate goes silent while coding, then retries aloud.</p></div><details class="help"><summary>How This Page Works</summary><ul>
+<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
+<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
+<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<section id="explain"><h2>Explanation</h2>
+<p>A mock interview is a dress rehearsal. The candidate talks while typing, the interviewer asks one question and answers clarifying questions, and the observer writes down what happened and at which minute. A round lasts 12 minutes: the opening takes minutes 0 to 2, code and tests take minutes 2 to 9, and feedback takes minutes 9 to 12.</p>
+<p>The candidate restates the input and output, asks a clarifying question, says a small example and its answer, states the plan, types while describing each step, and says each expected result before running the code. When stuck, the candidate says what is unclear, works a tiny case, checks one line and asks for a hint.</p>
+</section>
+<section id="demo"><h2>Demonstration</h2>
+<div class="demo"><h3>Round clock and observer sheet</h3>
+<div class="row"><button id="c-go">Start round</button><button class="alt" id="c-rs">Reset</button><label><input type="checkbox" id="c-f" checked> preview, one second for each minute</label></div>
+<div class="row"><b id="c-t" style="font-size:1.4rem">0:00</b><span id="c-ph" class="pill idle">not started</span></div>
+<div class="row"><button class="alt" data-b="Restated the question">Restated the question</button><button class="alt" data-b="Gave an example">Gave an example</button><button class="alt" data-b="Planned before typing">Planned before typing</button><button class="alt" data-b="Predicted a test result">Predicted a test result</button></div>
+<table id="c-log"></table></div>
+<script>
+(()=>{let s=0,iv,log=[];const ph=m=>m<2?'Opening':m<9?'Code and tests':m<12?'Feedback':'Round over';
+ const show=()=>{const m=Math.floor(s/60);$('#c-t').textContent=m+':'+String(s%60).padStart(2,'0');$('#c-ph').textContent=ph(m);
+  $('#c-log').innerHTML='<tr><th scope="col">Behavior seen</th><th scope="col">Minute</th></tr>'+(log.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')||'<tr><td colspan="2" class="mute">Nothing logged yet.</td></tr>')};
+ $('#c-go').onclick=()=>{clearInterval(iv);const k=$('#c-f').checked?60:1;iv=setInterval(()=>{s+=k;if(s>=720){s=720;clearInterval(iv)}show()},1000);};
+ $('#c-rs').onclick=()=>{clearInterval(iv);s=0;log=[];show()};
+ $$('[data-b]').forEach(b=>b.onclick=()=>{log.push([b.dataset.b,Math.floor(s/60)]);show()});show()})();
+</script></section>
+<section id="templates"><h2>Templates</h2>
+<p>Spoken opening for a function.</p>
+<pre>Restate: the function takes ... and returns ...
+Ask: can the input be empty, and what should happen then?
+Example: for ... the answer is ...
+Plan: first ..., then ..., then return ...</pre>
+<p><code>practice.py</code> with the invented rows.</p>
+<pre>import pandas as pd
+
+RATINGS = pd.DataFrame({
+    "userId": [1, 1, 2, 2, 3, 4],
+    "movieId": [10, 20, 10, 30, 30, 30],
+    "rating": [4.0, 5.0, 3.0, 2.0, 4.0, 3.0],
+    "timestamp": [1, 2, 3, 4, 5, 6],
+})</pre>
+<pre>mkdir ~/mock
+cd ~/mock
+source ~/movie-stats/.venv/bin/activate
+python3 practice.py
+python -m pytest test_practice.py</pre>
+</section>
+
+<section id="turn"><h2>Your Turn</h2>
+<p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
+<p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
+<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
+<h3>Candidate checklist</h3>
+<p>Restate the input and output. Ask clarifying questions. Say a small example and its answer. Say the plan. Type while describing each step. Say each expected result, then run. When stuck, say what is unclear, work a tiny case, check one line and ask for a hint.</p>
+<h3>1. Guided practice<span class="time">8 min</span></h3>
+<ol>
+<li><p>Run the lines one at a time.</p>
+<pre><code>mkdir ~/mock
+cd ~/mock
+source ~/movie-stats/.venv/bin/activate</code></pre></li>
+<li><p>In VS Code, create <code>practice.py</code> in the <code>mock</code> folder with these invented rows, then save.</p>
+<pre class="python" data-language="Python"><code>import pandas as pd
+
+RATINGS = pd.DataFrame({
+    &quot;userId&quot;: [1, 1, 2, 2, 3, 4],
+    &quot;movieId&quot;: [10, 20, 10, 30, 30, 30],
+    &quot;rating&quot;: [4.0, 5.0, 3.0, 2.0, 4.0, 3.0],
+    &quot;timestamp&quot;: [1, 2, 3, 4, 5, 6],
+})</code></pre></li>
+<li data-key="0"><p>Give the spoken opening for <code>row_count(ratings)</code>, which returns the number of rows. Write your example and its answer.<textarea class="ans" rows="2" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="1"><p>Write the function below the table, add a <code>print</code> call on <code>RATINGS</code>, predict the output, save and run <code>python3 practice.py</code>. Predicted output <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="2"><p>Swap partners’ roles. Repeat for <code>column_names(ratings)</code>, which returns the column names as a list. Predicted output <textarea class="ans" rows="2" aria-label="Part 1, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>2. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="3"><p>Run <code>python3 practice.py</code>. Copy the two output lines.<textarea class="ans" rows="3" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>Roles and observer sheet</h3>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Round</th>
+<th scope="col" style="text-align: left;">Candidate</th>
+<th scope="col" style="text-align: left;">Interviewer</th>
+<th scope="col" style="text-align: left;">Observer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Member 1</td>
+<td style="text-align: left;">Member 2</td>
+<td style="text-align: left;">Member 3</td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Member 2</td>
+<td style="text-align: left;">Member 3</td>
+<td style="text-align: left;">Member 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Member 3</td>
+<td style="text-align: left;">Member 1</td>
+<td style="text-align: left;">Member 2</td>
+</tr>
+</tbody>
+</table>
+<p>In a group of 4, members 3 and 4 share the candidate role in round 3, and member 4 helps observe rounds 1 and 2.</p>
+<p>Each round lasts 12 minutes. Minutes 0 to 2 are the opening, minutes 2 to 9 are code and tests, and minutes 9 to 12 are feedback. The candidate turns the worksheet face down. The observer writes on the sheet below, on the candidate’s worksheet.</p>
+<table>
+<thead>
+<tr>
+<th scope="col" style="text-align: left;">Behavior seen in your candidate round</th>
+<th scope="col" style="text-align: left;">Minute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Restated the question</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Gave an example</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Planned before typing</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Predicted a test result</td>
+<td style="text-align: left;"><input class="ans" aria-label="Answer"></td>
+</tr>
+</tbody>
+</table>
+<p>One thing that worked <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+<p>One thing to change <textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+<h3>3. Round 1<span class="time">12 min</span></h3>
+<p>Member 1 is the candidate, with Packet 1. All candidates type in <code>practice.py</code>.</p>
+<ol>
+<li data-key="4"><p>Candidate or observer, write one clarifying question that was asked.<textarea class="ans" rows="2" aria-label="Part 3, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>4. Round 2<span class="time">12 min</span></h3>
+<p>Member 2 is the candidate, with Packet 2.</p>
+<ol>
+<li data-key="5"><p>Write the first test result that was predicted aloud.<textarea class="ans" rows="2" aria-label="Part 4, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>5. Checkpoint<span class="time">3 min</span></h3>
+<p>Work silently.</p>
+<ol>
+<li data-key="6"><p>Run <code>python3 practice.py</code>. Copy the last line of output.<textarea class="ans" rows="2" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="7"><p>Write the change from your feedback. Before your candidate round, write one thing seen in another round.<textarea class="ans" rows="3" aria-label="Part 5, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>6. Round 3<span class="time">12 min</span></h3>
+<p>Member 3 is the candidate, with Packet 3. The tests go in a new file, <code>test_practice.py</code>, and run with the command below.</p>
+<pre><code>python -m pytest test_practice.py</code></pre>
+<ol>
+<li data-key="8"><p>Last line of the pytest output <textarea class="ans" rows="2" aria-label="Part 6, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<h3>7. Second attempt<span class="time">11 min</span></h3>
+<ol>
+<li data-key="9"><p>Each member takes about 3 minutes to repeat the opening and plan from that member’s round, applying one change. The change practiced <textarea class="ans" rows="2" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="10"><p>The listener’s note on whether the change appeared <textarea class="ans" rows="2" aria-label="Part 7, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="11"><p>Name two things to do after getting stuck.<textarea class="ans" rows="3" aria-label="Part 7, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="12"><p>Why is a result predicted before the code runs?<textarea class="ans" rows="3" aria-label="Part 7, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+<li data-key="13"><p>A candidate has typed in silence for a minute. What can the interviewer ask without using a hint?<textarea class="ans" rows="2" aria-label="Part 7, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
+</ol>
+<div class="taskbox">
+<p><strong>Stretch item</strong></p>
+<p>Write a test for <code>ratings_per_movie</code> that checks the sum of all the counts for <code>RATINGS</code>. State the expected sum first.<textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
+</div>
+<details class="example"><summary>Packet 1. Ratings per movie</summary>
+<p><strong>Question to read aloud.</strong> Write <code>ratings_per_movie(ratings)</code>, which returns the number of ratings for each <code>movieId</code>.</p>
+<p>Answers to clarifying questions</p>
+<ul>
+<li><p>The result is a pandas Series with <code>movieId</code> as the index.</p></li>
+<li><p>The table can be empty, and the result is then empty.</p></li>
+<li><p>A movie with no rows does not appear.</p></li>
+<li><p>The input table stays unchanged.</p></li>
+</ul>
+<p>Hints, one at a time, after about a minute without progress</p>
+<ol>
+<li><p>Which column identifies a movie?</p></li>
+<li><p>Which pandas method puts rows with the same value into one group?</p></li>
+<li><p>Group with <code>groupby</code> and count with <code>size()</code>.</p></li>
+</ol>
+<p>Tests and expected results. The candidate predicts each result before running.</p>
+<ul>
+<li><p><code>ratings_per_movie(RATINGS)</code> shows 2 for movie 10, 1 for movie 20 and 3 for movie 30.</p></li>
+<li><p><code>ratings_per_movie(RATINGS)[30]</code> is 3.</p></li>
+<li><p><code>len(ratings_per_movie(RATINGS.head(0)))</code> is 0.</p></li>
+</ul>
+<p>Follow-up question. How could the total of the counts check the result?</p>
+</details>
+<details class="example"><summary>Packet 2. Most rated movies</summary>
+<p><strong>Question to read aloud.</strong> Write <code>top_movies(ratings, n)</code>, which returns the rating counts of the <code>n</code> movies with the most ratings, largest count first.</p>
+<p>Answers to clarifying questions</p>
+<ul>
+<li><p>The result is a pandas Series with <code>movieId</code> as the index.</p></li>
+<li><p>The order among tied movies does not matter.</p></li>
+<li><p>When <code>n</code> exceeds the number of movies, every movie is returned.</p></li>
+<li><p><code>n</code> is zero or larger.</p></li>
+</ul>
+<p>Hints, one at a time, after about a minute without progress</p>
+<ol>
+<li><p>What has to be counted before anything can be ordered?</p></li>
+<li><p>Which end of the order should come first?</p></li>
+<li><p>Use <code>sort_values(ascending=False)</code>, then <code>head(n)</code>.</p></li>
+</ol>
+<p>Tests and expected results. The candidate predicts each result before running.</p>
+<ul>
+<li><p><code>top_movies(RATINGS, 2)</code> shows movie 30 with 3, then movie 10 with 2.</p></li>
+<li><p><code>len(top_movies(RATINGS, 10))</code> is 3.</p></li>
+<li><p><code>len(top_movies(RATINGS, 0))</code> is 0.</p></li>
+</ul>
+<p>Follow-up question. Which test would catch a sort in the wrong direction?</p>
+</details>
+<details class="example"><summary>Packet 3. Mean rating with tests</summary>
+<p><strong>Question to read aloud.</strong> Write <code>mean_rating(ratings)</code> in <code>practice.py</code>, which returns the mean of the <code>rating</code> column as a float. Then write three tests in <code>test_practice.py</code>.</p>
+<p>Answers to clarifying questions</p>
+<ul>
+<li><p>A table with zero rows raises <code>ValueError</code>.</p></li>
+<li><p>The result is not rounded.</p></li>
+<li><p>The test file imports from <code>practice</code>.</p></li>
+</ul>
+<p>Hints, one at a time, after about a minute without progress</p>
+<ol>
+<li><p>What should happen before any average is taken?</p></li>
+<li><p><code>ratings.head(1)</code> and <code>ratings.head(0)</code> build small tables.</p></li>
+<li><p><code>with pytest.raises(ValueError):</code> checks for the error.</p></li>
+</ol>
+<p>Tests and expected results. The candidate predicts each result before running.</p>
+<ul>
+<li><p><code>mean_rating(RATINGS)</code> is 3.5.</p></li>
+<li><p><code>mean_rating(RATINGS.head(1))</code> is 4.0.</p></li>
+<li><p><code>mean_rating(RATINGS.head(0))</code> raises <code>ValueError</code>.</p></li>
+</ul>
+<p>Follow-up question. Why raise an error for an empty table when zero could be returned?</p>
+</details>
+
+<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section>
+</main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w09-thu.html"><span aria-hidden="true">&larr;</span> Behavioral and Technical Explanation</a><span class="pos">Meeting 19 of 20</span><a href="w10-thu.html">Mock Interviews on Tools <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
+<script>startPage()</script></body></html>

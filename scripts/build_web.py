@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the 20 web handouts (web/wNN-day.html) from handouts/*/*.tex and scripts/web_parts/*.
+"""Build the 20 web handouts (web/wNN-day.html) from instructor/week_*/*-questions.tex and scripts/web_parts/*.
 
-The "Your Turn" part of each page is the paper handout converted with pandoc. The explanation,
+The "Your Turn" part of each page is instructor/week_N/*-questions.tex converted with pandoc. The explanation,
 demonstration and templates are written by hand in scripts/web_parts/wNN-day.html. Every page
 inlines scripts/web_parts/shared.js and links the shared web/style.css, so web/ is 21 files.
 """
@@ -18,6 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 PARTS = ROOT / "scripts" / "web_parts"
 MEETINGS = [(w, d) for w in range(1, 11) for d in ("tues", "thurs")]
 DAYS = {"tues": ("tue", "Tuesday"), "thurs": ("thu", "Thursday")}
+
+
+def qpath(w, d):
+    return ROOT / "instructor" / f"week_{w}" / f"{d}-questions.tex"
 
 
 def fname(i):
@@ -111,7 +115,7 @@ def analogies():
     """Every Analogy box of the 20 handouts, so the tool cards reuse the fixed wording."""
     out = []
     for w, d in MEETINGS:
-        t = (ROOT / "handouts" / f"week_{w}" / f"{d}.tex").read_text(encoding="utf8")
+        t = qpath(w, d).read_text(encoding="utf8")
         title = re.search(r"\\title\{(.*?)\}", t).group(1)
         a = re.search(r"\\begin\{keyidea\}\[Analogy\]\s*(.*?)\s*\\end\{keyidea\}", t, re.S)
         if a and title != "Mock Interviews on Tools":
@@ -120,7 +124,7 @@ def analogies():
 
 
 def titles():
-    return [re.search(r"\\title\{(.*?)\}", (ROOT / "handouts" / f"week_{w}" / f"{d}.tex").read_text(encoding="utf8"))[1]
+    return [re.search(r"\\title\{(.*?)\}", qpath(w, d).read_text(encoding="utf8"))[1]
             for w, d in MEETINGS]
 
 
@@ -198,14 +202,15 @@ def tag_items(turn, keys, store, name=""):
 
 
 def _tag(chunk, spec, n, store, name):
-    stack, segs, start = [], [], 0
+    stack, segs, start = [], [], None
     for t in LIST.finditer(chunk):
         if t[2]:
             stack.pop() if t[1] else stack.append(t[2])
         elif t[0] == "<li>" and stack == ["ol"]:
             start = t.start()
-        elif t[0] == "</li>" and stack == ["ol"]:
+        elif t[0] == "</li>" and stack == ["ol"] and start is not None:
             segs.append((start, t.end()))
+            start = None
     if spec and len(segs) > len(spec) and "<details" in chunk:
         segs = segs[:len(spec)]  # interviewer packets follow the last numbered item
     keyed = spec is not None and len(spec) == len(segs)
@@ -268,7 +273,7 @@ def pager(i, names, where):
 
 def page(i, urls, plan, shared, names):
     w, d = MEETINGS[i]
-    title, h = tex_to_html(ROOT / "handouts" / f"week_{w}" / f"{d}.tex")
+    title, h = tex_to_html(qpath(w, d))
     head, turn = split_turn(h)
     frag = (PARTS / fname(i)).read_text(encoding="utf8").replace("{{ANALOGIES}}", analogies())
     p = plan[i + 1]

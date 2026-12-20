@@ -51,7 +51,6 @@
 \newtcolorbox{pitfall}[1][Pitfall]{ln={lnred}{lnredbg},before upper={\setlength{\parskip}{4pt}\lnrunin{lnred}{#1}}}
 
 % Banner, running head and foot
-\newcommand\coursenumber{[Course number]}
 \newcommand\coursename{Data Science Tools and Skills}
 \makeatletter
 \newcommand\bannerterm{Winter 2027}
@@ -61,12 +60,12 @@
   \begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,frame hidden,colback=lnblue,coltext=white,
     left=14pt,right=14pt,top=10pt,bottom=10pt,after skip=14pt,
     underlay={\begin{tcbclipinterior}\fill[white,opacity=0.07]([xshift=-6mm,yshift=-4mm]interior.south east)circle(20mm);\end{tcbclipinterior}}]
-    \sffamily\small\textbf{\coursenumber} $\cdot$ \coursename\hfill\bannerterm\par\vspace{8pt}
+    \sffamily\small\textbf{\coursename}\hfill\bannerterm\par\vspace{8pt}
     {\LARGE\bfseries\raggedright\@title\par}\vspace{6pt}
     \doctype\hfill\@meeting
   \end{tcolorbox}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\footnotesize\color{lngray}\coursenumber{} $\cdot$ \coursename}
+\fancyhead[L]{\sffamily\footnotesize\color{lngray}\coursename}
 \fancyhead[R]{\sffamily\footnotesize\color{lngray}\@meeting}
 \fancyfoot[L]{\sffamily\footnotesize\color{lngray}\doctype{} $\cdot$ Winter 2027}
 \fancyfoot[R]{\sffamily\footnotesize\color{lngray}Page \thepage\ of \pageref*{LastPage}}

@@ -22,7 +22,7 @@ By the end of the meeting each student can
 \section{Room preparation}
 \begin{itemize}[nosep]
 \item Project the deck \texttt{slides/14\_sqlite\_joins.pdf}.
-\item Print the worksheet \texttt{handouts/week\_7/thurs.pdf}, one per student.
+\item Students work along in the web folder. Each student opens \texttt{web/w07-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_7/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_7/thurs.pdf}, one per student, to take home.
 \item Distribute \texttt{read\_sql.py} from \texttt{instructor/movie-stats/}.
 \item Rehearse queries 8 to 10, the Python script and a push on the presenting laptop.
 \item Keep copies of \texttt{load\_db.py} and \texttt{run\_sql.py} for students who missed Tuesday.
@@ -66,11 +66,11 @@ A rating row is a stub, a movie row is a seat, and the shared number is stored a
 
 \section{Answer key}
 \subsection*{Part 1}
-\begin{lstlisting}[language=SQL]
-SELECT COUNT(*) FROM ratings WHERE rating = 5.0;
-SELECT rating, COUNT(*) FROM ratings GROUP BY rating;
-SELECT user_id, COUNT(*) FROM ratings WHERE rating >= 4 GROUP BY user_id;
-\end{lstlisting}
+\begin{enumerate}[nosep]
+\item Any equivalent query, such as \texttt{SELECT COUNT(*) FROM ratings WHERE rating = 5.0;}
+\item Any equivalent query, such as \texttt{SELECT rating, COUNT(*) FROM ratings GROUP BY rating;}
+\item Any equivalent query, such as \texttt{SELECT user\_id, COUNT(*) FROM ratings WHERE rating >= 4 GROUP BY user\_id;}
+\end{enumerate}
 
 \subsection*{Part 2}
 \begin{enumerate}[nosep]

@@ -36,3 +36,25 @@ def test_code_answers_get_a_language(tmp_path):
     h = (tmp_path / "w07-tue.html").read_text(encoding="utf8")
     assert 'class="ans code" data-lang="sql"' in h
     assert 'class="ans code"' not in (tmp_path / "w09-thu.html").read_text(encoding="utf8")
+
+
+def test_each_keyed_part_has_one_check_button(tmp_path):
+    b.build(tmp_path)
+    for p in tmp_path.glob("*.html"):
+        h = p.read_text(encoding="utf8")
+        parts = {x["p"] for x in __import__("json").loads(re.search(r"const KEYS=(\[.*?\]);", h, re.S)[1])}
+        btns = re.findall(r'class="check-btn"[^>]*data-part="(\d+)"', h)
+        assert sorted(map(int, btns)) == sorted(parts), p.name
+        assert 'id="review"' not in h and "diff --answers" not in h, p.name
+
+
+def test_run_section_and_dataset_on_week_one(tmp_path):
+    b.build(tmp_path)
+    h = (tmp_path / "w01-tue.html").read_text(encoding="utf8")
+    assert 'id="run"' in h and "files.grouplens.org" in h and 'class="sim"' in h
+
+
+def test_run_text_prose_rules():
+    for k, r in b.RUN.items():
+        t = " ".join([r.get("getnote", ""), *r["look"]])
+        assert "\u2014" not in t and not re.search(r"\b(I|my|we)\b", t, re.I), k

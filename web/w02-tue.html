@@ -42,52 +42,18 @@ const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' 
 const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
 function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
  const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
-const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
-// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
-function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
- const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
- const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
- while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
- return{A,B,da,db}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
-function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
- const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
-function review(){
- const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
- const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
- rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
- const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
- const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
- $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
- const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
- head.append(h,el('span','mute',sum),x);rev.append(head);
- if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
- const stat=el('div','stat');rev.append(stat);
- const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
- parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
- const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
- diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
- rows.filter(r=>r.st!=='blank').forEach(r=>{
-  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
-  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
-  const yours=r.vals.join(' ');
-  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
-  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
- const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
- rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
-// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
-function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
- const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
-  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
-  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
-   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
-  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
-  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
-  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
-   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
- draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// One check per Part: each keyed item gets a green or red result, like a w3schools exercise.
+function checkPart(n){let ok=0,tot=0,seen=0;
+ $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
+  if(st==='blank'){v.classList.add('idle');v.textContent='Answer this one first.';return}
+  seen++;if(st!=='compare')tot++;
+  if(st==='ok'){ok++;v.classList.add('good');v.textContent='\u2713 Correct. Your answer matches the key.';return}
+  v.classList.add(st==='compare'?'idle':'bad');
+  v.append(el('span','',st==='compare'?'Compare your answer with the model answer. ':'Not yet. Run the command again and reread the output. '));
+  const b=el('button','alt','Show answer'),a=el('div','ans-key','Model answer: '+k.a);a.hidden=true;b.type='button';
+  b.onclick=()=>{a.hidden=!a.hidden;b.textContent=a.hidden?'Show answer':'Hide answer'};v.append(b,a)});
+ const s=$('.score[data-part="'+n+'"]');if(s)s.textContent=seen?ok+' of '+tot+' correct'+(seen>tot?', '+(seen-tot)+' to compare yourself':''):'Answer at least one item first.'}
 // Sidebar ring of boxes filled. Drawn again after d3 has loaded.
 let lastPc=0;
 function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
@@ -96,8 +62,8 @@ function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;cons
  g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
  g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
  g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
-function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
- $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+function initChecker(){$$('.check-btn').forEach(b=>b.addEventListener('click',()=>checkPart(+b.dataset.part)));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{const v=$('.verdict',li);v.textContent='';v.className='verdict'}))}
 // Contents list: mark the section in view.
 function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
@@ -122,7 +88,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -135,15 +101,20 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <p>A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.</p>
 <p>A script is a Python program stored in a .py file and run from the terminal.</p>
 <div class="callout story"><b class="k">Example story</b><p>pandas worked yesterday and the wrong interpreter runs today.</p></div><details class="help"><summary>How This Page Works</summary><ul>
-<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
+<li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
-<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
+<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p><code>pip</code> installs a package into the Python that runs it. A virtual environment is a folder, here <code>.venv</code>, that holds a private Python and a private set of packages for one project. Activating the environment points <code>python</code> and <code>pip</code> at that folder, and the prompt shows <code>(.venv)</code> as a reminder.</p>
 <p>The command <code>pip freeze &gt; requirements.txt</code> writes the installed packages to a file. A second laptop rebuilds the same environment with <code>pip install -r requirements.txt</code>.</p>
 </section>
-<section id="demo"><h2>Demonstration</h2>
+<section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>cd ~/movie-stats
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas
+pip freeze &gt; requirements.txt</pre><h3>What to look for</h3><ul><li>The prompt starts with (.venv) after activation.</li><li>pip freeze lists every installed package with a version.</li><li>requirements.txt now holds that list.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>Practice terminal with two Pythons</h3>
 <p class="mute">Press the buttons in order, then try <code>python3 -c "import pandas"</code> before and after activation. The Python names are invented but the messages follow the real ones.</p>
 <div id="t2"></div></div>
@@ -163,7 +134,7 @@ term($('#t2'),{prompt:()=>(on?'(.venv) ':'')+'maria@laptop:~/movie-stats$',
   if(c==='cat requirements.txt')return req===false?'cat: requirements.txt: No such file or directory':req;
   if(c==='pip install -r requirements.txt'){if(!on)return'error: externally-managed-environment';if(req===false)return'ERROR: Could not open requirements file';if(req)pk=[...new Set([...pk,'pandas'])];return'Successfully installed pandas'}
   if(c==='python3 -c "import pandas"')return on&&pk.includes('pandas')?'':'Traceback (most recent call last):\n  File "<string>", line 1, in <module>\nModuleNotFoundError: No module named \'pandas\''}})})();
-</script></section>
+</script></details></section>
 <section id="templates"><h2>Templates</h2>
 <p>Environment commands, run from <code>movie-stats</code>. The last two lines rebuild the environment on another laptop.</p>
 <pre>python3 -m venv .venv
@@ -210,7 +181,6 @@ if __name__ == "__main__":
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
 <h3>1. VS Code<span class="time">10 min</span></h3>
 <ol>
 <li><p>Run the two lines below. VS Code opens the folder. If <code>code</code> is not found, use Open Folder in the File menu.</p>
@@ -220,12 +190,12 @@ code .</code></pre></li>
 <li data-key="1"><p>Open a terminal inside VS Code and run <code>pwd</code>. Last folder name <input class="ans short" aria-label="Part 1, item 3"></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="2"><p>Run <code>ls</code>. Names listed <textarea class="ans" rows="2" aria-label="Part 1, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>2. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
 <li data-key="3"><p>Run <code>python3 stats.py data/ratings.csv</code>. Copy the first two output lines.<textarea class="ans" rows="3" aria-label="Part 2, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>3. Virtual environment<span class="time">12 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Virtual environment<span class="time">12 min</span></h3>
 <ol>
 <li data-key="4"><p>Run the four lines in order, in <code>movie-stats</code>.</p>
 <pre><code>python3 -m venv .venv
@@ -238,13 +208,13 @@ pip freeze &gt; requirements.txt</code></pre>
 <li data-key="7"><p>Run <code>deactivate</code>, then <code>which python3</code> again. How does the path differ?<textarea class="ans" rows="3" aria-label="Part 3, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li><p>Run <code>source .venv/bin/activate</code>. Then select the <code>.venv</code> interpreter in VS Code<sup class="src"><a href="https://code.visualstudio.com/docs/python/environments" title="Source 2">2</a></sup>.</p></li>
 </ol>
-<h3>4. Checkpoint<span class="time">4 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. Checkpoint<span class="time">4 min</span></h3>
 <p>Work silently.</p>
 <ol>
 <li data-key="8"><p>Run <code>which python3</code>. Does the path contain <code>.venv</code>? <input class="ans short" aria-label="Part 4, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="9"><p>Run <code>cat requirements.txt</code>. Number of lines <input class="ans short" aria-label="Part 4, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>5. Script rewrite<span class="time">13 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Script rewrite<span class="time">13 min</span></h3>
 <p>The four notebook cells below are to become functions.</p>
 <pre class="python" data-language="Python" data-frame="single"><code>import pandas as pd
 ratings = pd.read_csv(&quot;data/ratings.csv&quot;)</code></pre>
@@ -287,7 +257,7 @@ if __name__ == &quot;__main__&quot;:
 <li data-key="11"><p>Run <code>python3 stats.py data/ratings.csv</code>. Number of output lines <input class="ans short" aria-label="Part 5, item 3"></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="12"><p>In that command, what does <code>sys.argv[1]</code> hold?<textarea class="ans" rows="2" aria-label="Part 5, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>6. Lab<span class="time">15 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Lab<span class="time">15 min</span></h3>
 <ol>
 <li data-key="13"><p>Create <code>try_import.py</code> next to <code>stats.py</code>, with the lines below. Predict the output, then run <code>python3 try_import.py</code>.</p>
 <pre class="python" data-language="Python"><code>import pandas as pd
@@ -306,7 +276,7 @@ print(mean_rating(small))</code></pre>
 <li data-key="18"><p>A classmate has your code and no <code>.venv</code>. Which file lets the classmate install the same packages?<textarea class="ans" rows="2" aria-label="Part 6, item 6"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="19"><p>Install a package tomorrow. Which command updates the list?<textarea class="ans" rows="2" aria-label="Part 6, item 7"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>7. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div><h3>7. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently, with the environment active.</p>
 <ol>
 <li data-key="20"><p>Run <code>python3 stats.py data/ratings.csv</code>. Third output line <textarea class="ans" rows="2" aria-label="Part 7, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
@@ -323,7 +293,7 @@ deactivate
 source .venv/bin/activate</code></pre>
 <p><textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-
-<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://code.visualstudio.com/docs/languages/python">https://code.visualstudio.com/docs/languages/python</a></li><li><a href="https://code.visualstudio.com/docs/python/environments">https://code.visualstudio.com/docs/python/environments</a></li></ol></section>
+<div class="checker"><button class="check-btn" type="button" data-part="7">Check my answers, Part 7</button><span class="score mute" data-part="7" role="status"></span></div>
+<p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://code.visualstudio.com/docs/languages/python">https://code.visualstudio.com/docs/languages/python</a></li><li><a href="https://code.visualstudio.com/docs/python/environments">https://code.visualstudio.com/docs/python/environments</a></li></ol></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w01-thu.html"><span aria-hidden="true">&larr;</span> Search and Statistics</a><span class="pos">Meeting 3 of 20</span><a href="w02-thu.html">Debugging and Notebooks <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

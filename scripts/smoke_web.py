@@ -6,7 +6,7 @@ EDGE = next(Path("C:/Program Files (x86)/Microsoft/Edge/Application").glob("msed
 HOOK = "<head><script>window.__errs=[];window.onerror=(m,s,l)=>__errs.push(m+' @'+l)</script>"
 PROBE = """<script>
 addEventListener('load',()=>{try{
- for(const b of document.querySelectorAll('.demo button,.demo .chips button,.demo [data-click]')){try{b.click()}catch(e){__errs.push('click '+b.textContent+': '+e.message)}}
+ for(const b of document.querySelectorAll('.demo button,.demo .chips button,.demo [data-click],.check-btn')){try{b.click()}catch(e){__errs.push('click '+b.textContent+': '+e.message)}}
  for(const i of document.querySelectorAll('.demo input:not([type=checkbox]),.demo select,.demo textarea')){try{i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){__errs.push('input: '+e.message)}}
 }catch(e){__errs.push('probe '+e.message)}
 const p=document.createElement('pre');p.id='errs';p.textContent='ERRS:'+JSON.stringify(__errs);document.body.append(p)});

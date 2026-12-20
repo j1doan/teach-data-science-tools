@@ -42,52 +42,18 @@ const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' 
 const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
 function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
  const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
-const LABEL={ok:'Matches the key',part:'Partly there',no:'Not yet',compare:'Compare with the key',blank:'Blank'};
-// Word-level longest common subsequence, so changed words can be marked inside a -/+ pair.
-function wdiff(a,b){const A=a.split(/\s+/).filter(Boolean),B=b.split(/\s+/).filter(Boolean),n=A.length,m=B.length,N=A.map(norm),M=B.map(norm);
- const L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
- for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=N[i]===M[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
- const da=A.map(()=>true),db=B.map(()=>true);let i=0,j=0;
- while(i<n&&j<m){if(N[i]===M[j]){da[i]=db[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
- return{A,B,da,db}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function words(parent,toks,flags){toks.forEach((t,i)=>{const w=el('span',flags[i]?'chg':'',t);parent.append(w,' ')})}
-function diffLine(sign,toks,flags){const d=el('div','dl '+(sign==='-'?'del':sign==='+'?'add':'ctx')),g=el('span','sg',sign);g.setAttribute('aria-label',sign==='-'?'key':sign==='+'?'your answer':'');
- const t=el('span','tx');words(t,toks,flags);d.append(g,t);return d}
-function review(){
- const rev=$('#review');if(!rev)return;rev.textContent='';rev.hidden=false;
- const rows=$$('li[data-key]').map(li=>{const k=KEYS[li.dataset.key],vals=answerOf(li);return{li,k,vals,st:grade(k,vals)}});
- rows.forEach(r=>{const v=$('.verdict',r.li);v.textContent='';if(r.st!=='blank'){const p=el('span','pill '+(r.st==='ok'?'ok':r.st==='compare'?'idle':'bad'),(r.st==='ok'?'\u2713 ':'')+LABEL[r.st]);v.append(p)}});
- const c=x=>rows.filter(r=>r.st===x).length,differ=c('part')+c('no'),auto=c('ok')+differ;
- const sum=c('ok')+' match, '+differ+' differ, '+c('compare')+' to compare, '+c('blank')+' blank';
- $$('.score').forEach(e=>e.textContent=rows.every(r=>r.st==='blank')?'Nothing to check yet. Fill in a few boxes first.':c('ok')+' of '+auto+' checked answers match. '+(c('compare')?c('compare')+' more to compare yourself.':''));
- const head=el('div','review-head'),h=el('h3','','Review of Your Answers'),x=el('button','alt','Close');x.type='button';x.onclick=()=>{rev.hidden=true};
- head.append(h,el('span','mute',sum),x);rev.append(head);
- if(rows.every(r=>r.st==='blank')){rev.append(el('p','mute','Every box with a key is blank. Answer a few items, then check again. The key is shown only for items you answered.'));rev.focus();return}
- const stat=el('div','stat');rev.append(stat);
- const parts=[...new Set(rows.map(r=>r.k.p))].map(p=>{const rs=rows.filter(r=>r.k.p===p);return{part:p,ok:rs.filter(r=>r.st==='ok').length,differ:rs.filter(r=>r.st==='part'||r.st==='no').length,compare:rs.filter(r=>r.st==='compare').length,blank:rs.filter(r=>r.st==='blank').length}});
- parts.forEach(d=>d.total=d.ok+d.differ+d.compare+d.blank);drawStat(stat,parts);
- const diff=el('div','diff');diff.setAttribute('role','group');diff.setAttribute('aria-label','Differences between the key and your answers');
- diff.append(el('div','dl meta','diff --answers a/key b/yours'),el('div','dl meta','--- a/key'),el('div','dl meta','+++ b/yours'));
- rows.filter(r=>r.st!=='blank').forEach(r=>{
-  const hh=el('button','hunk','@@ Part '+r.k.p+', item '+r.k.i+' @@ '+r.k.q+(r.st==='compare'?'  (compare yourself)':''));hh.type='button';
-  hh.onclick=()=>{r.li.scrollIntoView({behavior:'smooth',block:'center'});const f=$('.ans',r.li);if(f)f.focus({preventScroll:true})};diff.append(hh);
-  const yours=r.vals.join(' ');
-  if(r.st==='ok'){diff.append(diffLine(' ',yours.split(/\s+/),[]),el('div','dl ok-note','\u2713 unchanged: your answer matches the key'));return}
-  const d=wdiff(r.k.a,yours);diff.append(diffLine('-',d.A,d.da),diffLine('+',d.B,d.db))});
- const blank=c('blank');if(blank)diff.append(el('div','dl meta','\\ '+blank+' keyed item'+(blank>1?'s':'')+' left blank, key not shown'));
- rev.append(diff);rev.focus();rev.scrollIntoView({behavior:'smooth',block:'nearest'})}
-// d3 stacked bars, one row per part, like git diff --stat. Redrawn when the box is resized.
-function drawStat(box,data){if(!window.d3)return;if(box._ro)box._ro.disconnect();
- const draw=()=>{const w=Math.max(box.clientWidth,220),rh=24,h=data.length*rh+6,lab=64,keys=['ok','differ','compare','blank'];
-  const x=d3.scaleLinear().domain([0,d3.max(data,d=>d.total)||1]).range([0,w-lab-8]);
-  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox','0 0 '+w+' '+h).attr('width','100%').attr('height',h).attr('role','img')
-   .attr('aria-label','Answers by part: '+data.map(d=>'part '+d.part+': '+d.ok+' match, '+d.differ+' differ').join('; '));
-  const g=svg.selectAll('g.row').data(data,d=>d.part).join('g').attr('class','row').attr('transform',(d,i)=>'translate(0,'+i*rh+')');
-  g.selectAll('text').data(d=>[d]).join('text').attr('class','lbl').attr('y',16).text(d=>'Part '+d.part);
-  g.selectAll('rect').data(d=>{let x0=0;return keys.map(k=>{const r={k,x0,v:d[k]};x0+=d[k];return r})}).join('rect')
-   .attr('class',d=>'c-'+d.k).attr('x',d=>lab+x(d.x0)).attr('y',3).attr('height',17).attr('width',d=>Math.max(0,x(d.v)-1))};
- draw();box._ro=new ResizeObserver(draw);box._ro.observe(box)}
+// One check per Part: each keyed item gets a green or red result, like a w3schools exercise.
+function checkPart(n){let ok=0,tot=0,seen=0;
+ $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
+  if(st==='blank'){v.classList.add('idle');v.textContent='Answer this one first.';return}
+  seen++;if(st!=='compare')tot++;
+  if(st==='ok'){ok++;v.classList.add('good');v.textContent='\u2713 Correct. Your answer matches the key.';return}
+  v.classList.add(st==='compare'?'idle':'bad');
+  v.append(el('span','',st==='compare'?'Compare your answer with the model answer. ':'Not yet. Run the command again and reread the output. '));
+  const b=el('button','alt','Show answer'),a=el('div','ans-key','Model answer: '+k.a);a.hidden=true;b.type='button';
+  b.onclick=()=>{a.hidden=!a.hidden;b.textContent=a.hidden?'Show answer':'Hide answer'};v.append(b,a)});
+ const s=$('.score[data-part="'+n+'"]');if(s)s.textContent=seen?ok+' of '+tot+' correct'+(seen>tot?', '+(seen-tot)+' to compare yourself':''):'Answer at least one item first.'}
 // Sidebar ring of boxes filled. Drawn again after d3 has loaded.
 let lastPc=0;
 function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
@@ -96,8 +62,8 @@ function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;cons
  g.selectAll('path.bg').data([0]).join('path').attr('class','bg').attr('d',arc.endAngle(2*Math.PI)());
  g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
  g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
-function initChecker(){const btns=$$('.check-btn');btns.forEach(b=>b.addEventListener('click',review));
- $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{$('.verdict',li).textContent=''}))}
+function initChecker(){$$('.check-btn').forEach(b=>b.addEventListener('click',()=>checkPart(+b.dataset.part)));
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{const v=$('.verdict',li);v.textContent='';v.className='verdict'}))}
 // Contents list: mark the section in view.
 function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});
@@ -122,7 +88,7 @@ function initCodeBoxes(){$$('textarea.code').forEach(t=>{const w=document.create
   const draw=()=>{p.innerHTML=highlight(t.value,t.dataset.lang)+'\n'};t._draw=draw;t.addEventListener('input',draw);draw()})}
 function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 </script>
-<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
+<div class="wrap page"><aside class="side"><nav aria-label="On this page"><ul class="toc"><li><a href="#overview">Overview</a></li><li><a href="#explain">Explanation</a></li><li><a href="#run">Run It</a></li><li><a href="#demo">Demonstration</a></li><li><a href="#templates">Templates</a></li><li><a href="#turn">Your Turn</a></li></ul></nav><div id="ring" class="ring" aria-hidden="true"></div><p class="ring-cap" aria-hidden="true">answer boxes filled</p></aside>
 <main id="main" tabindex="-1">
 <section id="overview"><h2>Overview</h2>
 <div class="callout"><b class="k">Analogy</b>
@@ -133,15 +99,18 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <p>A README file is a text file named <code>README.md</code> in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.</p>
 <p>A merge conflict occurs when two branches change the same line of the same file. Git stops the merge and asks the student to choose the final text of the line.</p>
 <div class="callout story"><b class="k">Example story</b><p>A laptop dies the night before a deadline.</p></div><details class="help"><summary>How This Page Works</summary><ul>
-<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
+<li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
-<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details></section>
+<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
+<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details></section>
 <section id="explain"><h2>Explanation</h2>
 <p>A commit exists only on the laptop until <code>git push</code> uploads it to GitHub. <code>push</code> uploads the backup. <code>git clone URL</code> downloads a full copy with the history, and <code>git pull</code> brings new commits into a copy that already exists.</p>
 <p>The setup commands <code>git remote add origin URL</code> and <code>git push -u origin main</code> run one time. Afterward, the push cycle is <code>git add .</code>, <code>git commit -m "message"</code> and <code>git push</code>.</p>
 </section>
-<section id="demo"><h2>Demonstration</h2>
+<section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>cd ~/movie-stats
+git remote add origin URL
+git push -u origin main</pre><h3>What to look for</h3><ul><li>Replace URL with the address of your own empty GitHub repository.</li><li>A successful push ends with a line that names the branch main.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>Laptop and GitHub</h3>
 <div class="row"><button id="a-c">git commit</button><button id="a-p">git push</button><button class="alt" id="a-d">Laptop dies</button><button class="alt" id="a-n">New laptop, git clone</button><button class="alt" id="a-r">Start over</button></div>
 <div class="grid2"><div class="box"><h4 id="a-lh">Laptop</h4><div id="a-l"></div></div><div class="box"><h4>GitHub</h4><div id="a-g"></div></div></div>
@@ -156,7 +125,7 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
  $('#a-d').onclick=()=>{const u=L.filter(x=>!G.includes(x));alive=false;L=[];draw(u.length?'The laptop is gone. '+u.length+' commit(s) never pushed are lost.':'The laptop is gone. Every commit is safe on GitHub.')};
  $('#a-n').onclick=()=>{alive=true;L=[...G];draw('The clone has every pushed commit.')};
  $('#a-r').onclick=()=>{rst();draw()};draw()})();
-</script></section>
+</script></details></section>
 <section id="templates"><h2>Templates</h2>
 <p>Fill the box once and the commands below update. The repository is created on GitHub with no README file, <code>.gitignore</code> or license.</p>
 <div class="fills"><input class="fill" data-k="URL" placeholder="URL" aria-label="Repository address"></div>
@@ -184,7 +153,6 @@ git log --oneline</pre>
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-<div class="checker"><button class="check-btn" type="button">Check my answers</button><span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div><div id="review" class="review" tabindex="-1" hidden></div>
 <h3>1. Warm Up<span class="time">10 min</span></h3>
 <p>Answer alone with the laptop closed. The questions cover Tuesday’s meeting.</p>
 <ol>
@@ -192,7 +160,7 @@ git log --oneline</pre>
 <li data-key="1"><p>Which command shows the changed lines before they are added?<textarea class="ans" rows="2" aria-label="Part 1, item 2"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="2"><p>Why does <code>.gitignore</code> list <code>data/</code>?<textarea class="ans" rows="3" aria-label="Part 1, item 3"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>2. First push<span class="time">16 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="1">Check my answers, Part 1</button><span class="score mute" data-part="1" role="status"></span></div><h3>2. First push<span class="time">16 min</span></h3>
 <ol>
 <li data-key="3"><p>Run <code>gh --version</code>. If the command is missing, run <code>sudo apt update</code> and <code>sudo apt install gh</code> on Ubuntu or WSL2, or follow the installation steps on <code>cli.github.com</code> on macOS. Version number <input class="ans short" aria-label="Part 2, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="4"><p>Run <code>gh auth login</code>. Choose GitHub.com, HTTPS, yes for Git sign-in, and the web browser<sup class="src"><a href="https://cli.github.com/manual/gh_auth_login" title="Source 1">1</a></sup>. GitHub username <input class="ans short" aria-label="Part 2, item 2"></p><div class="verdict" aria-live="polite"></div></li>
@@ -206,12 +174,12 @@ git push -u origin main</code></pre>
 <p>Copy the output line that contains <code>main -&gt; main</code>.<textarea class="ans" rows="2" aria-label="Part 2, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="7"><p>Reload the repository page. Name two files that are listed and one folder of your laptop project that is missing.<textarea class="ans" rows="3" aria-label="Part 2, item 5"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>3. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="2">Check my answers, Part 2</button><span class="score mute" data-part="2" role="status"></span></div><h3>3. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
 <li data-key="8"><p>Run <code>git status</code>. Second line of the output <input class="ans short" aria-label="Part 3, item 1"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>4. README file<span class="time">10 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="3">Check my answers, Part 3</button><span class="score mute" data-part="3" role="status"></span></div><h3>4. README file<span class="time">10 min</span></h3>
 <ol>
 <li data-key="9"><p>In VS Code, create <code>README.md</code> directly inside <code>movie-stats</code>. Follow the layout below and write the paragraph in your own words.</p>
 <pre><code># movie-stats
@@ -232,13 +200,13 @@ git push
 git status</code></pre></li>
 <li data-key="11"><p>What does <code>push</code> do that <code>commit</code> does not?<textarea class="ans" rows="3" aria-label="Part 4, item 4"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>5. Checkpoint<span class="time">3 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="4">Check my answers, Part 4</button><span class="score mute" data-part="4" role="status"></span></div><h3>5. Checkpoint<span class="time">3 min</span></h3>
 <p>Work silently.</p>
 <ol>
 <li data-key="12"><p>Run <code>git log --oneline</code>. Copy the top line.<textarea class="ans" rows="2" aria-label="Part 5, item 1"></textarea></p><div class="verdict" aria-live="polite"></div></li>
 <li data-key="13"><p>Reload the repository page. First line of the README text shown there<sup class="src"><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" title="Source 3">3</a></sup> <input class="ans short" aria-label="Part 5, item 2"></p><div class="verdict" aria-live="polite"></div></li>
 </ol>
-<h3>6. Second copy<span class="time">15 min</span></h3>
+<div class="checker"><button class="check-btn" type="button" data-part="5">Check my answers, Part 5</button><span class="score mute" data-part="5" role="status"></span></div><h3>6. Second copy<span class="time">15 min</span></h3>
 <p><code>git clone</code> makes a new copy with the history. <code>git pull</code> brings new commits into an existing copy.</p>
 <ol>
 <li data-key="14"><p>Run the commands below, with your address in place of <code>URL</code>.</p>
@@ -265,7 +233,7 @@ git log --oneline</code></pre>
 <p><strong>Stretch item</strong></p>
 <p>Run <code>git remote -v</code> in <code>movie-stats</code>. Write the nickname and the address.<textarea class="ans" rows="3" aria-label="Answer"></textarea></p>
 </div>
-
-<p class="row"><button class="check-btn" type="button">Check my answers</button><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://cli.github.com/manual/gh_auth_login">https://cli.github.com/manual/gh_auth_login</a></li><li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository</a></li><li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a></li></ol></section>
+<div class="checker"><button class="check-btn" type="button" data-part="6">Check my answers, Part 6</button><span class="score mute" data-part="6" role="status"></span></div>
+<p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section><section id="sources"><h2>Sources</h2><ol class="sources"><li><a href="https://cli.github.com/manual/gh_auth_login">https://cli.github.com/manual/gh_auth_login</a></li><li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository</a></li><li><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes</a></li></ol></section>
 </main></div><footer><div class="wrap"><p>Data Science Tools and Skills, UC San Diego, Winter 2027</p><nav class="pager" aria-label="Meetings, bottom"><a href="w03-tue.html"><span aria-hidden="true">&larr;</span> Git Local History</a><span class="pos">Meeting 6 of 20</span><a href="w04-tue.html">Tests and Docstrings <span aria-hidden="true">&rarr;</span></a></nav></div></footer>
 <script>startPage()</script></body></html>

@@ -110,10 +110,6 @@ tbody,thead{display:table;width:100%}
 th,td{border:1px solid var(--rule);padding:.35rem .6rem;text-align:left;vertical-align:top}
 th{background:var(--blue);color:var(--white);font-weight:600}
 .ok{color:var(--blue);font-weight:600}.bad{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
-.pill{display:inline-block;border-radius:1rem;padding:.05rem .7rem;font-size:.82rem;font-weight:600;border:1px solid transparent}
-.pill.ok{background:var(--blue);color:var(--white);text-decoration:none}
-.pill.bad{background:var(--gold);color:var(--navy);text-decoration:none}
-.pill.idle{background:var(--white);color:var(--navy);border-color:var(--mute)}
 .box{overflow-x:auto;min-width:0;border:1px solid var(--rule);background:var(--white);padding:.5rem .8rem;min-height:3em}
 .box h4{margin:0 0 .3rem}
 .chip{display:inline-block;font:.8rem var(--mono);background:var(--tint);border:1px solid var(--rule);border-radius:.25rem;padding:.05rem .5rem;margin:.15rem}
@@ -177,23 +173,11 @@ main{min-width:0;max-width:64rem}
 .fail{margin:1rem 0;padding:.6rem 1rem;border:2px solid var(--gold);background:var(--tint)}
 
 /* Review panel: answers shown like git diff output */
-.review{margin-block:.8rem 1.4rem;border:1px solid var(--navy);background:var(--white)}
-.review:focus{outline:3px solid var(--gold)}
-.review-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;padding:.4rem var(--pad);background:var(--navy);color:var(--white)}
-.review-head h3{margin:0;color:var(--white);font-size:1rem;flex:1 1 12rem}
-.review-head .mute{color:#dbe3ef;font-size:.85rem}
-.review-head button{min-height:0;padding:.1rem .7rem;background:transparent;color:var(--white);border-color:#ffffff88}
-.review>p{margin:.8rem var(--pad)}
-.stat{padding:.6rem var(--pad) 0}
-.stat .lbl{font:.8rem var(--mono);fill:var(--navy)}
-.c-ok{fill:var(--blue)}.c-differ{fill:var(--gold)}.c-compare{fill:var(--navy)}.c-blank{fill:var(--rule)}
-.diff{font:.85rem/1.5 var(--mono);padding:.6rem 0 .8rem;overflow-x:auto}
-.dl{display:flex;gap:.6rem;padding:0 var(--pad);white-space:pre-wrap;overflow-wrap:anywhere}
-.dl .sg{flex:none;width:1ch;font-weight:700}
-.dl.meta{color:var(--mute)}
-.dl.ctx,.dl.ok-note{color:var(--navy)}.dl.ok-note{padding-left:calc(var(--pad) + 1.6ch);color:var(--blue)}
-.dl.del{background:#ffeef0;color:#86181d}.dl.add{background:#e6ffed;color:#14532d}
-.dl .chg{font-weight:700;background:#0003;border-radius:.15rem}
-.dl.del .chg{background:#fdb8c0}.dl.add .chg{background:#acf2bd}
-.hunk{display:block;width:100%;margin:.5rem 0 .1rem;padding:.15rem var(--pad);border:0;border-radius:0;background:var(--tint);color:var(--blue);font:inherit;text-align:left;min-height:0;white-space:normal;overflow-wrap:anywhere}
-.hunk:hover{background:var(--gold);color:var(--navy)}
+.verdict.good{border-left:4px solid #1a7f37;background:#e9f6ec;padding:.3rem .7rem;color:#14532d}
+.verdict.bad{border-left:4px solid #b42318;background:#fdecea;padding:.3rem .7rem;color:#7a1a12}
+.verdict.idle{border-left:4px solid var(--mute);background:var(--tint);padding:.3rem .7rem}
+.verdict button{margin-left:.5rem;min-height:0;padding:.05rem .6rem}
+.ans-key{margin-top:.4rem;padding:.4rem .7rem;background:var(--white);border:1px solid var(--blue);color:var(--navy)}
+section#run{border-left:6px solid var(--gold);padding-left:1rem}
+details.sim{margin-block:1.2rem;border:1px solid var(--rule);padding:.3rem 1rem;background:var(--tint)}
+details.sim>summary{cursor:pointer;font-weight:600;color:var(--blue)}

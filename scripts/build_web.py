@@ -230,7 +230,9 @@ def _tag(chunk, spec, n, store, name):
             store.append({**spec[idx], "p": n, "i": idx + 1, "q": " ".join(html.unescape(prompt).split())[:110]})
         res += [chunk[pos:a], seg]
         pos = b
-    return "".join(res) + chunk[pos:]
+    btn = (f'<div class="checker"><button class="check-btn" type="button" data-part="{n}">Check my answers, Part {n}</button>'
+           f'<span class="score mute" data-part="{n}" role="status"></span></div>') if keyed and any(spec) else ""
+    return "".join(res) + chunk[pos:] + btn
 
 
 # ---- fonts -------------------------------------------------------------------------------------
@@ -259,10 +261,27 @@ def fonts_css():
 
 # ---- pages -------------------------------------------------------------------------------------
 HELP = """<details class="help"><summary>How This Page Works</summary><ul>
-<li>Read the explanation, then try the demonstration. A demonstration never touches your own files.</li>
+<li>Read the explanation, then type the commands under Run It in your own terminal. The answers come from the output on your own screen.</li>
+<li>The Practice Simulator is optional. It never touches your own files.</li>
 <li>The Copy button on a template copies the whole block. Boxes above a template fill in the capital words.</li>
-<li>Write your answers under Your Turn. They are saved on this computer while you type.</li>
-<li>Check my answers compares the boxes with the instructor key. After a miss, Show model answer gives the key.</li></ul></details>"""
+<li>Write your answers under Your Turn, one part at a time. They are saved on this computer while you type.</li>
+<li>Each part ends with Check my answers, which marks every box in that part. After a miss, Show answer gives the key.</li></ul></details>"""
+
+
+RUN = json.loads((PARTS / "run.json").read_text(encoding="utf8"))
+
+
+def run_block(key):
+    """Section with the commands a student types in their own terminal. Pages without an entry get none."""
+    r = RUN.get(key)
+    if not r:
+        return ""
+    pre = lambda t: f"<pre>{html.escape(t)}</pre>"
+    get = f'<h3>Get the data</h3><p>{r["getnote"]}</p>{pre(r["get"])}' if r.get("get") else ""
+    look = "".join(f"<li>{code(x)}</li>" for x in r["look"])
+    return (f'<section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. '
+            f'Read the output on your own screen, then answer the questions under Your Turn.</p>{get}'
+            f'<h3>Commands</h3>{pre(r["cmds"])}<h3>What to look for</h3><ul>{look}</ul></section>')
 
 
 def pager(i, names, where):
@@ -276,26 +295,21 @@ def page(i, urls, plan, shared, names):
     title, h = tex_to_html(qpath(w, d))
     head, turn = split_turn(h)
     frag = (PARTS / fname(i)).read_text(encoding="utf8").replace("{{ANALOGIES}}", analogies())
+    frag = frag.replace('<section id="demo"><h2>Demonstration</h2>', run_block(fname(i)[:-5]) + '<section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>', 1)
+    frag = re.sub(r'</section>(\s*<section id="templates")', r'</details></section>\1', frag, count=1)
     p = plan[i + 1]
     meet = f"Week {w}, {DAYS[d][1]}"
     store = []
     turn = tag_items(inputs(turn), answer_keys(w, d), store, fname(i))
     story = f'<div class="callout story"><b class="k">Example story</b><p>{code(p["story"])}.</p></div>'
-    if store:
-        checker = ('<div class="checker"><button class="check-btn" type="button">Check my answers</button>'
-                   '<span class="score mute" role="status">Fill in some boxes, then check them against the key.</span></div>'
-                   '<div id="review" class="review" tabindex="-1" hidden></div>')
-    else:
-        checker = '<p class="mute">This meeting has no written answers to check. Work through the steps in order.</p>'
-    toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in (("overview", "Overview"), ("explain", "Explanation"), ("demo", "Demonstration"), ("templates", "Templates"), ("turn", "Your Turn")))
+    toc = "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in (("overview", "Overview"), ("explain", "Explanation"), *((("run", "Run It"),) if fname(i)[:-5] in RUN else ()), ("demo", "Demonstration"), ("templates", "Templates"), ("turn", "Your Turn")))
     body = f"""<section id="overview"><h2>Overview</h2>{inputs(head)}{story}{HELP}</section>
 {frag}
 <section id="turn"><h2>Your Turn</h2>
 <p class="mute">Your answers stay on this computer. Leave a box blank if you are unsure.</p>
 <p><label>Name <input class="ans short" aria-label="Name" placeholder="Your name"></label></p>
-{checker}
 {turn}
-<p class="row">{'<button class="check-btn" type="button">Check my answers</button>' if store else ''}<button class="alt" id="clear" type="button">Clear all answers</button></p></section>"""
+<p class="row"><button class="alt" id="clear" type="button">Clear all answers</button></p></section>"""
     body = re.sub(r"<th(?=[ >])", '<th scope="col"', sources(body, urls))
     plain = re.sub(r"<(script|pre)\b.*?</\1>", "", body, flags=re.S)
     assert "@@" not in body and not re.search(r"\\[a-zA-Z]{2,}", plain), (fname(i), re.findall(r".{30}(?:@@|\\[a-zA-Z]{2,}).{30}", plain)[:3])

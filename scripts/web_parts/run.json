@@ -1,0 +1,130 @@
+{
+ "w01-tue": {
+  "get": "cd ~\ncurl -O https://files.grouplens.org/datasets/movielens/ml-latest-small.zip\npython3 -m zipfile -e ml-latest-small.zip .\nls ml-latest-small",
+  "getnote": "Download the practice dataset. On Windows, type these lines in the Ubuntu terminal. The last line should list ratings.csv and movies.csv.",
+  "cmds": "pwd\nls\ncd ~\nmkdir movie-stats\ncd movie-stats",
+  "look": [
+   "The line after pwd is the folder the terminal is in.",
+   "ls lists only what is inside that folder.",
+   "After the last command the prompt shows movie-stats."
+  ]
+ },
+ "w01-thu": {
+  "cmds": "cd ~/movie-stats\nhead -n 1 data/ratings.csv\ngrep -c Comedy data/movies.csv\npython3 stats.py data/ratings.csv",
+  "look": [
+   "head prints the header line of the file.",
+   "grep -c prints a count of matching lines, not the lines.",
+   "stats.py prints the row count, the columns and the mean rating."
+  ]
+ },
+ "w02-tue": {
+  "cmds": "cd ~/movie-stats\npython3 -m venv .venv\nsource .venv/bin/activate\npip install pandas\npip freeze > requirements.txt",
+  "look": [
+   "The prompt starts with (.venv) after activation.",
+   "pip freeze lists every installed package with a version.",
+   "requirements.txt now holds that list."
+  ]
+ },
+ "w02-thu": {
+  "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython3 top_movies.py\npython3 top_movies.py data/ratings.csv",
+  "look": [
+   "The first run fails on purpose. Read the last line of the traceback and its line number.",
+   "The second run gives the top movies."
+  ]
+ },
+ "w03-tue": {
+  "cmds": "git status\ngit add .\ngit commit -m \"Describe the change\"\ngit log --oneline",
+  "look": [
+   "git status lists changed files before the commit and none after it.",
+   "git log --oneline shows one line for each commit."
+  ]
+ },
+ "w03-thu": {
+  "cmds": "cd ~/movie-stats\ngit remote add origin URL\ngit push -u origin main",
+  "look": [
+   "Replace URL with the address of your own empty GitHub repository.",
+   "A successful push ends with a line that names the branch main."
+  ]
+ },
+ "w04-tue": {
+  "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython -m pytest",
+  "look": [
+   "Each dot is a passing test and each F is a failing test.",
+   "The last line of the output gives the count of passed and failed tests."
+  ]
+ },
+ "w04-thu": {
+  "cmds": "git status\npython -m pytest\ngit diff\ngit add .\ngit commit -m \"Add ratings_per_movie\"",
+  "look": [
+   "Run pytest before accepting any code from an assistant.",
+   "git diff shows exactly which lines the assistant changed."
+  ]
+ },
+ "w05-tue": {
+  "cmds": "docker --version\ndocker run hello-world\ndocker run -it python\ndocker ps -a",
+  "look": [
+   "hello-world prints a message and exits.",
+   "Inside the python container the prompt is >>>. Type exit() to leave it.",
+   "docker ps -a lists stopped containers too."
+  ]
+ },
+ "w05-thu": {
+  "cmds": "cd ~/movie-stats\ndocker build -t movie-stats:week5 .\ndocker run -v \"$(pwd)/data:/app/data\" movie-stats:week5",
+  "look": [
+   "The build prints one step for each Dockerfile line.",
+   "The run prints the same statistics as python3 stats.py."
+  ]
+ },
+ "w06-tue": {
+  "cmds": "ssh USERNAME@HOST\ntmux new -s job\ndate; sleep 600; date\ntmux ls",
+  "look": [
+   "Press Ctrl-b, then d, to detach. The job keeps running.",
+   "tmux ls lists the session named job."
+  ]
+ },
+ "w06-thu": {
+  "cmds": "ssh USERNAME@HOST\ntmux new -s job\ncd ~/movie-stats/week6\npython3 long_job.py > job_output.txt",
+  "look": [
+   "Replace USERNAME and HOST with the values from the course page.",
+   "After detaching, tmux ls still lists the session."
+  ]
+ },
+ "w07-tue": {
+  "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython load_db.py\npython run_sql.py sql/check.sql",
+  "look": [
+   "load_db.py prints nothing when it works.",
+   "The check query prints one row count for each table."
+  ]
+ },
+ "w07-thu": {
+  "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython run_sql.py sql/queries.sql\npython read_sql.py",
+  "look": [
+   "A join prints titles next to ratings in one table.",
+   "read_sql.py prints the query result as a pandas table."
+  ]
+ },
+ "w08-tue": {
+  "cmds": "mkdir -p ~/partner\ncd ~/partner\ngit clone URL\ncd movie-stats-USERNAME\ncat README.md",
+  "look": [
+   "Follow the README exactly and write down the last line of every failed step."
+  ]
+ },
+ "w08-thu": {
+  "cmds": "git status\ngit diff\ngit add .\ngit commit -m \"Add setup steps to README\"\ngit push",
+  "look": [
+   "git diff shows the lines added to README.md."
+  ]
+ },
+ "w09-tue": {
+  "cmds": "git add .\ngit commit -m \"Describe project in README\"\ngit push",
+  "look": [
+   "The push output names the branch main."
+  ]
+ },
+ "w10-thu": {
+  "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\ngit log --oneline\npython -m pytest",
+  "look": [
+   "Each command is one tool the interview questions may name."
+  ]
+ }
+}

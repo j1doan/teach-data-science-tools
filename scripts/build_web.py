@@ -230,7 +230,7 @@ def _tag(chunk, spec, n, store, name):
                 break
         if keyed and spec[idx]:
             seg = seg.replace("<li>", f'<li data-key="{len(store)}">', 1)[:-5] + '<div class="verdict" aria-live="polite"></div></li>'
-            store.append({**spec[idx], "p": n, "i": idx + 1, "q": " ".join(html.unescape(prompt).split())[:110]})
+            store.append({**spec[idx], "p": n, "i": idx + 1, "q": " ".join(html.unescape(re.sub(r"\s*@@SRC:[^@]*@@", "", prompt)).split())[:110]})
         res += [chunk[pos:a], seg]
         pos = b
     btn = (f'<div class="checker"><button class="check-btn" type="button" data-part="{n}">Check my answers, Section {n}</button>'

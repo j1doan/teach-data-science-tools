@@ -17,66 +17,196 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/10\_docker\_images.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w05-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_5/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_5/thurs.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/10\_docker\_images.pdf}. Students open \texttt{web/w05-thu.html} beside the terminal and run every command on their own laptop.
 \item Build the reference project in \texttt{instructor/movie-stats/} beforehand, so that the \texttt{python:3.12-slim} download and the package install are rehearsed. The instructor run needs a \texttt{data} folder with the course dataset.
 \item Rehearse the quoted \texttt{-v} path on WSL2 and macOS.
 \item Prepare a starter folder with \texttt{stats.py}, \texttt{requirements.txt} and \texttt{.gitignore} from the reference project for students without a working copy. Each student supplies the \texttt{data} folder from earlier weeks.
-\item Remind students to open Docker Desktop on arrival.
+\item Remind students to open Docker Desktop on arrival. The optional cheat sheet \texttt{handouts/week\_5/thurs.pdf} can go home with students.
+\item A student whose laptop cannot run Docker uses GitHub Codespaces\footnote{Source: \citeurl{github2026_codespaces}} with a copy of the data, or works beside a partner and writes the \texttt{Dockerfile} on the student's own laptop.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
+The slides alternate with the web page. At each Guided Practice, Checkpoint, Lab or Warm Up slide the lecturer names the section of \texttt{w05-thu}, students work, and the lecture resumes when every hand is up.
+
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, warm up \\
-10--21 & 11 & Slides 2--6. Example story, analogy, five lines of the \texttt{Dockerfile} \\
-21--29 & 8 & Slide 7. Part 2, Dockerfile \\
-29--34 & 5 & Slides 8--9. Build command and build repair \\
-34--44 & 10 & Slide 10. Part 3, image build \\
-44--48 & 4 & Slide 11. Part 4, checkpoint \\
-48--53 & 5 & Slides 12--13. Mounted data and expected output \\
-53--65 & 12 & Slide 14. Part 5, lab with mounted data \\
-65--69 & 4 & Slide 15. Part 6, checkpoint \\
-69--71 & 2 & Slide 16. Rebuild after a change \\
-71--79 & 8 & Slide 17. Part 7, lab with rebuild \\
-79--81 & 2 & Slide 18. Commit and push \\
-81--87 & 6 & Slide 19. Part 8, lab with commit \\
-87--90 & 3 & Slide 20. Recap and preview of Week 6 \\
-\midrule
-Total & 90 & \\
+0--1 & Title, Announcements & Welcome \\
+1--10 & Warm Up & Section 1, Warm up \\
+10--21 & Written Recipe, Dockerfile Lines & Lecture \\
+21--29 & Guided Practice & Section 2, Dockerfile \\
+29--34 & Image Build & Lecture \\
+34--44 & Guided Practice & Section 3, Image build \\
+44--48 & Checkpoint & Section 4, Checkpoint \\
+48--53 & Data Mount & Lecture \\
+53--65 & Lab & Section 5, Mounted data \\
+65--69 & Checkpoint & Section 6, Checkpoint \\
+69--71 & Image Rebuild & Lecture, layers demonstration \\
+71--79 & Lab & Section 7, Image rebuild \\
+79--81 & Project Commit & Lecture \\
+81--87 & Lab & Section 8, Project commit \\
+87--90 & Written Recipe & Recap and preview of Week 6 \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student explains a soup to a friend from memory and forgets a step. After the student writes the recipe down, the friend follows the page in another kitchen and cooks the same dish. Use the story on slides 2, 18 and 20.
+\section{Web sections}
+The page is the authority. Each entry below follows the page in order. Students check each section on the page with the button Check my answers, which marks every box and offers Show answer after a miss.
 
-\subsection*{Analogy}
-An image is a recipe, a container is the cooked meal.
+\subsection*{Run It}
+Students run \texttt{cd \textasciitilde/movie-stats}, \texttt{docker build -t movie-stats:week5 .} and the mounted \texttt{docker run}.
 
-The \texttt{Dockerfile} is the written page from which Docker produces the image. Each run of the image gives a new container.
+Expected output. The build prints one step for each Dockerfile line. The run prints the same statistics as \texttt{python3 stats.py}.
 
-\section{Teaching notes}
+Questions students ask.
 \begin{itemize}[nosep]
-\item The student Docker workflow is \texttt{docker build}, \texttt{docker run -v} and \texttt{docker images}, followed by the Git commands from Week 3.
-\item The reference file is \texttt{instructor/movie-stats/Dockerfile}.
-\item The data folder is never copied into the image. Check every \texttt{git status} list before the commit.
+\item Q. Why does the build run \texttt{pip install} every time? A. It does not. Docker reuses a stored layer until a file that the layer depends on changes. The page demonstration shows which layers rebuild.
+\end{itemize}
+
+\subsection*{1. Warm up, 10 minutes}
+Students do. Three ungraded questions from Tuesday, answered alone and compared with a neighbor.
+
+Expected output. Answers on the page. An image is the stored file and a container is one running copy. The command is \texttt{docker run -it python}, and \texttt{exit()} leaves. A new container does not have the file.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Is a container a file? A. No. The image is the stored file, and a container is one running copy of it.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A missing \texttt{-it}. Python starts with no keyboard and ends at once.
+\end{itemize}
+
+\subsection*{2. Dockerfile, 8 minutes}
+Students do. Students create \texttt{Dockerfile} in \texttt{movie-stats}, type five lines and run \texttt{ls}.
+
+Expected output. \texttt{ls} lists \texttt{Dockerfile}, \texttt{requirements.txt} and \texttt{stats.py}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Is the \texttt{data} folder copied into the image? A. No. The \texttt{COPY} line names only \texttt{requirements.txt} and \texttt{stats.py}.
+\item Q. What does \texttt{CMD} do? A. It runs each time a container starts.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item The file is named \texttt{Dockerfile.txt}. Rename it without the extension.
+\item The file sits outside \texttt{movie-stats}. Save it again in the project folder.
+\item Curly quotation marks in the \texttt{CMD} line. Retype them as straight quotation marks.
+\end{itemize}
+
+\subsection*{3. Image build, 10 minutes}
+Students do. Students check the folder with \texttt{pwd} and run \texttt{docker build -t movie-stats:week5 .}.
+
+Expected output. One step for each Dockerfile line and no line marked as an error at the end. The first build downloads \texttt{python:3.12-slim}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What is the final dot? A. The folder that Docker uses as the build context.
+\item Q. What are \texttt{movie-stats} and \texttt{week5}? A. The name and the tag of the image.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{docker build} requires exactly one argument. The final dot is missing.
+\item Failure to read the Dockerfile. Wrong folder or a name such as \texttt{Dockerfile.txt}.
+\item \texttt{No matching distribution found}. Set the tag in \texttt{FROM} to the Python version of the laptop, such as \texttt{3.13-slim}, and build again.
+\item Download is slow. Shared wireless. A pair can watch one build while the second continues.
+\end{itemize}
+
+\subsection*{4. Checkpoint, 4 minutes}
+Students do. Students run \texttt{docker images} and copy the entry for \texttt{movie-stats}.
+
+Expected output. An entry named \texttt{movie-stats} with the tag \texttt{week5}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. A student sees no entry. A. The build ended in an error that scrolled past. Run it again and read the first error line.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item No entry for \texttt{movie-stats}. Rebuild from \texttt{movie-stats} and repair the first error.
+\end{itemize}
+
+\subsection*{5. Mounted data, 12 minutes}
+Students do. Students run the image without a mount, then with \texttt{-v}, and compare with \texttt{python3 stats.py data/ratings.csv} on the laptop.
+
+Expected output. Without the mount a traceback that ends with \texttt{FileNotFoundError}. With the mount three lines, \texttt{rows: 100836}, the four column names and a mean rating. The laptop run prints the same lines.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why does the data stay outside the image? A. The ratings file stays on the laptop, and the image can be shared without it.
+\item Q. Which side of the colon is the laptop? A. The left side.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{FileNotFoundError} with the mount. Check the folder with \texttt{pwd}, run \texttt{ls data} and check the text \texttt{/app/data}.
+\item \texttt{-v} typed after the image name. Options go before the image name.
+\item Laptop run fails. Activate the virtual environment first.
+\end{itemize}
+
+\subsection*{6. Checkpoint, 4 minutes}
+Students do. Students run the mounted command once more.
+
+Expected output. The first line is \texttt{rows: 100836}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. The mean differs from a neighbor's. A. It should not. Compare the folders and the file name.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{FileNotFoundError}. Same checks as in section 5.
+\end{itemize}
+
+\subsection*{7. Image rebuild, 8 minutes}
+Students do. Students change \texttt{rows:} to \texttt{row count:} in \texttt{stats.py}, run the old image, rebuild, run again, and restore the label.
+
+Expected output. The old image still prints \texttt{rows:}. After the rebuild the first line starts with \texttt{row count:}. After the restore it starts with \texttt{rows:} again.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why does the old image print the old label? A. The image holds a copy of \texttt{stats.py} from the build. Editing the file changes the laptop copy only.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Unchanged output after an edit. The file was not saved or the image was not rebuilt.
+\item \texttt{ModuleNotFoundError} naming a student file. Add the file to the \texttt{COPY} line. For a package, add it to \texttt{requirements.txt}. Build again.
+\end{itemize}
+
+\subsection*{8. Project commit, 6 minutes}
+Students do. Students add the build and run commands to \texttt{README.md}, read \texttt{git status}, then add, commit and push.
+
+Expected output. A status list with the changed files and no file from \texttt{data/}. The push ends with a branch update line.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What does a friend need besides the repository? A. The data folder and Docker Desktop.
+\item Q. Why check \texttt{git status} first? A. A file from \texttt{data/} must never be committed.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A rejected push. Run \texttt{git pull}, then \texttt{git push}\footnote{Source: \citeurl{git2026_push}}.
+\item A label left changed in \texttt{stats.py}. Restore it, build and commit again.
 \end{itemize}
 
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item An image is the stored file, and a container is one running copy of it.
 \item \texttt{docker run -it python}, left with \texttt{exit()}.
 \item No. The new container starts from the image, which never received the file.
 \end{enumerate}
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item \texttt{FROM python:3.12-slim}
 \item \texttt{RUN pip install -r requirements.txt}
@@ -84,35 +214,35 @@ The \texttt{Dockerfile} is the written page from which Docker produces the image
 \item No.
 \item All three are listed.
 \end{enumerate}
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item The current folder, which Docker reads for the build.
 \item Name \texttt{movie-stats}, tag \texttt{week5}.
 \item Depends on the laptop. See the common errors.
 \end{enumerate}
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item An entry with \texttt{movie-stats} and \texttt{week5}.
 \end{enumerate}
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item A \texttt{FileNotFoundError} naming \texttt{data/ratings.csv}.
 \item \texttt{rows: 100836}, then \texttt{columns: userId, movieId, rating, timestamp}, then \texttt{mean rating:} with a two-decimal value.
 \item The two outputs agree.
 \item The laptop path is the \texttt{data} folder in \texttt{movie-stats}. The container path is \texttt{/app/data}.
 \end{enumerate}
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{rows: 100836}
 \end{enumerate}
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item The old image prints \texttt{rows: 100836}.
 \item \texttt{row count: 100836}
 \item The image keeps the copy of the file made at build time.
 \item \texttt{rows: 100836}
 \end{enumerate}
-\subsection*{Part 8}
+\subsection*{Section 8}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item \texttt{Dockerfile} as new and \texttt{README.md} as modified.
@@ -124,22 +254,7 @@ The \texttt{Dockerfile} is the written page from which Docker produces the image
 \subsection*{Stretch item}
 The folder holds \texttt{requirements.txt} and \texttt{stats.py}.
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item A message that \texttt{docker build} requires one argument means the final dot is missing.
-\item A failure to read the Dockerfile means a wrong folder or a name such as \texttt{Dockerfile.txt}.
-\item For \texttt{No matching distribution found}, set the tag in \texttt{FROM} to the Python version of the laptop, such as \texttt{3.13-slim}, and build again.
-\item For \texttt{FileNotFoundError} with the mount, check the folder with \texttt{pwd}, run \texttt{ls data} and check \texttt{/app/data}.
-\item Options such as \texttt{-v} go before the image name.
-\item Unchanged output after an edit means the file was not saved or the image was not rebuilt.
-\item For \texttt{ModuleNotFoundError} naming a student file, add the file to the \texttt{COPY} line. For a package, add it to \texttt{requirements.txt}. Build again.
-\item For a rejected push, run \texttt{git pull}, then \texttt{git push} \footnote{Source: \citeurl{git2026_push}}.
-\end{itemize}
-\end{pitfall}
+\subsection*{Stretch items}
+The stretch item lists the files in the working folder of the image and carries no check. The command \texttt{docker run movie-stats:week5 ls /app} lists \texttt{requirements.txt} and \texttt{stats.py}.
 
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose laptop cannot run Docker uses GitHub Codespaces\footnote{Source: \citeurl{github2026_codespaces}} with a copy of the data, or works beside a partner and writes the \texttt{Dockerfile} on the student's own laptop.
-\end{notebox}
 \end{document}

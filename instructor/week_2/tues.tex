@@ -17,58 +17,106 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/03\_venv\_scripts.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w02-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_2/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_2/tues.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/03\_venv\_scripts.pdf}. The lecturer pauses at each slide that names a web section, and students work in \texttt{web/w02-tue.html} beside the terminal.
 \item Students need VS Code, Python 3, a network connection for \texttt{pip install} and the Week 1 folder \texttt{movie-stats} with \texttt{stats.py} and \texttt{data}.
 \item On Windows, rehearse \texttt{code .} from the WSL2 terminal with the WSL extension.
 \item On Ubuntu inside WSL2, \texttt{python3 -m venv} may need \texttt{sudo apt install python3-venv}\footnote{Source: \citeurl{ubuntu2026_python3_venv}}.
 \item Rehearse the VS Code extension install and \texttt{Python: Select Interpreter}.
 \item Have the Week 1 program, \texttt{stats\_week1.py} in the reference project, ready for a student without one.
-\item The reference \texttt{stats.py} also holds docstrings, an empty-input check and \texttt{ratings\_per\_movie}. Those belong to Week 4. Show only the version on the worksheet.
+\item The reference \texttt{stats.py} also holds docstrings, an empty-input check and \texttt{ratings\_per\_movie}. Those belong to Week 4. Show only the version on the web page.
+\item The cheat sheet \texttt{handouts/week\_2/tues.pdf} is an optional take-home.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Story and analogy}
+A student installs pandas and a program runs. The next day, in a new terminal, the same command ends with \texttt{ModuleNotFoundError}. The wrong interpreter is running.
+
+Analogy. A virtual environment is one backpack per class, requirements are the packing list. Each backpack is the separate set of packages of one project. The packing list lets another backpack be filled the same way.
+
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{llXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Content & Web section \\
 \midrule
-0--7 & 7 & Slides 1--3. Example story, terms, VS Code layout \\
-7--17 & 10 & Slide 4. Part 1, VS Code \\
-17--20 & 3 & Slide 5. Part 2, checkpoint \\
-20--29 & 9 & Slides 6--9. Analogy, terms, setup commands, interpreters \\
-29--41 & 12 & Slide 10. Part 3, virtual environment \\
-41--45 & 4 & Slide 11. Part 4, checkpoint \\
-45--52 & 7 & Slides 12--14. Cells to functions, \texttt{main}, \texttt{sys.argv} \\
-52--65 & 13 & Slide 15. Part 5, notebook to script \\
-65--69 & 4 & Slides 16--17. Running and importing \\
-69--84 & 15 & Slide 18. Part 6, lab \\
-84--87 & 3 & Slide 19. Part 7, checkpoint \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+0--7 & 1--3 & Example story, terms, VS Code layout & Overview \\
+7--17 & 4 & Pause for VS Code & 1, VS Code \\
+17--20 & 5 & Pause for checkpoint & 2, Checkpoint \\
+20--29 & 6--9 & Analogy, terms, setup commands, interpreters & Explanation, Demonstration \\
+29--41 & 10 & Pause for the environment & 3, Virtual environment \\
+41--45 & 11 & Pause for checkpoint & 4, Checkpoint \\
+45--52 & 12--14 & Cells to functions, \texttt{main}, \texttt{sys.argv} & Explanation \\
+52--65 & 15 & Pause for the rewrite & 5, Script rewrite \\
+65--69 & 16--17 & Running and importing & Explanation \\
+69--84 & 18 & Pause for the lab & 6, Lab \\
+84--87 & 19 & Pause for checkpoint & 7, Checkpoint \\
+87--90 & 20 & Recap and preview of Thursday & Run It \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student installs pandas and a program runs. The next day, in a new terminal, the same command ends with \texttt{ModuleNotFoundError}. The wrong interpreter is running. Use the story on slide 1 and return to it on slides 9 and 20.
-
-\subsection*{Analogy}
-A virtual environment is one backpack per class, requirements are the packing list.
-
-Each backpack is the separate set of packages of one project. The packing list lets another backpack be filled the same way.
-
-\section{Teaching notes}
+\section{Web sections}
+\subsection*{Run It}
+Students run \texttt{python3 -m venv .venv}, \texttt{source .venv/bin/activate}, \texttt{pip install pandas} and \texttt{pip freeze > requirements.txt} in \texttt{movie-stats}. The prompt starts with \texttt{(.venv)} after activation, and \texttt{requirements.txt} lists pandas and the packages it needs.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{python3 -m venv .venv}, \texttt{source .venv/bin/activate}, \texttt{pip install pandas} and \texttt{pip freeze > requirements.txt}, followed by running the script.
-\item Command-line arguments are read with \texttt{sys.argv} only.
-\item Demonstrate each block on an instructor copy before the matching practice.
+\item \textit{What does \texttt{>} do?} It sends output into a file instead of the screen.
+\item Error. An error naming \texttt{ensurepip} calls for \texttt{sudo apt install python3-venv}\footnote{Source: \citeurl{ubuntu2026_python3_venv}}.
+\item Error. An \texttt{externally managed environment} message means \texttt{pip} ran outside the environment \footnote{Source: \citeurl{python2026_pep668}}. Activate and repeat.
 \end{itemize}
 
+\subsection*{1. VS Code}
+Students open \texttt{movie-stats} with \texttt{code .}, install the Python extension, select a Python 3 interpreter and run \texttt{pwd} and \texttt{ls} in the built-in terminal. The last folder name is \texttt{movie-stats}, and \texttt{ls} lists at least \texttt{data} and \texttt{stats.py}.
+\begin{itemize}[nosep]
+\item \textit{Why does \texttt{code} say not found?} The shell command is not installed. Use Open Folder in the File menu.
+\item \textit{Where is the Command Palette?} Press Ctrl-Shift-P, or Cmd-Shift-P on macOS.
+\item Error. A single file opened instead of the folder. Open the folder.
+\item Error. A Windows window not connected to WSL. Start again from the Ubuntu terminal with \texttt{code .}.
+\end{itemize}
+
+\subsection*{2. Checkpoint}
+Students run \texttt{python3 stats.py data/ratings.csv} in silence. The first two lines are \texttt{rows: 100836} and \texttt{columns: userId, movieId, rating, timestamp}. A terminal in another folder gives \texttt{No such file or directory}, so run \texttt{cd \textasciitilde/movie-stats}.
+
+\subsection*{3. Virtual environment}
+Students create and activate the environment, install pandas, write \texttt{requirements.txt}, compare \texttt{which python3} before and after \texttt{deactivate} and select the \texttt{.venv} interpreter in VS Code. With the environment active, the path ends in \texttt{movie-stats/.venv/bin/python3}.
+\begin{itemize}[nosep]
+\item \textit{Why does each project get its own folder?} Each project keeps its own packages, so projects do not disturb each other.
+\item \textit{Why are there more packages than pandas?} pandas needs them, and \texttt{pip freeze} lists everything.
+\item Error. No \texttt{(.venv)} in the prompt. The student skipped \texttt{source .venv/bin/activate}.
+\item Error. An environment made in the home folder. Move to \texttt{movie-stats} and create it again.
+\item Error. A stalled download. Pair the student with a neighbor and let the install continue.
+\end{itemize}
+
+\subsection*{4. Checkpoint}
+Students run \texttt{which python3} and count the lines of \texttt{requirements.txt}. The path contains \texttt{.venv}, and the file holds one line per installed package. An empty file means the environment was inactive during the freeze. Activate, install and freeze again.
+
+\subsection*{5. Script rewrite}
+Students save \texttt{stats\_week1.py} and rewrite \texttt{stats.py} as four functions, \texttt{main} and the entry point. The program prints the same three lines as last week.
+\begin{itemize}[nosep]
+\item \textit{Why keep a copy?} A working program is the safe starting point if the rewrite fails.
+\item \textit{What is the last test for?} It runs \texttt{main} only when the file is started directly.
+\item Error. A \texttt{return} replaced by \texttt{print}. The program then prints \texttt{None} lines.
+\item Error. Single underscores around \texttt{name}. The entry point test needs two on each side.
+\item Error. A file name typed into the code. The path comes from \texttt{sys.argv[1]}.
+\item Error. An unsaved file runs the old code.
+\end{itemize}
+
+\subsection*{6. Lab}
+Students write \texttt{try\_import.py}, which prints \texttt{3} and then \texttt{4.0}. The three lines of \texttt{stats.py} do not appear, because \texttt{\_\_name\_\_} holds \texttt{stats} on import. Running with no file gives \texttt{IndexError}, and a misspelled name gives \texttt{FileNotFoundError}.
+\begin{itemize}[nosep]
+\item \textit{Which file lets a classmate install the same packages?} \texttt{requirements.txt}, with \texttt{pip install -r requirements.txt}.
+\item Error. \texttt{No module named 'stats'}. Move \texttt{try\_import.py} into \texttt{movie-stats}.
+\item Error. The program's lines print on import. The entry point test is missing.
+\item Error. \texttt{No module named 'pandas'} in a new terminal. Run \texttt{source .venv/bin/activate}.
+\end{itemize}
+
+\subsection*{7. Checkpoint}
+Students run \texttt{stats.py} and \texttt{try\_import.py} with the environment active. The third line starts with \texttt{mean rating:}, and the second command prints \texttt{3} and \texttt{4.0}.
+
+\subsection*{Tooling fallback}
+A student whose install fails works beside a partner, alternates typing and repeats section 3 on the student's own laptop before Thursday. A student without VS Code uses any text editor and a terminal.
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item A Python 3 version number, which differs between laptops.
@@ -76,12 +124,12 @@ Each backpack is the separate set of packages of one project. The packing list l
 \item At least \texttt{data} and \texttt{stats.py}.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item \texttt{rows: 100836} and \texttt{columns: userId, movieId, rating, timestamp}
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item The prompt starts with \texttt{(.venv)}.
 \item \texttt{pandas==} followed by a version number.
@@ -90,13 +138,13 @@ Each backpack is the separate set of packages of one project. The packing list l
 \item No written answer.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item Yes.
 \item One line per installed package. The number depends on the pandas version.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item The blanks are below.
@@ -110,7 +158,7 @@ ratings["rating"].mean()
 \item The text \texttt{data/ratings.csv}.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{3}, then \texttt{4.0}.
 \item On import, \texttt{\_\_name\_\_} holds \texttt{stats}, so the test at the bottom is false and \texttt{main} does not run.
@@ -121,30 +169,10 @@ ratings["rating"].mean()
 \item \texttt{pip freeze > requirements.txt}
 \end{enumerate}
 
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item \texttt{mean rating:} followed by the mean with two decimal places. The value is the student's own output.
 \item \texttt{3}, then \texttt{4.0}.
 \end{enumerate}
-
-\subsection*{Stretch item}
-It installs every package listed in the file into the active environment.
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{No module named 'pandas'}, run \texttt{source .venv/bin/activate}.
-\item An error naming \texttt{ensurepip} calls for \texttt{sudo apt install python3-venv}\footnote{Source: \citeurl{ubuntu2026_python3_venv}}.
-\item An \texttt{externally managed environment} message means \texttt{pip} ran outside the environment \footnote{Source: \citeurl{python2026_pep668}}. Activate and repeat.
-\item An environment made in the wrong folder can be left unused. Move to \texttt{movie-stats} and create it again.
-\item For \texttt{IndexError}, add the file name to the command.
-\item If nothing prints, check the last two lines of \texttt{stats.py} and save the file.
-\item For \texttt{No module named 'stats'}, move \texttt{try\_import.py} into \texttt{movie-stats}.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose install fails works beside a partner, alternates typing and repeats Part 3 on the student's own laptop before Thursday. A student without VS Code uses any text editor and a terminal.
-\end{notebox}
+Stretch item. \texttt{pip install -r requirements.txt} installs every package listed in the file into the active environment.
 \end{document}

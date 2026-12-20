@@ -17,55 +17,150 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/13\_sqlite\_queries.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w07-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_7/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_7/tues.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/13\_sqlite\_queries.pdf}. Students open \texttt{web/w07-tue.html} beside the terminal and run every command on their own laptop.
 \item Distribute \texttt{load\_db.py} and \texttt{run\_sql.py} from \texttt{instructor/movie-stats/} on the course page or a USB drive.
 \item Each student needs \texttt{movie-stats} with \texttt{data/movies.csv}, \texttt{data/ratings.csv} and a \texttt{.venv} that holds pandas.
-\item Check that \texttt{.gitignore} in the demonstration folder lists \texttt{movies.db}.
-\item Rehearse all commands of the worksheet on the presenting laptop. The module \texttt{sqlite3} comes with Python, so no database server is installed.
+\item Check that \texttt{.gitignore} in the demonstration folder lists \texttt{movies.db}, and rehearse every command of the page on the presenting laptop. The module \texttt{sqlite3} comes with Python, so no database server is installed.
+\item The optional cheat sheet \texttt{handouts/week\_7/tues.pdf} can go home with students.
+\item A student whose laptop cannot load the database works beside a partner and alternates typing. The paper items on the practice rows need no laptop.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
+The slides alternate with the web page. At each Guided Practice, Checkpoint, Lab or Warm Up slide the lecturer names the section of \texttt{w07-tue}, students work, and the lecture resumes when every hand is up.
+
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--10 & 10 & Slides 1--4. Example story, terms, schema, loading script \\
-10--17 & 7 & Slide 5. Part 1, database setup \\
-17--20 & 3 & Slide 6. Part 2, checkpoint \\
-20--31 & 11 & Slides 7--11. Selection, query cycle, filters, sort order \\
-31--52 & 21 & Slide 12. Part 3, row selection \\
-52--55 & 3 & Slide 13. Part 4, checkpoint \\
-55--66 & 11 & Slides 14--17. Aggregates, analogy, grouped counts \\
-66--84 & 18 & Slide 18. Part 5, lab \\
-84--87 & 3 & Slide 19. Part 6, checkpoint \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+0--10 & Ratings Questions, Database Setup & Lecture \\
+10--17 & Guided Practice & Section 1, Database setup \\
+17--20 & Checkpoint & Section 2, Checkpoint \\
+20--31 & Row Selection, Row Filters, Sort Order & Lecture, query builder demonstration \\
+31--52 & Guided Practice & Section 3, Row selection \\
+52--55 & Checkpoint & Section 4, Checkpoint \\
+55--66 & Aggregate Functions, Grouped Counts & Lecture \\
+66--84 & Lab & Section 5, Lab \\
+84--87 & Checkpoint & Section 6, Checkpoint \\
+87--90 & Ratings Questions & Recap and preview of Thursday \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A club officer asks which movie got the most ratings. The ratings file holds 100836 rows, and counting by hand is out of the question. Use the story on slide 1 and return to it on slides 16, 17 and 20.
+\section{Web sections}
+The page is the authority. Each entry below follows the page in order. Students check each section on the page with the button Check my answers, which marks every box and offers Show answer after a miss.
 
-\subsection*{Analogy}
-\texttt{GROUP BY} sorts cards into piles and counts each pile.
+\subsection*{Run It}
+Students run \texttt{cd \textasciitilde/movie-stats}, \texttt{source .venv/bin/activate}, \texttt{python load\_db.py} and \texttt{python run\_sql.py sql/check.sql}.
 
-Each rating is one card. The grouped column decides the pile, and the aggregate describes each pile.
+Expected output. \texttt{load\_db.py} prints nothing when it works. The check query prints one row count for each table, \texttt{(9742,)} and \texttt{(100836,)}.
 
-\section{Teaching notes}
+Questions students ask.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{source .venv/bin/activate}, \texttt{python load\_db.py} and \texttt{python run\_sql.py sql/queries.sql}.
-\item The terms \texttt{PRIMARY KEY} and \texttt{REFERENCES} are typed today and explained on Thursday.
-\item Demonstrate one query in the file before Part 3.
-\item The script \texttt{run\_sql.py} splits the file at each semicolon.
+\item Q. Is a database server needed? A. No. SQLite keeps the database in the single file \texttt{movies.db}, and that file stays out of Git.
+\end{itemize}
+
+\subsection*{1. Database setup, 7 minutes}
+Students do. Students copy the two supplied scripts into \texttt{movie-stats}, create \texttt{sql/schema.sql} and \texttt{sql/check.sql}, activate the virtual environment and run \texttt{python load\_db.py}.
+
+Expected output. No output from the loading script. A file \texttt{movies.db} appears in the folder.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What are \texttt{PRIMARY KEY} and \texttt{REFERENCES}? A. They are typed today and explained on Thursday.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{No module named 'pandas'}. Run \texttt{source .venv/bin/activate}.
+\item \texttt{FileNotFoundError}. A missing or misplaced file. Check \texttt{sql/} and \texttt{data/}.
+\item An extra comma in the schema. The loading script reports a syntax error. Remove the comma after the last column.
+\end{itemize}
+
+\subsection*{2. Checkpoint, 3 minutes}
+Students do. Students run \texttt{python run\_sql.py sql/check.sql}.
+
+Expected output. Each query printed, then \texttt{(9742,)} for movies and \texttt{(100836,)} for ratings.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What do the parentheses and the comma mean? A. Each answer is a row that holds one value.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{no such table: movies}. Correct any error in \texttt{schema.sql} and run \texttt{python load\_db.py} again.
+\item Counts of zero. A load that stopped after creating the tables. Run the loading script again and read its error.
+\end{itemize}
+
+\subsection*{3. Row selection, 21 minutes}
+Students do. Students predict three practice queries on paper, then save question 2 and question 7 in \texttt{sql/queries.sql}, run the file after each and break and repair the quotes.
+
+Expected output. Ten rows of four values under question 2, with the last value falling or equal. At most 20 titles under question 7 in alphabetical order. Without quotes around \texttt{Comedy} the last error line names a missing column.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why does question 7 return no rows? A. Check the capital C and the spelling of Comedy.
+\item Q. Does the order of the clauses matter? A. Yes. The order is \texttt{SELECT}, \texttt{FROM}, \texttt{WHERE}, \texttt{ORDER BY}, \texttt{LIMIT}.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{no such column: movieId}. Use \texttt{movie\_id}.
+\item Syntax error near a second \texttt{SELECT}. A semicolon is missing.
+\item Syntax error near \texttt{ORDER} or \texttt{WHERE}. The clauses are in the wrong order.
+\end{itemize}
+
+\subsection*{4. Checkpoint, 3 minutes}
+Students do. Students run the whole file.
+
+Expected output. Question 2 shows ten rows of four values. Question 7 shows no more than 20 titles.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. The last value is not falling. A. Equal values are fine. Check that the order is \texttt{DESC}.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Syntax error near the second \texttt{SELECT}. Query 2 is missing its semicolon.
+\end{itemize}
+
+\subsection*{5. Lab, 18 minutes}
+Students do. Students add questions 1, 3, 4, 5 and 6 in number order with a comment line above each, write the club officer query and work the practice rows.
+
+Expected output. 100836 under question 1. A mean under question 4 whose first digits agree with \texttt{stats.py}. Question 5 gives one row for each rating value. Question 6 gives ten rows of a user number and a count, biggest first.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What does \texttt{GROUP BY} do? A. It sorts the rows into piles, one for each value of the column, and the aggregate describes each pile.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A single row for a grouped question. \texttt{GROUP BY} is missing.
+\item A terminal that keeps printing rows. Stop it with Ctrl-C.
+\item Semicolons inside comment lines. The script splits the file at each semicolon. Remove them.
+\end{itemize}
+
+\subsection*{6. Checkpoint, 3 minutes}
+Students do. Students run the whole file and count queries and output rows.
+
+Expected output. Seven queries. The first answer is \texttt{(100836,)}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Where should a student behind start? A. Finish questions 1 to 6, then the officer query.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item One row under question 5 or 6. Add \texttt{GROUP BY} above \texttt{ORDER BY}.
 \end{itemize}
 
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item No written answer. The folder holds the two scripts.
 \item No written answer. The folder \texttt{sql} holds \texttt{schema.sql}.
@@ -73,13 +168,13 @@ Each rating is one card. The grouped column decides the pile, and the aggregate 
 \item No written answer. The loading script prints nothing and creates a new \texttt{movies.db}.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item \texttt{(9742,)}
 \item \texttt{(100836,)}
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item \texttt{(1, 10)} and \texttt{(2, 10)}.
 \item \texttt{(2, 10, 4.0, 3)}.
@@ -98,13 +193,13 @@ SELECT title FROM movies WHERE genres = 'Comedy' ORDER BY title LIMIT 20;
 \item \texttt{SELECT title, genres FROM movies LIMIT 3;}
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item Yes.
 \item The title depends on the dataset. It is the first of the printed titles in sorted order.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item 100836.
 \item Query 3 is in the listing below.
@@ -137,29 +232,13 @@ SELECT movie_id, AVG(rating) FROM ratings WHERE rating >= 4 GROUP BY movie_id;
 \end{lstlisting}
 On the practice rows the result is \texttt{(10, 4.5)}.
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item Seven.
 \item Ten.
 \end{enumerate}
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{No module named 'pandas'}, run \texttt{source .venv/bin/activate}.
-\item A \texttt{FileNotFoundError} means a missing or misplaced file. Check \texttt{sql/} and \texttt{data/}.
-\item For \texttt{no such table}, correct any error in \texttt{schema.sql} and run \texttt{python load\_db.py} again.
-\item Counts of zero follow a load that stopped after creating the tables. Run the loading script again and read its error.
-\item For \texttt{no such column: movieId}, use \texttt{movie\_id}.
-\item A syntax error near a second \texttt{SELECT} points to a missing semicolon.
-\item A syntax error near \texttt{ORDER} or \texttt{WHERE} points to clauses in the wrong order.
-\item A single row for a grouped question means \texttt{GROUP BY} is missing.
-\item A terminal that keeps printing rows stops with Ctrl-C.
-\end{itemize}
-\end{pitfall}
+\subsection*{Stretch items}
+The stretch item lists each \texttt{movie\_id} with its mean rating for ratings of at least 4. On the practice rows, \texttt{movie\_id} 10 has mean 4.5 and \texttt{movie\_id} 20 is excluded. It carries no check.
 
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose laptop cannot load the database works beside a partner and alternates typing. The paper items on the practice rows need no laptop.
-\end{notebox}
 \end{document}

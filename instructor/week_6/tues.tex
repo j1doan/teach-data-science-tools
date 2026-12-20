@@ -17,62 +17,172 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/11\_ssh\_tmux.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w06-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_6/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_6/tues.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/11\_ssh\_tmux.pdf}. Students open \texttt{web/w06-tue.html} beside the terminal and run every command on their own laptop.
 \item Confirm that the course has a DSMLP allocation and that student accounts can log in. Without one, another remote machine is needed.
-\item Confirm the DSMLP login host name and write it on the board as \texttt{HOST}. If several login machines exist, give one fixed name, since a tmux session stays on the machine where it started\footnote{Source: \citeurl{tmux2026_getting_started}}.
-\item Rehearse password entry and any two-factor prompt. Obtain the host fingerprint if available.
-\item Rehearse GitHub sign-in from DSMLP for cloning (\texttt{gh auth login} or another method).
-\item Confirm that \texttt{git} and \texttt{tmux} are installed on the login machine.
-\item Confirm that DSMLP permits tmux sessions that outlive a connection, and note any time limit.
-\item Write the course organization name on the board as \texttt{ORG}.
-\item Remind students to bring chargers and to finish the Week 3 push.
+\item Write the DSMLP login host name on the board as \texttt{HOST}, the course organization as \texttt{ORG}, and each student account as \texttt{USERNAME}. If several login machines exist, give one fixed name, since a tmux session stays on the machine where it started\footnote{Source: \citeurl{tmux2026_getting_started}}.
+\item Rehearse password entry, any two-factor prompt, and GitHub sign-in from DSMLP for cloning (\texttt{gh auth login} or another method).
+\item Confirm that \texttt{git} and \texttt{tmux} are installed on the login machine and that DSMLP permits tmux sessions that outlive a connection. Note any time limit.
+\item Remind students to bring chargers and to finish the Week 3 push. The optional cheat sheet \texttt{handouts/week\_6/tues.pdf} can go home with students.
+\item A student without DSMLP access or a GitHub repository works beside a partner, alternates typing and repeats sections 2 and 4 before Thursday. If DSMLP is down, demonstrate \texttt{tmux} on the instructor laptop and state that a local session does not survive a sleeping laptop.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
+The slides alternate with the web page. At each Guided Practice, Checkpoint, Lab or Warm Up slide the lecturer names the section of \texttt{w06-tue}, students work, and the lecture resumes when every hand is up.
+
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--11 & 11 & Slides 1--5. Example story, terms, analogy, \texttt{ssh} \\
-11--18 & 7 & Slide 6. Part 1, SSH login \\
-18--22 & 4 & Slides 7--8. Cloning \\
-22--27 & 5 & Slide 9. Part 2, project clone \\
-27--30 & 3 & Slide 10. Part 3, checkpoint \\
-30--35 & 5 & Slides 11--12. \texttt{scp} \\
-35--45 & 10 & Slide 13. Part 4, file copies \\
-45--52 & 7 & Slides 14--16. Analogy, \texttt{tmux}, long job procedure \\
-52--67 & 15 & Slide 17. Part 5, tmux practice \\
-67--70 & 3 & Slide 18. Part 6, checkpoint \\
-70--87 & 17 & Slide 19. Part 7, ten-minute job \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+0--11 & Closed Lid, Remote Machines, SSH Login & Lecture \\
+11--18 & Guided Practice & Section 1, SSH login \\
+18--22 & Project Clone & Lecture \\
+22--27 & Guided Practice & Section 2, Project clone \\
+27--30 & Checkpoint & Section 3, Checkpoint \\
+30--35 & File Copies & Lecture \\
+35--45 & Guided Practice & Section 4, File copies \\
+45--52 & Tmux Sessions & Lecture, tmux demonstration \\
+52--67 & Guided Practice & Section 5, tmux practice \\
+67--70 & Checkpoint & Section 6, Checkpoint \\
+70--87 & Guided Practice & Section 7, Ten-minute job \\
+87--90 & Closed Lid & Recap and preview of Thursday \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student starts a two-hour Python job on a laptop, closes the lid and leaves for the bus. At home the job has not finished, because the laptop went to sleep. Use the story on slide 1 and return to it on slides 14 and 20.
+\section{Web sections}
+The page is the authority. Each entry below follows the page in order. Students check each section on the page with the button Check my answers, which marks every box and offers Show answer after a miss.
 
-\subsection*{Analogy}
-SSH is a remote control, tmux is laundry that keeps running.
+\subsection*{Run It}
+Students run \texttt{ssh USERNAME@HOST}, \texttt{tmux new -s job}, \texttt{date; sleep 600; date} and \texttt{tmux ls}.
 
-The remote control is typing on the laptop while the command runs elsewhere. The laundry is a job that continues after its owner walks away. A power cut stops a washer, and a machine restart stops a session.
+Expected output. After login the prompt names the remote machine. Ctrl-b, then d, detaches and prints \texttt{[detached (from session job)]}. \texttt{tmux ls} lists \texttt{job}.
 
-\section{Teaching notes}
+Questions students ask.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{ssh}, \texttt{git clone}, \texttt{scp} and \texttt{tmux} (new, detach, attach).
-\item Keep two large terminal windows on the projector, one for the laptop and one for the remote machine, and name the machine before each command.
-\item The practice job \texttt{date; sleep 600; date} needs no project file. \texttt{long\_job.py} belongs to Thursday.
-\item SSH key pairs and host entries are not taught.
-\item Students list dataset file names only. No file needs to be opened.
+\item Q. Do the commands change on the remote machine? A. No. \texttt{pwd}, \texttt{ls} and \texttt{cd} work as on the laptop. Only the machine differs.
+\end{itemize}
+
+\subsection*{1. SSH login, 7 minutes}
+Students do. Students run \texttt{pwd} on the laptop, log in with the names from the board, run \texttt{pwd} and \texttt{ls}, and leave with \texttt{exit}. They log in again and stay logged in.
+
+Expected output. Two different folder paths. After login the prompt shows the remote machine. The password stays invisible while typed.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. The keyboard seems frozen at the password. A. Nothing is shown while typing. Keep typing and press Enter.
+\item Q. Is y enough for yes? A. Type the whole word \texttt{yes} at the first-connection question.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{Could not resolve hostname}. Check the spelling of \texttt{HOST}.
+\item \texttt{Permission denied}. Check the account name, caps lock and the allocation.
+\item Placeholder words typed literally. Replace \texttt{USERNAME} and \texttt{HOST} with the values on the board.
+\end{itemize}
+
+\subsection*{2. Project clone, 5 minutes}
+Students do. On the laptop students push any pending changes. On the remote machine they clone into \texttt{movie-stats}, change into it and list the files.
+
+Expected output. A clone message, then a list with \texttt{stats.py} and \texttt{requirements.txt}. No \texttt{data} folder appears, since data stays out of Git.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Which two items of the laptop folder are absent? A. The \texttt{data} folder and \texttt{.venv}, both ignored by Git.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Repository not found. Check the address and the signed-in account.
+\item \texttt{destination path already exists}. An earlier clone. Change into the folder.
+\item Clone typed on the laptop. Type it on the remote machine.
+\end{itemize}
+
+\subsection*{3. Checkpoint, 3 minutes}
+Students do. Students run \texttt{git log --oneline} on the remote machine in \texttt{movie-stats}.
+
+Expected output. The newest message matches the newest commit from the laptop. The codes at the start differ.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why do the hash codes differ from my neighbor? A. Each student has a separate repository.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{No such file or directory} after \texttt{cd}. The clone ran on the laptop, or the folder kept the long name. Clone again with \texttt{movie-stats} at the end.
+\end{itemize}
+
+\subsection*{4. File copies, 10 minutes}
+Students do. Students type every \texttt{scp} line on the laptop from inside \texttt{movie-stats}, then log in and list \texttt{movie-stats/data}.
+
+Expected output. The listing shows \texttt{ratings.csv} and \texttt{movies.csv}. Students list names only and open no file.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Which side is the source? A. The first path after the command. The destination follows it.
+\item Q. What does \texttt{-r} do? A. It copies a whole folder.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A line without a colon. It makes a local copy. Check the new name with the student before any removal.
+\item \texttt{not a regular file}. The \texttt{-r} is missing.
+\item \texttt{scp} typed inside the SSH session. It cannot reach the laptop. Type \texttt{exit} first.
+\end{itemize}
+
+\subsection*{5. tmux practice, 15 minutes}
+Students do. Students start \texttt{tmux new -s job}, run \texttt{date}, detach, list, attach, detach again, log out, log in and attach, then end the session with \texttt{exit}.
+
+Expected output. A green status bar at the bottom. After attaching, the earlier date is still visible. After \texttt{exit} in the session, \texttt{tmux attach -t job} prints a message that no session exists.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Does \texttt{exit} detach? A. No. Inside a session it ends the session. Ctrl-b, then d, detaches.
+\item Q. Are the keys pressed together? A. Ctrl and b together, release, then d.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{duplicate session: job}. The session exists. Attach to it.
+\item \texttt{no sessions}. The session ended or the student is on another machine.
+\item A typed letter d. Ctrl-b did not register. Press it again.
+\end{itemize}
+
+\subsection*{6. Checkpoint, 3 minutes}
+Students do. Students repeat the cycle and copy the line printed by \texttt{tmux ls}.
+
+Expected output. A line that starts with \texttt{job:}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. The list is empty. A. The session was ended by \texttt{exit}. Create it again and detach instead.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{no sessions}. Run \texttt{tmux new -s job} again and use the detach keys.
+\end{itemize}
+
+\subsection*{7. Ten-minute job, 17 minutes}
+Students do. Inside \texttt{job} students run \texttt{date; sleep 600; date}, detach, exit, close the lid for a minute and answer the written items. After ten minutes they log in and attach.
+
+Expected output. Two times about ten minutes apart. The job started at minute 74 or earlier.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. When is it safe to close the lid? A. Once the job runs inside tmux and the session is detached.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Job started outside tmux. It ends when the lid closes. Start again inside the session.
+\item Late start. A student can attach early, see the job waiting and finish the reading after the meeting.
 \end{itemize}
 
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item A laptop path that ends in the student home folder.
 \item A home folder path on the remote machine.
@@ -80,19 +190,19 @@ The remote control is typing on the laptop while the command runs elsewhere. The
 \item No written answer.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer. The list shows \texttt{stats.py} and other committed files.
 \item Any two of \texttt{data/}, \texttt{.venv/}, \texttt{.env}, \texttt{\_\_pycache\_\_/} and \texttt{movies.db}.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item The newest commit message pushed from the laptop.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item Source \texttt{requirements.txt}, destination \texttt{USERNAME@HOST:}.
 \item \texttt{ratings.csv} and \texttt{movies.csv}, plus any other file in the laptop folder.
@@ -100,7 +210,7 @@ The remote control is typing on the laptop while the command runs elsewhere. The
 \item \lstinline|scp USERNAME@HOST:movie-stats/NOTES.md ~/|
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item A tmux status bar.
 \item \texttt{[detached (from session job)]}
@@ -110,12 +220,12 @@ The remote control is typing on the laptop while the command runs elsewhere. The
 \item A message that no session exists or that \texttt{job} cannot be found. Wording depends on the tmux version.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item A line that begins \texttt{job:} and reports one window.
 \end{enumerate}
 
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer.
@@ -130,24 +240,7 @@ The remote control is typing on the laptop while the command runs elsewhere. The
 \item Two lines, for \texttt{job} and \texttt{extra}. End \texttt{extra} by attaching and typing \texttt{exit}.
 \end{enumerate}
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{Could not resolve hostname}, check the spelling of \texttt{HOST}.
-\item For \texttt{Permission denied}, check the account name, caps lock and the allocation.
-\item A repository not found message on clone points to the address or the signed-in account.
-\item \texttt{destination path already exists} means an earlier clone. Change into the folder.
-\item An \texttt{scp} line without a colon makes a local copy. Check the new name with the student before any removal.
-\item \texttt{not a regular file} means a missing \texttt{-r}.
-\item \texttt{scp} typed inside the SSH session cannot reach the laptop. Type \texttt{exit} first.
-\item \texttt{duplicate session: job} means the session exists. Attach to it.
-\item \texttt{no sessions} means the session ended or the student is on another machine.
-\item A typed letter d means Ctrl-b did not register.
-\end{itemize}
-\end{pitfall}
+\subsection*{Stretch items}
+The stretch item creates a second session named \texttt{extra}. \texttt{tmux ls} then lists \texttt{extra} and \texttt{job}, and the item carries no check.
 
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student without DSMLP access or a GitHub repository works beside a partner, alternates typing and repeats Parts 2 and 4 before Thursday. If DSMLP is down, demonstrate \texttt{tmux} on the instructor laptop and state that a local session does not survive a sleeping laptop.
-\end{notebox}
 \end{document}

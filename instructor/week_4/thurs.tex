@@ -17,14 +17,11 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
+The lecturer teaches from the deck \texttt{slides/08\_ai\_assistants.pdf} and stops at each work block. Students follow the web page \texttt{web/w04-thu.html}. The cheat sheet \texttt{handouts/week\_4/thurs.pdf} is an optional take-home.
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/08\_ai\_assistants.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w04-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_4/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_4/thurs.pdf}, one per student, to take home.
 \item Choose the AI coding assistant, confirm the student price and write down the sign-in steps and the location of the chat panel in VS Code.
-\item Ask students to sign in before the meeting, and rehearse the three requests of Part 2 on the instructor machine.
+\item Ask students to sign in before the meeting, and rehearse the three requests of section 2 on the instructor machine.
 \item Check the data and privacy terms of the chosen assistant.
 \item Prepare a demonstration copy of \texttt{movie-stats} that matches the end of the Tuesday meeting, with four passing tests and a clean working tree. It holds no dataset and no key.
 \item Keep a copy of the Tuesday test file, listed below, for students who missed the meeting. They also need the \texttt{ValueError} lines in \texttt{mean\_rating}.
@@ -57,51 +54,94 @@ def test_mean_rating_empty():
         mean_rating(RATINGS.head(0))
 \end{lstlisting}
 
-\section{Timing}
+\subsection*{Timeline}
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, warm-up \\
-10--20 & 10 & Slides 2--6. Analogy, term, course rule, requests, private text \\
-20--30 & 10 & Slide 7. Part 2, assistant requests \\
-30--40 & 10 & Slides 8--12. Tests first, example story, \texttt{git diff}, \texttt{git restore} \\
-40--47 & 7 & Slide 13. Part 3, tests first \\
-47--50 & 3 & Slide 14. Part 4, checkpoint \\
-50--54 & 4 & Slides 15--16. Written request and routine \\
-54--70 & 16 & Slide 17. Part 5, lab on the new function \\
-70--73 & 3 & Slide 18. Part 6, checkpoint \\
-73--87 & 14 & Slide 19. Part 7, lab on the project part \\
-87--90 & 3 & Slide 20. Recap \\
+0--11 & 1 & Section 1, Warm-up \\
+11--20 & 2--6 & Lecture. Analogy, term, course rule, requests, private text \\
+20--30 & 7 & Section 2, Assistant requests \\
+30--40 & 8--12 & Lecture. Tests first, example story, \texttt{git diff}, \texttt{git restore}, demonstration \\
+40--47 & 13 & Section 3, Tests first \\
+47--50 & 14 & Section 4, Checkpoint \\
+50--54 & 15--16 & Lecture. Written request and routine, request builder \\
+54--70 & 17 & Section 5, New function \\
+70--73 & 18 & Section 6, Checkpoint \\
+73--87 & 19 & Section 7, Project part \\
+87--90 & 20 & Lecture. Recap \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-The assistant confidently calls a pandas function that does not exist, and a test catches the call. In the story, a student asks for \texttt{ratings\_per\_movie} and receives a one-line answer that calls \texttt{count\_by}. The tests written beforehand fail with \texttt{AttributeError}. The answer was written for this course, and no product produced it. Use the story on slides 2, 10 and 20.
+\subsection*{Story and analogy}
+The assistant confidently calls a pandas function that does not exist, and a test catches the call. In the story, a student asks for \texttt{ratings\_per\_movie} and receives a one-line answer that calls \texttt{count\_by}. The tests written beforehand fail with \texttt{AttributeError}. The answer was written for this course, and no product produced it. The lecturer tells the story on slides 2, 10 and 20.
 
-\subsection*{Analogy}
-The assistant is a fast, confident classmate, tests are the answer key.
+The fixed analogy reads the assistant is a fast, confident classmate, tests are the answer key. The classmate sounds equally sure when right or wrong, and the answer key exists before the answer.
 
-The classmate answers quickly and sounds equally sure when right or wrong. The answer key exists before the answer and is not edited by the classmate.
+\section{Web sections}
+Section 2 changes no file. Section 3 uses no assistant. The commit before a request matters, because \texttt{git restore} discards every uncommitted edit in the named file. Real answers differ between students and may be correct on the first try. The planted answer in section 3 gives every student one failure to read.
 
-\section{Teaching notes}
+\subsection*{Run It}
+Students run \texttt{git status}, \texttt{python -m pytest}, \texttt{git diff}, \texttt{git add .} and \texttt{git commit -m "Add ratings\_per\_movie"}. Pytest runs before any assistant code is accepted, and \texttt{git diff} shows exactly which lines changed.
+
+\subsection*{Section 1, Warm-up}
+Students answer three questions on pytest with the laptop closed. Nothing is graded. The lecturer reads the answers from the answer key below.
 \begin{itemize}[nosep]
-\item The student workflow is two tests, the AI-written \texttt{ratings\_per\_movie}, \texttt{python -m pytest}, \texttt{git diff} and \texttt{git restore}.
-\item The commit before the request matters. \texttt{git restore} discards every uncommitted edit in the named file.
-\item Part 2 changes no file. Part 3 uses no assistant.
-\item Real answers differ between students and may be correct on the first try. The planted answer in Part 3 gives every student one failure to read.
+\item What does an \texttt{E} line show? The compared values or the reason for the failure.
+\end{itemize}
+
+\subsection*{Section 2, Assistant requests}
+Students run \texttt{git status} and a command that ends in a \texttt{ValueError} traceback on purpose. The last traceback line is \texttt{ValueError: no ratings}. They then ask the assistant to explain the traceback, to explain \texttt{load\_ratings} and to propose \texttt{highest\_rating} in the chat only.
+\begin{itemize}[nosep]
+\item What may be pasted into a request? Code and error text. A password, a key, rows from \texttt{data} and details about people stay out. A pasted key is treated as exposed and replaced at the service that issued it.
+\item Is the explanation correct? Each student checks one claim against a line of \texttt{stats.py} or the pandas documentation.
+\item The assistant wrote code straight into \texttt{stats.py}. Use the editor undo, save and confirm with \texttt{git status}.
+\item A student without a working assistant pairs with a neighbor and types the resulting function on the student's own laptop, or writes the function from the pandas documentation. \texttt{NOTES.md} then states how the function was written.
+\end{itemize}
+
+\subsection*{Section 3, Tests first}
+Students add two tests for \texttt{ratings\_per\_movie}, run them, commit, type a wrong body by hand, run the tests again, read \texttt{git diff} and run \texttt{git restore stats.py}. The first run ends in an \texttt{ImportError} and \texttt{1 error}. The second run reports two failed and four passed, with \texttt{AttributeError: 'DataFrame' object has no attribute 'count\_by'}. After the restore, \texttt{git diff} prints nothing.
+\begin{itemize}[nosep]
+\item Why commit the tests first? The commit is the safe state that \texttt{git restore} returns to.
+\item \texttt{git diff} prints nothing after the wrong answer. The file is unsaved, already added, or the function was never typed.
+\item \texttt{NameError} at import means the function or an import it uses is missing. The function typed below the \texttt{if} block at the bottom is a common cause.
+\item After \texttt{git add .} on a wrong answer, run \texttt{git restore --staged stats.py} and then \texttt{git restore stats.py}.
+\item If the wrong answer was committed, replace the function, run the tests and commit again.
+\end{itemize}
+
+\subsection*{Section 4, Checkpoint}
+Students run \texttt{git status} and \texttt{python -m pytest}. The status reports \texttt{nothing to commit, working tree clean}, possibly with a line that the branch is ahead by one commit. The tests end with \texttt{1 error}, the \texttt{ImportError} that is expected since the function is gone. A status that still lists \texttt{stats.py} means the restore was skipped or the editor saved the old text again. Close the editor tab without saving and restore again.
+
+\subsection*{Section 5, New function}
+Students send the written request, save the answer above \texttt{def main():}, read \texttt{git diff}, run the tests and commit. Six tests pass.
+\begin{itemize}[nosep]
+\item The diff shows other changes. Run \texttt{git restore stats.py}, add the missing detail to the request and repeat.
+\item A \texttt{KeyError} in a new test means the result is not indexed by \texttt{movieId}. Repeat the sentence about a Series indexed by \texttt{movieId}.
+\item An empty \texttt{git diff} means the file is unsaved, already added, or the answer stayed in the chat.
+\item The assistant edited the test file. Run \texttt{git restore tests/test\_stats.py} after confirming that no uncommitted test of the student is lost.
+\item Why check one line by hand? A passing test is evidence, and the line checked by hand shows what the function does.
+\end{itemize}
+
+\subsection*{Section 6, Checkpoint}
+Students run \texttt{python -m pytest} and \texttt{git log --oneline}. The tests report \texttt{6 passed}, and the newest message is \texttt{Add ratings\_per\_movie}.
+
+\subsection*{Section 7, Project part}
+Students add two tests, reach eight passing tests, write four docstrings, note the AI-written function in \texttt{NOTES.md} with one checked line, then commit and push. The last \texttt{pytest} line reports \texttt{8 passed}.
+\begin{itemize}[nosep]
+\item \texttt{ImportError} for \texttt{column\_names} means the name is missing from the import line or from \texttt{stats.py}.
+\item The note must name \texttt{ratings\_per\_movie} and one checked line. Each UC San Diego course sets its own rule on AI-written submissions, so students read the syllabus of each course.
+\item A rejected push or a sign-in failure follows the steps of the GitHub meeting.
 \end{itemize}
 
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item Files and functions whose names start with \texttt{test\_}.
 \item The compared values or the reason for the failure.
 \item When the code inside the block raises \texttt{ValueError}.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item \texttt{ValueError: no ratings}
 \item One example claim is that the table has zero rows. The line \texttt{if len(ratings) == 0:} and the \texttt{raise} below it confirm the claim.
@@ -109,7 +149,7 @@ The classmate answers quickly and sounds equally sure when right or wrong. The a
 \item Answers differ. A correct answer may call \texttt{max}.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item \texttt{ImportError}. The report ends with \texttt{1 error}.
@@ -120,12 +160,12 @@ The classmate answers quickly and sounds equally sure when right or wrong. The a
 \item Nothing, since the file matches the last commit.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item \texttt{nothing to commit, working tree clean}, and a summary line with \texttt{1 error}.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 One correct function, from the reference project, is below.
 \begin{lstlisting}[language=Python]
 def ratings_per_movie(ratings):
@@ -140,12 +180,12 @@ def ratings_per_movie(ratings):
 \item No written answer.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item Six passed. The newest message is \texttt{Add ratings\_per\_movie}.
 \end{enumerate}
 
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item Eight.
@@ -156,23 +196,4 @@ def ratings_per_movie(ratings):
 
 \subsection*{Stretch item}
 The expected value is \texttt{5.0}, the largest of \texttt{4.0}, \texttt{5.0} and \texttt{3.0}.
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item \texttt{ImportError} after the request means the function has another name, sits in another file or is unsaved.
-\item \texttt{NameError} at import means the function or an import it uses is missing.
-\item A \texttt{KeyError} in a new test means the result is not indexed by \texttt{movieId}.
-\item An empty \texttt{git diff} means the file is unsaved, already added, or the answer stayed in the chat.
-\item After \texttt{git add .} on a wrong answer, run \texttt{git restore --staged stats.py} and then \texttt{git restore stats.py}.
-\item If the wrong answer was committed, replace the function, run the tests and commit again.
-\item If the assistant edited the test file, run \texttt{git restore tests/test\_stats.py} after confirming that no uncommitted test of the student is lost.
-\item A pasted key is treated as exposed and replaced at the service that issued it.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student without a working assistant pairs with a neighbor and types the resulting function on the student's own laptop, or writes the function from the pandas documentation. \texttt{NOTES.md} then states how the function was written.
-\end{notebox}
 \end{document}

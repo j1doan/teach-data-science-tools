@@ -17,12 +17,11 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/15\_fresh\_clone.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w08-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_8/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_8/tues.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/15\_fresh\_clone.pdf}. The deck alternates lecture with pauses, and each pause names a section of the web page.
+\item Each student opens \texttt{web/w08-tue.html} on the laptop and keeps it beside the terminal. The page holds the commands, the questions and a \textit{Check my answers} button for each section, so no question sheet is printed.
+\item The cheat sheet \texttt{handouts/week\_8/tues.pdf} is an optional take-home.
 \item Before class, confirm that students may add a collaborator in the course GitHub organization, or grant partners read access yourself.
 \item Rehearse the invitation and its acceptance with two accounts.
 \item Assign partners in advance. An odd count gives one group of three in a ring.
@@ -31,37 +30,37 @@ By the end of the meeting each student can
 \item Check the room network, since cloning, package installs and image builds all download files.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{lXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--6 & 6 & Slides 1--3. Example story, analogy, repository access \\
-6--12 & 6 & Slide 4. Part 1, repository access \\
-12--23 & 11 & Slides 5--9. Fresh clone, commands, rules, breakage entries \\
-23--33 & 10 & Slide 10. Part 2, clone and data \\
-33--36 & 3 & Slide 11. Part 3, checkpoint \\
-36--38 & 2 & Slide 12. Expected output of the program \\
-38--52 & 14 & Slide 13. Part 4, setup and program \\
-52--54 & 2 & Slide 14. Expected output of the other steps \\
-54--70 & 16 & Slide 15. Part 5, tests, image and queries \\
-70--73 & 3 & Slide 16. Part 6, checkpoint \\
-73--75 & 2 & Slide 17. Common kinds of breakage \\
-75--85 & 10 & Slide 18. Part 7, report to the owner \\
-85--90 & 5 & Slides 19--20. Recap and preview of Thursday \\
+1--6 & Slides 1--3. New Teammate, Repository Access & Lecture \\
+6--12 & Slide 4. Guided Practice & Section 1, Repository access \\
+12--23 & Slides 5--9. Fresh Clone, README Rules, Breakage List & Lecture \\
+23--33 & Slide 10. Guided Practice & Section 2, Fresh clone \\
+33--36 & Slide 11. Checkpoint & Section 3, Checkpoint \\
+36--38 & Slide 12. Expected Output & Lecture \\
+38--52 & Slide 13. Lab & Section 4, Program run \\
+52--54 & Slide 14. Expected Output & Lecture \\
+54--70 & Slide 15. Lab & Section 5, Other commands \\
+70--73 & Slide 16. Checkpoint & Section 6, Checkpoint \\
+73--75 & Slide 17. Common Breakages & Lecture \\
+75--85 & Slide 18. Lab & Section 7, Owner report \\
+85--90 & Slides 19--20. Breakage List, New Teammate & Lecture \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
+\subsection*{Story and analogy}
+\textbf{Example story.}
 A new teammate cannot run the project. The teammate clones it, reads one line that says to run the program, meets a missing package, then cannot find the data file. The author does not answer. The missing information existed only in the author's memory. Use the story on slide 1 and return to it on slide 20.
 
-\subsection*{Analogy}
+\textbf{Analogy.}
 A new teammate's first day.
 
 The partner knows how to use a computer and nothing about the owner's habits. \texttt{README.md} is the only guide.
 
-\section{Teaching notes}
+\subsection*{Teaching notes}
 \begin{itemize}[nosep]
 \item The student workflow is \texttt{mkdir}, \texttt{cd}, \texttt{git clone}, \texttt{cd} and \texttt{cat README.md}, followed by the commands the README gives. Data is copied separately.
 \item Owners stay silent unless asked for one missing line, and never take the partner's keyboard.
@@ -71,8 +70,142 @@ The partner knows how to use a computer and nothing about the owner's habits. \t
 \item Treat a Docker program that cannot run on the partner's laptop as not checked.
 \end{itemize}
 
+\subsection*{Tooling fallback}
+\begin{notebox}
+If access cannot be granted in class, the student clones the student's own repository into \texttt{\~{}/partner} and follows only the README. If the network fails, partners read each other's README on screen and list the missing steps.
+\end{notebox}
+
+\section{Web sections}
+Each entry follows the order of the web page.
+
+\subsection*{Run It}
+\textbf{Students do.} Type the five commands in a new terminal, replacing \texttt{URL} and \texttt{USERNAME} with the partner's, and read the README that \texttt{cat} prints.
+
+\textbf{Expected output.} \texttt{git clone} prints a line that begins \texttt{Cloning into}. \texttt{cat README.md} prints the partner's README.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why a new terminal?} The prompt must not start with \texttt{(.venv)}, so the clone starts without the owner's environment.
+\item \textit{Why does \texttt{mkdir -p} not fail?} The option \texttt{-p} avoids an error when the folder exists.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A message that the repository is not found points to a wrong address or the wrong account\footnote{Source: \citeurl{github2026_troubleshooting_cloning}}.
+\item If the clone folder already exists, check its contents with the student and clone into a new folder name.
+\end{itemize}
+
+\subsection*{1. Repository access}
+\textbf{Students do.} Exchange GitHub user names, invite the partner as a collaborator, accept the invitation that arrives and copy the partner's repository address\footnote{Source: \citeurl{github2026_invite}}.
+
+\textbf{Expected output.} The address ends in \texttt{movie-stats-USERNAME}. No terminal output.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Where is the invitation?} In email or in the GitHub notifications.
+\item \textit{What if nobody has a partner?} An odd count gives a group of three in a ring.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A misspelled user name. Send the invitation again.
+\item A student signed in to the wrong account.
+\item A student who never pushed runs \texttt{git push} from \texttt{movie-stats} now.
+\end{itemize}
+
+\subsection*{2. Fresh clone}
+\textbf{Students do.} Run the clone commands, read the whole README before running anything, then copy their own \texttt{data} folder into the clone with \texttt{cp -r \textasciitilde/movie-stats/data .}
+
+\textbf{Expected output.} \texttt{Cloning into} on the first line, then the README. If the README names no place for the data, the answer is the word missing, and that is a breakage.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Can a student fix a file in the partner's clone?} No. Nobody edits, commits or pushes in the partner's repository.
+\item \textit{Why copy the data separately?} The data is left out of Git, so the clone holds none.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{cp} run from the wrong folder, or the dot at the end left off.
+\item A prompt that still shows an old \texttt{(.venv)}.
+\end{itemize}
+
+\subsection*{3. Checkpoint}
+\textbf{Students do.} Run \texttt{pwd} and \texttt{ls} in silence.
+
+\textbf{Expected output.} A path with \texttt{partner} and \texttt{movie-stats-USERNAME} in it, and a list that includes \texttt{README.md} and \texttt{data}.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{data} is missing. Run \texttt{cd \textasciitilde/partner/movie-stats-USERNAME}, then the \texttt{cp} line again.
+\end{itemize}
+
+\subsection*{4. Program run}
+\textbf{Students do.} Follow only the setup lines of the README, then the command for \texttt{stats.py}, and record each breakage in the table with all four fields.
+
+\textbf{Expected output.} A working run prints \texttt{rows: 100836}, a line of column names and the mean rating.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Is it a breakage if the README never says to install packages?} Yes. Any place where a new reader gets stuck, gets an error or has to guess is a breakage.
+\item \textit{Can the owner help?} Only with one missing line, and the line goes in the entry.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{externally-managed-environment} from \texttt{pip install}. The environment is not active.
+\item \texttt{ModuleNotFoundError} after installing. A package is absent from \texttt{requirements.txt}, or the environment is off.
+\item \texttt{FileNotFoundError} for \texttt{data/ratings.csv}. The data is missing, misplaced or the terminal is in another folder.
+\item The owner takes over the keyboard. Remind both students of the rule.
+\end{itemize}
+
+\subsection*{5. Other commands}
+\textbf{Students do.} Run the tests, the image build and run, the database build and the queries, each only as the README writes it, and mark each step works, breaks, missing from README or not checked.
+
+\textbf{Expected output.} A project with the eight required tests reports \texttt{8 passed}. The database build prints nothing and \texttt{movies.db} appears. The first query returns \texttt{(100836,)}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Docker does not start. What goes in the table?} Not checked. That row is for a tool that does not run on the student's laptop.
+\item \textit{Does the image build replace my own image?} Yes, a build of \texttt{movie-stats:week5} replaces the local image of that name. It can be rebuilt later.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{No module named pytest}. Add \texttt{pytest} to \texttt{requirements.txt} as a breakage.
+\item A message about a missing table. \texttt{run\_sql.py} ran before \texttt{load\_db.py}.
+\item A slow image build. Continue with the database steps in a second terminal with the environment activated.
+\end{itemize}
+
+\subsection*{6. Checkpoint}
+\textbf{Students do.} Run \texttt{git status} in the clone and check that every step has a result.
+
+\textbf{Expected output.} \texttt{nothing to commit, working tree clean}.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Untracked files such as \texttt{.venv/}, \texttt{data/} or \texttt{movies.db}. The owner's \texttt{.gitignore} lacks them, so record the gap as a breakage. Nothing is committed.
+\end{itemize}
+
+\subsection*{7. Owner report}
+\textbf{Students do.} Give the table to the owner, then copy the list about their own project into \texttt{NOTES.md} under the heading \texttt{Breakages}, count the entries and choose the first fix.
+
+\textbf{Expected output.} No terminal output. \texttt{NOTES.md} is saved in the owner's \texttt{movie-stats} folder.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why does a fresh clone hold no \texttt{.venv} folder?} \texttt{.gitignore} leaves it out, and the reader rebuilds it from \texttt{requirements.txt}.
+\item \textit{Which entry comes first?} Usually the earliest stop in the README, since later steps depend on it.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{NOTES.md} saved in the partner's clone. Run \texttt{pwd} and save again in the right folder.
+\item An empty list. Compare the README with the project requirements.
+\end{itemize}
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item The partner's user name.
 \item No written answer. The invitation is sent.
@@ -80,20 +213,23 @@ The partner knows how to use a computer and nothing about the owner's habits. \t
 \item An address that ends in the partner's repository name, \texttt{movie-stats-USERNAME}.
 \end{enumerate}
 
-\subsection*{Part 2}
+
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item A line that begins \texttt{Cloning into} and names the repository.
 \item Usually a folder \texttt{data} in the top folder of the repository. Otherwise the word missing, which is also a table entry.
 \item No written answer. The folder \texttt{data} appears in the clone.
 \end{enumerate}
 
-\subsection*{Part 3}
+
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item \texttt{partner} and \texttt{movie-stats-USERNAME} with the partner's name.
 \item Yes.
 \end{enumerate}
 
-\subsection*{Part 4}
+
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item Yes, when the README gives the activation line. A missing line is a breakage.
 \item The lines below. The mean depends on the dataset and is compared between partners.
@@ -105,8 +241,9 @@ mean rating: ...
 \end{enumerate}
 Breakage table entries vary. A complete entry has all four fields with copied text.
 
-\subsection*{Part 5}
-Results vary by project. A complete README leads to the commands below and the signs of success printed in the worksheet table. A project with the eight required tests reports \texttt{8 passed}. The first query returns \texttt{(100836,)}.
+
+\subsection*{Section 5}
+Results vary by project. A complete README leads to the commands below and the signs of success printed in the web page table. A project with the eight required tests reports \texttt{8 passed}. The first query returns \texttt{(100836,)}.
 \begin{lstlisting}
 python -m pytest
 docker build -t movie-stats:week5 .
@@ -115,13 +252,15 @@ python3 load_db.py
 python3 run_sql.py sql/queries.sql
 \end{lstlisting}
 
-\subsection*{Part 6}
+
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{nothing to commit, working tree clean}. Listed untracked files point to a gap in the owner's \texttt{.gitignore}.
 \item No written answer.
 \end{enumerate}
 
-\subsection*{Part 7}
+
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer. The list is saved in the owner's \texttt{NOTES.md}.
@@ -131,24 +270,8 @@ python3 run_sql.py sql/queries.sql
 \item \texttt{.gitignore} leaves it out, and the reader rebuilds it from \texttt{requirements.txt}.
 \end{enumerate}
 
+
 \subsection*{Stretch item}
 Any message that states a change, such as \texttt{Add setup steps to README}.
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item A message that the repository is not found points to a wrong address or the wrong account\footnote{Source: \citeurl{github2026_troubleshooting_cloning}}.
-\item If the clone folder already exists, check its contents with the student and clone into a new folder name.
-\item \texttt{externally-managed-environment} from \texttt{pip install} means the virtual environment is not active.
-\item \texttt{ModuleNotFoundError} after installing means a package is absent from \texttt{requirements.txt} or the environment is not active.
-\item \texttt{No module named pytest} means \texttt{pytest} is absent from \texttt{requirements.txt}.
-\item \texttt{FileNotFoundError} for \texttt{data/ratings.csv} means the data is missing, misplaced or the terminal is in another folder.
-\item A message about a missing table means \texttt{run\_sql.py} ran before \texttt{load\_db.py}.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-If access cannot be granted in class, the student clones the student's own repository into \texttt{\~{}/partner} and follows only the README. If the network fails, partners read each other's README on screen and list the missing steps.
-\end{notebox}
 \end{document}

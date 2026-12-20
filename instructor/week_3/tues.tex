@@ -17,64 +17,102 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
+The lecturer teaches from the deck \texttt{slides/05\_git\_local\_history.pdf} and stops at each work block. Students follow the web page \texttt{web/w03-tue.html}, which holds the explanation, the demonstration and the numbered sections of the \emph{Your Turn} part. The cheat sheet \texttt{handouts/week\_3/tues.pdf} is an optional take-home.
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/05\_git\_local\_history.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w03-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_3/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_3/tues.pdf}, one per student, to take home.
-\item Check Git on the instructor machine with \texttt{git --version}.
-\item If Git is missing on WSL2 or Ubuntu, run \texttt{sudo apt update} and then \texttt{sudo apt install git}. On macOS, run \texttt{xcode-select --install}.
+\item Check Git on the instructor machine with \texttt{git --version}. If Git is missing on WSL2 or Ubuntu, run \texttt{sudo apt update} and then \texttt{sudo apt install git}. On macOS, run \texttt{xcode-select --install}.
 \item Rehearse Clear All Outputs in the VS Code notebook toolbar \footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}.
 \item Prepare a starter folder \texttt{movie-stats} for students without one. It holds \texttt{stats.py}, \texttt{top\_movies.py} and \texttt{requirements.txt} from the reference project, a short \texttt{NOTES.md} and a one-cell \texttt{explore.ipynb}. It holds no dataset.
-\item Open a demonstration copy of the starter folder in a large terminal font.
 \item No network or account is needed once Git is installed.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--8 & 8 & Slides 1--3. Example story, terms, setup commands \\
-8--15 & 7 & Slide 4. Part 1, Git setup \\
-15--27 & 12 & Slides 5--10. Ignored files, analogy, \texttt{git init}, notebook outputs, first commit \\
-27--38 & 11 & Slide 11. Part 2, first commit \\
-38--41 & 3 & Slide 12. Part 3, checkpoint \\
-41--51 & 10 & Slides 13--16. Diffs, commit cycle, history \\
-51--62 & 11 & Slide 17. Part 4, diff and second commit \\
-62--65 & 3 & Slide 18. Part 5, checkpoint \\
-65--87 & 22 & Slide 19. Part 6, lab \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+0--8 & 1--3 & Lecture. Example story, terms, setup commands \\
+8--15 & 4 & Section 1, Git setup \\
+15--27 & 5--10 & Lecture. Ignored files, analogy, \texttt{git init}, notebook outputs, first commit, demonstration \\
+27--38 & 11 & Section 2, First commit \\
+38--41 & 12 & Section 3, Checkpoint \\
+41--51 & 13--16 & Lecture. Diffs, commit cycle, history \\
+51--62 & 17 & Section 4, Diffs \\
+62--65 & 18 & Section 5, Checkpoint \\
+65--87 & 19 & Section 6, Lab \\
+87--90 & 20 & Lecture. Recap and preview of Thursday \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student saves a copy of a Python program as \texttt{final} before a risky change, then \texttt{final2} after another fix, then \texttt{final\_REAL}. A week later the names do not show which file runs correctly, which holds the newest fix or what changed. Use the story on slide 1 and return to it on slides 13, 16 and 20.
+\subsection*{Story and analogy}
+A student saves a copy of a Python program as \texttt{final} before a risky change, then \texttt{final2} after another fix, then \texttt{final\_REAL}. A week later the names do not show which file runs correctly or what changed. The lecturer tells the story on slide 1.
 
-\subsection*{Analogy}
-\texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
+The fixed analogy reads \texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point. Students who ask what a commit is can be answered with the save point.
 
-The packed box is the chosen content. Sealing and labeling it corresponds to the commit and its message. The save point is a recorded state that stays available while work continues.
+\section{Web sections}
+\subsection*{Run It}
+Students run \texttt{git status}, \texttt{git add .}, \texttt{git commit -m "Describe the change"} and \texttt{git log --oneline}. Before the commit, \texttt{git status} lists changed files. After it, the list is empty and \texttt{git log --oneline} shows one line for each commit.
 
-\section{Teaching notes}
+\subsection*{Section 1, Git setup}
+Students check the Git version, set name, email, default branch and editor, move into \texttt{movie-stats} and run \texttt{pwd} and \texttt{ls}. The setting commands print nothing. The output of \texttt{git --version} is \texttt{git version} and a number. The output of \texttt{pwd} ends in \texttt{movie-stats}.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{.gitignore}, \texttt{git init}, \texttt{git add .}, \texttt{git commit -m} and \texttt{git log --oneline}. The commands \texttt{git status} and \texttt{git diff} are used for looking.
-\item Demonstrate each block on the starter copy before the matching practice.
-\item Read every \texttt{git status} list in Part 2 before the student runs \texttt{git add .}.
-\item GitHub sign-in and \texttt{git push} belong to Thursday.
+\item Why do the \texttt{config} lines print nothing? Silence means the setting was stored. \texttt{git config --global user.name} prints the value back.
+\item Which email address should a student use? Any address the student accepts as visible in every commit.
+\item Error \texttt{command not found}: Git is missing, see the install lines above.
+\item A lone \texttt{>} prompt means an open quotation mark. Press Ctrl-C and retype the line. Curly quotation marks pasted from a document cause the same problem.
 \end{itemize}
 
+\subsection*{Section 2, First commit}
+Students write \texttt{.gitignore}, run \texttt{git init}, clear and save the notebook outputs, read \texttt{git status} and commit with \texttt{git add .} and \texttt{git commit -m "Add project files"}. The first output line is \texttt{Initialized empty Git repository in} and a path. The commit prints \texttt{[main (root-commit)}, a short code and the message, then one \texttt{create mode} line for each file.
+\begin{itemize}[nosep]
+\item Why is \texttt{.gitignore} written first? An ignore rule has no effect on a file Git already records.
+\item Why clear the notebook outputs? The outputs sit in the saved file and would enter the history, and they make diffs long.
+\item Why does \texttt{git add .} print nothing? Silence means the changes are packed.
+\item For \texttt{fatal: not a git repository}, run \texttt{cd \textasciitilde/movie-stats}.
+\item For \texttt{Author identity unknown}, repeat the two \texttt{user} settings.
+\item If \texttt{data/} or \texttt{.venv/} appears in the \texttt{git status} list, the file is not named \texttt{.gitignore}, is unsaved or sits outside \texttt{movie-stats}. A name such as \texttt{.gitignore.txt} is the usual cause.
+\item A branch named \texttt{master} means \texttt{git init} ran before the branch setting. Run \texttt{git branch -m main}.
+\item If \texttt{git init} ran in the home folder, stop the student before \texttt{git add .}. Confirm that the home folder had no earlier repository, then delete only the new \texttt{.git} folder there.
+\item An editor opens after \texttt{git commit} without \texttt{-m}. In nano, type a message, press Ctrl-O, Enter and Ctrl-X. In Vim, press Esc, type \texttt{:q!} and press Enter.
+\item If \texttt{data/} or a secret was committed, handle it before Thursday's push, since adding an ignore rule leaves the file recorded. For a repository created today, delete the \texttt{.git} folder inside \texttt{movie-stats} and repeat section 2. This erases the history and keeps the files. A real key must also be replaced.
+\end{itemize}
+
+\subsection*{Section 3, Checkpoint}
+Students run \texttt{git status} and \texttt{git log --oneline}. The expected last status line is \texttt{nothing to commit, working tree clean}. The log has one line that ends in \texttt{Add project files}.
+\begin{itemize}[nosep]
+\item Status still lists changes. The student saved a file after the commit. Run \texttt{git add .} and commit again with a message that states the change.
+\end{itemize}
+
+\subsection*{Section 4, Diffs}
+Students change \texttt{.2f} to \texttt{.3f} in \texttt{stats.py}, read \texttt{git diff}, change it back, then add a comment line and run the five-command cycle. The first diff shows one line with a minus sign and one with a plus sign. After the change is undone, \texttt{git diff} prints nothing.
+\begin{itemize}[nosep]
+\item Why does \texttt{git diff} print nothing after an edit? The file is unsaved, the change is already added, or the edit was undone. A new file never appears in a diff.
+\item The viewer fills the screen. Press \texttt{q}.
+\item Why run \texttt{git diff} before \texttt{git add .}? Plain \texttt{git diff} no longer shows a change once it is added.
+\item If the print line of the student's \texttt{stats.py} differs, any small edit inside a printed label works.
+\end{itemize}
+
+\subsection*{Section 5, Checkpoint}
+Students run \texttt{git log --oneline}. Two lines are expected, \texttt{Add comment to main} on top and \texttt{Add project files} below. A log with one line means the edit was unsaved or the commit was skipped.
+
+\subsection*{Section 6, Lab}
+Students create a practice \texttt{.env}, confirm that \texttt{git status} leaves it out, add a line to \texttt{NOTES.md}, commit, explain the history to a partner and answer the written questions. The log ends with three commits. A real key must never be typed.
+\begin{itemize}[nosep]
+\item Why is \texttt{.env} still listed? The line \texttt{.env} is missing from \texttt{.gitignore} or the file is unsaved.
+\item What happens if the laptop is lost tonight? The commits are lost, since no other copy exists yet. Thursday adds GitHub.
+\item Good messages state the change, such as \texttt{Fix sort order in top movies}. A message such as \texttt{stuff} is rewritten.
+\end{itemize}
+A student whose laptop cannot run Git works beside a partner, alternates typing and repeats the sections on the student's own laptop before Thursday.
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item The text \texttt{git version} followed by a number. The number differs between laptops.
 \item The student's own name.
 \item \texttt{movie-stats}
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item The dataset is large compared with the code and can be downloaded again.
 \item \texttt{Initialized empty Git}
@@ -84,13 +122,13 @@ The packed box is the chosen content. Sealing and labeling it corresponds to the
 \item One example is \texttt{create mode 100644 stats.py}.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item \texttt{nothing to commit, working tree clean}
 \item One line, a short identifier followed by \texttt{(HEAD -> main) Add project files}.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item The lines are below. A student file from earlier weeks may word the line differently.
 \begin{lstlisting}
@@ -103,12 +141,12 @@ The packed box is the chosen content. Sealing and labeling it corresponds to the
 \item The change can be checked and corrected before it is recorded. After \texttt{git add .}, plain \texttt{git diff} no longer shows it.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item \texttt{Add comment to main}, then \texttt{Add project files}.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item The file is not listed, because \texttt{.gitignore} names it. With no other change, the status reports a clean working tree.
 \item Any message that states the change, such as \texttt{Add note about Git history}.
@@ -122,25 +160,4 @@ The packed box is the chosen content. Sealing and labeling it corresponds to the
 
 \subsection*{Stretch item}
 The output gives the identifier, author, date and message of the newest commit, followed by its diff.
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{command not found}, install Git as described under room preparation.
-\item For \texttt{fatal: not a git repository}, run \texttt{cd \textasciitilde/movie-stats}.
-\item For \texttt{Author identity unknown}, repeat the two \texttt{user} settings.
-\item A lone \texttt{>} prompt means an open quotation mark. Press Ctrl-C and retype the line.
-\item An editor opens after \texttt{git commit} without \texttt{-m}. In nano, type a message, press Ctrl-O, Enter and Ctrl-X. In Vim, press Esc, type \texttt{:q!} and press Enter.
-\item A viewer that fills the screen closes with \texttt{q}.
-\item If ignored files still appear, check that the file is named \texttt{.gitignore}, is saved and sits inside \texttt{movie-stats}.
-\item A branch named \texttt{master} means \texttt{git init} ran before the branch setting. Run \texttt{git branch -m main} on the student laptop.
-\item If \texttt{git init} ran in the home folder, stop the student before \texttt{git add .}. Confirm with the student that the home folder had no earlier repository, then delete only the new \texttt{.git} folder there.
-\item If \texttt{data/} or a secret was committed, handle it before Thursday's push, since adding an ignore rule leaves the file recorded. For a repository created today, the instructor can delete the \texttt{.git} folder inside \texttt{movie-stats} and repeat Part 2. This erases the whole history and keeps the project files. A real key must also be replaced.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose laptop cannot run Git works beside a partner, alternates typing and repeats the parts on the student's own laptop before Thursday.
-\end{notebox}
 \end{document}

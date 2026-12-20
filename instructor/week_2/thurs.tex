@@ -17,65 +17,119 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/04\_debugging\_notebooks.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w02-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_2/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_2/thurs.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/04\_debugging\_notebooks.pdf}. The lecturer pauses at each slide that names a web section, and students work in \texttt{web/w02-thu.html} beside the terminal.
 \item Prepare the student copy of \texttt{instructor/movie-stats/top\_movies.py}. Delete the first line, a comment, before sharing, so that line numbers match the answer key. Share the copy on the course page or a USB drive. Windows students copy a download into \texttt{movie-stats} with \texttt{cp}, as in Week 1. In the student copy the faulty line is line 8 and the \texttt{print} line is line 13.
 \item Rehearse starting the VS Code debugger with the argument \texttt{data/ratings.csv}, Debug Cell, kernel selection, the \texttt{ipykernel} prompt and PDF export.
 \item Confirm the current Gradescope upload steps.
-\item Students need \texttt{movie-stats} with \texttt{.venv}, \texttt{data} and the Tuesday \texttt{stats.py}. Offer the worksheet version to a student without it.
+\item Students need \texttt{movie-stats} with \texttt{.venv}, \texttt{data} and the Tuesday \texttt{stats.py}. Offer the web page version to a student without it.
 \item Traceback layout and marker lines differ between Python versions.
+\item The cheat sheet \texttt{handouts/week\_2/thurs.pdf} is an optional take-home.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Story and analogy}
+A student's whole course forum post reads ``it doesn't work''. It holds no code, error text or expected result, so every helper must first ask questions.
+
+Analogy. The debugger is pausing a movie, the last traceback line is the headline. The pause holds one moment still for inspection. The headline tells what happened before the details are read.
+
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{llXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Content & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, warm up \\
-10--18 & 8 & Slides 2--5. Example story, traceback, analogy, print \\
-18--25 & 7 & Slide 6. Part 2, traceback and print \\
-25--32 & 7 & Slides 7--9. Debugger, procedure, step into and over \\
-32--47 & 15 & Slide 10. Part 3, debugger lab \\
-47--51 & 4 & Slide 11. Part 4, checkpoint \\
-51--55 & 4 & Slide 12. Part 5, fix and notes \\
-55--59 & 4 & Slides 13--14. Help requests, minimal example \\
-59--65 & 6 & Slide 15. Part 6, asking for help \\
-65--70 & 5 & Slides 16--17. Kernel, notebook setup \\
-70--83 & 13 & Slide 18. Part 7, notebook practice \\
-83--87 & 4 & Slide 19. Part 8, checkpoint \\
-87--90 & 3 & Slide 20. Recap and preview of next week \\
+0--10 & 1 & Pause for the ungraded warm-up & 1, Warm up \\
+10--18 & 2--5 & Example story, traceback, analogy, print & Explanation, Demonstration \\
+18--25 & 6 & Pause for traceback and print & 2, Traceback prints \\
+25--32 & 7--9 & Debugger, procedure, step into and over & Explanation, Demonstration \\
+32--47 & 10 & Pause for the debugger lab & 3, Debugger lab \\
+47--51 & 11 & Pause for checkpoint & 4, Checkpoint \\
+51--55 & 12 & Pause for fix and notes & 5, Bug notes \\
+55--59 & 13--14 & Help requests, minimal example & Explanation \\
+59--65 & 15 & Pause for asking for help & 6, Help requests \\
+65--70 & 16--17 & Kernel, notebook setup & Explanation \\
+70--83 & 18 & Pause for notebook practice & 7, Notebook practice \\
+83--87 & 19 & Pause for checkpoint & 8, Checkpoint \\
+87--90 & 20 & Recap and preview of next week & Run It \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student's whole course forum post reads ``it doesn't work''. It holds no code, error text or expected result, so every helper must first ask questions. Use the story on slide 2 and return to it on slides 13 and 20.
-
-\subsection*{Analogy}
-The debugger is pausing a movie, the last traceback line is the headline.
-
-The pause holds one moment still for inspection. The headline tells what happened before the details are read.
-
-\section{Teaching notes}
+\section{Web sections}
+\subsection*{Run It}
+Students run \texttt{top\_movies.py} twice with \texttt{.venv} active. The first run has no file name and fails on purpose with \texttt{IndexError: list index out of range}. The second run prints ten movies, in the wrong order until the fix.
 \begin{itemize}[nosep]
-\item The student workflow is reading the traceback from the bottom, setting a breakpoint, and Restart followed by Run All.
-\item During the debugger lab, ask for a predicted value before each step. Do not name the faulty line.
-\item The warm up is ungraded and nothing is collected.
+\item \textit{Which line is read first?} The last line, the headline. The line above it shows the code that failed.
+\item Error. Traceback layout differs. Marker lines vary between Python versions, so read from the bottom.
 \end{itemize}
 
+\subsection*{1. Warm up}
+Students answer three questions alone with the laptop closed. Read the answers aloud after about six minutes. Nothing is collected.
+\begin{itemize}[nosep]
+\item \textit{Does importing a file run \texttt{main}?} No. On import \texttt{\_\_name\_\_} holds the module name, so the entry point test is false.
+\item Error. The activate line without \texttt{source}.
+\end{itemize}
+
+\subsection*{2. Traceback prints}
+Students run \texttt{mean.py}, which fails with \texttt{ZeroDivisionError: division by zero} on line 2, supplied from line 5. After the added print they see \texttt{values [] 0}. After changing the call they see \texttt{4.5}. Then \texttt{top\_movies.py} without a file name fails with \texttt{IndexError} on line 13.
+\begin{itemize}[nosep]
+\item \textit{Why does the traceback list several lines?} Each line is one call. The newest call is at the bottom.
+\item \textit{Is the print kept?} No. Remove it before the final run.
+\item Error. \texttt{ModuleNotFoundError} for pandas. The environment is inactive. Run \texttt{source .venv/bin/activate}.
+\end{itemize}
+
+\subsection*{3. Debugger lab}
+Students predict an order with the largest count first, set a breakpoint on the \texttt{print} line and debug with \texttt{data/ratings.csv}. After Step Into the function is \texttt{top\_movies} and \texttt{n} is \texttt{10}. After the steps, \texttt{ordered} holds the smallest counts first. Do not name the faulty line. Ask for a predicted value before each step.
+\begin{itemize}[nosep]
+\item \textit{What is the difference between Step Over and Step Into?} Step Over runs the current line. Step Into goes inside the function that the line calls.
+\item \textit{Where are the values shown?} In the Variables panel, or by hovering over a name.
+\item Error. \texttt{IndexError} at once. Start again with the option for a file with arguments.
+\item Error. The run never pauses. The breakpoint is on a blank line or a line that does not run.
+\item Error. A different interpreter. Select the one in \texttt{.venv}.
+\end{itemize}
+
+\subsection*{4. Checkpoint}
+Students name the entries of the Variables panel with the debugger paused on the \texttt{return} line, namely \texttt{ratings}, \texttt{n}, \texttt{counts} and \texttt{ordered}. The first values of \texttt{ordered} are the smallest counts. The panel layout differs from the slide.
+
+\subsection*{5. Bug notes}
+Students change \texttt{ascending=True} to \texttt{ascending=False} on line 8, run the program and write three items in \texttt{NOTES.md}. The counts then go from large to small.
+\begin{itemize}[nosep]
+\item Error. An unsaved file reruns the old code.
+\item Error. A note that only says it was fixed. Ask for the line number and the wrong value.
+\end{itemize}
+
+\subsection*{6. Help requests}
+Students run \texttt{report.py}, which prints \texttt{3} and ends with \texttt{KeyError: 'Rating'}. They shrink it, draft a post with a minimal example, the full traceback and the expected output, swap drafts and fix the column name to \texttt{"rating"}.
+\begin{itemize}[nosep]
+\item \textit{Why does the shortest program matter?} A helper can run it in seconds, so the question gets answered sooner.
+\item Error. A shortened program that no longer runs alone because an import was removed.
+\end{itemize}
+
+\subsection*{7. Notebook practice}
+Students build \texttt{explore.ipynb} with three cells, choose the \texttt{.venv} kernel, run \texttt{pip freeze > requirements.txt}, debug the third cell, choose Restart and Run All and export to PDF. The numbers beside the cells read 1, 2 and 3.
+\begin{itemize}[nosep]
+\item \textit{Why Restart and Run All?} It clears the memory and runs the cells in order, which shows whether the notebook works from the top.
+\item Error. \texttt{No module named 'pandas'}. The kernel is outside \texttt{.venv}. Open Select Kernel.
+\item Error. \texttt{No module named 'stats'} or \texttt{FileNotFoundError}. The notebook is outside \texttt{movie-stats}.
+\item Error. A failed PDF export. Use the HTML route\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}.
+\item Error. A changed \texttt{stats.py} that has no effect. Restart the kernel.
+\end{itemize}
+
+\subsection*{8. Checkpoint}
+Students choose Restart and Run All, and every cell finishes without an error. The stretch item deletes the first cell of a copy and ends with \texttt{NameError: name 'load\_ratings' is not defined}.
+
+\subsection*{Tooling fallback}
+If the VS Code debugger does not start, the instructor demonstrates on a student laptop with \texttt{python3 -m pdb top\_movies.py data/ratings.csv}, typing \texttt{b 8}, \texttt{c}, \texttt{n}, \texttt{p ordered.head()} and \texttt{q}.
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item \texttt{python3 -m venv .venv} and \texttt{source .venv/bin/activate}.
 \item The list of installed packages with versions, written by \texttt{pip freeze > requirements.txt}.
 \item On import, \texttt{\_\_name\_\_} holds the module name, so the entry point test is false.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item \texttt{ZeroDivisionError: division by zero}. Line 2 failed. Line 5 supplied the empty list.
 \item \texttt{values [] 0}
@@ -83,7 +137,7 @@ The pause holds one moment still for inspection. The headline tells what happene
 \item \texttt{IndexError: list index out of range}, line 13.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item Largest count first, then decreasing.
 \item No written answer.
@@ -94,12 +148,12 @@ The pause holds one moment still for inspection. The headline tells what happene
 \item The order is reversed.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item \texttt{ratings}, \texttt{n}, \texttt{counts} and \texttt{ordered}.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item Largest first.
 \item Line 8. The first values of \texttt{ordered} were the smallest counts. The corrected line is below.
@@ -108,7 +162,7 @@ The pause holds one moment still for inspection. The headline tells what happene
 \end{lstlisting}
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item No written answer. The program prints \texttt{3} and then ends with \texttt{KeyError: 'Rating'}.
 \item One answer is below.
@@ -123,7 +177,7 @@ print(ratings["Rating"])
 \item \texttt{"Rating"} becomes \texttt{"rating"}. The program then prints \texttt{3} and \texttt{4.0}.
 \end{enumerate}
 
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer. The kernel is the one in \texttt{.venv}.
@@ -132,28 +186,9 @@ print(ratings["Rating"])
 \item No written answer. The PDF shows all three cells.
 \end{enumerate}
 
-\subsection*{Part 8}
+\subsection*{Section 8}
 \begin{enumerate}[nosep]
 \item Yes.
 \end{enumerate}
-
-\subsection*{Stretch item}
-\texttt{NameError: name 'load\_ratings' is not defined}. The cell that imported the name no longer exists.
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item If the debugger stops with \texttt{IndexError}, start with the arguments option.
-\item A run that never pauses has its breakpoint on a blank line or a line that does not run.
-\item \texttt{No module named 'pandas'} means the interpreter or kernel is outside \texttt{.venv}.
-\item \texttt{No module named 'stats'} or \texttt{FileNotFoundError} in a notebook means the notebook is outside \texttt{movie-stats}.
-\item After an edit to \texttt{stats.py}, restart the kernel.
-\item For a failed PDF export, use the HTML route\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-If the VS Code debugger does not start, the instructor demonstrates on a student laptop with \texttt{python3 -m pdb top\_movies.py data/ratings.csv}, typing \texttt{b 8}, \texttt{c}, \texttt{n}, \texttt{p ordered.head()} and \texttt{q}.
-\end{notebox}
+Stretch item. \texttt{NameError: name 'load\_ratings' is not defined}. The cell that imported the name no longer exists.
 \end{document}

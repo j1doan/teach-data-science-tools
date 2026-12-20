@@ -17,46 +17,45 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/14\_sqlite\_joins.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w07-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_7/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_7/thurs.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/14\_sqlite\_joins.pdf}. The deck alternates lecture with pauses, and each pause names a section of the web page.
+\item Each student opens \texttt{web/w07-thu.html} on the laptop and keeps it beside the terminal. The page holds the commands, the questions and a \textit{Check my answers} button for each section, so no question sheet is printed.
+\item The cheat sheet \texttt{handouts/week\_7/thurs.pdf} is an optional take-home.
 \item Distribute \texttt{read\_sql.py} from \texttt{instructor/movie-stats/}.
 \item Rehearse queries 8 to 10, the Python script and a push on the presenting laptop.
 \item Keep copies of \texttt{load\_db.py} and \texttt{run\_sql.py} for students who missed Tuesday.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{lXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, Warm Up \\
-10--32 & 22 & Slides 2--10. Example story, keys, analogy, inner join, joined counts \\
-32--42 & 10 & Slide 11. Part 2, joins \\
-42--45 & 3 & Slide 12. Part 3, checkpoint \\
-45--50 & 5 & Slides 13--14. Queries from Python \\
-50--57 & 7 & Slide 15. Part 4, queries from Python \\
-57--60 & 3 & Slide 16. Part 5, checkpoint \\
-60--76 & 16 & Slide 17. Part 6, lab \\
-76--85 & 9 & Slide 18. Part 7, README and push \\
-85--88 & 3 & Slide 19. Part 8, checkpoint \\
-88--90 & 2 & Slide 20. Recap and preview of the next meeting \\
+1--11 & Slide 1. Warm Up & Section 1, Warm Up \\
+11--32 & Slides 2--10. Missing Titles, Table Keys, Inner Join, Joined Counts & Lecture \\
+32--42 & Slide 11. Guided Practice & Section 2, Joins \\
+42--45 & Slide 12. Checkpoint & Section 3, Checkpoint \\
+45--50 & Slides 13--14. Python Queries & Lecture \\
+50--57 & Slide 15. Guided Practice & Section 4, Python \\
+57--60 & Slide 16. Checkpoint & Section 5, Checkpoint \\
+60--76 & Slide 17. Lab & Section 6, Lab \\
+76--85 & Slide 18. Lab & Section 7, README push \\
+85--88 & Slide 19. Checkpoint & Section 8, Checkpoint \\
+88--90 & Slide 20. Missing Titles & Lecture \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
+\subsection*{Story and analogy}
+\textbf{Example story.}
 A student sends a friend a list of top movies. The list shows only ID numbers, and the titles are in another file. Use the story on slide 2 and return to it on slides 10 and 20.
 
-\subsection*{Analogy}
+\textbf{Analogy.}
 A join matches ticket stubs to seats by \texttt{movieId}.
 
 A rating row is a stub, a movie row is a seat, and the shared number is stored as \texttt{movie\_id} in the database.
 
-\section{Teaching notes}
+\subsection*{Teaching notes}
 \begin{itemize}[nosep]
 \item The Warm Up is ungraded and is not collected.
 \item Only \texttt{INNER JOIN} is taught. \texttt{LEFT JOIN} is the stretch item.
@@ -64,28 +63,166 @@ A rating row is a stub, a movie row is a seat, and the shared number is stored a
 \item The query file is complete when it holds questions 1 to 10 in order.
 \end{itemize}
 
+\subsection*{Tooling fallback}
+\begin{notebox}
+A student without a working database works beside a partner and copies the finished queries into the student's own folder afterward. The Warm Up and the practice-table items need only paper.
+\end{notebox}
+
+\section{Web sections}
+Each entry follows the order of the web page.
+
+\subsection*{Run It}
+\textbf{Students do.} Type the four commands in their own terminal, from \texttt{movie-stats} with the environment active, and read the output on their own screen.
+
+\textbf{Expected output.} \texttt{python run\_sql.py sql/queries.sql} prints each query with its rows. \texttt{python read\_sql.py} prints a pandas table. A join prints titles next to ratings.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why does the page say to type in my own terminal?} The answers come from the student's own output, and the simulator on the page never touches the student's files.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{No module named 'pandas'}. The environment is off, so run \texttt{source .venv/bin/activate}.
+\item \texttt{no such table: ratings}. Run \texttt{python load\_db.py} first.
+\end{itemize}
+
+\subsection*{1. Warm Up}
+\textbf{Students do.} Write three queries on paper with the laptop closed. Nothing is graded, and the answer boxes accept the query in any equivalent form.
+
+\textbf{Expected output.} No terminal output. A correct set is a count with \texttt{WHERE rating = 5.0}, a count with \texttt{GROUP BY rating}, and a count with \texttt{WHERE rating >= 4 GROUP BY user\_id}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Is the column \texttt{movieId} or \texttt{movie\_id}?} The database column is \texttt{movie\_id}. The analogy uses \texttt{movieId} for the CSV name.
+\item \textit{Where does \texttt{WHERE} go?} Before \texttt{GROUP BY}.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A double equals sign. SQL uses one \texttt{=}.
+\item A missing \texttt{GROUP BY} line in question 2 or 3.
+\end{itemize}
+
+\subsection*{2. Joins}
+\textbf{Students do.} Name the keys of two small practice tables, write the inner join by hand, then add question 8 to \texttt{sql/queries.sql} below question 7 and run the file.
+
+\textbf{Expected output.} Question 8 prints rows of a film title and a rating for \texttt{user\_id} 1. On the practice tables the rows are (A (2000), 5.0) and (B (2001), 3.0).
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Which table is the primary key in?} \texttt{movies.movie\_id}. The foreign key is \texttt{ratings.movie\_id}.
+\item \textit{Why is the column written with the table name?} Both tables have a \texttt{movie\_id}, so SQLite needs to know which one.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{ambiguous column name: movie\_id}. Add the table name before the column.
+\item Output keeps printing after the join. An \texttt{ON} line is missing, so press Ctrl-C and add it.
+\item \texttt{no such table: ratings}. Run \texttt{python load\_db.py}.
+\end{itemize}
+
+\subsection*{3. Checkpoint}
+\textbf{Students do.} Run \texttt{python run\_sql.py sql/queries.sql} in silence and copy the first row printed under question 8.
+
+\textbf{Expected output.} A pair of a film title and a rating, so no row holds numbers only.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item The same \texttt{ambiguous column name} message as in section 2.
+\end{itemize}
+
+\subsection*{4. Python}
+\textbf{Students do.} Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, then replace the query string with the join and run again. The original string is restored afterward.
+
+\textbf{Expected output.} The first run prints a table with the columns \texttt{rating} and \texttt{n}. The join prints the columns \texttt{title} and \texttt{n}. The object type is a DataFrame.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Which earlier question gives the same counts?} Question 5.
+\item \textit{Why is the query inside quotation marks?} It is a Python string. A long query can sit between triple quotes.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{SyntaxError}. A quotation mark is missing or mismatched. Restore the original line and save.
+\item \texttt{No module named 'pandas'}. Activate the environment.
+\end{itemize}
+
+\subsection*{5. Checkpoint}
+\textbf{Students do.} Run \texttt{python read\_sql.py} with the original query and write the name of the second column.
+
+\textbf{Expected output.} The second column is \texttt{n}.
+
+\subsection*{6. Lab}
+\textbf{Students do.} Add questions 9 and 10, run the whole file and answer the two reading questions. The stretch item is a \texttt{LEFT JOIN} in \texttt{sql/check.sql}.
+
+\textbf{Expected output.} Ten queries print without an error. Question 9 gives (A (2000), 2) and (B (2001), 1) on the practice tables, and question 10 gives (A (2000), 4.5) and (B (2001), 3.0).
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why read question 10 with care?} A movie with one 5.0 rating has a mean of 5.0, and that mean rests on one person.
+\item \textit{What does the \texttt{LEFT JOIN} change?} It keeps every movie, so a movie with no ratings appears with a count of 0.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{no such column: n} or \texttt{mean}. Add \texttt{AS n} or \texttt{AS mean}.
+\item \texttt{GROUP BY} written above the \texttt{ON} line.
+\item Questions out of number order.
+\end{itemize}
+
+\subsection*{7. README push}
+\textbf{Students do.} List the seven project commands in \texttt{README.md}, run \texttt{python -m pytest} and \texttt{git status}, then add, commit and push.
+
+\textbf{Expected output.} The tests end with a line reporting passed tests and no failure. The status list shows neither \texttt{movies.db} nor \texttt{data/}. The push finishes without \texttt{rejected}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why is \texttt{movies.db} left out of Git?} \texttt{load\_db.py} rebuilds it from the CSV files, and a database is a generated file.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{movies.db} appears in \texttt{git status}. Add it to \texttt{.gitignore} and save before \texttt{git add .}
+\item A rejected push. Help the student run \texttt{git pull}, then \texttt{git push}.
+\end{itemize}
+
+\subsection*{8. Checkpoint}
+\textbf{Students do.} Run \texttt{git status} and copy the last line.
+
+\textbf{Expected output.} \texttt{nothing to commit, working tree clean}.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{Your branch is ahead of 'origin/main' by 1 commit}. Run \texttt{git push} and check again.
+\end{itemize}
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item Any equivalent query, such as \texttt{SELECT COUNT(*) FROM ratings WHERE rating = 5.0;}
 \item Any equivalent query, such as \texttt{SELECT rating, COUNT(*) FROM ratings GROUP BY rating;}
 \item Any equivalent query, such as \texttt{SELECT user\_id, COUNT(*) FROM ratings WHERE rating >= 4 GROUP BY user\_id;}
 \end{enumerate}
 
-\subsection*{Part 2}
+
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item \texttt{movies.movie\_id} is the primary key. \texttt{ratings.movie\_id} is the foreign key.
 \item (A (2000), 5.0), (B (2001), 3.0) and (A (2000), 4.0), in any order.
-\item The query is on the worksheet, below the comment \texttt{-- 8 Titles and ratings of user 1}.
+\item The query is on the web page, below the comment \texttt{-- 8 Titles and ratings of user 1}.
 \item \texttt{('A (2000)', 5.0)} and \texttt{('B (2001)', 3.0)}, in either order.
 \end{enumerate}
 
-\subsection*{Part 3}
+
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item A pair of a title and a rating. The values depend on the dataset.
 \end{enumerate}
 
-\subsection*{Part 4}
+
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item \texttt{rating} and \texttt{n}.
 \item Question 5.
@@ -93,12 +230,14 @@ A rating row is a stub, a movie row is a seat, and the shared number is stored a
 \item A pandas DataFrame.
 \end{enumerate}
 
-\subsection*{Part 5}
+
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item \texttt{n}
 \end{enumerate}
 
-\subsection*{Part 6}
+
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{GROUP BY movies.movie\_id}
 \item Query 10 is below, after query 9.
@@ -117,39 +256,24 @@ GROUP BY movies.movie_id ORDER BY mean DESC LIMIT 10;
 \item The mean is 5.0. It rests on one rating and says little about how many people agree.
 \end{enumerate}
 
+
 \subsection*{Stretch item}
 The new movie appears first, with its title and a count of 0.
 
-\subsection*{Part 7}
+
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
-\item The seven commands on the worksheet. The image tag may differ if the student chose another.
+\item The seven commands on the web page. The image tag may differ if the student chose another.
 \item A line reporting that the tests passed, with no failure. The reference project has eight student tests.
 \item No written answer.
 \item No written answer. The push finishes without a rejection.
 \item The script \texttt{load\_db.py} rebuilds the file from the CSV files.
 \end{enumerate}
 
-\subsection*{Part 8}
+
+\subsection*{Section 8}
 \begin{enumerate}[nosep]
 \item \texttt{nothing to commit, working tree clean}
 \end{enumerate}
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{ambiguous column name: movie\_id}, add the table name before the column.
-\item Output that keeps printing after a join points to a missing \texttt{ON} line. Press Ctrl-C.
-\item For \texttt{no such column: n} or \texttt{mean}, add \texttt{AS n} or \texttt{AS mean}.
-\item For \texttt{no such table: ratings}, run \texttt{python load\_db.py}.
-\item For \texttt{No module named 'pandas'}, activate the virtual environment.
-\item A \texttt{SyntaxError} in \texttt{read\_sql.py} points to mismatched quotation marks.
-\item If \texttt{movies.db} appears in \texttt{git status}, add it to \texttt{.gitignore} before \texttt{git add .}
-\item For a rejected push, help the student run \texttt{git pull}, then \texttt{git push}.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student without a working database works beside a partner and copies the finished queries into the student's own folder afterward. The Warm Up and the practice-table items need only paper.
-\end{notebox}
 \end{document}

@@ -17,64 +17,114 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/02\_search\_stats\_script.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w01-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_1/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_1/thurs.pdf}, one per student, to take home.
-\item Keep a working demonstration folder \texttt{movie-stats} with the two data files.
-\item Copy \texttt{instructor/movie-stats/stats\_week1.py} to the demonstration folder as \texttt{stats.py}.
+\item Project the deck \texttt{slides/02\_search\_stats\_script.pdf}. The lecturer pauses at each slide that names a web section, and students work in \texttt{web/w01-thu.html} beside the terminal.
+\item Keep a working demonstration folder \texttt{movie-stats} with the two data files, with \texttt{instructor/movie-stats/stats\_week1.py} copied in as \texttt{stats.py}.
 \item Create the two-line \texttt{args.py} from slide 13 for the demonstration.
 \item Bring the offline copy of the dataset for students who missed Tuesday.
 \item Rehearse \texttt{grep --help}, \texttt{head --help} and \texttt{man} on macOS and WSL2.
+\item The cheat sheet \texttt{handouts/week\_1/thurs.pdf} is an optional take-home.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Story and analogy}
+A student wants the average of about 100,000 ratings. Scrolling and adding by hand is out of the question. After writing a short Python program once, one typed line gives the answer.
+
+Analogy. A terminal is texting the computer. A typed line is a sent message and the printed output is the reply. Unlike a friend, the shell does not guess the meaning of a misspelled message.
+
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{llXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Content & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, ungraded warm-up \\
-10--21 & 11 & Slides 2--6. Analogy, example story, \texttt{cat}, \texttt{head}, \texttt{grep} \\
-21--26 & 5 & Slide 7. Part 2, reading and searching \\
-26--28 & 2 & Slide 8. Part 3, checkpoint \\
-28--33 & 5 & Slides 9--10. \texttt{--help}, \texttt{man}, \texttt{help()}, documentation website \\
-33--40 & 7 & Slide 11. Part 4, documentation \\
-40--51 & 11 & Slides 12--16. \texttt{sys.argv}, \texttt{csv}, three printed lines \\
-51--68 & 17 & Slide 17. Part 5, program \\
-68--71 & 3 & Slide 18. Part 6, checkpoint \\
-71--87 & 16 & Slide 19. Part 7, errors and explanation \\
-87--90 & 3 & Slide 20. Recap \\
+0--10 & 1 & Pause for the ungraded warm-up & 1, Warm Up \\
+10--21 & 2--6 & Analogy, example story, \texttt{cat}, \texttt{head}, \texttt{grep} & Explanation, Demonstration \\
+21--26 & 7 & Pause for reading and searching & 2, File search \\
+26--28 & 8 & Pause for checkpoint & 3, Checkpoint \\
+28--33 & 9--10 & \texttt{--help}, \texttt{man}, \texttt{help()}, documentation website & Explanation \\
+33--40 & 11 & Pause for documentation & 4, Documentation \\
+40--51 & 12--16 & \texttt{sys.argv}, \texttt{csv}, three printed lines & Explanation, Demonstration \\
+51--68 & 17 & Pause for the program & 5, Program stats.py \\
+68--71 & 18 & Pause for checkpoint & 6, Checkpoint \\
+71--87 & 19 & Pause for errors and explanation & 7, Errors \\
+87--90 & 20 & Recap & Run It \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student wants the average of about 100,000 ratings. Scrolling and adding by hand is out of the question. After writing a short Python program once, the student gets the answer with one typed line, \texttt{python3 stats.py data/ratings.csv}. Use the story on slide 3 and return to it on slide 20.
-
-\subsection*{Analogy}
-A terminal is texting the computer.
-
-A typed line corresponds to a sent message and the printed output to the reply. Unlike a friend, the shell does not guess the meaning of a misspelled message.
-
-\section{Teaching notes}
+\section{Web sections}
+\subsection*{Run It}
+Students run \texttt{cd \textasciitilde/movie-stats}, \texttt{head -n 1 data/ratings.csv}, \texttt{grep -c Comedy data/movies.csv} and \texttt{python3 stats.py data/ratings.csv}. The header line, a single count and the three lines of \texttt{stats.py} appear in turn. Students without \texttt{stats.py} yet see an error until section 5.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{cat}, \texttt{head}, \texttt{grep} and \texttt{python3 stats.py data/ratings.csv}, with \texttt{--help} and \texttt{man} for looking up.
-\item Pipes, redirection and \texttt{PATH} are outside this meeting.
-\item The \texttt{args.py} file is an instructor demonstration.
-\item Ask students to type the program instead of pasting it.
-\item Anyone without three correct output lines at minute 71 finishes Part 5 before Part 7.
+\item \textit{Why does \texttt{grep -c} print a number?} The option counts matching lines instead of printing them.
+\item Error. \texttt{No such file or directory}. The terminal is outside \texttt{movie-stats}, or the data files were never copied. Run \texttt{cd \textasciitilde/movie-stats} and \texttt{ls data}.
 \end{itemize}
 
+\subsection*{1. Warm Up}
+Students answer three questions alone with the laptop closed, then compare and test. Read the answers aloud at minute 7. The ungraded warm-up is not collected.
+\begin{itemize}[nosep]
+\item \textit{Does a relative path work from any folder?} No. It starts from the current folder.
+\item Error. \texttt{cp} written with the destination first. The source comes first.
+\item Error. A student missing \texttt{movie-stats} or its CSV files. Fix the folder now, using the offline copy if needed.
+\end{itemize}
+
+\subsection*{2. File search}
+Students create \texttt{notes.txt} in nano, print it with \texttt{cat}, read both headers with \texttt{head -n 1}, count Comedy lines with \texttt{grep -c} and predict \texttt{grep userId data/ratings.csv}. The ratings header is \texttt{userId,movieId,rating,timestamp} and the movies header is \texttt{movieId,title,genres}.
+\begin{itemize}[nosep]
+\item \textit{Why does the screen flood with numbers?} \texttt{cat} or \texttt{grep} ran on the large ratings file. Press Ctrl-C.
+\item \textit{Why does \texttt{grep} seem frozen?} It has no file path and waits for typed lines. Press Ctrl-C and add the path.
+\item \textit{Why does \texttt{grep comedy} give a different count?} Letter case matters. The option \texttt{-i} ignores it.
+\item Error. \texttt{head -n data/ratings.csv} treats the path as the number. Put the number right after \texttt{-n}.
+\end{itemize}
+
+\subsection*{3. Checkpoint}
+Students run \texttt{head -n 1 data/ratings.csv} in silence. The answer is one line with four column names. A student outside \texttt{movie-stats} sees \texttt{No such file or directory}.
+
+\subsection*{4. Documentation}
+Students run \texttt{grep --help}, \texttt{man head} and \texttt{help(round)} inside \texttt{python3}. The ignore-case option is \texttt{-i}, the line-count option of \texttt{head} is \texttt{-n}, and the second argument of \texttt{round} sets the number of decimal digits.
+\begin{itemize}[nosep]
+\item \textit{How does a student leave a manual page?} Press \texttt{q}. The Python prompt closes with \texttt{quit()}.
+\item \textit{What if \texttt{--help} is rejected on macOS?} Use \texttt{man grep}.
+\item Error. A shell command typed at the Python prompt, or Python typed at the shell prompt. Look at the prompt first. Three greater-than signs mean Python.
+\end{itemize}
+
+\subsection*{5. Program stats.py}
+Students type \texttt{stats.py} in nano and run \texttt{python3 stats.py data/ratings.csv}. Expected output is \texttt{rows: 100836}, \texttt{columns: userId, movieId, rating, timestamp} and a third line starting \texttt{mean rating:}.
+\begin{itemize}[nosep]
+\item \textit{What is in \texttt{sys.argv[1]}?} The text \texttt{data/ratings.csv}, the first word after the script name.
+\item \textit{Why \texttt{float}?} Every value read by \texttt{csv.DictReader} is a string, and the sum needs numbers.
+\item Error. \texttt{IndentationError} or \texttt{SyntaxError}. Indent with four spaces and check the colon after \texttt{with}.
+\item Error. \texttt{NameError}. One name is spelled two ways, such as \texttt{row} and \texttt{rows}.
+\item Error. \texttt{can't open file}. The file was saved outside \texttt{movie-stats}. Run \texttt{pwd} and \texttt{ls}.
+\item Error. \texttt{IndexError: list index out of range}. The path is missing after the script name.
+\end{itemize}
+
+\subsection*{6. Checkpoint}
+Students rerun the program in silence and copy the \texttt{columns} line. Anyone without three correct lines finishes section 5 before section 7.
+
+\subsection*{7. Errors}
+Students predict and then run four failing commands. Running on \texttt{movies.csv} prints \texttt{rows: 9742} and \texttt{columns: movieId, title, genres}, then fails with \texttt{KeyError: 'rating'}. No argument gives \texttt{IndexError}. A misspelled path gives \texttt{FileNotFoundError}. Running \texttt{ratings.csv} from inside \texttt{data} makes \texttt{python3} report that it cannot open \texttt{stats.py}.
+\begin{itemize}[nosep]
+\item \textit{Which line of a traceback matters first?} The last line. It names the error.
+\item \textit{Why does the movie file fail on the third line?} It has no rating column.
+\item Error. A student forgets \texttt{cd ..} after the \texttt{data} step. Later commands then fail. Run \texttt{pwd}.
+\end{itemize}
+Stretch solution is below.
+\begin{lstlisting}[language=Python]
+print("largest rating:", max(float(row["rating"]) for row in rows))
+\end{lstlisting}
+
+\subsection*{Tooling fallback}
+A student whose laptop cannot run Python works beside a partner and alternates typing. The student repeats section 5 on the student's own laptop before the next meeting.
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item The absolute path of the current folder.
 \item Relative \texttt{movie-stats/data/ratings.csv}. The absolute path is\newline \texttt{/home/maria/movie-stats/data/ratings.csv}.
 \item \texttt{cp note.txt backup/}
 \end{enumerate}
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item No written answer. The two typed lines are printed.
 \item \texttt{userId,movieId,rating,timestamp}
@@ -82,29 +132,29 @@ A typed line corresponds to a sent message and the printed output to the reply. 
 \item The number of lines in \texttt{movies.csv} that contain \texttt{Comedy}.
 \item Only the header line, \texttt{userId,movieId,rating,timestamp}.
 \end{enumerate}
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item Four.
 \end{enumerate}
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item \texttt{-i}
 \item \texttt{-n}
 \item The number of decimal digits kept.
 \item Any item on the page, such as \texttt{csv.DictReader}.
 \end{enumerate}
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item \texttt{rows: 100836}, then \texttt{columns: userId, movieId, rating, timestamp}, then \texttt{mean rating:} followed by a number with at most two decimal places.
 \item \texttt{data/ratings.csv}
 \item Every value read by \texttt{csv.DictReader} is a string, and the sum needs numbers.
 \end{enumerate}
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{columns: userId, movieId, rating, timestamp}
 \end{enumerate}
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item \texttt{rows: 9742} and \texttt{columns: movieId, title, genres} are printed. The last error line is \texttt{KeyError: 'rating'}, since the movie file has no rating column.
 \item \texttt{IndexError: list index out of range}. No path was typed, so \texttt{sys.argv[1]} does not exist.
@@ -112,28 +162,4 @@ A typed line corresponds to a sent message and the printed output to the reply. 
 \item The folder \texttt{data} holds no \texttt{stats.py}. \texttt{python3} reports that it cannot open the file.
 \item It turns each line after the header into a dictionary whose keys are the column names.
 \end{enumerate}
-\subsection*{Stretch items}
-One solution is below.
-\begin{lstlisting}[language=Python]
-print("largest rating:", max(float(row["rating"]) for row in rows))
-\end{lstlisting}
-
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item \texttt{IndentationError} follows a missing or uneven indent under \texttt{with}.
-\item \texttt{SyntaxError} often follows a missing colon, bracket or quotation mark. Check the reported line and the line above.
-\item \texttt{NameError} follows two spellings of one name.
-\item \texttt{can't open file} means the terminal is in another folder or the script was saved elsewhere.
-\item A terminal that waits after \texttt{grep} lacks a file path. Press Ctrl-C.
-\item A flood of text after \texttt{cat} on a large file stops with Ctrl-C.
-\item A manual page closes with \texttt{q}. The Python prompt closes with \texttt{quit()}.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose laptop cannot run Python works beside a partner and alternates typing. The student repeats Part 5 on the student's own laptop before the next meeting.
-\end{notebox}
 \end{document}

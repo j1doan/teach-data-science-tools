@@ -3,7 +3,7 @@
 \input{../preamble}
 \lstset{basicstyle=\ttfamily\footnotesize,aboveskip=3pt,belowskip=3pt}
 \setlength{\emergencystretch}{3em}
-\title{Internships, Profile and Resume}
+\title{Internships and Resume}
 \meeting{Week 9, Tuesday}
 \begin{document}
 \maketitle
@@ -17,48 +17,46 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/17\_internships\_resume.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w09-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_9/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_9/tues.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/17\_internships\_resume.pdf}. The deck alternates lecture with pauses, and each pause names a section of the web page.
+\item Each student opens \texttt{web/w09-tue.html} on the laptop and keeps it beside the terminal. The page holds the commands, the questions and a \textit{Check my answers} button for each section, so no question sheet is printed.
+\item The cheat sheet \texttt{handouts/week\_9/tues.pdf} is an optional take-home.
 \item Prepare a demonstration account and repository with no personal data.
 \item Rehearse profile pinning, the profile README and repository visibility on GitHub.
 \item Check whether the course organization permits public repositories.
 \item Students need network access, a GitHub sign-in and any document editor.
-\item A student without a pushed \texttt{movie-stats} reads a partner's page in Part 1.
+\item A student without a pushed \texttt{movie-stats} reads a partner's page in section 1.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{lXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--8 & 8 & Slides 1--4. Example story, interview stages, analogy \\
-8--15 & 7 & Slides 5--7. Profile, README front page, secret recap \\
-15--23 & 8 & Slide 8. Part 1, repository as a visitor \\
-23--25 & 2 & Slide 9. Push commands \\
-25--37 & 12 & Slide 10. Part 2, README front page \\
-37--40 & 3 & Slide 11. Part 3, checkpoint \\
-40--52 & 12 & Slides 12--16. Resume layout, bullets, bullet check \\
-52--64 & 12 & Slide 17. Part 4, project bullets \\
-64--67 & 3 & Slide 18. Part 5, checkpoint \\
-67--87 & 20 & Slide 19. Part 6, lab \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+1--15 & Slides 1--7. GitHub Profile, Interview Stages, Resume Trailer, README Front Page, Secret Recap & Lecture \\
+15--23 & Slide 8. Guided Practice & Section 1, Repository as a visitor \\
+23--25 & Slide 9. README Front Page & Lecture \\
+25--37 & Slide 10. Guided Practice & Section 2, README front page \\
+37--40 & Slide 11. Checkpoint & Section 3, Checkpoint \\
+40--52 & Slides 12--16. Resume Layout, Resume Bullets & Lecture \\
+52--64 & Slide 17. Guided Practice & Section 4, Project bullets \\
+64--67 & Slide 18. Checkpoint & Section 5, Checkpoint \\
+67--87 & Slide 19. Lab & Section 6, Lab \\
+87--90 & Slide 20. Resume Trailer & Lecture \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
+\subsection*{Story and analogy}
+\textbf{Example story.}
 A recruiter opens a profile and finds an empty repository. The student behind it wrote code that term, but the code stayed on the laptop. Use the story on slide 1 and return to it on slides 4 and 20.
 
-\subsection*{Analogy}
+\textbf{Analogy.}
 A resume is a movie trailer.
 
 The trailer shows a few real scenes and invites a closer look. The repository is the film, and every scene in the trailer has to appear in it.
 
-\section{Teaching notes}
+\subsection*{Teaching notes}
 \begin{itemize}[nosep]
 \item The student workflow is an edit of \texttt{README.md}, then \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}.
 \item Secrets were taught in the Git local history meeting. Slide 7 is a recap only.
@@ -67,8 +65,110 @@ The trailer shows a few real scenes and invites a closer look. The repository is
 \item The interview sequence on slide 2 is one example sequence.
 \end{itemize}
 
+\subsection*{Tooling fallback}
+\begin{notebox}
+Without network access, students edit and commit \texttt{README.md} locally and push later. Sections 4 to 6 work on paper.
+\end{notebox}
+
+\section{Web sections}
+Each entry follows the order of the web page.
+
+\subsection*{Run It}
+\textbf{Students do.} In their own terminal, activate the environment and run the program and the tests, then reload the repository page in the browser.
+
+\textbf{Expected output.} The program prints \texttt{rows: 100836} first, and pytest ends with a line reporting passed tests.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item If pandas is missing, run \texttt{source .venv/bin/activate}.
+\end{itemize}
+
+\subsection*{1. Repository as a visitor}
+\textbf{Students do.} Sign in to GitHub in the browser, open the \texttt{movie-stats-USERNAME} repository, read the page as a stranger and circle the facts the front page already gives.
+
+\textbf{Expected output.} A file list without \texttt{data}, \texttt{.venv}, \texttt{.env} or \texttt{movies.db}. Typical entries are \texttt{.gitignore}, \texttt{README.md}, \texttt{stats.py}, \texttt{requirements.txt} and \texttt{tests}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What if the repository is empty?} The student has not pushed. A student with no pushed repository reads a partner's page and fixes the push during the next block.
+\item \textit{Should a student make the repository public?} No. The course repository was created as private. Publishing a copy is optional, needs the instructor's OK and course rules come first.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A student looks at the local folder instead of the website.
+\item A \texttt{.env} or \texttt{data} entry in the file list. If a key was committed, it must be cancelled at the issuing service. Handle it privately and before any publishing.
+\end{itemize}
+
+\subsection*{2. README front page}
+\textbf{Students do.} Rewrite the top of \texttt{README.md} with a purpose sentence, the data line, the run command, the test command and a true statement of their own part. Run both commands, then add, commit and push.
+
+\textbf{Expected output.} The program prints \texttt{rows: 100836}. The tests end with a line reporting passed tests. The reference project has eight tests in \texttt{tests/test\_stats.py}, and the count differs between copies.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Can the README mention a part that is not finished?} No. Only true statements, so claims about unfinished parts come out.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{nothing to commit}. Save \texttt{README.md} and repeat.
+\item A rejected push. Run \texttt{git pull --no-rebase}, close the editor if it opens, and push again.
+\item pytest cannot find pandas. The environment is off.
+\end{itemize}
+
+\subsection*{3. Checkpoint}
+\textbf{Students do.} Reload the repository page and copy the first sentence of the README shown there.
+
+\textbf{Expected output.} The purpose sentence, matching the local file.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item The old README still shows. The change was committed without a push, or the file was never saved. Save, run \texttt{git status}, then add, commit and push, and reload.
+\end{itemize}
+
+\subsection*{4. Project bullets}
+\textbf{Students do.} Write three bullets, each with an action verb, an object and method, and a result or purpose. Run the four checks, then name the strongest bullet and the file that proves it.
+
+\textbf{Expected output.} Samples. Reported the mean rating of 100836 movie ratings with a Python and pandas program. Wrote pytest tests that check empty input. Fixed a planted sort bug using the VS Code debugger.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{May a bullet include a number?} Only a number the student can count, with a source.
+\item \textit{How should shared or AI-written work be stated?} The bullet states the student's own part.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Bullets that start with responsible for. Replace with a verb.
+\item A list of tools with no action. Ask what was done with one of them.
+\item A student with missing project parts writes bullets only about parts that exist.
+\end{itemize}
+
+\subsection*{5. Checkpoint}
+\textbf{Students do.} Copy the strongest bullet in its final form.
+
+\textbf{Expected output.} One bullet that starts with a verb, names a tool and ends with a result or purpose.
+
+\subsection*{6. Lab, resume draft}
+\textbf{Students do.} In a document outside \texttt{movie-stats}, build a one-page draft with name and links, education, projects, experience and skills. A partner reads the project section for one minute and writes what the project does. The student revises one thing and exports a PDF.
+
+\textbf{Expected output.} A PDF in which one sentence can be selected with the mouse. Sharing contact details is optional.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Does a non-technical job belong on the page?} Yes. Any real entry counts, such as a cafe shift or a club role.
+\item \textit{Must the draft be shown to the partner in full?} No. Showing only the project section is enough.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A phone number on a shared screen. Suggest leaving it off.
+\item The PDF text cannot be selected. The PDF is an image, so export again.
+\end{itemize}
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item Typical entries are \texttt{.gitignore}, \texttt{README.md}, \texttt{stats.py}, \texttt{top\_movies.py}, \texttt{requirements.txt}, \texttt{NOTES.md}, \texttt{explore.ipynb}, \texttt{tests}, and from later weeks \texttt{Dockerfile}, \texttt{week6} and \texttt{sql} with the supplied scripts.
 \item None of the four names appears.
@@ -76,7 +176,8 @@ The trailer shows a few real scenes and invites a closer look. The repository is
 \item Any gap, such as what data is needed or how to run the tests.
 \end{enumerate}
 
-\subsection*{Part 2}
+
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item A README with true statements. No written answer.
 \item \texttt{rows: 100836} for the full ratings file.
@@ -84,12 +185,14 @@ The trailer shows a few real scenes and invites a closer look. The repository is
 \item No written answer. The push finishes without \texttt{rejected}.
 \end{enumerate}
 
-\subsection*{Part 3}
+
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item The student's purpose sentence, matching the local file.
 \end{enumerate}
 
-\subsection*{Part 4}
+
+\subsection*{Section 4}
 Samples follow. Accept any true line with the three parts.
 \begin{enumerate}[nosep]
 \item Reported the mean rating of 100836 movie ratings with a Python and pandas program.
@@ -99,12 +202,14 @@ Samples follow. Accept any true line with the three parts.
 \item Example, bullet B proved by \texttt{tests/test\_stats.py}.
 \end{enumerate}
 
-\subsection*{Part 5}
+
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item One bullet that passes the four checks.
 \end{enumerate}
 
-\subsection*{Part 6}
+
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item Any real entry, such as a cafe shift or a club role.
 \item A correct purpose, such as a program that reports statistics on movie ratings.
@@ -114,22 +219,8 @@ Samples follow. Accept any true line with the three parts.
 \item Example for Git. \textit{Git records snapshots of a project folder. Each commit has a message, and a push sends the commits to GitHub.}
 \end{enumerate}
 
+
 \subsection*{Stretch item}
 Example bio, \textit{Data science freshman interested in movie data}. The repository is usually \texttt{movie-stats}.
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{nothing to commit}, save \texttt{README.md} and repeat.
-\item For a rejected push, run \texttt{git pull --no-rebase}, close the editor if it opens, and push again.
-\item If pandas is missing, run \texttt{source .venv/bin/activate}.
-\item A committed key must be cancelled at the issuing service. Handle it privately and before any publishing.
-\item A bullet that lists tools only needs a verb.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-Without network access, students edit and commit \texttt{README.md} locally and push later. Parts 4 to 6 work on paper.
-\end{notebox}
 \end{document}

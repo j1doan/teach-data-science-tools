@@ -17,57 +17,90 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
+The lecturer teaches from the deck \texttt{slides/07\_pytest\_docstrings.pdf} and stops at each work block. Students follow the web page \texttt{web/w04-tue.html}. The cheat sheet \texttt{handouts/week\_4/tues.pdf} is an optional take-home.
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/07\_pytest\_docstrings.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w04-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_4/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_4/tues.pdf}, one per student, to take home.
 \item Students need network access for \texttt{pip install pytest} and \texttt{git push}.
 \item Prepare a demonstration copy of \texttt{movie-stats} with its own \texttt{.venv}, pandas installed and a \texttt{mean\_rating} without the \texttt{ValueError} lines. It holds no dataset.
 \item Keep the \texttt{stats.py} of \texttt{instructor/movie-stats/} at hand for students who lack the four functions. Remove \texttt{ratings\_per\_movie} and the \texttt{ValueError} lines before sharing it.
-\item Rehearse the whole worksheet in WSL2 or macOS.
+\item Rehearse the whole web page in WSL2 or macOS.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--12 & 12 & Slides 1--5. Example story, setup, first test file, passing run \\
-12--24 & 12 & Slide 6. Part 1, setup and first tests \\
-24--36 & 12 & Slides 7--11. Failure reports, edge cases, \texttt{pytest.raises} \\
-36--47 & 11 & Slide 12. Part 2, edge cases \\
-47--51 & 4 & Slide 13. Part 3, checkpoint \\
-51--57 & 6 & Slides 14--15. Docstrings and code names \\
-57--69 & 12 & Slide 16. Part 4, docstring and names \\
-69--72 & 3 & Slide 17. Part 5, checkpoint \\
-72--75 & 3 & Slide 18. Autograder reports \\
-75--87 & 12 & Slide 19. Part 6, report, README and push \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+0--12 & 1--5 & Lecture. Example story, setup, first test file, passing run \\
+12--24 & 6 & Section 1, First tests \\
+24--36 & 7--11 & Lecture. Failure reports, edge cases, \texttt{pytest.raises}, demonstration \\
+36--47 & 12 & Section 2, Edge cases \\
+47--51 & 13 & Section 3, Checkpoint \\
+51--57 & 14--15 & Lecture. Docstrings and code names \\
+57--69 & 16 & Section 4, Readable code \\
+69--72 & 17 & Section 5, Checkpoint \\
+72--75 & 18 & Lecture. Autograder reports \\
+75--87 & 19 & Section 6, Report, push \\
+87--90 & 20 & Lecture. Recap and preview of Thursday \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-An empty file crashes \texttt{mean\_rating}. In the story, a student's version of the function divides the total of the ratings by the number of rows. A file with the header line and no ratings gives zero rows, and the program stops with \texttt{ZeroDivisionError}. The pandas version in the reference project does not crash on a table with zero rows and returns \texttt{nan} without a message. Both behaviors lead to the same decision, a \texttt{ValueError} with the message \texttt{no ratings}. Use the story on slides 1, 10 and 20.
+\subsection*{Story and analogy}
+An empty file crashes \texttt{mean\_rating}. In the story, a student's version of the function divides the total of the ratings by the number of rows. A file with the header line and no ratings gives zero rows, and the program stops with \texttt{ZeroDivisionError}. The pandas version in the reference project does not crash on a table with zero rows and returns \texttt{nan} without a message. Both behaviors lead to the same decision, a \texttt{ValueError} with the message \texttt{no ratings}. The lecturer tells the story on slides 1, 10 and 20.
 
-\subsection*{Analogy}
-A test is tasting food before serving it.
+The fixed analogy reads a test is tasting food before serving it. The spoonful is the small known input, and tasting is the comparison in \texttt{assert}.
 
-The spoonful is the small known input. Tasting is the comparison in \texttt{assert}. A problem found before serving is fixed before anyone else depends on the result.
+\subsection*{Scope}
+The command is \texttt{python -m pytest} throughout. It puts the current folder on the import path, so \texttt{from stats import ...} works from \texttt{movie-stats}. Doctests and a formatter are not taught. The Thursday project part needs six tests and four docstrings. Four tests and one docstring are expected today.
 
-\section{Teaching notes}
+\section{Web sections}
+\subsection*{Run It}
+Students run \texttt{cd \textasciitilde/movie-stats}, \texttt{source .venv/bin/activate} and \texttt{python -m pytest}. Each dot is a passing test and each \texttt{F} a failing test. The last line gives the count of passed and failed tests.
+
+\subsection*{Section 1, First tests}
+Students install pytest, update \texttt{requirements.txt}, create \texttt{tests/test\_stats.py} and run it. The last line printed by \texttt{pip install} starts with \texttt{Successfully}. The run reports \texttt{collected 2 items} and \texttt{2 passed}.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{test\_stats.py}, \texttt{assert}, \texttt{python -m pytest} and one docstring. Installation of pytest happens once.
-\item The command is \texttt{python -m pytest} throughout. It puts the current folder on the import path, so \texttt{from stats import ...} works from \texttt{movie-stats}.
-\item The \texttt{ValueError} in \texttt{mean\_rating} is added in this meeting, after the failing run.
-\item Doctests and a formatter are not taught.
-\item The Thursday project part needs six tests and four docstrings. Four tests and one docstring are expected today.
+\item Why is the expected mean \texttt{4.0}? The ratings 4.0, 5.0 and 3.0 add to 12.0, and 12.0 divided by 3 is 4.0.
+\item For \texttt{No module named pytest}, activate \texttt{.venv} and install again.
+\item For \texttt{externally-managed-environment}, the environment is not active.
+\item For \texttt{No module named 'stats'}, run \texttt{python -m pytest} from \texttt{movie-stats}. The bare command \texttt{pytest} also gives this error.
+\item For \texttt{No module named 'pandas'}, activate \texttt{.venv} and run \texttt{pip install -r requirements.txt}.
+\item For \texttt{collected 0 items}, check the \texttt{test\_} prefix of the file and the functions, and save the file.
 \end{itemize}
 
+\subsection*{Section 2, Edge cases}
+Students add \texttt{import pytest}, a one-row test and an empty test, run them before changing \texttt{stats.py}, then add the two \texttt{ValueError} lines. The first run shows a line that begins with \texttt{E}, \texttt{Failed: DID NOT RAISE <class 'ValueError'>}, and the second run reports \texttt{4 passed}. The wording may differ between pytest versions.
+\begin{itemize}[nosep]
+\item Why must the empty test fail first? A test that has never failed has not shown that it can detect the problem.
+\item For a \texttt{NameError} on \texttt{pytest}, add \texttt{import pytest}.
+\item If \texttt{DID NOT RAISE} remains, the new lines are unsaved or sit below \texttt{return}.
+\item For an \texttt{IndentationError}, align the \texttt{if} line with \texttt{return} and indent \texttt{raise} four more spaces.
+\end{itemize}
+
+\subsection*{Section 3, Checkpoint}
+Students run \texttt{python -m pytest}. Four items are collected and four pass. A count of three means a test name lacks \texttt{test\_} or two tests share a name.
+
+\subsection*{Section 4, Readable code}
+Students write the docstring of \texttt{mean\_rating}, print it with \texttt{python -c "from stats import mean_rating; help(mean_rating)"}, rename the values of an unclear function and rerun the tests. The \texttt{help} output shows the docstring under the function name, and the tests report \texttt{4 passed}.
+\begin{itemize}[nosep]
+\item What does \texttt{-c} do? It runs the Python code written in the quotation marks.
+\item The viewer stays open. Press \texttt{q}.
+\item The \texttt{help} output has no description. The docstring is not on the first line under \texttt{def} or the file is unsaved. A \texttt{SyntaxError} usually means the closing quotes are missing.
+\end{itemize}
+
+\subsection*{Section 5, Checkpoint}
+Students run the \texttt{help} command and the tests again and compare the results with section 4. Both outputs are expected to match.
+
+\subsection*{Section 6, Report, push}
+Students read an example autograder-style report, add a sentence and the line \texttt{python -m pytest} to \texttt{README.md}, and run the tests, \texttt{git status}, \texttt{git diff}, \texttt{git add .}, a commit and \texttt{git push}. The \texttt{git status} list before the commit holds \texttt{tests/}, \texttt{README.md}, \texttt{requirements.txt} or \texttt{stats.py}, and nothing from \texttt{data} or \texttt{.venv}.
+\begin{itemize}[nosep]
+\item What is an autograder? A program that runs a set of tests against a submission and reports a score. Gradescope is the website UC San Diego courses use to run autograders.
+\item A rejected \texttt{git push} or a sign-in failure follows the steps of the GitHub meeting.
+\end{itemize}
+A student whose install fails works beside a partner, alternates typing and repeats the sections on the student's own laptop before Thursday.
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item \texttt{Successfully}
 \item No written answer. The file is saved inside \texttt{tests}.
@@ -75,7 +108,7 @@ The spoonful is the small known input. Tasting is the comparison in \texttt{asse
 \item $(4.0 + 5.0 + 3.0)/3 = 4.0$.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item \texttt{E       Failed: DID NOT RAISE <class 'ValueError'>}. The wording may differ between pytest versions.
@@ -84,12 +117,12 @@ The spoonful is the small known input. Tasting is the comparison in \texttt{asse
 \item Zero.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item Four items collected, four passed.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item One example is \texttt{Average the rating column.} The full docstring is below.
 \begin{lstlisting}[language=Python]
@@ -115,12 +148,12 @@ def highest_rating(ratings):
 \item \texttt{4 passed} followed by a time.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item The docstring appears under the function name and the tests report \texttt{4 passed}. A missing description points to a misplaced or unsaved docstring.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{test\_mean\_rating\_empty}
 \item A table or file with zero rows.
@@ -135,24 +168,4 @@ The expected result is \texttt{0}.
 def test_row_count_empty():
     assert row_count(RATINGS.head(0)) == 0
 \end{lstlisting}
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{No module named pytest}, activate \texttt{.venv} and install again.
-\item For \texttt{externally-managed-environment}, the environment is not active.
-\item For \texttt{No module named 'stats'}, run \texttt{python -m pytest} from \texttt{movie-stats}. The bare command \texttt{pytest} also gives this error.
-\item For \texttt{No module named 'pandas'}, activate \texttt{.venv} and run \texttt{pip install -r requirements.txt}.
-\item For \texttt{collected 0 items}, check the \texttt{test\_} prefix of the file and the functions, and save the file.
-\item For \texttt{NameError} on \texttt{pytest}, add \texttt{import pytest}.
-\item If \texttt{DID NOT RAISE} remains, the new lines are unsaved or sit below \texttt{return}.
-\item For an \texttt{IndentationError}, align the \texttt{if} line with \texttt{return} and indent \texttt{raise} four more spaces.
-\item A rejected \texttt{git push} or a sign-in failure follows the steps of the GitHub meeting.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose install fails works beside a partner, alternates typing and repeats the parts on the student's own laptop before Thursday.
-\end{notebox}
 \end{document}

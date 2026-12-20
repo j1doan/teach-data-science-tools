@@ -17,110 +17,177 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/19\_mock\_functions.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w10-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_10/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_10/tues.pdf}, one per student, to take home. The interviewer packets are the three closed boxes at the end of the page. A student opens a packet only in the interviewer role.
+\item Project the deck \texttt{slides/19\_mock\_functions.pdf}. The deck alternates lecture with pauses, and each pause names a section of the web page.
+\item Each student opens \texttt{web/w10-tue.html} on the laptop and keeps it beside the terminal. The page holds the commands, the questions and a \textit{Check my answers} button for each section, so no question sheet is printed.
+\item The cheat sheet \texttt{handouts/week\_10/tues.pdf} is an optional take-home.
 \item Rehearse the five commands \texttt{mkdir}, \texttt{cd}, \texttt{source}, \texttt{python3 practice.py} and \texttt{python -m pytest test\_practice.py}.
-\item Post the invented table from Part 1 where students can copy it. No dataset is used.
+\item Post the invented table from section 1 where students can copy it. No dataset is used.
 \item Check that the project environment holds pandas and pytest.
-\item Bring a visible timer.
+\item Bring a visible timer.\item Interviewer packets are the three closed boxes at the end of the web page. A student opens a packet only in the interviewer role, and the candidate keeps the page closed.
+
 \end{itemize}
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{lXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--9 & 9 & Slides 1--4. Example story, analogy, round format \\
-9--20 & 11 & Slides 5--9. Opening, procedure, worked mock \\
-20--28 & 8 & Slide 10. Part 1, guided practice \\
-28--32 & 4 & Slides 11--12. Interviewer role, stuck moments \\
-32--35 & 3 & Slide 13. Part 2, checkpoint \\
-35--37 & 2 & Slide 14. Feedback sheet \\
-37--49 & 12 & Slide 15. Part 3, round 1 \\
-49--61 & 12 & Slide 16. Part 4, round 2 \\
-61--64 & 3 & Slide 17. Part 5, checkpoint \\
-64--76 & 12 & Slide 18. Part 6, round 3 \\
-76--87 & 11 & Slide 19. Part 7, second attempt and exit questions \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
+1--20 & Slides 1--9. Dress Rehearsal, Round Format, Candidate Opening, Worked Mock & Lecture \\
+20--28 & Slide 10. Guided Practice & Section 1, Guided practice \\
+28--32 & Slides 11--12. Interviewer Role, Stuck Moments & Lecture \\
+32--35 & Slide 13. Checkpoint & Section 2, Checkpoint \\
+35--37 & Slide 14. Feedback Sheet & Lecture \\
+37--49 & Slide 15. Lab & Section 3, Round 1 \\
+49--61 & Slide 16. Lab & Section 4, Round 2 \\
+61--64 & Slide 17. Checkpoint & Section 5, Checkpoint \\
+64--76 & Slide 18. Lab & Section 6, Round 3 \\
+76--87 & Slide 19. Lab & Section 7, Second attempt \\
+87--90 & Slide 20. Dress Rehearsal & Lecture \\
 \bottomrule
 \end{tabularx}
-The lengths sum to 90 minutes.
 
-\section{Story and analogy}
-\subsection*{Example story}
+\subsection*{Story and analogy}
+\textbf{Example story.}
 A candidate in a practice interview is asked for a function that returns the mean rating in a table. The candidate types in silence, and the interviewer cannot tell where help is needed. On a second attempt the candidate speaks while coding, names the detail that is missing and receives help with it. Use the story on slide 1 and return to it on slides 11, 12 and 20.
 
-\subsection*{Analogy}
+\textbf{Analogy.}
 A mock interview is a dress rehearsal.
 
 A rehearsal runs the whole performance while problems can still be fixed. A frozen moment or a skipped empty case in a mock round is a finding of this kind.
 
-\section{Teaching notes}
+\subsection*{Teaching notes}
 \begin{itemize}[nosep]
 \item For the worked mock on slides 7--9, play the candidate and let one volunteer read the question. Answers are that zero rows raise \texttt{ValueError} and that no rounding is done.
 \item Call minutes 2, 9 and 12 of every round. Stop coding at minute 9.
 \item Student interviewers tend to explain the solution. Point them to the numbered hints.
-\item A group of 4 shares the candidate role in round 3 and uses turns of about 2 minutes in Part 7.
+\item A group of 4 shares the candidate role in round 3 and uses turns of about 2 minutes in section 7.
 \end{itemize}
 
-\section{Answer key}
-\subsection*{Part 1}
-\begin{enumerate}[nosep]
-\item No written answer. The folder exists and the environment is active.
-\item No written answer. The file holds six rows.
-\item Any small table and count, such as three rows giving 3.
-\item \texttt{6}
-\item \texttt{['userId', 'movieId', 'rating', 'timestamp']}
-\end{enumerate}
-\begin{lstlisting}[language=Python]
-def row_count(ratings):
-    return len(ratings)
+\subsection*{Tooling fallback}
+\begin{notebox}
+A student whose laptop cannot run pandas pairs with a neighbor. If the room cannot run it, hold the rounds on paper and trace each test by hand against the six rows.
+\end{notebox}
 
-def column_names(ratings):
-    return list(ratings.columns)
-\end{lstlisting}
-\subsection*{Part 2}
-\begin{enumerate}[nosep]
-\item \texttt{6}, then \texttt{['userId', 'movieId', 'rating', 'timestamp']}.
-\end{enumerate}
+\section{Web sections}
+Each entry follows the order of the web page.
+
+\subsection*{Run It}
+\textbf{Students do.} Make the folder, activate the project environment and run the practice file. The commands are \texttt{mkdir \textasciitilde/mock}, \texttt{cd \textasciitilde/mock}, \texttt{source \textasciitilde/movie-stats/.venv/bin/activate} and \texttt{python3 practice.py}.
+
+\textbf{Expected output.} The practice file holds six invented rows, and no dataset is used.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{ModuleNotFoundError} or \texttt{No module named pytest}. Repeat the \texttt{source} command.
+\end{itemize}
+
+\subsection*{Candidate checklist and observer sheet}
+\textbf{Students do.} Read the checklist before each round. The observer logs minutes and comments with the round clock in the Demonstration.
+
+\textbf{Expected output.} A useful comment names a minute or a line, such as minute 1, asked about the empty table.
+
+\subsection*{1. Guided practice}
+\textbf{Students do.} Pairs type the six rows into \texttt{practice.py}, then take turns giving a spoken opening, writing \texttt{row\_count} and \texttt{column\_names}, and running the file.
+
+\textbf{Expected output.} \texttt{6}, then \texttt{['userId', 'movieId', 'rating', 'timestamp']}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What is a spoken opening?} Restate the task, ask a question, give a small example and say the plan before typing.
+\item \textit{Why say the example aloud?} It shows what correct means before the code runs.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item No output from \texttt{python3 practice.py}. No \texttt{print} call exists or the file is unsaved.
+\item \texttt{ModuleNotFoundError}. The environment is off.
+\item A student without a working \texttt{.venv} shares a partner's laptop and takes turns.
+\end{itemize}
+
+\subsection*{2. Checkpoint}
+\textbf{Students do.} Run \texttt{python3 practice.py} and copy both outputs.
+
+\textbf{Expected output.} \texttt{6}, then the list of four column names.
+
+\subsection*{3. Round 1}
+\textbf{Students do.} Member 1 is the candidate for \texttt{ratings\_per\_movie}, member 2 interviews from Packet 1 and member 3 observes. Call minutes 2, 9 and 12.
+
+\textbf{Expected output.} The counts 2, 1 and 3 for movies 10, 20 and 30. The counts add up to the number of rows, 6.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{May the interviewer give the answer?} No. Hints are given one at a time from the numbered list on the packet.
+\item \textit{What does \texttt{groupby} return?} A grouped table, and \texttt{size()} turns it into counts. Let the interviewer handle this with the hints.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A \texttt{KeyError} usually comes from a misspelled column name such as \texttt{movieID}.
+\item The candidate reads the packet. Keep the page closed.
+\end{itemize}
+
+\subsection*{4. Round 2}
+\textbf{Students do.} Member 2 is the candidate for \texttt{top\_movies} from Packet 2, member 3 interviews and member 1 observes.
+
+\textbf{Expected output.} Movie 30 with 3 before movie 10 with 2.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Which way does the sort run?} Largest first, with \texttt{ascending=False}.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item An ascending sort lists movie 20 first. A test catches it, and the candidate explains the wrong result.
+\end{itemize}
+
+\subsection*{5. Checkpoint}
+\textbf{Students do.} Read the feedback in silence and rerun the latest function.
+
+\textbf{Expected output.} Round 1 prints movie 10 with 2, movie 20 with 1 and movie 30 with 3. Round 2 prints movie 30 first. Member 3 sees the Section 1 output.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Movie 20 listed first in Round 2. Fix with \texttt{ascending=False}.
+\end{itemize}
+
+\subsection*{6. Round 3}
+\textbf{Students do.} Member 3 is the candidate for \texttt{mean\_rating} and three tests in \texttt{test\_practice.py}, run with \texttt{python -m pytest test\_practice.py}. Member 1 interviews from Packet 3 and member 2 observes.
+
+\textbf{Expected output.} A line reporting \texttt{3 passed}, followed by a run time. The results are 3.5, 4.0 and a \texttt{ValueError}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why raise an error for an empty table?} A returned zero would look like a real mean although no rating exists.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item The test file or a test function name does not start with \texttt{test\_}, so pytest finds none.
+\item The test file cannot import \texttt{practice}. Check with \texttt{pwd} that the terminal is in the \texttt{mock} folder.
+\item A call that raises \texttt{ValueError} left in \texttt{practice.py} stops the import. Delete that line.
+\end{itemize}
+
+\subsection*{7. Second attempt}
+\textbf{Students do.} Each student repeats the opening and the plan for the function from their own round, using one change from the feedback. A listener checks only that change. Then each writes the exit answers.
+
+\textbf{Expected output.} No terminal output. The exit answers name the change, whether it appeared, two ways out of a stuck moment, why a prediction comes first and one question for an interviewer.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What if the group has four?} The group shares the candidate role in round 3 and uses turns of about two minutes here.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A student who cannot name a change rereads the observer sheet.
+\end{itemize}
+
+\section{Interviewer reference}
 \subsection*{Observer sheet}
 Minutes and comments depend on the round. A useful comment names a minute or a line, such as ``minute 1, asked about the empty table.''
-\subsection*{Part 3}
-\begin{enumerate}[nosep]
-\item Any question that was asked, such as the type of the result or the empty table.
-\end{enumerate}
-\subsection*{Part 4}
-\begin{enumerate}[nosep]
-\item Any prediction from Packet 2, such as movie 30 with 3 before movie 10 with 2.
-\end{enumerate}
-\subsection*{Part 5}
-\begin{enumerate}[nosep]
-\item The line depends on the last \texttt{print} call. Member 2 sees the result of the last Round 2 test that was printed. Member 3 sees the list of column names.
-\item One concrete change or observation.
-\end{enumerate}
-\subsection*{Part 6}
-\begin{enumerate}[nosep]
-\item A line reporting \texttt{3 passed}, followed by a run time.
-\end{enumerate}
-\subsection*{Part 7}
-\begin{enumerate}[nosep]
-\item The change named in feedback.
-\item Whether it appeared, with the moment.
-\item Any two of saying what is unclear, working a tiny case, checking one line and asking for a hint.
-\item A prediction made first shows what correct means and keeps the output from being accepted just because it appeared.
-\item One example is ``What are you thinking right now?''
-\end{enumerate}
-\subsection*{Stretch item}
-The expected sum is 6.
-\begin{lstlisting}[language=Python]
-from practice import RATINGS, ratings_per_movie
-
-def test_ratings_per_movie_total():
-    assert ratings_per_movie(RATINGS).sum() == 6
-\end{lstlisting}
 
 \subsection*{Packet 1}
 \begin{lstlisting}[language=Python]
@@ -128,6 +195,7 @@ def ratings_per_movie(ratings):
     return ratings.groupby("movieId").size()
 \end{lstlisting}
 Results are the counts 2, 1 and 3 for movies 10, 20 and 30, then 3, then 0. Follow-up. The counts add up to the number of rows, 6.
+
 
 \subsection*{Packet 2}
 \begin{lstlisting}[language=Python]
@@ -137,6 +205,7 @@ def top_movies(ratings, n):
     return ordered.head(n)
 \end{lstlisting}
 Results are movie 30 with 3 then movie 10 with 2, then 3, then 0. Follow-up. The first test catches an ascending sort, which gives movie 20 and then movie 10.
+
 
 \subsection*{Packet 3}
 \begin{lstlisting}[language=Python]
@@ -162,20 +231,65 @@ def test_mean_rating_empty():
 \end{lstlisting}
 Results are 3.5, 4.0 and a \texttt{ValueError}, and pytest reports 3 passed. Follow-up. A returned zero would look like a real mean although no rating exists.
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item No output from \texttt{python3 practice.py} means that no \texttt{print} call exists or the file is unsaved.
-\item For \texttt{ModuleNotFoundError} or \texttt{No module named pytest}, repeat the \texttt{source} command.
-\item A \texttt{KeyError} usually comes from a misspelled column name such as \texttt{movieID}.
-\item An ascending sort in Packet 2 lists movie 20 first.
-\item A call that raises \texttt{ValueError} left in \texttt{practice.py} stops the import in the test file. Delete that line.
-\item If the test file cannot import \texttt{practice}, check with \texttt{pwd} that the terminal is in the \texttt{mock} folder.
-\end{itemize}
-\end{pitfall}
+\section{Answer key}
+\subsection*{Section 1}
+\begin{enumerate}[nosep]
+\item No written answer. The folder exists and the environment is active.
+\item No written answer. The file holds six rows.
+\item Any small table and count, such as three rows giving 3.
+\item \texttt{6}
+\item \texttt{['userId', 'movieId', 'rating', 'timestamp']}
+\end{enumerate}
+\begin{lstlisting}[language=Python]
+def row_count(ratings):
+    return len(ratings)
 
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose laptop cannot run pandas pairs with a neighbor. If the room cannot run it, hold the rounds on paper and trace each test by hand against the six rows.
-\end{notebox}
+def column_names(ratings):
+    return list(ratings.columns)
+\end{lstlisting}
+
+\subsection*{Section 2}
+\begin{enumerate}[nosep]
+\item \texttt{6}, then \texttt{['userId', 'movieId', 'rating', 'timestamp']}.
+\end{enumerate}
+
+\subsection*{Section 3}
+\begin{enumerate}[nosep]
+\item Any question that was asked, such as the type of the result or the empty table.
+\end{enumerate}
+
+\subsection*{Section 4}
+\begin{enumerate}[nosep]
+\item Any prediction from Packet 2, such as movie 30 with 3 before movie 10 with 2.
+\end{enumerate}
+
+\subsection*{Section 5}
+\begin{enumerate}[nosep]
+\item The line depends on the last \texttt{print} call. Member 2 sees the result of the last Round 2 test that was printed. Member 3 sees the list of column names.
+\item One concrete change or observation.
+\end{enumerate}
+
+\subsection*{Section 6}
+\begin{enumerate}[nosep]
+\item A line reporting \texttt{3 passed}, followed by a run time.
+\end{enumerate}
+
+\subsection*{Section 7}
+\begin{enumerate}[nosep]
+\item The change named in feedback.
+\item Whether it appeared, with the moment.
+\item Any two of saying what is unclear, working a tiny case, checking one line and asking for a hint.
+\item A prediction made first shows what correct means and keeps the output from being accepted just because it appeared.
+\item One example is ``What are you thinking right now?''
+\end{enumerate}
+
+\subsection*{Stretch item}
+The expected sum is 6.
+\begin{lstlisting}[language=Python]
+from practice import RATINGS, ratings_per_movie
+
+def test_ratings_per_movie_total():
+    assert ratings_per_movie(RATINGS).sum() == 6
+\end{lstlisting}
+
 \end{document}

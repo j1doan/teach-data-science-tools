@@ -17,78 +17,178 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/09\_docker\_containers.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w05-tue.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_5/tues-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_5/tues.pdf}, one per student, to take home.
-\item Ask students beforehand to install Docker Desktop, since the download in class competes for the wireless network. Check the installation steps for macOS, Windows with WSL2 and Linux \footnote{Source: \citeurl{docker2026_desktop_windows}; \citeurl{docker2026_desktop_mac}; \citeurl{docker2026_engine_install}}.
-\item On the instructor machine, run \texttt{docker run hello-world} and \texttt{docker run -it python} once.
-\item Before the meeting, remove the instructor copy of the \texttt{python} image with \texttt{docker rmi python} if the \texttt{pull} demonstration should show a download. Remove containers made from it first.
-\item Prepare a practice folder that holds only \texttt{hello.txt} for the mount demonstration.
-\item Remove any old container named \texttt{web} with \texttt{docker rm -f web}.
+\item Project the deck \texttt{slides/09\_docker\_containers.pdf}. Students open \texttt{web/w05-tue.html} beside the terminal and run every command on their own laptop.
+\item Ask students beforehand to install Docker Desktop, since the download in class competes for the wireless network. Check the installation steps for macOS, Windows with WSL2 and Linux\footnote{Source: \citeurl{docker2026_desktop_windows}; \citeurl{docker2026_desktop_mac}; \citeurl{docker2026_engine_install}}.
+\item On the instructor machine, run \texttt{docker run hello-world} and \texttt{docker run -it python} once. Remove the instructor copy of the \texttt{python} image with \texttt{docker rmi python} if the \texttt{pull} demonstration should show a download. Remove containers made from it first.
+\item Prepare a practice folder that holds only \texttt{hello.txt} for the mount demonstration, and remove any old container named \texttt{web} with \texttt{docker rm -f web}.
 \item Set up GitHub Codespaces for laptops that cannot run Docker\footnote{Source: \citeurl{github2026_codespaces}}.
+\item The optional cheat sheet \texttt{handouts/week\_5/tues.pdf} can go home with students. Nobody needs to print the web page.
+\item A student whose laptop cannot run Docker uses GitHub Codespaces or works beside a partner and alternates typing.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
+The slides alternate with the web page. At each Guided Practice, Checkpoint, Lab or Warm Up slide the lecturer names the section of \texttt{w05-tue}, students work, and the lecture resumes when every hand is up.
+
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--6 & 6 & Slides 1--3. Example story, term image, installation \\
-6--16 & 10 & Slide 4. Part 1, Docker install \\
-16--20 & 4 & Slide 5. Part 2, checkpoint \\
-20--28 & 8 & Slides 6--8. Analogy, term container, image list, \texttt{pull} demonstration \\
-28--37 & 9 & Slide 9. Part 3, images \\
-37--45 & 8 & Slides 10--12. Python in a container, two prompts, container list \\
-45--55 & 10 & Slide 13. Part 4, running containers \\
-55--63 & 8 & Slides 14--16. Cleanup demonstration, term mount, mount demonstration \\
-63--71 & 8 & Slide 17. Part 5, files in a container \\
-71--75 & 4 & Slide 18. Part 6, checkpoint \\
-75--87 & 12 & Slide 19. Part 7, guided practice \\
-87--90 & 3 & Slide 20. Recap and preview of Thursday \\
-\midrule
-Total & 90 & \\
+0--6 & Machine Differences, Docker Install & Lecture \\
+6--16 & Guided Practice & Section 1, Docker install \\
+16--20 & Checkpoint & Section 2, Checkpoint \\
+20--28 & Recipe and Meal, Image List & Lecture, then the \texttt{pull} demonstration \\
+28--37 & Guided Practice & Section 3, Images \\
+37--45 & Container Runs, Container List & Lecture \\
+45--55 & Guided Practice & Section 4, Running containers \\
+55--63 & Container Cleanup, Folder Mounts & Demonstration, stretch items on the page \\
+63--71 & Guided Practice & Section 5, Container files \\
+71--75 & Checkpoint & Section 6, Checkpoint \\
+75--87 & Guided Practice & Section 7, Guided practice \\
+87--90 & Recipe and Meal & Recap and preview of Thursday \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student runs a program successfully and sends it to a project partner, who gets an error. The student answers, ``Works on my machine.'' The code is the same, and the Python version, packages or operating system differ. Use the story on slides 1, 2 and 20.
+\section{Web sections}
+The page is the authority. Each entry below follows the page in order. Students check each section on the page with the button Check my answers, which marks every box and offers Show answer after a miss.
 
-\subsection*{Analogy}
-An image is a recipe, a container is the cooked meal.
+\subsection*{Run It}
+Students run \texttt{docker --version}, \texttt{docker run hello-world}, \texttt{docker run -it python} and \texttt{docker ps -a}.
 
-The recipe stays as written while each cooked meal is separate. Changing one meal changes neither the recipe nor the other meals.
+Expected output. The first command prints a \texttt{Docker version} line. The second prints \texttt{Hello from Docker!} and exits. Inside the Python container the prompt is \texttt{>{}>{}>}, and \texttt{exit()} leaves it. The last command lists stopped containers too.
 
-\section{Teaching notes}
+Questions students ask.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{docker --version}, \texttt{docker run hello-world}, \texttt{docker run -it python}, \texttt{docker ps} and \texttt{docker images}.
-\item The commands \texttt{docker pull}, \texttt{docker logs}, \texttt{docker stop}, \texttt{docker rm} and the \texttt{-v} mount are instructor demonstrations, with stretch items on the worksheet.
-\item Demonstration commands are below. Run the last one from the practice folder, then repeat it without the \texttt{-v} part.
+\item Q. Why does the Python version inside the container differ from the laptop? A. The container uses the Python of the image. The laptop Python plays no part.
 \end{itemize}
-\begin{lstlisting}
-docker pull python
-docker run -d --name web python python -u -m http.server
-docker logs web
-docker stop web
-docker rm web
-docker run -v "$(pwd):/work" python ls /work
-\end{lstlisting}
+
+\subsection*{1. Docker install, 10 minutes}
+Students do. Install Docker Desktop if it is missing, open it and run the two commands in a terminal. On Windows the Ubuntu terminal is the one to use.
+
+Expected output. A line starting with \texttt{Docker version}, then \texttt{Hello from Docker!} with an explanation. The first run downloads the image.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Do students need an account? A. No. The test image needs no sign-in.
+\item Q. Which download fits a Mac? A. The one that matches the processor, Apple chip or Intel.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Cannot connect to the daemon. Docker Desktop is not running. Open it and wait until it says it is running\footnote{Source: \citeurl{docker2026_desktop_wsl}}.
+\item \texttt{docker} not found in Ubuntu on Windows. Turn on WSL integration for the distribution in the Docker Desktop settings.
+\item Permission denied on Linux. Follow the official steps for running Docker as a regular user\footnote{Source: \citeurl{docker2026_linux_postinstall}}.
+\end{itemize}
+
+\subsection*{2. Checkpoint, 4 minutes}
+Students do. Students run \texttt{docker run hello-world} a second time in silence.
+
+Expected output. The same message, with no download lines.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why did nothing download? A. The image is already stored on the laptop.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Same daemon error as in section 1. Open Docker Desktop and repeat the command in the same terminal.
+\end{itemize}
+
+\subsection*{3. Images, 9 minutes}
+Students do. Students list images, run \texttt{hello-world} again, list again and sort recipes from meals.
+
+Expected output. One entry named \texttt{hello-world} before and after the second run, with a name, an identifier and a size.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why is there still one entry after two runs? A. A run makes a container. The image is stored once.
+\item Q. Is \texttt{docker images} the same as \texttt{docker ps}? A. No. The first lists stored images and the second lists containers.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{hello-wrld} typed by mistake. Docker cannot find the image. Fix the spelling and run again.
+\end{itemize}
+
+\subsection*{4. Running containers, 10 minutes}
+Students do. Two terminal windows. Window A runs \texttt{docker run -it python} and \texttt{2 + 2}. Window B runs \texttt{docker ps} before and after \texttt{exit()}, then \texttt{docker ps -a}.
+
+Expected output. A \texttt{Python 3} version line and \texttt{4} in window A. The first \texttt{docker ps} lists the \texttt{python} image. After the exit the list is empty, and \texttt{docker ps -a} shows a status that starts with \texttt{Exited}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What does \texttt{-it} do? A. It connects the keyboard and terminal to the program in the container.
+\item Q. Why does \texttt{docker ps} show nothing after \texttt{hello-world}? A. That program ended within moments, so nothing is running.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{SyntaxError} after typing \texttt{docker ps} at the \texttt{>{}>{}>} prompt. The line went to Python. Type \texttt{exit()} first or use the other window.
+\item \texttt{docker run python} returns at once. The option \texttt{-it} is missing.
+\end{itemize}
+
+\subsection*{5. Container files, 8 minutes}
+Students do. Students write \texttt{note.txt} in one Python container, exit, start a second container and write a prediction before checking.
+
+Expected output. \texttt{True} in the first container. The \texttt{write} line also prints \texttt{2}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why would the file be missing in the second container? A. Each run starts from the image, and the image never received the file.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A typo in the \texttt{open} line. Python reports it on the last line of the message. Retype the line.
+\item Both checks run in one container. The student skipped \texttt{exit()}.
+\end{itemize}
+
+\subsection*{6. Checkpoint, 4 minutes}
+Students do. In the new container students run the two check lines and exit.
+
+Expected output. \texttt{False}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. A student sees True. Is that wrong? A. The student most likely never left the first container. Type \texttt{exit()} and start again.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item True in the second container. Same cause. Check that the terminal prompt appeared before the new \texttt{docker run}.
+\end{itemize}
+
+\subsection*{7. Guided practice, 12 minutes}
+Students do. Students start Python in a container from memory, define \texttt{mean}, try \texttt{import pandas}, compare the Python versions and explain three commands to a partner.
+
+Expected output. \texttt{3.0} from the function, \texttt{ModuleNotFoundError: No module named 'pandas'}, and a version line inside the container that may differ from the laptop.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. The virtual environment has pandas. Why not the container? A. A container sees only what its image holds.
+\item Q. How could an image help in the story? A. Both people run the program from one image and share the Python version, packages and libraries.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item The function lines show three dots. An empty line ends the definition. This is normal.
+\end{itemize}
 
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item \texttt{Docker version} followed by numbers that differ between laptops.
 \item \texttt{Hello from Docker!}
 \item Blank if no error occurred.
 \end{enumerate}
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item No download, since the image is already on the laptop.
 \end{enumerate}
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item At least \texttt{hello-world}. Laptops used before may list more.
 \item One entry. A second run adds a container and no image.
@@ -96,7 +196,7 @@ docker run -v "$(pwd):/work" python ls /work
 \item An image is the stored file, and a container is one running copy of it.
 \item Any one of Python version, installed packages, package versions or operating system.
 \end{enumerate}
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item A version line starting with \texttt{Python 3}. The output of \texttt{2 + 2} is \texttt{4}.
 \item \texttt{python}
@@ -105,17 +205,17 @@ docker run -v "$(pwd):/work" python ls /work
 \item It connects the keyboard and terminal to the program in the container.
 \item The line went to Python. Type \texttt{exit()} or use the other window.
 \end{enumerate}
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item \texttt{True}. The \texttt{write} line also prints \texttt{2}, the number of characters.
 \item No written answer.
 \item It does not exist, since the new container starts from the image, which never received the file.
 \end{enumerate}
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{False}
 \end{enumerate}
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item \texttt{docker run -it python}
 \item \texttt{3.0}
@@ -126,22 +226,6 @@ docker run -v "$(pwd):/work" python ls /work
 \end{enumerate}
 
 \subsection*{Stretch items}
-The mount command prints \texttt{hello.txt} and any other file in the folder. After \texttt{docker rm web}, the list under \texttt{-a} holds no entry named \texttt{web}.
+The mount demonstration and the background container are stretch items on the page and carry no check. The mount command prints \texttt{hello.txt} and any other file in the folder. After \texttt{docker rm web}, the list under \texttt{-a} holds no entry named \texttt{web}. A name conflict for \texttt{web} calls for \texttt{docker rm -f web}.
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For a message that Docker cannot connect to the daemon, open Docker Desktop and wait until it is running.
-\item For \texttt{docker} not found in Ubuntu on Windows, turn on WSL integration in the Docker Desktop settings \footnote{Source: \citeurl{docker2026_desktop_wsl}}.
-\item For a permission error on Linux, follow the official instructions for running Docker as a regular user \footnote{Source: \citeurl{docker2026_linux_postinstall}}.
-\item A \texttt{SyntaxError} at the Python prompt after a \texttt{docker} command calls for \texttt{exit()} first.
-\item \texttt{docker run python} without \texttt{-it} returns at once. Add the option.
-\item A name conflict for \texttt{web} calls for \texttt{docker rm -f web}.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student whose laptop cannot run Docker uses GitHub Codespaces\footnote{Source: \citeurl{github2026_codespaces}} or works beside a partner and alternates typing.
-\end{notebox}
 \end{document}

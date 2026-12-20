@@ -17,48 +17,47 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/16\_final\_submission.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w08-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_8/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_8/thurs.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/16\_final\_submission.pdf}. The deck alternates lecture with pauses, and each pause names a section of the web page.
+\item Each student opens \texttt{web/w08-thu.html} on the laptop and keeps it beside the terminal. The page holds the commands, the questions and a \textit{Check my answers} button for each section, so no question sheet is printed.
+\item The cheat sheet \texttt{handouts/week\_8/thurs.pdf} is an optional take-home.
 \item Keep the partner pairs and repository access from Tuesday.
 \item Rehearse a rejected push and \texttt{git pull --no-rebase} on a demonstration repository.
 \item Rehearse GitHub sign-in from the terminal.
 \item Check the room network for pushes, clones and installs.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{lXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--6 & 6 & Slides 1--3. Example story, analogy, order of fixes \\
-6--12 & 6 & Slide 4. Part 1, ordered breakage list \\
-12--22 & 10 & Slides 5--9. Fix cycle, commands, common fixes \\
-22--36 & 14 & Slide 10. Part 2, first fix \\
-36--39 & 3 & Slide 11. Part 3, checkpoint \\
-39--53 & 14 & Slide 12. Part 4, remaining fixes \\
-53--57 & 4 & Slides 13--14. Second fresh clone \\
-57--70 & 13 & Slide 15. Part 5, second clone with the partner \\
-70--73 & 3 & Slide 16. Part 6, checkpoint \\
-73--77 & 4 & Slides 17--18. Final layout and excluded files \\
-77--87 & 10 & Slide 19. Part 7, final submission \\
-87--90 & 3 & Slide 20. Recap \\
+1--6 & Slides 1--3. Save Point, Breakage List & Lecture \\
+6--12 & Slide 4. Guided Practice & Section 1, Breakage order \\
+12--22 & Slides 5--9. Fix Cycle, Common Fixes & Lecture \\
+22--36 & Slide 10. Lab & Section 2, First fix \\
+36--39 & Slide 11. Checkpoint & Section 3, Checkpoint \\
+39--53 & Slide 12. Lab & Section 4, Remaining fixes \\
+53--57 & Slides 13--14. Recheck Clone & Lecture \\
+57--70 & Slide 15. Guided Practice & Section 5, Second clone \\
+70--73 & Slide 16. Checkpoint & Section 6, Checkpoint \\
+73--77 & Slides 17--18. Final Layout & Lecture \\
+77--87 & Slide 19. Lab & Section 7, Final submission \\
+87--90 & Slide 20. Save Point & Lecture \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
+\subsection*{Story and analogy}
+\textbf{Example story.}
 A player saves before closing the game. After a long session the player walks to a save point, saves, waits for the confirmation and closes the game. The next day starts from that place. Without the save, the evening is repeated. Use the story on slide 1 and return to it on slide 20.
 
-\subsection*{Analogy}
+\textbf{Analogy.}
 Game save point.
 
 A commit is the recorded moment. \texttt{git push} uploads the commits, so a lost laptop does not take them along.
 
-\section{Teaching notes}
+\subsection*{Teaching notes}
 \begin{itemize}[nosep]
 \item The student workflow is \texttt{git status}, \texttt{git diff}, \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}.
 \item Students fix their own project only. Check \texttt{pwd} when a student works near the partner folder.
@@ -67,38 +66,167 @@ A commit is the recorded moment. \texttt{git push} uploads the commits, so a los
 \item An absent partner is replaced by a second clone of the student's own repository.
 \end{itemize}
 
+\subsection*{Tooling fallback}
+\begin{notebox}
+A student who cannot push edits and commits locally, records the error in \texttt{NOTES.md} and pushes after sign-in is repaired in office time or with the instructor after class.
+\end{notebox}
+
+\section{Web sections}
+Each entry follows the order of the web page.
+
+\subsection*{Run It}
+\textbf{Students do.} Type the five commands in their own \texttt{movie-stats} folder after each fix, and read the output on their own screen.
+
+\textbf{Expected output.} \texttt{git diff} shows the lines added to \texttt{README.md}. The push ends with \texttt{main -> main}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why run \texttt{git diff} before \texttt{git add .}?} It shows what changed, so a stray file or a secret is seen before it is saved.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{git restore FILE} discards uncommitted edits to that file. Have the student read \texttt{git diff} first.
+\end{itemize}
+
+\subsection*{1. Breakage order}
+\textbf{Students do.} Check with \texttt{pwd} that the terminal is in their own \texttt{movie-stats} folder, open \texttt{NOTES.md} and number the entries in the order a new reader meets them.
+
+\textbf{Expected output.} A table of up to five entries, with a file where each fix belongs. No terminal output apart from \texttt{pwd}.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Edits inside the \texttt{partner} folder. Check \texttt{pwd}.
+\item An empty list. Compare the README with the commands for setup, program, tests, image and queries, since a missing command is an entry.
+\end{itemize}
+
+\subsection*{2. First fix}
+\textbf{Students do.} Fix the first entry, rerun the command that failed, then run \texttt{git status}, \texttt{git diff}, \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}.
+
+\textbf{Expected output.} The push prints a line with two commit identifiers followed by \texttt{main -> main}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What makes a good commit message?} A message that states the change, such as \texttt{Add setup steps to README}.
+\item \textit{How is a missing package added?} With the environment active, run \texttt{pip install} for it, then \texttt{pip freeze > requirements.txt}.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A rejected push. Run \texttt{git pull --no-rebase}, save and close the editor if it opens, and push again. Sit with the student if Git reports a conflict.
+\item A \texttt{requirements.txt} full of unrelated packages was frozen outside the virtual environment. Activate \texttt{.venv} and freeze again.
+\item Data or a secret key already committed. An ignore rule does not remove it. Stop the push if it has not happened. A pushed key must be cancelled and replaced.
+\item A sign-in failure calls for the Week 3 sign-in step again.
+\end{itemize}
+
+\subsection*{3. Checkpoint}
+\textbf{Students do.} Run \texttt{git status} and refresh the repository page on GitHub.
+
+\textbf{Expected output.} \texttt{Your branch is up to date with 'origin/main'.} on the second line, and the newest commit message on the page.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item \texttt{Your branch is ahead of 'origin/main'} means a commit has not been pushed. Run \texttt{git push}.
+\item Files still listed as changed. Add and commit first.
+\end{itemize}
+
+\subsection*{4. Remaining fixes}
+\textbf{Students do.} Fix the remaining entries in order with one commit and one push each, mark each entry in \texttt{NOTES.md} as fixed, open or caused by the other laptop, and read the README from the top.
+
+\textbf{Expected output.} Every entry in \texttt{NOTES.md} carries a mark. The student names one sentence that was rewritten.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What if a fix will not work?} Copy the full error into the entry, mark it open and move on. The submission records open entries in \texttt{NOTES.md}.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Vague messages such as \texttt{fix} or \texttt{update}. Ask for a message that states the change.
+\end{itemize}
+
+\subsection*{5. Second clone}
+\textbf{Students do.} Clone the partner's repository into \texttt{check2}, follow the new README and fill the four result rows. The owner fixes any remaining breakage, pushes, and the partner runs \texttt{git pull} inside \texttt{check2}.
+
+\textbf{Expected output.} A working project prints \texttt{rows: 100836} first, reports no test failure, prints the same three lines from the image and prints rows under each query.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{Why a second clone?} A fresh folder shows whether the fixes live in GitHub or only on the owner's laptop.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Commands run in the older clone and not in \texttt{check2}.
+\item \texttt{ModuleNotFoundError} in a new terminal. Run \texttt{source .venv/bin/activate} inside \texttt{check2}.
+\item A slow image build. Do the database steps in a second terminal with the environment active.
+\end{itemize}
+
+\subsection*{6. Checkpoint}
+\textbf{Students do.} Run the program inside \texttt{check2} with its environment active and copy the first line.
+
+\textbf{Expected output.} \texttt{rows: 100836}.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A package missing from the requirements file. The owner updates it, commits and pushes, and the partner pulls and installs again.
+\end{itemize}
+
+\subsection*{7. Final submission}
+\textbf{Students do.} Run the tests, restart and run all cells in \texttt{explore.ipynb}, clear the outputs and save, push, tick the file checklist on the GitHub page and copy the newest line of \texttt{git log --oneline}.
+
+\textbf{Expected output.} A tests line that reports passed tests and no failure, and a newest commit line that shows \texttt{(HEAD -> main, origin/main)}. All fourteen checklist items are present, and \texttt{data/}, \texttt{.venv/}, \texttt{.env} and \texttt{movies.db} are absent.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What does \texttt{git push} add to \texttt{git commit}?} The commit is recorded on the laptop, and the push uploads it to GitHub.
+\item \textit{A fix works here and fails in a second clone. Why?} An unpushed commit, an ignored or uncommitted file, or a package installed only on the owner's laptop.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Word \texttt{ahead} in \texttt{git status}, or uncommitted notes.
+\item Data files on the GitHub page. Remove them from Git and add them to \texttt{.gitignore}.
+\end{itemize}
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 Entries vary. The order runs from clone to setup, program, tests, image and queries. Fixes belong in \texttt{README.md}, \texttt{requirements.txt}, \texttt{.gitignore}, an uncommitted file or the code.
 
-\subsection*{Part 2}
+
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item A message that states the change, such as \texttt{Add setup steps to README}.
 \item A line with two commit identifiers followed by \texttt{main -> main}.
 \end{enumerate}
 
-\subsection*{Part 3}
+
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item \texttt{Your branch is up to date with 'origin/main'.}
 \item The student's newest commit message.
 \end{enumerate}
 
-\subsection*{Part 4}
+
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer. Every entry in \texttt{NOTES.md} carries a mark.
 \item Any sentence the student rewrote, such as a vague install instruction replaced by commands.
 \end{enumerate}
 
-\subsection*{Part 5}
+
+\subsection*{Section 5}
 Results vary. A working project prints \texttt{rows: 100836} first, reports no test failure, prints the same three lines from the image and prints rows under each query. A remaining breakage has all four fields.
 
-\subsection*{Part 6}
+
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{rows: 100836}
 \end{enumerate}
 
-\subsection*{Part 7}
+
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item A line that reports passed tests and no failure. A project with the eight required tests reports \texttt{8 passed}.
 \item No written answer. Outputs are cleared and the notebook is saved.
@@ -110,23 +238,8 @@ Results vary. A working project prints \texttt{rows: 100836} first, reports no t
 \item The commit is recorded on the laptop, and the push uploads it to GitHub.
 \end{enumerate}
 
+
 \subsection*{Stretch item}
 One example is a sentence saying that the program prints three lines and that the first is \texttt{rows: 100836}.
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item \texttt{Your branch is ahead of 'origin/main'} means a commit has not been pushed. Run \texttt{git push}.
-\item For a rejected push, run \texttt{git pull --no-rebase}, save and close the editor if it opens, and push again. Sit with the student if Git reports a conflict.
-\item A sign-in failure calls for the Week 3 sign-in step again.
-\item A \texttt{requirements.txt} full of unrelated packages was frozen outside the virtual environment. Activate \texttt{.venv} and run \texttt{pip freeze > requirements.txt} again.
-\item If data or a secret key is already committed, an ignore rule does not remove it. Stop the push if it has not happened. A pushed key must be cancelled and replaced.
-\item \texttt{git restore FILE} discards uncommitted edits to that file. Have the student read \texttt{git diff} first.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student who cannot push edits and commits locally, records the error in \texttt{NOTES.md} and pushes after sign-in is repaired in office time or with the instructor after class.
-\end{notebox}
 \end{document}

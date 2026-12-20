@@ -17,45 +17,43 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/18\_behavioral\_explaining.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w09-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_9/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_9/thurs.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/18\_behavioral\_explaining.pdf}. The deck alternates lecture with pauses, and each pause names a section of the web page.
+\item Each student opens \texttt{web/w09-thu.html} on the laptop and keeps it beside the terminal. The page holds the commands, the questions and a \textit{Check my answers} button for each section, so no question sheet is printed.
+\item The cheat sheet \texttt{handouts/week\_9/thurs.pdf} is an optional take-home.
 \item Open the reference \texttt{stats.py} and \texttt{top\_movies.py} in a large font.
 \item Arrange chairs for groups of three and keep a visible timer.
 \item No installs or data files are needed.
 \end{itemize}
 
-\section{Timing}
-\begin{tabularx}{\linewidth}{llX}
+\subsection*{Timeline}
+\begin{tabularx}{\linewidth}{lXl}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--11 & 11 & Slides 1--5. Example story, questions, STAR, analogy, time target \\
-11--18 & 7 & Slides 6--8. Debugger hunt as an example, action statements \\
-18--24 & 6 & Slide 9. Part 1, STAR parts \\
-24--34 & 10 & Slide 10. Part 2, story draft \\
-34--37 & 3 & Slide 11. Part 3, checkpoint \\
-37--49 & 12 & Slides 12--16. Layers, code narration, unknown answers \\
-49--61 & 12 & Slide 17. Part 4, technical explanation \\
-61--64 & 3 & Slide 18. Part 5, checkpoint \\
-64--87 & 23 & Slide 19. Part 6, interview rounds \\
-87--90 & 3 & Slide 20. Recap and preview of Week 10 \\
+1--18 & Slides 1--8. Behavioral Questions, STAR Story, Debugger Hunt, Action Statements & Lecture \\
+18--24 & Slide 9. Guided Practice & Section 1, STAR parts \\
+24--34 & Slide 10. Guided Practice & Section 2, Story draft \\
+34--37 & Slide 11. Checkpoint & Section 3, Checkpoint \\
+37--49 & Slides 12--16. Layered Explanation, Code Narration, Unknown Answers & Lecture \\
+49--61 & Slide 17. Guided Practice & Section 4, Technical explanation \\
+61--64 & Slide 18. Checkpoint & Section 5, Checkpoint \\
+64--87 & Slide 19. Lab & Section 6, Lab \\
+87--90 & Slide 20. STAR Story & Lecture \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
+\subsection*{Story and analogy}
+\textbf{Example story.}
 A student answers \textit{tell me about a bug} with the Week 2 debugger hunt. The top movie list in \texttt{top\_movies.py} was wrong, a breakpoint showed the smallest counts first, and one changed argument fixed the sort. Use the story on slide 1 and return to it on slides 6, 7 and 20.
 
-\subsection*{Analogy}
+\textbf{Analogy.}
 STAR is a short story with a beginning, middle and end.
 
 Situation and task form the beginning, the actions form the middle, and the result is the end.
 
-\section{Teaching notes}
+\subsection*{Teaching notes}
 \begin{itemize}[nosep]
 \item Stories must be true. A student whose hunt went differently tells that version. Nobody has to share a private story.
 \item The bug is on the \texttt{sort\_values} line, line 9 of the reference \texttt{top\_movies.py} and line 8 of the student copy.
@@ -63,15 +61,117 @@ Situation and task form the beginning, the actions form the middle, and the resu
 \item The remarks on listener types, second tries and forgotten pauses describe practice in this course.
 \end{itemize}
 
+\subsection*{Tooling fallback}
+\begin{notebox}
+Without a projector, draw the four STAR boxes on the board. In very small groups, drop the observer role. A student who prefers not to speak in a group works with the instructor.
+\end{notebox}
+
+\section{Web sections}
+Each entry follows the order of the web page.
+
+\subsection*{Run It}
+\textbf{Students do.} Open the reference \texttt{top\_movies.py} on the screen beside the page. No command runs on this meeting, and the laptop can stay closed until the first section.
+
+\textbf{Expected output.} The bug is on the \texttt{sort\_values} line, line 9 of the reference file and line 8 of the student copy.
+
+\subsection*{1. STAR parts}
+\textbf{Students do.} Label five sentences of the debugger hunt with S, T, A or R and rewrite two vague sentences so that each shows one action.
+
+\textbf{Expected output.} The labels run R, S, A, T, A in the order of the page.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What is the difference between task and action?} The task is the goal, and the actions are the steps.
+\item \textit{May a rewrite give a percentage?} Only one that was observed. Redirect invented percentages.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item Task and action swapped.
+\item A rewrite with no verb. Keep asking which part the student did.
+\end{itemize}
+
+\subsection*{2. Story draft}
+\textbf{Students do.} Pick a true event and write one line each for situation, task, action and result, with two or three steps under action, then a likely follow-up question and its answer.
+
+\textbf{Expected output.} Example from the debugger hunt. The task was to find why the most rated movies were wrong. The action set a breakpoint after the sort and changed \texttt{ascending=True} to \texttt{ascending=False}. The result was the largest counts first. Other true stories are equally correct.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What if there is no story?} Suggest the debugger hunt, a failed test or a Docker error from the student's own work. Nobody has to share a private story.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A long setup. Ask for two sentences.
+\item A story told only in the plural. Ask which part was the student's.
+\item A missing ending. Ask what was different afterward.
+\end{itemize}
+
+\subsection*{3. Checkpoint}
+\textbf{Students do.} Reread the draft and copy the result line.
+
+\textbf{Expected output.} A result that says what changed, such as a passing test or a corrected line.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A result such as it was a good experience. Ask what was true afterward.
+\end{itemize}
+
+\subsection*{4. Technical explanation}
+\textbf{Students do.} Write a one-sentence and a thirty-second version of \texttt{movie-stats}, say them to a partner who restates them, narrate \texttt{mean\_rating} with goal, blocks, small input and edge case, and answer one difficult question with the four moves.
+
+\textbf{Expected output.} One sentence, such as that \texttt{movie-stats} reports statistics on movie ratings. For \texttt{mean\_rating}, three ratings give 4.0, and zero rows raise \texttt{ValueError} with the message \texttt{no ratings}.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What if a question cannot be answered?} State a belief, say what is not known and name the check. A database index is one example.
+\item \textit{Should the explanation list every tool?} No. Add Docker, DSMLP or SQLite only if the student did them.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A tool list with no purpose. Ask what the program does.
+\item Symbol-by-symbol reading of code. Ask for the goal first.
+\item Claims about parts the student never built.
+\end{itemize}
+
+\subsection*{5. Checkpoint}
+\textbf{Students do.} Compare the partner's restatement with the student's own sentence.
+
+\textbf{Expected output.} A restatement with the same purpose. Different words are fine.
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A restatement that only names a tool. Put the purpose first and keep tool names for the thirty-second version.
+\end{itemize}
+
+\subsection*{6. Lab, interview rounds}
+\textbf{Students do.} In groups of three with a candidate, an interviewer and an observer, run three rounds of seven minutes with rotating roles. The observer gives one thing to keep and one to change, and each student writes a revised line.
+
+\textbf{Expected output.} No terminal output. Each round holds a STAR story, a follow-up, a project explanation and feedback.
+
+\textbf{Questions students ask}
+\begin{itemize}[nosep]
+\item \textit{What does a group of four do?} The extra student shares the observer role. A pair drops the observer.
+\end{itemize}
+
+\textbf{Common errors}
+\begin{itemize}[nosep]
+\item A round with no follow-up. The interviewer asks what happened at the end.
+\item A student who prefers not to speak in a group works with the instructor.
+\end{itemize}
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item In order R, S, A, T, A.
-\item Example, \textit{I read the traceback, added a check for empty input, and the script finished.} The event must be true for the student.
-\item Example, \textit{I wrote a test for a table with zero rows, and it passed.}
+\item Example, \textit{Read the traceback, added a check for empty input, and the script finished.} The event must be true for the student.
+\item Example, \textit{Wrote a test for a table with zero rows, and it passed.}
 \end{enumerate}
 
-\subsection*{Part 2}
+
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item A course exercise supplied \texttt{top\_movies.py} with a planted bug.
 \item Find why the list of most rated movies was wrong.
@@ -81,12 +181,14 @@ Situation and task form the beginning, the actions form the middle, and the resu
 \end{enumerate}
 Other true stories are equally correct.
 
-\subsection*{Part 3}
+
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item Example, the top list is now correct.
 \end{enumerate}
 
-\subsection*{Part 4}
+
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item \texttt{movie-stats} reports statistics on movie ratings.
 \item Python and pandas read a ratings file, the program prints row count, columns and mean, and pytest checks the functions. Add Docker, DSMLP or SQLite only if done.
@@ -95,12 +197,14 @@ Other true stories are equally correct.
 \item Example, a database index. The student states a belief that it speeds lookups, says no index was built, and names the SQLite documentation as the check.
 \end{enumerate}
 
-\subsection*{Part 5}
+
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item Any stated difference, or none.
 \end{enumerate}
 
-\subsection*{Part 6}
+
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item Yes or no, from the round observed.
 \item A verb such as set, compared or changed.
@@ -111,22 +215,8 @@ Other true stories are equally correct.
 \item A revised line that addresses item 6.
 \end{enumerate}
 
+
 \subsection*{Stretch item}
-Example, \textit{I am a first-year data science student. I built a program that reports statistics on movie ratings. I want to practice that kind of work on a team.}
+Example, \textit{A first-year data science student built a program that reports statistics on movie ratings and wants to practice that kind of work on a team.}
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item Task and action get swapped. The task is the goal, and the actions are the steps.
-\item For a long setup, ask for two sentences.
-\item For a story told only as \textit{we}, ask which part was the student's.
-\item For a missing ending, ask what was different afterward.
-\item For a list of tool names, ask what the program does.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Fallback}
-\begin{notebox}
-Without a projector, draw the four STAR boxes on the board. In very small groups, drop the observer role. A student who prefers not to speak in a group works with the instructor.
-\end{notebox}
 \end{document}

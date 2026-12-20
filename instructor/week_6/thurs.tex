@@ -17,71 +17,208 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
 
-\section{Room preparation}
+\section{Before class}
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/12\_dsmlp\_jobs.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w06-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_6/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_6/thurs.pdf}, one per student, to take home.
+\item Project the deck \texttt{slides/12\_dsmlp\_jobs.pdf}. Students open \texttt{web/w06-thu.html} beside the terminal and run every command on their own laptop.
 \item Confirm the DSMLP host name, the launch command and the CPU and memory options, and write them on the board.
 \item Confirm the default container image, its Python version, that both \texttt{python} and \texttt{python3} run, and that pandas is installed. Prepare and test a fix if pandas is missing.
-\item Confirm that the DSMLP home folder is visible inside the container.
-\item Rehearse the full order of \texttt{ssh}, \texttt{tmux}, launch, run, detach, log out and attach. Confirm that the container survives the disconnect, and note idle and time limits.
-\item Confirm limits on simultaneous containers per student.
-\item Rehearse \texttt{git pull} with GitHub sign-in from DSMLP.
-\item Keep a finished \texttt{job\_output.txt} from the rehearsal for demonstration.
+\item Confirm that the DSMLP home folder is visible inside the container, and note limits on simultaneous containers per student.
+\item Rehearse the full order of \texttt{ssh}, \texttt{tmux}, launch, run, detach, log out and attach. Confirm that the container survives the disconnect, and note idle and time limits. Rehearse \texttt{git pull} with GitHub sign-in from DSMLP.
+\item Keep a finished \texttt{job\_output.txt} from the rehearsal for demonstration. The optional cheat sheet \texttt{handouts/week\_6/thurs.pdf} can go home with students.
+\item If launches fail for the whole room, demonstrate the container steps once, or show the rehearsal output. Students can still run \texttt{long\_job.py} in \texttt{tmux} on the login machine if DSMLP rules allow it, and repeat the container run later. Every long job has to start by minute 60.
 \end{itemize}
 
-\section{Timing}
+\subsection*{Timeline}
+The slides alternate with the web page. At each Guided Practice, Checkpoint, Lab or Warm Up slide the lecturer names the section of \texttt{w06-thu}, students work, and the lecture resumes when every hand is up.
+
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, warm up \\
-10--19 & 9 & Slides 2--5. Example story, terms, launch, resources \\
-19--28 & 9 & Slide 6. Part 2, container launch \\
-28--31 & 3 & Slide 7. Running \texttt{stats.py} \\
-31--37 & 6 & Slide 8. Part 3, program in the container \\
-37--40 & 3 & Slide 9. Part 4, checkpoint \\
-40--44 & 4 & Slides 10--11. \texttt{long\_job.py} and \texttt{git pull} \\
-44--50 & 6 & Slide 12. Part 5, long job file \\
-50--55 & 5 & Slides 13--14. Analogy and procedure \\
-55--60 & 5 & Slide 15. Part 6, job in tmux \\
-60--62 & 2 & Slide 16. Output copies \\
-62--75 & 13 & Slide 17. Part 7, first lab part \\
-75--78 & 3 & Slide 18. Part 8, checkpoint \\
-78--87 & 9 & Slide 19. Part 9, second lab part \\
-87--90 & 3 & Slide 20. Recap \\
+0--1 & Title, Announcements & Welcome \\
+1--10 & Warm Up & Section 1, Warm up \\
+10--19 & Dinner Job, DSMLP Containers & Lecture \\
+19--28 & Guided Practice & Section 2, Container launch \\
+28--31 & Container Run & Lecture \\
+31--37 & Guided Practice & Section 3, Container run \\
+37--40 & Checkpoint & Section 4, Checkpoint \\
+40--44 & Long Job & Lecture \\
+44--50 & Guided Practice & Section 5, Long job \\
+50--55 & Long Job & Lecture, procedure \\
+55--60 & Guided Practice & Section 6, tmux job \\
+60--62 & Output Copies & Lecture \\
+62--75 & Lab & Section 7, First lab \\
+75--78 & Checkpoint & Section 8, Checkpoint \\
+78--87 & Lab & Section 9, Second lab \\
+87--90 & Dinner Job & Recap \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student starts a job, leaves for dinner and returns to a finished file. Use the story on slide 2 and return to it on slide 20.
+\section{Web sections}
+The page is the authority. Each entry below follows the page in order. Students check each section on the page with the button Check my answers, which marks every box and offers Show answer after a miss.
 
-\subsection*{Analogy}
-Laundry that keeps running
+\subsection*{Run It}
+Students run \texttt{ssh USERNAME@HOST}, \texttt{tmux new -s job}, the launch command from the board and \texttt{python3 long\_job.py > job\_output.txt}.
 
-The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and the clean laundry is \texttt{job\_output.txt}.
+Expected output. The launch changes the prompt to the container. After detaching, \texttt{tmux ls} still lists the session. The job prints no prompt for about ten minutes.
 
-\section{Teaching notes}
+Questions students ask.
 \begin{itemize}[nosep]
-\item The student workflow is \texttt{ssh}, \texttt{tmux}, the launch command, the Python command and \texttt{scp}.
-\item The own image and Jupyter on DSMLP are not taught.
-\item Every long job has to start by minute 60. A job started later than minute 65 does not finish before the checkpoint.
-\item \texttt{long\_job.py} matches the reference file in \texttt{instructor/movie-stats/week6}.
-\item The mean rating is not stated here. Compare each container result with the same program on the laptop.
+\item Q. Why start tmux before the launch command? A. The session holds the container. If the connection drops, the container keeps running.
+\end{itemize}
+
+\subsection*{1. Warm up, 10 minutes}
+Students do. Three ungraded questions about Tuesday, answered with the laptop closed and compared with a neighbor.
+
+Expected output. The login is \texttt{ssh USERNAME@HOST}. The copy is \texttt{scp -r data USERNAME@HOST:movie-stats/} typed on the laptop. The keys are Ctrl-b, then d, and \texttt{tmux attach -t job} returns.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. On which computer is \texttt{scp} typed? A. On the laptop.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{scp} inside the SSH session. It cannot reach the laptop.
+\item Detaching confused with \texttt{exit}. \texttt{exit} ends the session. The keys detach.
+\end{itemize}
+
+\subsection*{2. Container launch, 9 minutes}
+Students do. Students log in, run the launch command from the board, change into \texttt{movie-stats}, list the files and leave with \texttt{exit} twice.
+
+Expected output. A changed prompt after the launch. The listing includes the \texttt{data} folder. After the first \texttt{exit} the login machine answers.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. How many CPU cores and how much memory does the launch request? A. The numbers in the launch options on the board.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{command not found} for the launch command. It was typed on the laptop or misspelled.
+\item Refused or long-waiting launch. Report the message to the instructor.
+\item Several launches stacked. Leave each with \texttt{exit}.
+\end{itemize}
+
+\subsection*{3. Container run, 6 minutes}
+Students do. Students launch and run \texttt{python stats.py data/ratings.csv} inside \texttt{movie-stats}.
+
+Expected output. Three lines, \texttt{rows: 100836}, the four column names and a mean that matches the laptop.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Are the values the same as on the laptop? A. Yes. Compare with the same program on the laptop.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{No module named pandas}. Python could not locate pandas\footnote{Source: \citeurl{python2026_module_not_found}}. Demonstrate the rehearsed fix.
+\item Missing \texttt{data/ratings.csv}. Wrong folder or an unfinished copy from Tuesday.
+\end{itemize}
+
+\subsection*{4. Checkpoint, 3 minutes}
+Students do. Students read the row count printed in the container.
+
+Expected output. A row count of 100836.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. A message says the file does not exist. A. The terminal is outside \texttt{movie-stats}, or the \texttt{data} folder never got copied. Run \texttt{pwd} and \texttt{ls data}.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A file not found message. Run \texttt{cd \textasciitilde/movie-stats} or repeat the copy from the laptop.
+\end{itemize}
+
+\subsection*{5. Long job, 6 minutes}
+Students do. Students create \texttt{week6/long\_job.py} on the laptop, add, commit and push, then pull on DSMLP and confirm with \texttt{ls week6}.
+
+Expected output. \texttt{ls week6} lists \texttt{long\_job.py}. A finished run prints 20 lines about 9 minutes 30 seconds apart.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why \texttt{flush=True}? A. Each line reaches the output file at once, so a returning student sees how far the job went.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item \texttt{Already up to date} with no \texttt{week6} folder. The push from the laptop is missing.
+\item Pull typed on the laptop. Type it on the DSMLP login machine.
+\item Wrong indentation. Check the lines under the loop and under the condition.
+\end{itemize}
+
+\subsection*{6. tmux job, 5 minutes}
+Students do. Students start \texttt{tmux}, launch, save the \texttt{stats.py} output, start the long job, detach and exit.
+
+Expected output. \texttt{stats\_output.txt} holds three lines. The long job shows no prompt. Detaching prints the detached message.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What does the sign \texttt{>} do? A. It sends printed text into a file and replaces an existing file of that name.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Ctrl-c on the waiting screen. It stops the job. Run the last command again.
+\end{itemize}
+
+\subsection*{7. First lab, 13 minutes}
+Students do. Students copy \texttt{stats\_output.txt} to the laptop, add the long job command to \texttt{README.md} and answer the written items. After ten minutes they attach and run \texttt{cat job\_output.txt}.
+
+Expected output. \texttt{stats\_output.txt} appears in \texttt{week6} on the laptop. The prompt has returned inside the session.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. Why start tmux before the launch command? A. The container then survives a lost connection.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Empty or short output file with a returned prompt. The job was interrupted or the session ended. Start it again.
+\item \texttt{no sessions} after reconnecting. The student may be on another login machine\footnote{Source: \citeurl{tmux2026_getting_started}}.
+\end{itemize}
+
+\subsection*{8. Checkpoint, 3 minutes}
+Students do. Students count the lines of \texttt{job\_output.txt} and note the first and last times.
+
+Expected output. 20 lines. The first and last time are 9 minutes 30 seconds apart, possibly a second or so more.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. The job is not finished. A. Without a returned prompt the job is still running. Wait.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item Fewer than 20 lines with a returned prompt. Restart the session, container and job, and finish the copy after the meeting.
+\end{itemize}
+
+\subsection*{9. Second lab, 9 minutes}
+Students do. Students leave the container, session and machine with \texttt{exit}, copy the job output home, check it, then add, commit and push. They confirm three files in \texttt{week6} on GitHub.
+
+Expected output. GitHub lists \texttt{long\_job.py}, \texttt{stats\_output.txt} and \texttt{job\_output.txt}.
+
+Questions students ask.
+\begin{itemize}[nosep]
+\item Q. What advice helps after a long job in a plain SSH shell? A. Start it in tmux next time, so closing the lid does not end it.
+\end{itemize}
+
+Common errors.
+\begin{itemize}[nosep]
+\item A rejected push. GitHub holds newer commits. Run \texttt{git pull}, then push again.
 \end{itemize}
 
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item \texttt{ssh USERNAME@HOST}
 \item \texttt{scp -r data USERNAME@HOST:movie-stats/}, typed on the laptop.
 \item Ctrl-b, then d. \texttt{tmux attach -t job}
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item Yes, if the Tuesday copy finished.
@@ -89,7 +226,7 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \item The login machine.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item \texttt{rows: 100836}, then \texttt{columns: userId, movieId, rating, timestamp}, then \texttt{mean rating:} with two decimals.
@@ -97,12 +234,12 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \item No written answer.
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item 100836
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer.
@@ -110,14 +247,14 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \item Twenty lines, 9 minutes 30 seconds.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item No written answer.
-\item No written answer. The \texttt{cat} line shows the three lines of Part 3.
+\item No written answer. The \texttt{cat} line shows the three lines of section 3.
 \item The start time from the student clock.
 \end{enumerate}
 
-\subsection*{Part 7}
+\subsection*{Section 7}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer. \texttt{README.md} holds both commands.
@@ -126,12 +263,12 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \item No written answer.
 \end{enumerate}
 
-\subsection*{Part 8}
+\subsection*{Section 8}
 \begin{enumerate}[nosep]
 \item 20 lines. The two times are 9 minutes 30 seconds apart, possibly a second or so more.
 \end{enumerate}
 
-\subsection*{Part 9}
+\subsection*{Section 9}
 \begin{enumerate}[nosep]
 \item No written answer.
 \item No written answer.
@@ -144,23 +281,7 @@ The washer is the tmux session on DSMLP, the load is \texttt{long\_job.py} and t
 \item The first three times in the file, 30 seconds apart.
 \end{enumerate}
 
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item \texttt{command not found} for the launch command usually means it was typed on the laptop or misspelled.
-\item A refused or long-waiting launch: report the message to the instructor.
-\item \texttt{No module named pandas} means Python could not locate pandas\footnote{Source: \citeurl{python2026_module_not_found}}. Demonstrate the rehearsed fix.
-\item A missing \texttt{data/ratings.csv} means the wrong folder or an unfinished copy.
-\item \texttt{Already up to date} with no \texttt{week6} folder means the laptop push is missing.
-\item Ctrl-c on the waiting screen stops the job. Run the last command again.
-\item An empty or short output file with a returned prompt means an interrupted job or an ended session.
-\item \texttt{no sessions} after reconnecting can mean another login machine\footnote{Source: \citeurl{tmux2026_getting_started}}.
-\item A rejected \texttt{git push} on the laptop means GitHub holds newer commits. Run \texttt{git pull}, then push again.
-\end{itemize}
-\end{pitfall}
+\subsection*{Stretch items}
+The stretch item runs \texttt{head -n 3 week6/job\_output.txt} and prints the first three times of the job. It carries no check. The mean rating is not stated here, so compare each container result with the same program on the laptop.
 
-\subsection*{Tooling fallback}
-\begin{notebox}
-If launches fail for the whole room, demonstrate the container steps once, or show the rehearsal output. Students can still run \texttt{long\_job.py} in \texttt{tmux} on the login machine if DSMLP rules allow it, and repeat the container run later.
-\end{notebox}
 \end{document}

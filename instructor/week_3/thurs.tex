@@ -18,12 +18,9 @@ By the end of the meeting each student can
 \end{enumerate}
 \end{objectives}
 
-\tableofcontents
-
-\section{Room preparation}
+\section{Before class}
+The lecturer teaches from the deck \texttt{slides/06\_github\_push.pdf} and stops at each work block. Students follow the web page \texttt{web/w03-thu.html}. The cheat sheet \texttt{handouts/week\_3/thurs.pdf} is an optional take-home.
 \begin{itemize}[nosep]
-\item Project the deck \texttt{slides/06\_github\_push.pdf}.
-\item Students work along in the web folder. Each student opens \texttt{web/w03-thu.html} on the laptop and keeps it beside the terminal. Keep \texttt{instructor/week\_3/thurs-questions.pdf} open as the question list. Print the cheat sheet \texttt{handouts/week\_3/thurs.pdf}, one per student, to take home.
 \item Create the course organization, give students access and permission to create repositories, and have the link ready.
 \item Students need a GitHub account and the commits from Tuesday. Anyone without an account creates one during the Warm Up, after answering.
 \item Rehearse \texttt{gh auth login} on WSL2 and macOS. Git for Windows outside WSL may sign in through a browser window at the first push \footnote{Source: \citeurl{gitecosystem2026_gcm}}.
@@ -47,36 +44,32 @@ git commit -m "Rename in demo-a"
 git push
 \end{lstlisting}
 
-\section{Timing}
+\subsection*{Timeline}
 \begin{tabularx}{\linewidth}{llX}
 \toprule
-Minutes & Length & Content \\
+Minutes & Slides & Web section \\
 \midrule
-0--10 & 10 & Slide 1. Part 1, Warm Up \\
-10--22 & 12 & Slides 2--6. Example story, analogy, sign-in, empty repository, first push \\
-22--38 & 16 & Slide 7. Part 2, first push \\
-38--41 & 3 & Slide 8. Part 3, checkpoint \\
-41--47 & 6 & Slides 9--11. Daily push cycle, README file \\
-47--57 & 10 & Slide 12. Part 4, README file \\
-57--60 & 3 & Slide 13. Part 5, checkpoint \\
-60--62 & 2 & Slide 14. Clone and pull \\
-62--77 & 15 & Slide 15. Part 6, clone and pull \\
-77--87 & 10 & Slides 16--19. Instructor demonstration of a merge conflict \\
-87--90 & 3 & Slide 20. Recap \\
+0--11 & 1 & Section 1, Warm Up \\
+11--22 & 2--6 & Lecture. Example story, analogy, sign-in, empty repository, first push \\
+22--38 & 7 & Section 2, First push \\
+38--41 & 8 & Section 3, Checkpoint \\
+41--47 & 9--11 & Lecture. Daily push cycle, README file \\
+47--57 & 12 & Section 4, README file \\
+57--60 & 13 & Section 5, Checkpoint \\
+60--62 & 14 & Lecture. Clone and pull \\
+62--77 & 15 & Section 6, Second copy \\
+77--87 & 16--19 & Lecture. Instructor demonstration of a merge conflict \\
+87--90 & 20 & Lecture. Recap \\
 \bottomrule
 \end{tabularx}
 
-\section{Story and analogy}
-\subsection*{Example story}
-A student has weeks of commits on one laptop, and the laptop stops working the night before a deadline. The program, the notes and the history are on that machine only. Use the story on slide 2 and return to it on slides 9, 14 and 20.
+\subsection*{Story and analogy}
+A student has weeks of commits on one laptop, and the laptop stops working the night before a deadline. The program, the notes and the history are on that machine only. The lecturer tells the story on slide 2.
 
-\subsection*{Analogy}
-\texttt{push} uploads the backup.
+The fixed analogy reads \texttt{push} uploads the backup. The backup is the copy of the commits on GitHub. Work committed after the last push, or never committed, is missing from that copy.
 
-The backup is the copy of the commits on GitHub. Work committed after the last push, or never committed, is missing from that copy.
-
-\section{Merge conflict demonstration}
-This block is a demonstration only. Students watch. In a terminal in \texttt{demo-b}, run the steps in order.
+\subsection*{Merge conflict demonstration}
+This block has no web section. Students watch. In a terminal in \texttt{demo-b}, run the steps in order.
 \begin{enumerate}[nosep]
 \item Run \texttt{echo "Rating statistics" > README.md}, then \texttt{git add .} and \texttt{git commit -m "Rename in demo-b"}.
 \item Run \texttt{git push}. The output shows \texttt{rejected} and \texttt{fetch first}.
@@ -87,24 +80,64 @@ This block is a demonstration only. Students watch. In a terminal in \texttt{dem
 \end{enumerate}
 If the demonstration goes wrong before the commit, \texttt{git merge --abort} returns to the state before the pull. If time runs short, show the marker lines on slide 18 and finish with slide 19.
 
-\section{Teaching notes}
+\section{Web sections}
+Section 2 has the most setup problems. Help sign-in and repository creation first. Never ask a student to read a password or sign-in code aloud. A student without a commit from Tuesday follows the Tuesday page through the first commit before pushing.
+
+\subsection*{Run It}
+Students run \texttt{cd \textasciitilde/movie-stats}, \texttt{git remote add origin URL} and \texttt{git push -u origin main}, with the address of their own empty repository in place of \texttt{URL}. A successful push ends with a line that names the branch \texttt{main}.
+
+\subsection*{Section 1, Warm Up}
+Students answer three questions on Tuesday's meeting with the laptop closed. Nothing is graded. The lecturer reads the answers in the answer key below.
 \begin{itemize}[nosep]
-\item One-time setup is \texttt{gh auth login}, the empty repository, \texttt{git remote add origin} and \texttt{git push -u origin main}.
-\item The repeated workflow is \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}.
-\item Part 2 has the most setup problems. Help sign-in and repository creation first.
-\item A student without a commit from Tuesday follows the Tuesday worksheet through the first commit before pushing.
-\item Never ask a student to read a password or sign-in code aloud.
+\item Does \texttt{git status} show changed lines? It names the changed files. \texttt{git diff} shows the lines.
 \end{itemize}
 
+\subsection*{Section 2, First push}
+Students check \texttt{gh --version}, run \texttt{gh auth login}, create the empty private repository \texttt{movie-stats-USERNAME} in the course organization, add the remote and push. The push output contains \texttt{[new branch]} and \texttt{main -> main}. Reloading the repository page lists the project files and no \texttt{data} folder.
+\begin{itemize}[nosep]
+\item Which sign-in answers? GitHub.com, HTTPS, yes for Git sign-in, and the web browser \footnote{Source: \citeurl{github2026_gh_auth}}. A password prompt during a push means Git has no stored sign-in. Press Ctrl-C, run \texttt{gh auth login} and accept the Git sign-in question \footnote{Source: \citeurl{github2021_password_auth}}.
+\item Why is the repository created empty? A README file, \texttt{.gitignore} or license on GitHub makes the first push rejected.
+\item For \texttt{gh: command not found}, install the GitHub command line program as on the page.
+\item For \texttt{remote origin already exists}, run \texttt{git remote set-url origin URL} with the correct address.
+\item For \texttt{Repository not found}, check the address and the signed-in account.
+\item For \texttt{src refspec main does not match any}, check for a commit with \texttt{git log --oneline}. A branch named \texttt{master} is renamed with \texttt{git branch -m main}.
+\item A first push rejected because the repository has a README file is fixed with \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, followed by \texttt{git push -u origin main}. If both sides hold a \texttt{README.md}, resolve the conflict with the student.
+\item If \texttt{data/} or a secret was pushed, stop and handle it with the student. Deleting the file in a later commit leaves it in the history, and a real key must be replaced.
+\end{itemize}
+
+\subsection*{Section 3, Checkpoint}
+Students run \texttt{git status}. The second line is \texttt{Your branch is up to date with 'origin/main'.} If the line is missing, the push with \texttt{-u} did not succeed, so the student runs it again and reads the message.
+
+\subsection*{Section 4, README file}
+Students write \texttt{README.md}, run the two commands under Run, which print a line for rows, columns and the mean, and run the push cycle with the message \texttt{Add README}. The final \texttt{git status} reports a clean working tree that is up to date.
+\begin{itemize}[nosep]
+\item What does \texttt{push} do that \texttt{commit} does not? It sends the commits to GitHub.
+\item \texttt{Everything up-to-date} after an edit means no new commit exists. Save, add and commit first.
+\item A student whose program fails can still push the README and fix the program afterward.
+\end{itemize}
+
+\subsection*{Section 5, Checkpoint}
+Students run \texttt{git log --oneline} and reload the repository page. The top line is a short code followed by \texttt{(HEAD -> main, origin/main) Add README}. If \texttt{origin/main} sits on a lower line, the commit was never pushed. Press \texttt{q} to leave a long log.
+
+\subsection*{Section 6, Second copy}
+Students clone into \texttt{movie-stats-copy}, compare the file lists, add a line to \texttt{NOTES.md} in the copy, push from the copy and pull in \texttt{movie-stats}. The pull output contains \texttt{Fast-forward}. All later project work continues in \texttt{movie-stats}.
+\begin{itemize}[nosep]
+\item Why is \texttt{data} missing from the copy? It was never committed, because \texttt{.gitignore} names it.
+\item \texttt{destination path 'movie-stats-copy' already exists} means the clone was already made. Move into that folder.
+\item A later rejected push is fixed with \texttt{git pull --no-rebase} and then \texttt{git push}. In nano, press Ctrl-O, Enter and Ctrl-X to keep the merge message.
+\item A refused pull or push usually means an edit was made in the wrong folder. Check with \texttt{pwd}.
+\end{itemize}
+A student who cannot sign in works beside a partner and watches the partner's push, then completes section 2 with the instructor after the meeting. No student signs in to a personal account on another student's laptop.
+
 \section{Answer key}
-\subsection*{Part 1}
+\subsection*{Section 1}
 \begin{enumerate}[nosep]
 \item \texttt{git add .} packs the current changes, leaving out ignored files. \texttt{git commit -m} records them as a commit with a message.
 \item \texttt{git diff}
 \item The dataset is large compared with the code and can be downloaded again.
 \end{enumerate}
 
-\subsection*{Part 2}
+\subsection*{Section 2}
 \begin{enumerate}[nosep]
 \item A version number, which differs between laptops.
 \item The student's own username.
@@ -113,12 +146,12 @@ If the demonstration goes wrong before the commit, \texttt{git merge --abort} re
 \item Any two committed files, such as \texttt{stats.py} and \texttt{.gitignore}. The missing folder is \texttt{data} or \texttt{.venv}.
 \end{enumerate}
 
-\subsection*{Part 3}
+\subsection*{Section 3}
 \begin{enumerate}[nosep]
 \item \texttt{Your branch is up to date with 'origin/main'.}
 \end{enumerate}
 
-\subsection*{Part 4}
+\subsection*{Section 4}
 \begin{enumerate}[nosep]
 \item A title, one paragraph of purpose in the student's words and the two run commands.
 \item \texttt{rows:}, \texttt{columns:} and \texttt{mean}.
@@ -126,13 +159,13 @@ If the demonstration goes wrong before the commit, \texttt{git merge --abort} re
 \item \texttt{push} sends the commits to GitHub. \texttt{commit} records them on the laptop only.
 \end{enumerate}
 
-\subsection*{Part 5}
+\subsection*{Section 5}
 \begin{enumerate}[nosep]
 \item A short identifier followed by \texttt{(HEAD -> main, origin/main) Add README}.
 \item The title, \texttt{movie-stats} if the layout was followed.
 \end{enumerate}
 
-\subsection*{Part 6}
+\subsection*{Section 6}
 \begin{enumerate}[nosep]
 \item \texttt{data} or \texttt{.venv}. Both are listed in \texttt{.gitignore}, were never committed and so were never pushed.
 \item No written answer.
@@ -144,25 +177,4 @@ If the demonstration goes wrong before the commit, \texttt{git merge --abort} re
 
 \subsection*{Stretch item}
 The nickname is \texttt{origin}, followed by the student's repository address, listed once for fetch and once for push.
-
-\section{Common errors}
-\begin{pitfall}
-\begin{itemize}[nosep]
-\item For \texttt{gh: command not found}, install the GitHub command line program as in Part 2.
-\item A password prompt during a push means Git has no stored sign-in. Press Ctrl-C, run \texttt{gh auth login} and accept the Git sign-in question\footnote{Source: \citeurl{github2021_password_auth}}.
-\item For \texttt{remote origin already exists}, run \texttt{git remote set-url origin URL} with the correct address.
-\item For \texttt{Repository not found}, check the address and the signed-in account.
-\item For \texttt{src refspec main does not match any}, check for a commit with \texttt{git log --oneline}. A branch named \texttt{master} is renamed with \texttt{git branch -m main}.
-\item A first push rejected because the repository was created with a README file is fixed with \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, followed by \texttt{git push -u origin main}. If both sides hold a \texttt{README.md}, resolve the conflict with the student.
-\item A later rejected push is fixed with \texttt{git pull --no-rebase} and then \texttt{git push}. In nano, press Ctrl-O, Enter and Ctrl-X to keep the merge message.
-\item \texttt{Everything up-to-date} after an edit means no new commit exists. Save, add and commit first.
-\item \texttt{destination path 'movie-stats-copy' already exists} means the clone was already made. Move into that folder.
-\item If \texttt{data/} or a secret was pushed, stop and handle it with the student. Deleting the file in a later commit leaves it in the history, and a real key must be replaced.
-\end{itemize}
-\end{pitfall}
-
-\subsection*{Tooling fallback}
-\begin{notebox}
-A student who cannot sign in works beside a partner and watches the partner's push, then completes Part 2 with the instructor after the meeting. No student signs in to a personal account on another student's laptop.
-\end{notebox}
 \end{document}

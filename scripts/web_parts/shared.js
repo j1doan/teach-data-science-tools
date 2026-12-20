@@ -28,20 +28,32 @@ function initAnswers(){const els=$$('.ans');const bar=$('.progressbar i'),pg=$('
 // ---- Answer checker. KEYS holds one entry per keyed item: m "t" compares key terms, m "c" asks the student to compare. ----
 const norm=s=>s.toLowerCase().replace(/[`"'\u201c\u201d]/g,'').replace(/\s+/g,' ').trim();
 const answerOf=li=>$$('.ans',li).filter(e=>e.type!=='checkbox').map(e=>e.value.trim()).filter(Boolean);
-function grade(k,vals){const a=norm(vals.join(' '));if(!a)return'blank';if(k.m==='c')return'compare';
- const n=k.t.filter(t=>a.includes(norm(t))).length;return n/k.t.length>=.5?'ok':n?'part':'no'}
+// Fuzzy matching: words only, punctuation ignored. A term matches exactly as a substring, or as a run of
+// words within 1 edit (5 to 9 characters) or 2 edits (10 or more). Short terms and terms with digits match exactly.
+const words=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function lev(a,b){let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function has(ans,term){const na=words(ans),nt=words(term);if(!nt)return norm(ans).includes(norm(term))?2:0;
+ if(na.includes(nt))return 2;if(nt.length<5||/\d/.test(nt))return 0;
+ const d=nt.length>=10?2:1,w=nt.split(' ').length,A=na.split(' ');
+ for(let i=0;i+w<=A.length;i++)if(Math.abs(A.slice(i,i+w).join(' ').length-nt.length)<=d&&lev(A.slice(i,i+w).join(' '),nt)<=d)return 1;return 0}
+function grade(k,vals){const a=vals.join(' ');if(!norm(a))return'blank';if(k.m==='c')return'compare';
+ const h=k.t.map(t=>has(a,t)),n=h.filter(Boolean).length;if(n/k.t.length<.5)return n?'part':'no';return h.includes(1)?'close':'ok'}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-// One check per Part: each keyed item gets a green or red result, like a w3schools exercise.
-function checkPart(n){let ok=0,tot=0,seen=0;
+// One check per Part: each keyed item gets a green, amber or red result, like a w3schools exercise.
+// Open items (m "c") have no key terms, so the student marks them after Show answer.
+function checkPart(n){let ok=0,seen=0;
  $$('li[data-key]').filter(li=>KEYS[li.dataset.key].p===n).forEach(li=>{const k=KEYS[li.dataset.key],st=grade(k,answerOf(li)),v=$('.verdict',li);v.textContent='';v.className='verdict';
   if(st==='blank'){v.classList.add('idle');v.textContent='Answer this one first.';return}
-  seen++;if(st!=='compare')tot++;
-  if(st==='ok'){ok++;v.classList.add('good');v.textContent='\u2713 Correct. Your answer matches the key.';return}
-  v.classList.add(st==='compare'?'idle':'bad');
-  v.append(el('span','',st==='compare'?'Compare your answer with the model answer. ':'Not yet. Run the command again and reread the output. '));
-  const b=el('button','alt','Show answer'),a=el('div','ans-key','Model answer: '+k.a);a.hidden=true;b.type='button';
-  b.onclick=()=>{a.hidden=!a.hidden;b.textContent=a.hidden?'Show answer':'Hide answer'};v.append(b,a)});
- const s=$('.score[data-part="'+n+'"]');if(s)s.textContent=seen?ok+' of '+tot+' correct'+(seen>tot?', '+(seen-tot)+' to compare yourself':''):'Answer at least one item first.'}
+  seen++;
+  if(st==='ok'||st==='close'||li.dataset.self==='1'){ok++;v.classList.add(st==='close'?'near':'good');
+   v.textContent=st==='close'?'\u2713 Correct. Check the spelling against the key.':st==='ok'?'\u2713 Correct. Your answer matches the key.':'\u2713 Marked as matching the model answer.';return}
+  const open=st==='compare';v.classList.add(open?'idle':'bad');
+  const a=el('div','ans-key','Model answer: '+k.a),sh=el('button','alt','Show answer');a.hidden=true;sh.type='button';
+  sh.onclick=()=>{a.hidden=!a.hidden;sh.textContent=a.hidden?'Show answer':'Hide answer'};
+  v.append(el('span','',open?'Write your answer, then compare it with the model answer. ':'Not yet. Found '+k.t.filter(t=>has(answerOf(li).join(' '),t)).length+' of '+k.t.length+' key parts. Run the command again and reread the output. '),sh);
+  if(open){const y=el('button','alt','Mine matches');y.type='button';y.onclick=()=>{li.dataset.self='1';checkPart(n)};v.append(y)}
+  v.append(a)});
+ const s=$('.score[data-part="'+n+'"]');if(s)s.textContent=seen?ok+' of '+seen+' correct':'Answer at least one item first.'}
 // Sidebar ring of boxes filled. Drawn again after d3 has loaded.
 let lastPc=0;
 function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;const r=44,arc=d3.arc().innerRadius(r-11).outerRadius(r-3).startAngle(0);
@@ -51,7 +63,7 @@ function drawRing(pc){lastPc=pc;const b=$('#ring');if(!b||!window.d3)return;cons
  g.selectAll('path.fg').data([pc]).join('path').attr('class','fg').attr('d',d=>arc.endAngle(2*Math.PI*d/100)());
  g.selectAll('text').data([pc]).join('text').attr('text-anchor','middle').attr('dy','.35em').text(d=>d+'%')}
 function initChecker(){$$('.check-btn').forEach(b=>b.addEventListener('click',()=>checkPart(+b.dataset.part)));
- $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{const v=$('.verdict',li);v.textContent='';v.className='verdict'}))}
+ $$('li[data-key]').forEach(li=>li.addEventListener('input',()=>{const v=$('.verdict',li);v.textContent='';v.className='verdict';delete li.dataset.self}))}
 // Contents list: mark the section in view.
 function spy(){const links=$$('.toc a'),secs=links.map(a=>$(a.getAttribute('href')));if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));links[secs.indexOf(e.target)].setAttribute('aria-current','true')}}),{rootMargin:'-15% 0px -75% 0px'});

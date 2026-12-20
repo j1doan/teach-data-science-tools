@@ -177,3 +177,4 @@ main{min-width:0;max-width:64rem}
 section#run{border-left:6px solid var(--gold);padding-left:1rem}
 details.sim{margin-block:1.2rem;border:1px solid var(--rule);padding:.3rem 1rem;background:var(--tint)}
 details.sim>summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.verdict.near{border-left:4px solid var(--gold);background:#fff8dc;padding:.3rem .7rem;color:var(--navy)}

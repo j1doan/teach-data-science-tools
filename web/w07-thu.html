@@ -116,7 +116,7 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>cd ~/movie-stats
 source .venv/bin/activate
 python run_sql.py sql/queries.sql
-python read_sql.py</pre><h3>What to look for</h3><ul><li>A join prints titles next to ratings in one table.</li><li>read_sql.py prints the query result as a pandas table.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
+python read_sql.py</pre><h3>What to look for</h3><ul><li>A join prints titles next to ratings in one table.</li><li>read_sql.py prints the query result as a pandas table.</li></ul><h3>Project and starter files</h3><p>This meeting adds to Week 7 of the Course Project. The numbered requirements are in <code>project.pdf</code>.</p><p>Copy <code>week_7/read_sql.py</code> from the course <code>starter</code> folder into <code>movie-stats</code>, keeping the folder names that follow <code>week_N</code>.</p></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>Matching by movie_id</h3>
 <div class="grid2"><div><b>ratings</b> (invented)<table id="j-r"></table></div><div><b>movies</b> (invented)<table id="j-m"></table></div></div>
 <div class="row"><label><input type="radio" name="jm" value="none" checked> no join</label> <label><input type="radio" name="jm" value="inner"> <code>INNER JOIN</code></label> <label><input type="radio" name="jm" value="left"> <code>LEFT JOIN</code> from movies</label></div>

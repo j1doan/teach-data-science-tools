@@ -122,7 +122,7 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>cd ~/movie-stats
 head -n 1 data/ratings.csv
 grep -c Comedy data/movies.csv
-python3 stats.py data/ratings.csv</pre><h3>What to look for</h3><ul><li>head prints the header line of the file.</li><li>grep -c prints a count of matching lines, not the lines.</li><li>stats.py prints the row count, the columns and the mean rating.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
+python3 stats.py data/ratings.csv</pre><h3>What to look for</h3><ul><li>head prints the header line of the file.</li><li>grep -c prints a count of matching lines, not the lines.</li><li>stats.py prints the row count, the columns and the mean rating.</li><li>The mean rating line shows the mean rounded to two decimal places.</li></ul><h3>Project and starter files</h3><p>This meeting adds to Week 1 of the Course Project. The numbered requirements are in <code>project.pdf</code>.</p></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>Searching with grep</h3>
 <p class="mute">The lines below are invented, not MovieLens data.</p>
 <div class="box" id="g-src" style="font-family:var(--mono);font-size:.85rem;white-space:pre">movieId,title,genres

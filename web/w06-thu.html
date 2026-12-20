@@ -126,7 +126,7 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>ssh USERNAME@HOST
 tmux new -s job
 cd ~/movie-stats/week6
-python3 long_job.py &gt; job_output.txt</pre><h3>What to look for</h3><ul><li>Replace USERNAME and HOST with the values from the course page.</li><li>After detaching, tmux ls still lists the session.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
+python3 long_job.py &gt; job_output.txt</pre><h3>What to look for</h3><ul><li>Replace USERNAME and HOST with the values from the course page.</li><li>After detaching, tmux ls still lists the session.</li><li>job_output.txt holds 20 lines, and the first and last times are 9 minutes 30 seconds apart.</li></ul><h3>Project and starter files</h3><p>This meeting adds to Week 6 of the Course Project. The numbered requirements are in <code>project.pdf</code>.</p></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>A long job and a closed terminal</h3>
 <p class="mute">One output line stands for 30 seconds of the job, and one second of this page stands for 30 seconds.</p>
 <div class="row"><label><input type="checkbox" id="j-tm"> run inside tmux</label><button id="j-go">python3 long_job.py &gt; job_output.txt</button><button class="alt" id="j-x">Close the terminal</button><button class="alt" id="j-r">Reset</button></div>

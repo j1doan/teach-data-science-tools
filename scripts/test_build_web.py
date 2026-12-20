@@ -58,3 +58,9 @@ def test_run_text_prose_rules():
     for k, r in b.RUN.items():
         t = " ".join([r.get("getnote", ""), *r["look"]])
         assert "\u2014" not in t and not re.search(r"\b(I|my|we)\b", t, re.I), k
+
+
+def test_run_section_names_project_week_and_starter_files(tmp_path):
+    b.build(tmp_path)
+    h = (tmp_path / "w02-thu.html").read_text(encoding="utf8")
+    assert "Week 2 of the Course Project" in h and "week_2/top_movies.py" in h

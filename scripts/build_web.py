@@ -281,9 +281,14 @@ def run_block(key):
     pre = lambda t: f"<pre>{html.escape(t)}</pre>"
     get = f'<h3>Get the data</h3><p>{r["getnote"]}</p>{pre(r["get"])}' if r.get("get") else ""
     look = "".join(f"<li>{code(x)}</li>" for x in r["look"])
+    proj = (f'<h3>Project and starter files</h3><p>This meeting adds to Week {r["project"]} of the Course Project. '
+            f'The numbered requirements are in <code>project.pdf</code>.</p>') if r.get("project") else ""
+    if r.get("starter"):
+        files = ", ".join(f"<code>{html.escape(x)}</code>" for x in r["starter"])
+        proj += f'<p>Copy {files} from the course <code>starter</code> folder into <code>movie-stats</code>, keeping the folder names that follow <code>week_N</code>.</p>'
     return (f'<section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. '
             f'Read the output on your own screen, then answer the questions under Your Turn.</p>{get}'
-            f'<h3>Commands</h3>{pre(r["cmds"])}<h3>What to look for</h3><ul>{look}</ul></section>')
+            f'<h3>Commands</h3>{pre(r["cmds"])}<h3>What to look for</h3><ul>{look}</ul>{proj}</section>')
 
 
 def pager(i, names, where):

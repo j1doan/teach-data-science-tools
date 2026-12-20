@@ -24,7 +24,7 @@ Each student has the `web` folder on the laptop and opens the page for the day i
 
 - An overview with a short story and the goals of the meeting.
 - An explanation of the tool in a few sentences.
-- A "Run It" box that lists the commands to type. Students type these in their own terminal, on their own machine, and read the real output on their own screen. On the first day they also download the MovieLens data from the terminal.
+- A "Run It" box that lists the commands to type. Students type these in their own terminal, on their own machine, and read the real output on their own screen. On the first day they also download the MovieLens data from the terminal. For Weeks 1 to 7, a "Project and starter files" heading names the week of the Course Project (`syllabus/project.pdf`) that the meeting adds to. It also names the files to copy from the `starter` folder. Students copy only `top_movies.py`, `load_db.py`, `run_sql.py` and `read_sql.py` and type every other file.
 - An optional, collapsed practice simulator. It is a pretend terminal for students who want to try a command safely before typing it for real. Nothing in it touches the student's files.
 - Templates that can be copied.
 - The numbered sections of "Your Turn". These are the questions. Each one asks the student to run something and write down what they see.
@@ -33,13 +33,13 @@ A student answers the questions in the page and presses "Check my answers" at th
 
 ### What the TAs do
 
-TAs walk around the room while the students work, and they help anyone whose output does not match. Each meeting has one instructor guide, which is written for a TA who does not know the material as well as the presenter. The guide follows the web page section by section. For every section it says what the students are doing, what the output should look like, which questions students tend to ask with short answers, and which mistakes are common with their fixes. The answers to the questions are at the end of the guide. TAs do not hand anything out.
+TAs walk around the room while the students work, and they help anyone whose output does not match. Each guide's Before class list has a Project bullet that names the project week and the starter files. Each meeting has one instructor guide, which is written for a TA who does not know the material as well as the presenter. The guide follows the web page section by section. For every section it says what the students are doing, what the output should look like, which questions students tend to ask with short answers, and which mistakes are common with their fixes. The answers to the questions are at the end of the guide. TAs do not hand anything out.
 
 ### Who gets which handout
 
 | Person | What they get |
 |----|----|
-| Students | The `web` folder, which holds the 20 pages and one style file. They can also take home the one-page cheat sheet for each meeting from `handouts/`. They receive the syllabus and the project description at the start of the course. |
+| Students | The `web` folder, which holds the 20 pages and one style file. They can also take home the one-page cheat sheet for each meeting from `handouts/`. They also receive the `starter` folder, the syllabus and the project description (`syllabus/project.pdf`) at the start of the course. Each web page names the project week it adds to and the starter files to copy. |
 | TAs | The instructor guide for each meeting, and access to the same web pages and cheat sheets as the students. |
 | Presenter | The slide deck for each meeting, the instructor guides, and the reference project in `instructor/movie-stats/`. |
 
@@ -83,7 +83,7 @@ The syllabus is in `syllabus/syllabus.tex` and the project description is in `sy
 | `scripts/` | The script that builds the web pages, the text of their Run It boxes and shared page code, plus the cheat sheet and note checking scripts. |
 | `handouts/week_N/` | The one-page cheat sheets that students take home. |
 | `instructor/week_N/` | The instructor guide for each meeting, plus the reference project and the generator for the synthetic practice data. |
-| `starter/` | Starter code and the supplied scripts that students receive during the course. |
+| `starter/` | Starter code and the supplied scripts. Students receive this folder with `web/` at the start of the course, and the Run It section of each web page names the files to copy. |
 | `lecturenotes.tex` | The shared look of the syllabus, the cheat sheets and the instructor guides. |
 
 The instructor guides contain the answer keys, and the web pages use those keys to check answers. Keep the repository private while the course runs, or remove `instructor/` before sharing it.

@@ -20,6 +20,7 @@ By the end of the meeting each student can
 \section{Before class}
 The lecturer teaches from the deck \texttt{slides/07\_pytest\_docstrings.pdf} and stops at each work block. Students follow the web page \texttt{web/w04-tue.html}. The cheat sheet \texttt{handouts/week\_4/tues.pdf} is an optional take-home.
 \begin{itemize}[nosep]
+\item Project. This meeting adds to Week 4 of the Course Project (\texttt{syllabus/project.pdf}). Students copy no starter files and type every file from the web page.
 \item Students need network access for \texttt{pip install pytest} and \texttt{git push}.
 \item Prepare a demonstration copy of \texttt{movie-stats} with its own \texttt{.venv}, pandas installed and a \texttt{mean\_rating} without the \texttt{ValueError} lines. It holds no dataset.
 \item Keep the \texttt{stats.py} of \texttt{instructor/movie-stats/} at hand for students who lack the four functions. Remove \texttt{ratings\_per\_movie} and the \texttt{ValueError} lines before sharing it.
@@ -81,7 +82,7 @@ Students add \texttt{import pytest}, a one-row test and an empty test, run them 
 Students run \texttt{python -m pytest}. Four items are collected and four pass. A count of three means a test name lacks \texttt{test\_} or two tests share a name.
 
 \subsection*{Section 4, Readable code}
-Students write the docstring of \texttt{mean\_rating}, print it with \texttt{python -c "from stats import mean_rating; help(mean_rating)"}, rename the values of an unclear function and rerun the tests. The \texttt{help} output shows the docstring under the function name, and the tests report \texttt{4 passed}.
+Students write the docstring of \texttt{mean\_rating}, print it with \texttt{python -c "from stats import mean\_rating; help(mean\_rating)"}, rename the values of an unclear function and rerun the tests. The \texttt{help} output shows the docstring under the function name, and the tests report \texttt{4 passed}.
 \begin{itemize}[nosep]
 \item What does \texttt{-c} do? It runs the Python code written in the quotation marks.
 \item The viewer stays open. Press \texttt{q}.

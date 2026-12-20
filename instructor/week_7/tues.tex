@@ -11,7 +11,7 @@
 \begin{objectives}
 By the end of the meeting each student can
 \begin{enumerate}[nosep]
-\item load the two course files into a SQLite database with the supplied script;
+\item load the two course files into a SQLite database with the supplied script \texttt{load\_db.py};
 \item select, filter, sort and limit rows with SQL;
 \item compute aggregates for a whole table and for groups.
 \end{enumerate}
@@ -20,6 +20,7 @@ By the end of the meeting each student can
 
 \section{Before class}
 \begin{itemize}[nosep]
+\item Project. This meeting adds to Week 7 of the Course Project (\texttt{syllabus/project.pdf}). Students copy \texttt{starter/week\_7/load\_db.py} and \texttt{starter/week\_7/run\_sql.py} from the course \texttt{starter} folder. They type every other file from the web page.
 \item Project the deck \texttt{slides/13\_sqlite\_queries.pdf}. Students open \texttt{web/w07-tue.html} beside the terminal and run every command on their own laptop.
 \item Distribute \texttt{load\_db.py} and \texttt{run\_sql.py} from \texttt{instructor/movie-stats/} on the course page or a USB drive.
 \item Each student needs \texttt{movie-stats} with \texttt{data/movies.csv}, \texttt{data/ratings.csv} and a \texttt{.venv} that holds pandas.
@@ -62,7 +63,7 @@ Questions students ask.
 \end{itemize}
 
 \subsection*{1. Database setup, 7 minutes}
-Students do. Students copy the two supplied scripts into \texttt{movie-stats}, create \texttt{sql/schema.sql} and \texttt{sql/check.sql}, activate the virtual environment and run \texttt{python load\_db.py}.
+Students do. Students copy the two supplied scripts from \texttt{starter/week\_7} into \texttt{movie-stats}, create \texttt{sql/schema.sql} and \texttt{sql/check.sql}, activate the virtual environment and run \texttt{python load\_db.py}.
 
 Expected output. No output from the loading script. A file \texttt{movies.db} appears in the folder.
 

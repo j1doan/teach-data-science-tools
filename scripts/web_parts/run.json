@@ -7,15 +7,18 @@
    "The line after pwd is the folder the terminal is in.",
    "ls lists only what is inside that folder.",
    "After the last command the prompt shows movie-stats."
-  ]
+  ],
+  "project": 1
  },
  "w01-thu": {
   "cmds": "cd ~/movie-stats\nhead -n 1 data/ratings.csv\ngrep -c Comedy data/movies.csv\npython3 stats.py data/ratings.csv",
   "look": [
    "head prints the header line of the file.",
    "grep -c prints a count of matching lines, not the lines.",
-   "stats.py prints the row count, the columns and the mean rating."
-  ]
+   "stats.py prints the row count, the columns and the mean rating.",
+   "The mean rating line shows the mean rounded to two decimal places."
+  ],
+  "project": 1
  },
  "w02-tue": {
   "cmds": "cd ~/movie-stats\npython3 -m venv .venv\nsource .venv/bin/activate\npip install pandas\npip freeze > requirements.txt",
@@ -23,13 +26,18 @@
    "The prompt starts with (.venv) after activation.",
    "pip freeze lists every installed package with a version.",
    "requirements.txt now holds that list."
-  ]
+  ],
+  "project": 2
  },
  "w02-thu": {
   "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython3 top_movies.py\npython3 top_movies.py data/ratings.csv",
   "look": [
    "The first run fails on purpose. Read the last line of the traceback and its line number.",
    "The second run gives the top movies."
+  ],
+  "project": 2,
+  "starter": [
+   "week_2/top_movies.py"
   ]
  },
  "w03-tue": {
@@ -37,28 +45,33 @@
   "look": [
    "git status lists changed files before the commit and none after it.",
    "git log --oneline shows one line for each commit."
-  ]
+  ],
+  "project": 3
  },
  "w03-thu": {
   "cmds": "cd ~/movie-stats\ngit remote add origin URL\ngit push -u origin main",
   "look": [
    "Replace URL with the address of your own empty GitHub repository.",
    "A successful push ends with a line that names the branch main."
-  ]
+  ],
+  "project": 3
  },
  "w04-tue": {
   "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython -m pytest",
   "look": [
    "Each dot is a passing test and each F is a failing test.",
    "The last line of the output gives the count of passed and failed tests."
-  ]
+  ],
+  "project": 4
  },
  "w04-thu": {
   "cmds": "git status\npython -m pytest\ngit diff\ngit add .\ngit commit -m \"Add ratings_per_movie\"",
   "look": [
    "Run pytest before accepting any code from an assistant.",
-   "git diff shows exactly which lines the assistant changed."
-  ]
+   "git diff shows exactly which lines the assistant changed.",
+   "At the end of the meeting python -m pytest reports eight tests passed, as Week 4 of the Course Project requires."
+  ],
+  "project": 4
  },
  "w05-tue": {
   "cmds": "docker --version\ndocker run hello-world\ndocker run -it python\ndocker ps -a",
@@ -66,34 +79,45 @@
    "hello-world prints a message and exits.",
    "Inside the python container the prompt is >>>. Type exit() to leave it.",
    "docker ps -a lists stopped containers too."
-  ]
+  ],
+  "project": 5
  },
  "w05-thu": {
   "cmds": "cd ~/movie-stats\ndocker build -t movie-stats:week5 .\ndocker run -v \"$(pwd)/data:/app/data\" movie-stats:week5",
   "look": [
    "The build prints one step for each Dockerfile line.",
    "The run prints the same statistics as python3 stats.py."
-  ]
+  ],
+  "project": 5
  },
  "w06-tue": {
   "cmds": "ssh USERNAME@HOST\ntmux new -s job\ndate; sleep 600; date\ntmux ls",
   "look": [
    "Press Ctrl-b, then d, to detach. The job keeps running.",
    "tmux ls lists the session named job."
-  ]
+  ],
+  "project": 6
  },
  "w06-thu": {
   "cmds": "ssh USERNAME@HOST\ntmux new -s job\ncd ~/movie-stats/week6\npython3 long_job.py > job_output.txt",
   "look": [
    "Replace USERNAME and HOST with the values from the course page.",
-   "After detaching, tmux ls still lists the session."
-  ]
+   "After detaching, tmux ls still lists the session.",
+   "job_output.txt holds 20 lines, and the first and last times are 9 minutes 30 seconds apart."
+  ],
+  "project": 6
  },
  "w07-tue": {
   "cmds": "cd ~/movie-stats\nsource .venv/bin/activate\npython load_db.py\npython run_sql.py sql/check.sql",
   "look": [
    "load_db.py prints nothing when it works.",
-   "The check query prints one row count for each table."
+   "The check query prints one row count for each table.",
+   "The check query prints 9742 for movies and 100836 for ratings."
+  ],
+  "project": 7,
+  "starter": [
+   "week_7/load_db.py",
+   "week_7/run_sql.py"
   ]
  },
  "w07-thu": {
@@ -101,6 +125,10 @@
   "look": [
    "A join prints titles next to ratings in one table.",
    "read_sql.py prints the query result as a pandas table."
+  ],
+  "project": 7,
+  "starter": [
+   "week_7/read_sql.py"
   ]
  },
  "w08-tue": {

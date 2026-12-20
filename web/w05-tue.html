@@ -123,7 +123,7 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>docker --version
 docker run hello-world
 docker run -it python
-docker ps -a</pre><h3>What to look for</h3><ul><li>hello-world prints a message and exits.</li><li>Inside the python container the prompt is &gt;&gt;&gt;. Type exit() to leave it.</li><li>docker ps -a lists stopped containers too.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
+docker ps -a</pre><h3>What to look for</h3><ul><li>hello-world prints a message and exits.</li><li>Inside the python container the prompt is &gt;&gt;&gt;. Type exit() to leave it.</li><li>docker ps -a lists stopped containers too.</li></ul><h3>Project and starter files</h3><p>This meeting adds to Week 5 of the Course Project. The numbered requirements are in <code>project.pdf</code>.</p></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>Recipe and meals</h3>
 <div class="row"><button id="k-run">docker run python</button><label><input type="checkbox" id="k-m"> add <code>-v</code>, share the folder <code>work</code></label><button class="alt" id="k-reset">Reset</button></div>
 <div class="grid2"><div class="box"><h4>Image</h4><span class="chip">python</span> <span class="mute">stored once</span></div><div class="box"><h4>Laptop folder work</h4><div id="k-host"></div></div></div>

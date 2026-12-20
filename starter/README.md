@@ -1,6 +1,6 @@
 # Starter code
 
-Every code listing printed in the student worksheets, followed by the listings and commands that appear only on slides and two instructor demonstrations. Blanks and `...` are as printed. Terminal output and instructor answer keys are left out. The folders `week_N/` hold the same starting files in ready-to-copy form, together with the supplied scripts.
+Every code listing printed in the student worksheets, followed by the listings and commands that appear only on slides and two instructor demonstrations. Blanks and `...` are as printed. Terminal output and instructor answer keys are left out. Students copy only `week_2/top_movies.py`, `week_7/load_db.py`, `week_7/run_sql.py` and `week_7/read_sql.py`. They type every other file from the web pages, and the copies here serve as a reference. The folders `week_N/` hold the same starting files in ready-to-copy form, together with the supplied scripts.
 
 ## Files
 

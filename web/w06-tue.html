@@ -126,7 +126,7 @@ function renderCode(){$$('textarea.code').forEach(t=>t._draw&&t._draw())}
 <section id="run"><h2>Run It</h2><p>Type these commands in your own terminal, not in this page. Read the output on your own screen, then answer the questions under Your Turn.</p><h3>Commands</h3><pre>ssh USERNAME@HOST
 tmux new -s job
 date; sleep 600; date
-tmux ls</pre><h3>What to look for</h3><ul><li>Press Ctrl-b, then d, to detach. The job keeps running.</li><li>tmux ls lists the session named job.</li></ul></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
+tmux ls</pre><h3>What to look for</h3><ul><li>Press Ctrl-b, then d, to detach. The job keeps running.</li><li>tmux ls lists the session named job.</li></ul><h3>Project and starter files</h3><p>This meeting adds to Week 6 of the Course Project. The numbered requirements are in <code>project.pdf</code>.</p></section><section id="demo"><h2>Demonstration</h2><details class="sim"><summary>Practice Simulator (optional)</summary>
 <div class="demo"><h3>Remote terminal with tmux</h3>
 <p class="mute">Try <code>sleep 600</code> before logging in to tmux, press Close lid, and compare with a job started after <code>tmux new -s job</code>. The machine names are invented.</p>
 <div id="t6"></div><div class="row" style="margin-top:8px"><button class="alt" id="lid">Close the laptop lid</button></div></div>

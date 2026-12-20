@@ -269,7 +269,7 @@ print(pd.read_sql("SELECT rating, COUNT(*) AS n "
                   "FROM ratings GROUP BY rating", db))
 \end{lstlisting}
 \note{Minutes 45 to 48.
-So far your answers have shown up as text in the terminal. Often you'll want them inside Python, so you can compute more or draw a figure. There's a third script from the instructor that does exactly that, and it's called \texttt{read\_sql.py}. Copy it into the top level of \texttt{movie-stats}.
+So far your answers have shown up as text in the terminal. Often you'll want them inside Python, so you can compute more or draw a figure. There's a third script in the \texttt{starter} folder that does exactly that, and it's called \texttt{read\_sql.py}. Copy it into the top level of \texttt{movie-stats}.
 
 It's short, so let's walk down it together from the top. The first import brings in \texttt{sqlite3}, which comes with Python, and the next brings in pandas. The \texttt{connect} line opens your database file and keeps the connection in \texttt{db}. The last statement, split over two lines up there, calls \texttt{pd.read\_sql} with two things, the query as a Python string and the connection. It runs the query and hands you back a DataFrame.
 

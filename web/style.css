@@ -211,3 +211,9 @@ h3[id]{scroll-margin-top:calc(var(--bar-h) + 1rem)}
 @media (max-width:61.99rem){.site-header{position:static}.progressbar{top:0}}
 @media (max-width:48rem){.brand .logo{width:7rem}.brand .name span,.head-r .pos{display:none}.brand b{font-size:1rem}}
 @media (max-width:34rem){.brand .name{display:none}}
+
+/* Result labels in the practice simulators */
+.pill{display:inline-block;border-radius:1rem;padding:.05rem .7rem;font-size:.82rem;font-weight:600;border:1px solid transparent}
+.pill.ok{background:var(--blue);color:var(--white)}
+.pill.bad{background:var(--gold);color:var(--navy)}
+.pill.idle{background:var(--white);color:var(--navy);border-color:var(--mute)}

@@ -1,0 +1,45 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Fresh Clone}
+\meeting{Week 8, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A new teammate's first day.
+\end{keyidea}
+
+\section*{Commands and Code}
+
+Fresh clone in a partner folder. Replace \texttt{URL} and \texttt{USERNAME}.
+
+\begin{lstlisting}
+mkdir -p ~/partner
+cd ~/partner
+git clone URL
+cd movie-stats-USERNAME
+cat README.md
+cp -r ~/movie-stats/data .
+\end{lstlisting}
+
+Breakage entry, one for each stuck place. The first row is an invented example.
+
+\begin{lstlisting}
+README step | Command typed | Last line of output | Expected
+Step 2      | pip install pandas | externally-managed-environment | Packages installed
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item A message that the repository is not found points to a wrong address or the wrong account\footnote{Source: \citeurl{github2026_troubleshooting_cloning}}.
+\item If the clone folder already exists, check its contents with the student and clone into a new folder name.
+\item \texttt{externally-managed-environment} from \texttt{pip install} means the virtual environment is not active.
+\item \texttt{ModuleNotFoundError} after installing means a package is absent from \texttt{requirements.txt} or the environment is not active.
+\item \texttt{No module named pytest} means \texttt{pytest} is absent from \texttt{requirements.txt}.
+\item \texttt{FileNotFoundError} for \texttt{data/ratings.csv} means the data is missing, misplaced or the terminal is in another folder.
+\item A message about a missing table means \texttt{run\_sql.py} ran before \texttt{load\_db.py}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,57 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Files and Folders}
+\meeting{Week 1, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A path is a home address, a relative path is ``two doors down''.
+\end{keyidea}
+
+\section*{Terms}
+A terminal is a program that accepts typed commands and prints the results as text.
+
+A shell is the program inside the terminal that reads each typed command and runs the command. The shells used in this course are bash and zsh.
+
+WSL2 is Windows Subsystem for Linux version 2. WSL2 runs a Linux operating system inside Windows, so Windows students type the same commands as macOS and Linux students.
+
+A path is the text that gives the location of a file or folder, such as \texttt{/home/maria/project/stats.py}.
+
+\section*{Commands and Code}
+
+Project folder, the starting point of every later week. Replace \texttt{FOLDER} with the folder that holds \texttt{ratings.csv}.
+
+\begin{lstlisting}
+cd
+mkdir movie-stats
+cd movie-stats
+mkdir data
+cp FOLDER/ratings.csv data/
+cp FOLDER/movies.csv data/
+\end{lstlisting}
+
+Check list for a stuck command. Each line is one question to answer before asking for help.
+
+\begin{lstlisting}
+pwd            # which folder is the terminal in
+ls             # is the file listed here
+ls data        # is the file one folder down
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item A prompt that starts with \texttt{PS} is PowerShell. Course commands go in the Ubuntu window.
+\item A virtualization message during the WSL2 install points to a firmware setting \footnote{Source: \citeurl{microsoft2026_wsl_troubleshooting}}.
+\item The Linux password shows nothing while typed. This is expected.
+\item For \texttt{command not found}, check spelling and lowercase letters.
+\item For \texttt{No such file or directory}, run \texttt{pwd} and \texttt{ls} and compare names.
+\item For \texttt{File exists} after \texttt{mkdir}, look with \texttt{ls} and reuse the folder.
+\item A student inside nano leaves with Ctrl-X.
+\item A \texttt{movie-stats} folder created inside \texttt{practice} or under \texttt{/mnt/c} is in the wrong place. Run \texttt{cd} and repeat Part 5.
+\item A folder name with a space needs quotation marks in a path.
+\end{itemize}
+
+\end{document}

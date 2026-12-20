@@ -1,0 +1,11 @@
+\input{../../lecturenotes}
+\geometry{margin=0.7in}
+\makeatletter
+\renewcommand\maketitle{%
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,frame hidden,colback=lnblue,coltext=white,
+    left=14pt,right=14pt,top=10pt,bottom=10pt,after skip=14pt]
+    \sffamily\small\textbf{\coursename}\hfill\bannerterm\par\vspace{8pt}
+    {\LARGE\bfseries\raggedright\@title\par}
+  \end{tcolorbox}}
+\makeatother
+\AtBeginDocument{\pagestyle{empty}}

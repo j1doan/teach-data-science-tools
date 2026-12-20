@@ -1,0 +1,57 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Docker Images}
+\meeting{Week 5, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+An image is a recipe, a container is the cooked meal.
+\end{keyidea}
+
+\section*{Terms}
+An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images.
+
+A container is one running copy of an image.
+
+A Dockerfile is a text file that lists the steps Docker follows to build an image.
+
+A mount makes a folder on the laptop appear as a folder inside a container.
+
+\section*{Commands and Code}
+
+\texttt{Dockerfile} in \texttt{movie-stats}. The Dockerfile has five lines.
+
+\begin{lstlisting}
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt stats.py ./
+RUN pip install -r requirements.txt
+CMD ["python", "stats.py", "data/ratings.csv"]
+\end{lstlisting}
+
+Build, run and commit.
+
+\begin{lstlisting}
+docker build -t movie-stats:week5 .
+docker run -v "$(pwd)/data:/app/data" movie-stats:week5
+git add .
+git commit -m "Add Dockerfile"
+git push
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item A message that \texttt{docker build} requires one argument means the final dot is missing.
+\item A failure to read the Dockerfile means a wrong folder or a name such as \texttt{Dockerfile.txt}.
+\item For \texttt{No matching distribution found}, set the tag in \texttt{FROM} to the Python version of the laptop, such as \texttt{3.13-slim}, and build again.
+\item For \texttt{FileNotFoundError} with the mount, check the folder with \texttt{pwd}, run \texttt{ls data} and check \texttt{/app/data}.
+\item Options such as \texttt{-v} go before the image name.
+\item Unchanged output after an edit means the file was not saved or the image was not rebuilt.
+\item For \texttt{ModuleNotFoundError} naming a student file, add the file to the \texttt{COPY} line. For a package, add it to \texttt{requirements.txt}. Build again.
+\item For a rejected push, run \texttt{git pull}, then \texttt{git push} \footnote{Source: \citeurl{git2026_push}}.
+\end{itemize}
+
+\end{document}

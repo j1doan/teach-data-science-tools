@@ -1,0 +1,67 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{SQLite Queries}
+\meeting{Week 7, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+\texttt{GROUP BY} sorts cards into piles and counts each pile.
+\end{keyidea}
+
+\section*{Terms}
+A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record.
+
+SQL is Structured Query Language, the language used to create tables and to request rows from tables. One SQL request is called a query.
+
+\section*{Commands and Code}
+
+The two tables, created once by \texttt{load\_db.py}.
+
+\begin{lstlisting}[language=SQL]
+CREATE TABLE movies (
+    movie_id INTEGER PRIMARY KEY,
+    title TEXT,
+    genres TEXT
+);
+CREATE TABLE ratings (
+    user_id INTEGER,
+    movie_id INTEGER REFERENCES movies (movie_id),
+    rating REAL,
+    rating_time INTEGER
+);
+\end{lstlisting}
+
+Query shapes for \texttt{sql/queries.sql}. Replace each capital word.
+
+\begin{lstlisting}[language=SQL]
+SELECT COUNT(*) FROM ratings;
+
+SELECT * FROM ratings
+WHERE rating >= 4
+ORDER BY rating_time DESC
+LIMIT 10;
+
+SELECT movie_id, COUNT(*) AS n
+FROM ratings
+GROUP BY movie_id
+ORDER BY n DESC
+LIMIT 10;
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{No module named 'pandas'}, run \texttt{source .venv/bin/activate}.
+\item A \texttt{FileNotFoundError} means a missing or misplaced file. Check \texttt{sql/} and \texttt{data/}.
+\item For \texttt{no such table}, correct any error in \texttt{schema.sql} and run \texttt{python load\_db.py} again.
+\item Counts of zero follow a load that stopped after creating the tables. Run the loading script again and read its error.
+\item For \texttt{no such column: movieId}, use \texttt{movie\_id}.
+\item A syntax error near a second \texttt{SELECT} points to a missing semicolon.
+\item A syntax error near \texttt{ORDER} or \texttt{WHERE} points to clauses in the wrong order.
+\item A single row for a grouped question means \texttt{GROUP BY} is missing.
+\item A terminal that keeps printing rows stops with Ctrl-C.
+\end{itemize}
+
+\end{document}

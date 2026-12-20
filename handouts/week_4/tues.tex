@@ -1,0 +1,94 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Tests and Docstrings}
+\meeting{Week 4, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A test is tasting food before serving it.
+\end{keyidea}
+
+\section*{Terms}
+A test is a Python function that calls another function with a known input and checks the output with an assert statement.
+
+pytest is a Python package that finds every test in a project, runs each test, and reports which tests failed and why.
+
+An edge case is an input at the limit of what a function accepts, such as an empty list or a list with one value.
+
+A docstring is the text in triple quotes on the first line of a function. The docstring states what the function does, the arguments and the return value.
+
+An autograder is a program that runs a set of tests against a student submission and reports a score. Gradescope is the website UC San Diego courses use to run autograders.
+
+\section*{Commands and Code}
+
+\texttt{tests/test\_stats.py}. The last two functions are the edge cases.
+
+\begin{lstlisting}[language=Python]
+import pandas as pd
+import pytest
+
+from stats import mean_rating, row_count
+
+RATINGS = pd.DataFrame(
+    {"userId": [1, 1, 2], "movieId": [10, 20, 10],
+     "rating": [4.0, 5.0, 3.0], "timestamp": [1, 2, 3]})
+
+
+def test_row_count():
+    assert row_count(RATINGS) == 3
+
+
+def test_mean_rating():
+    assert mean_rating(RATINGS) == 4.0
+
+
+def test_mean_rating_one_row():
+    assert mean_rating(RATINGS.head(1)) == 4.0
+
+
+def test_mean_rating_empty():
+    with pytest.raises(ValueError):
+        mean_rating(RATINGS.head(0))
+\end{lstlisting}
+
+The guard and the docstring of \texttt{mean\_rating}.
+
+\begin{lstlisting}[language=Python]
+def mean_rating(ratings):
+    """Return the mean of the rating column as a float.
+
+    Raise ValueError when ratings has no rows.
+    """
+    if len(ratings) == 0:
+        raise ValueError("no ratings")
+    return float(ratings["rating"].mean())
+\end{lstlisting}
+
+Setup and the report cycle.
+
+\begin{lstlisting}
+pip install pytest
+pip freeze > requirements.txt
+python -m pytest
+git add .
+git commit -m "Add tests and docstring"
+git push
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{No module named pytest}, activate \texttt{.venv} and install again.
+\item For \texttt{externally-managed-environment}, the environment is not active.
+\item For \texttt{No module named 'stats'}, run \texttt{python -m pytest} from \texttt{movie-stats}. The bare command \texttt{pytest} also gives this error.
+\item For \texttt{No module named 'pandas'}, activate \texttt{.venv} and run \texttt{pip install -r requirements.txt}.
+\item For \texttt{collected 0 items}, check the \texttt{test\_} prefix of the file and the functions, and save the file.
+\item For \texttt{NameError} on \texttt{pytest}, add \texttt{import pytest}.
+\item If \texttt{DID NOT RAISE} remains, the new lines are unsaved or sit below \texttt{return}.
+\item For an \texttt{IndentationError}, align the \texttt{if} line with \texttt{return} and indent \texttt{raise} four more spaces.
+\item A rejected \texttt{git push} or a sign-in failure follows the steps of the GitHub meeting.
+\end{itemize}
+
+\end{document}

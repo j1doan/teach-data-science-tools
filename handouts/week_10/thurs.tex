@@ -1,0 +1,71 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Mock Interviews on Tools}
+\meeting{Week 10, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A mock interview is a dress rehearsal.
+\end{keyidea}
+
+\begin{keyidea}[Docker comparison]
+An image is a recipe, a container is the cooked meal.
+\end{keyidea}
+
+\section*{Terms}
+A terminal is a program that accepts typed commands and prints the results as text.
+
+A virtual environment is a folder that holds the packages for one project, separate from the packages of every other project. A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.
+
+Git is a program that records snapshots of a project folder. Each snapshot is called a commit. GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes.
+
+A test is a Python function that calls another function with a known input and checks the output with an assert statement. pytest is a Python package that finds every test in a project, runs each test, and reports which tests failed and why. An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request.
+
+An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images. A container is one running copy of an image. A Dockerfile is a text file that lists the steps Docker follows to build an image. A mount makes a folder on the laptop appear as a folder inside a container.
+
+SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection. tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects. DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
+
+A relational database is a program that stores data in tables. A table has named columns, and each row of the table is one record. SQL is Structured Query Language, the language used to create tables and to request rows from tables. A join is a query that combines rows from two tables by matching a foreign key to a primary key.
+
+\section*{Commands and Code}
+
+Tool card in note form.
+
+\begin{lstlisting}
+Tool:
+What it does:
+Command or file:
+Time it helped:
+\end{lstlisting}
+
+Unfamiliar tool.
+
+\begin{lstlisting}
+This tool is unfamiliar.
+The closest known tool is TOOL, which ... .
+A next check is ... .
+\end{lstlisting}
+
+Commands of the guided practice.
+
+\begin{lstlisting}
+cd ~/movie-stats
+source .venv/bin/activate
+git log --oneline
+python -m pytest
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{No module named pytest}, run \texttt{source .venv/bin/activate} inside \texttt{movie-stats}.
+\item For \texttt{fatal: not a git repository}, check the folder with \texttt{pwd}.
+\item A viewer that stays open after \texttt{git log} closes with \texttt{q}.
+\item Spoken slips include swapping Git with GitHub, and build with run.
+\item An answer longer than a minute usually starts with history. Ask for the purpose sentence first.
+\item The claim that tmux keeps the laptop connected is wrong. The session continues on the remote machine.
+\end{itemize}
+
+\end{document}

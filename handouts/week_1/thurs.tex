@@ -1,0 +1,55 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Search and Statistics}
+\meeting{Week 1, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A terminal is texting the computer.
+\end{keyidea}
+
+\section*{Terms}
+A shell is the program inside the terminal that reads each typed command and runs the command. The shells used in this course are bash and zsh.
+
+A path is the text that gives the location of a file or folder, such as \texttt{/home/maria/project/stats.py}.
+
+\section*{Commands and Code}
+
+The whole program, saved as \texttt{stats.py} in \texttt{movie-stats}.
+
+\begin{lstlisting}[language=Python]
+import csv
+import sys
+
+with open(sys.argv[1], newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+print("rows:", len(rows))
+print("columns:", ", ".join(rows[0].keys()))
+total = sum(float(row["rating"]) for row in rows)
+print(f"mean rating: {total / len(rows):.2f}")
+\end{lstlisting}
+
+The run command and the two search commands used in the lab.
+
+\begin{lstlisting}
+python3 stats.py data/ratings.csv
+head -n 1 data/ratings.csv
+grep -c Comedy data/movies.csv
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item \texttt{IndentationError} follows a missing or uneven indent under \texttt{with}.
+\item \texttt{SyntaxError} often follows a missing colon, bracket or quotation mark. Check the reported line and the line above.
+\item \texttt{NameError} follows two spellings of one name.
+\item \texttt{can't open file} means the terminal is in another folder or the script was saved elsewhere.
+\item A terminal that waits after \texttt{grep} lacks a file path. Press Ctrl-C.
+\item A flood of text after \texttt{cat} on a large file stops with Ctrl-C.
+\item A manual page closes with \texttt{q}. The Python prompt closes with \texttt{quit()}.
+\end{itemize}
+
+\end{document}

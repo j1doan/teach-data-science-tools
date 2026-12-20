@@ -1,0 +1,66 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Debugging and Notebooks}
+\meeting{Week 2, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+The debugger is pausing a movie, the last traceback line is the headline.
+\end{keyidea}
+
+\section*{Terms}
+A traceback is the error report Python prints when a program stops. The traceback lists the chain of function calls that led to the error, with the error message on the last line.
+
+A debugger is a tool that pauses a running program and shows the value of each variable. A breakpoint is a line marked by the student where the debugger pauses.
+
+A minimal example is the shortest program that still produces the error.
+
+A kernel is the Python process that runs the cells of a Jupyter notebook.
+
+\section*{Commands and Code}
+
+A help request that another person can answer without a second question.
+
+\begin{lstlisting}
+Goal:
+Command run:
+Folder where it was run (pwd):
+Expected result:
+Actual result:
+Last line of the traceback:
+Already tried:
+\end{lstlisting}
+
+The three notebook cells of the practice, run in order from the top.
+
+\begin{lstlisting}[language=Python]
+from stats import load_ratings, mean_rating
+
+ratings = load_ratings("data/ratings.csv")
+
+mean_rating(ratings)
+\end{lstlisting}
+
+A bug note for the project file.
+
+\begin{lstlisting}
+Bug: what went wrong, in a few words
+Where: file and line
+Cause: one sentence
+Fix: the changed line
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item If the debugger stops with \texttt{IndexError}, start with the arguments option.
+\item A run that never pauses has its breakpoint on a blank line or a line that does not run.
+\item \texttt{No module named 'pandas'} means the interpreter or kernel is outside \texttt{.venv}.
+\item \texttt{No module named 'stats'} or \texttt{FileNotFoundError} in a notebook means the notebook is outside \texttt{movie-stats}.
+\item After an edit to \texttt{stats.py}, restart the kernel.
+\item For a failed PDF export, use the HTML route\footnote{Source: \citeurl{microsoft2026_vscode_jupyter}}.
+\end{itemize}
+
+\end{document}

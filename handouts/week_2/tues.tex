@@ -1,0 +1,86 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Virtual Environments and Scripts}
+\meeting{Week 2, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A virtual environment is one backpack per class, requirements are the packing list.
+\end{keyidea}
+
+\section*{Terms}
+VS Code is Visual Studio Code, a free code editor from Microsoft.
+
+A package is a library of Python code written by someone else, such as pandas. pip is the program that downloads and installs packages.
+
+A virtual environment is a folder that holds the packages for one project, separate from the packages of every other project.
+
+A requirements file is a text file named requirements.txt that lists every package the project needs, one package per line.
+
+A script is a Python program stored in a .py file and run from the terminal.
+
+\section*{Commands and Code}
+
+Environment commands, run from \texttt{movie-stats}. The last two lines rebuild the environment on another laptop.
+
+\begin{lstlisting}
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas
+pip freeze > requirements.txt
+
+python3 -m venv ~/practice-env
+source ~/practice-env/bin/activate
+pip install -r requirements.txt
+\end{lstlisting}
+
+Skeleton of \texttt{stats.py} after the rewrite. Each \texttt{...} is one expression.
+
+\begin{lstlisting}[language=Python]
+import sys
+
+import pandas as pd
+
+
+def load_ratings(path):
+    return ...
+
+
+def row_count(ratings):
+    return ...
+
+
+def column_names(ratings):
+    return ...
+
+
+def mean_rating(ratings):
+    return float(...)
+
+
+def main():
+    ratings = load_ratings(sys.argv[1])
+    print("rows:", row_count(ratings))
+    print("columns:", ", ".join(column_names(ratings)))
+    print(f"mean rating: {mean_rating(ratings):.2f}")
+
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{No module named 'pandas'}, run \texttt{source .venv/bin/activate}.
+\item An error naming \texttt{ensurepip} calls for \texttt{sudo apt install python3-venv}\footnote{Source: \citeurl{ubuntu2026_python3_venv}}.
+\item An \texttt{externally managed environment} message means \texttt{pip} ran outside the environment \footnote{Source: \citeurl{python2026_pep668}}. Activate and repeat.
+\item An environment made in the wrong folder can be left unused. Move to \texttt{movie-stats} and create it again.
+\item For \texttt{IndexError}, add the file name to the command.
+\item If nothing prints, check the last two lines of \texttt{stats.py} and save the file.
+\item For \texttt{No module named 'stats'}, move \texttt{try\_import.py} into \texttt{movie-stats}.
+\end{itemize}
+
+\end{document}

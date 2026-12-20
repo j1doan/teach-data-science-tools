@@ -1,0 +1,65 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Git Local History}
+\meeting{Week 3, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+\texttt{add} packs the box, \texttt{commit} seals and labels it like a game save point.
+\end{keyidea}
+
+\section*{Terms}
+Git is a program that records snapshots of a project folder. Each snapshot is called a commit.
+
+A repository is a project folder together with the full list of commits Git has recorded for the folder.
+
+A diff is the list of lines added and lines removed between two commits.
+
+\section*{Commands and Code}
+
+One-time setup. Replace the name and the email.
+
+\begin{lstlisting}
+git --version
+git config --global user.name "Your Name"
+git config --global user.email "you@example.edu"
+git config --global init.defaultBranch main
+git config --global core.editor nano
+\end{lstlisting}
+
+\texttt{.gitignore} for \texttt{movie-stats}. Save it before the first \texttt{git add .}.
+
+\begin{lstlisting}
+data/
+.venv/
+.env
+__pycache__/
+movies.db
+\end{lstlisting}
+
+The save cycle, repeated after every working change.
+
+\begin{lstlisting}
+git status
+git diff
+git add .
+git commit -m "Describe the change"
+git log --oneline
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{fatal: not a git repository}, run \texttt{cd \textasciitilde/movie-stats}.
+\item For \texttt{Author identity unknown}, repeat the two \texttt{user} settings.
+\item A lone \texttt{>} prompt means an open quotation mark. Press Ctrl-C and retype the line.
+\item An editor opens after \texttt{git commit} without \texttt{-m}. In nano, type a message, press Ctrl-O, Enter and Ctrl-X. In Vim, press Esc, type \texttt{:q!} and press Enter.
+\item A viewer that fills the screen closes with \texttt{q}.
+\item If ignored files still appear, check that the file is named \texttt{.gitignore}, is saved and sits inside \texttt{movie-stats}.
+\item A branch named \texttt{master} means \texttt{git init} ran before the branch setting. Run \texttt{git branch -m main} on the student laptop.
+\item If \texttt{git init} ran in the home folder, stop the student before \texttt{git add .}. Confirm with the student that the home folder had no earlier repository, then delete only the new \texttt{.git} folder there.
+\end{itemize}
+
+\end{document}

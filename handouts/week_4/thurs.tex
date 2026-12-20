@@ -1,0 +1,63 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{AI Coding Assistants}
+\meeting{Week 4, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+The assistant is a fast, confident classmate, tests are the answer key.
+\end{keyidea}
+
+\section*{Terms}
+An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request.
+
+\section*{Commands and Code}
+
+Request to an assistant. Replace each line with the facts of the task.
+
+\begin{lstlisting}
+In FILE, write FUNCTION(ARGUMENTS).
+ARGUMENT is DESCRIPTION OF THE INPUT.
+Return DESCRIPTION OF THE OUTPUT.
+Change no other code.
+\end{lstlisting}
+
+The two tests written before the request.
+
+\begin{lstlisting}[language=Python]
+def test_ratings_per_movie():
+    assert ratings_per_movie(RATINGS)[10] == 2
+
+
+def test_ratings_per_movie_total():
+    assert ratings_per_movie(RATINGS).sum() == 3
+\end{lstlisting}
+
+The review cycle for any assistant answer.
+
+\begin{lstlisting}
+git status
+python -m pytest
+git diff
+git add .
+git commit -m "Add ratings_per_movie"
+# when the answer is wrong and the tests stay red:
+git restore stats.py
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item \texttt{ImportError} after the request means the function has another name, sits in another file or is unsaved.
+\item \texttt{NameError} at import means the function or an import it uses is missing.
+\item A \texttt{KeyError} in a new test means the result is not indexed by \texttt{movieId}.
+\item An empty \texttt{git diff} means the file is unsaved, already added, or the answer stayed in the chat.
+\item After \texttt{git add .} on a wrong answer, run \texttt{git restore --staged stats.py} and then \texttt{git restore stats.py}.
+\item If the wrong answer was committed, replace the function, run the tests and commit again.
+\item If the assistant edited the test file, run \texttt{git restore tests/test\_stats.py} after confirming that no uncommitted test of the student is lost.
+\item A pasted key is treated as exposed and replaced at the service that issued it.
+\end{itemize}
+
+\end{document}

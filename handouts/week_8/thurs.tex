@@ -1,0 +1,54 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Final Submission}
+\meeting{Week 8, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+Game save point.
+\end{keyidea}
+
+\section*{Commands and Code}
+
+The five-command save cycle with a message that states the change.
+
+\begin{lstlisting}
+git status
+git diff
+git add .
+git commit -m "Add setup steps to README"
+git push
+\end{lstlisting}
+
+Second clone, to confirm that the fix reaches a fresh folder. Replace \texttt{URL}.
+
+\begin{lstlisting}
+cd ~/partner
+git clone URL check2
+cd check2
+cp -r ~/movie-stats/data .
+cat README.md
+\end{lstlisting}
+
+Test and requirements commands for a missing package.
+
+\begin{lstlisting}
+pip install pytest
+pip freeze > requirements.txt
+python -m pytest
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item \texttt{Your branch is ahead of 'origin/main'} means a commit has not been pushed. Run \texttt{git push}.
+\item For a rejected push, run \texttt{git pull --no-rebase}, save and close the editor if it opens, and push again. Sit with the student if Git reports a conflict.
+\item A sign-in failure calls for the Week 3 sign-in step again.
+\item A \texttt{requirements.txt} full of unrelated packages was frozen outside the virtual environment. Activate \texttt{.venv} and run \texttt{pip freeze > requirements.txt} again.
+\item If data or a secret key is already committed, an ignore rule does not remove it. Stop the push if it has not happened. A pushed key must be cancelled and replaced.
+\item \texttt{git restore FILE} discards uncommitted edits to that file. Have the student read \texttt{git diff} first.
+\end{itemize}
+
+\end{document}

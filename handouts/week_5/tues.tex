@@ -1,0 +1,55 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Docker Containers}
+\meeting{Week 5, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+An image is a recipe, a container is the cooked meal.
+\end{keyidea}
+
+\section*{Terms}
+An image is a single file that holds a program together with the Python version, the packages and the operating system libraries the program needs. Docker is the program that builds images and runs images.
+
+A container is one running copy of an image.
+
+A mount makes a folder on the laptop appear as a folder inside a container.
+
+\section*{Commands and Code}
+
+Commands of the Docker meeting, in the order of the worksheet.
+
+\begin{lstlisting}
+docker --version
+docker run hello-world
+docker run -it python
+docker run -v "$(pwd):/work" python ls /work
+docker run -d --name web python python -u -m http.server
+docker logs web
+docker stop web
+docker rm web
+docker ps -a
+\end{lstlisting}
+
+Checking a file inside a container, typed at the Python prompt.
+
+\begin{lstlisting}[language=Python]
+import os
+open("note.txt", "w").write("hi")
+os.path.exists("note.txt")
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For a message that Docker cannot connect to the daemon, open Docker Desktop and wait until it is running.
+\item For \texttt{docker} not found in Ubuntu on Windows, turn on WSL integration in the Docker Desktop settings \footnote{Source: \citeurl{docker2026_desktop_wsl}}.
+\item For a permission error on Linux, follow the official instructions for running Docker as a regular user \footnote{Source: \citeurl{docker2026_linux_postinstall}}.
+\item A \texttt{SyntaxError} at the Python prompt after a \texttt{docker} command calls for \texttt{exit()} first.
+\item \texttt{docker run python} without \texttt{-it} returns at once. Add the option.
+\item A name conflict for \texttt{web} calls for \texttt{docker rm -f web}.
+\end{itemize}
+
+\end{document}

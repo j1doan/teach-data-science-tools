@@ -1,0 +1,69 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{GitHub Push}
+\meeting{Week 3, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+\texttt{push} uploads the backup.
+\end{keyidea}
+
+\section*{Terms}
+GitHub is a website that stores a copy of a repository so that other people can download the repository and send changes.
+
+A README file is a text file named \texttt{README.md} in the top folder of a repository. The README file states the purpose of the project and the commands that run the project.
+
+A merge conflict occurs when two branches change the same line of the same file. Git stops the merge and asks the student to choose the final text of the line.
+
+\section*{Commands and Code}
+
+The repository is created on GitHub with no README file, \texttt{.gitignore} or license.
+
+\begin{lstlisting}
+cd ~/movie-stats
+git remote add origin URL
+git push -u origin main
+\end{lstlisting}
+
+Layout of \texttt{README.md}.
+
+\begin{lstlisting}
+# movie-stats
+
+One paragraph that states the purpose of the project.
+The data folder is not stored in the repository.
+
+## Run
+
+    source .venv/bin/activate
+    python3 stats.py data/ratings.csv
+\end{lstlisting}
+
+A second copy and a pull.
+
+\begin{lstlisting}
+cd ~
+git clone URL movie-stats-copy
+cd ~/movie-stats
+git pull
+git log --oneline
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{gh: command not found}, install the GitHub command line program as in Part 2.
+\item A password prompt during a push means Git has no stored sign-in. Press Ctrl-C, run \texttt{gh auth login} and accept the Git sign-in question\footnote{Source: \citeurl{github2021_password_auth}}.
+\item For \texttt{remote origin already exists}, run \texttt{git remote set-url origin URL} with the correct address.
+\item For \texttt{Repository not found}, check the address and the signed-in account.
+\item For \texttt{src refspec main does not match any}, check for a commit with \texttt{git log --oneline}. A branch named \texttt{master} is renamed with \texttt{git branch -m main}.
+\item A first push rejected because the repository was created with a README file is fixed with \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, followed by \texttt{git push -u origin main}. If both sides hold a \texttt{README.md}, resolve the conflict with the student.
+\item A later rejected push is fixed with \texttt{git pull --no-rebase} and then \texttt{git push}. In nano, press Ctrl-O, Enter and Ctrl-X to keep the merge message.
+\item \texttt{Everything up-to-date} after an edit means no new commit exists. Save, add and commit first.
+\item \texttt{destination path 'movie-stats-copy' already exists} means the clone was already made. Move into that folder.
+\item If \texttt{data/} or a secret was pushed, stop and handle it with the student. Deleting the file in a later commit leaves it in the history, and a real key must be replaced.
+\end{itemize}
+
+\end{document}

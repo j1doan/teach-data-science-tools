@@ -1,0 +1,61 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{SSH and tmux}
+\meeting{Week 6, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+SSH is a remote control, tmux is laundry that keeps running.
+\end{keyidea}
+
+\section*{Terms}
+A remote machine is a computer in another location that the student controls from the laptop over the network.
+
+SSH is Secure Shell, a program that opens a terminal on a remote machine over an encrypted connection.
+
+tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects.
+
+A cluster is a group of computers managed as one system.
+
+DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
+
+Names from the board. \texttt{USERNAME} \hrulefill\ \texttt{HOST} \hrulefill
+
+\section*{Commands and Code}
+
+\begin{lstlisting}
+ssh USERNAME@HOST
+cd ~/movie-stats
+scp requirements.txt USERNAME@HOST:
+scp USERNAME@HOST:requirements.txt ~/
+scp -r data USERNAME@HOST:movie-stats/
+\end{lstlisting}
+
+The tmux cycle. Detach with Ctrl and b together, then d.
+
+\begin{lstlisting}
+tmux new -s job
+date; sleep 600; date
+# Ctrl-b, then d
+tmux ls
+tmux attach -t job
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{Could not resolve hostname}, check the spelling of \texttt{HOST}.
+\item For \texttt{Permission denied}, check the account name, caps lock and the allocation.
+\item A repository not found message on clone points to the address or the signed-in account.
+\item \texttt{destination path already exists} means an earlier clone. Change into the folder.
+\item An \texttt{scp} line without a colon makes a local copy. Check the new name with the student before any removal.
+\item \texttt{not a regular file} means a missing \texttt{-r}.
+\item \texttt{scp} typed inside the SSH session cannot reach the laptop. Type \texttt{exit} first.
+\item \texttt{duplicate session: job} means the session exists. Attach to it.
+\item \texttt{no sessions} means the session ended or the student is on another machine.
+\item A typed letter d means Ctrl-b did not register.
+\end{itemize}
+
+\end{document}

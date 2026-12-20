@@ -1,0 +1,53 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Behavioral and Technical Explanation}
+\meeting{Week 9, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+STAR is a short story with a beginning, middle and end.
+\end{keyidea}
+
+\section*{Commands and Code}
+
+STAR notes.
+
+\begin{lstlisting}
+Situation:
+Task:
+Action (two or three steps):
+  1.
+  2.
+Result:
+Follow-up question and answer:
+\end{lstlisting}
+
+Technical explanation in two lengths.
+
+\begin{lstlisting}
+One sentence: movie-stats is a Python program that ...
+Thirty seconds: It reads ... with ... , tests ... with pytest, and runs in ... .
+\end{lstlisting}
+
+The function narrated aloud, one line at a time.
+
+\begin{lstlisting}[language=Python]
+def mean_rating(ratings):
+    if len(ratings) == 0:
+        raise ValueError("no ratings")
+    return float(ratings["rating"].mean())
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item Task and action get swapped. The task is the goal, and the actions are the steps.
+\item For a long setup, ask for two sentences.
+\item For a story told only as \textit{we}, ask which part was the student's.
+\item For a missing ending, ask what was different afterward.
+\item For a list of tool names, ask what the program does.
+\end{itemize}
+
+\end{document}

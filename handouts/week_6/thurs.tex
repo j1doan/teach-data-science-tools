@@ -1,0 +1,70 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{DSMLP Jobs}
+\meeting{Week 6, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+Laundry that keeps running
+\end{keyidea}
+
+\section*{Terms}
+A cluster is a group of computers managed as one system.
+
+DSMLP is the Data Science and Machine Learning Platform, the UC San Diego cluster that courses use for assignments.
+
+A remote machine is a computer in another location that the student controls from the laptop over the network.
+
+tmux is a program that keeps a terminal session running on the remote machine after the laptop disconnects.
+
+Names from the board. \texttt{USERNAME} \hrulefill\ \texttt{HOST} \hrulefill
+
+Launch command with CPU and memory options \wl
+
+\section*{Commands and Code}
+
+\texttt{week6/long\_job.py}. It prints a time stamp every 30 seconds for ten minutes.
+
+\begin{lstlisting}[language=Python]
+import time
+
+for i in range(20):
+    print(time.strftime("%H:%M:%S"), flush=True)
+    if i < 19:
+        time.sleep(30)
+\end{lstlisting}
+
+Run the job in tmux, copy the output back and push it. The first block runs on the remote machine and the second on the laptop.
+
+\begin{lstlisting}
+tmux new -s job
+cd ~/movie-stats/week6
+python3 long_job.py > job_output.txt
+# Ctrl-b, then d
+\end{lstlisting}
+
+\begin{lstlisting}
+cd ~/movie-stats
+scp USERNAME@HOST:movie-stats/week6/job_output.txt week6/
+cat week6/job_output.txt
+git add .
+git commit -m "Add Week 6 outputs"
+git push
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item \texttt{command not found} for the launch command usually means it was typed on the laptop or misspelled.
+\item \texttt{No module named pandas} means Python could not locate pandas\footnote{Source: \citeurl{python2026_module_not_found}}. Demonstrate the rehearsed fix.
+\item A missing \texttt{data/ratings.csv} means the wrong folder or an unfinished copy.
+\item \texttt{Already up to date} with no \texttt{week6} folder means the laptop push is missing.
+\item Ctrl-c on the waiting screen stops the job. Run the last command again.
+\item An empty or short output file with a returned prompt means an interrupted job or an ended session.
+\item \texttt{no sessions} after reconnecting can mean another login machine\footnote{Source: \citeurl{tmux2026_getting_started}}.
+\item A rejected \texttt{git push} on the laptop means GitHub holds newer commits. Run \texttt{git pull}, then push again.
+\end{itemize}
+
+\end{document}

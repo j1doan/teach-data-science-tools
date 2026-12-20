@@ -1,0 +1,63 @@
+% !TeX root = tues.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{Internships, Profile and Resume}
+\meeting{Week 9, Tuesday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A resume is a movie trailer.
+\end{keyidea}
+
+\section*{Commands and Code}
+
+Project bullet. One sentence, one action.
+
+\begin{lstlisting}
+ACTION VERB + OBJECT + METHOD + RESULT OR PURPOSE.
+Wrote pytest tests that check empty input.
+\end{lstlisting}
+
+README front page.
+
+\begin{lstlisting}
+# movie-stats
+Python program that reports statistics on movie ratings.
+Data: MovieLens ml-latest-small, not included.
+
+    python3 stats.py data/ratings.csv
+    python -m pytest
+
+My part: ...
+\end{lstlisting}
+
+Resume sections for the one-page draft.
+
+\begin{lstlisting}
+Name and links
+Education
+Projects
+Experience
+Skills
+\end{lstlisting}
+
+Commit after editing the README.
+
+\begin{lstlisting}
+git add .
+git commit -m "Describe project in README"
+git push
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{nothing to commit}, save \texttt{README.md} and repeat.
+\item For a rejected push, run \texttt{git pull --no-rebase}, close the editor if it opens, and push again.
+\item If pandas is missing, run \texttt{source .venv/bin/activate}.
+\item A committed key must be cancelled at the issuing service. Handle it privately and before any publishing.
+\item A bullet that lists tools only needs a verb.
+\end{itemize}
+
+\end{document}

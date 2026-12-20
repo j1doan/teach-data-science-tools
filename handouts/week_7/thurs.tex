@@ -1,0 +1,70 @@
+% !TeX root = thurs.tex
+% !LW recipe=latexmk (xelatex)
+\input{../preamble}
+\setlength{\emergencystretch}{3em}
+\title{SQLite Joins}
+\meeting{Week 7, Thursday}
+\begin{document}
+\maketitle
+
+\begin{keyidea}[Analogy]
+A join matches ticket stubs to seats by \texttt{movieId}.
+\end{keyidea}
+
+\section*{Terms}
+A primary key is a column whose value is different in every row, so the value identifies one row.
+
+A foreign key is a column in one table that holds primary key values from a second table.
+
+A join is a query that combines rows from two tables by matching a foreign key to a primary key.
+
+\section*{Commands and Code}
+
+Join query of the lab.
+
+\begin{lstlisting}[language=SQL]
+SELECT movies.title, ratings.rating
+FROM ratings
+INNER JOIN movies
+  ON ratings.movie_id = movies.movie_id
+WHERE ratings.user_id = 1;
+\end{lstlisting}
+
+\texttt{read\_sql.py} reads a query into pandas. The query is a string, and the connection closes after the read.
+
+\begin{lstlisting}[language=Python]
+import sqlite3
+
+import pandas as pd
+
+QUERY = """SELECT movies.title, COUNT(*) AS n FROM ratings
+INNER JOIN movies ON ratings.movie_id = movies.movie_id
+GROUP BY movies.movie_id ORDER BY n DESC LIMIT 10"""
+
+with sqlite3.connect("movies.db") as conn:
+    print(pd.read_sql(QUERY, conn))
+\end{lstlisting}
+
+The five commands of the final README.
+
+\begin{lstlisting}
+python stats.py data/ratings.csv
+python -m pytest
+python load_db.py
+python run_sql.py sql/queries.sql
+python read_sql.py
+\end{lstlisting}
+
+\section*{Common Errors}
+\begin{itemize}[nosep]
+\item For \texttt{ambiguous column name: movie\_id}, add the table name before the column.
+\item Output that keeps printing after a join points to a missing \texttt{ON} line. Press Ctrl-C.
+\item For \texttt{no such column: n} or \texttt{mean}, add \texttt{AS n} or \texttt{AS mean}.
+\item For \texttt{no such table: ratings}, run \texttt{python load\_db.py}.
+\item For \texttt{No module named 'pandas'}, activate the virtual environment.
+\item A \texttt{SyntaxError} in \texttt{read\_sql.py} points to mismatched quotation marks.
+\item If \texttt{movies.db} appears in \texttt{git status}, add it to \texttt{.gitignore} before \texttt{git add .}
+\item For a rejected push, help the student run \texttt{git pull}, then \texttt{git push}.
+\end{itemize}
+
+\end{document}

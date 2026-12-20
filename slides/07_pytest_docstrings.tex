@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Tests and Docstrings}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Welcome back to Data Science Tools and Skills. Today we're on tests and docstrings. A test tries one of your functions on an input where you already know the answer. A docstring tells a reader what that function does. With both in place, you can change code later and still trust what comes out.
 
-By the time we're done today, your \texttt{movie-stats} folder will have a test file that runs with one command. The sign-in code is up on the screen if you'd like to scan it while people settle in, and it's totally optional. A few announcements first, then we'll jump into an example. Open the web folder, double-click \texttt{w04-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+By the time we're done today, your \texttt{movie-stats} folder will have a test file that runs with one command. A few announcements first, then we'll jump into an example. Open the web folder, double-click \texttt{w04-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every numbered section.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -150,15 +147,20 @@ Once both pass, run it again. You can repeat tests as often as you like, and the
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w04-tue, section 1
   \item Install pytest once
-  \item Type two tests
-  \item Run \texttt{python -m pytest}
+  \item Type two tests and run them
 \end{itemize}
 \note{Minutes 12 to 24.
-On the web page, scroll to Part 1. Move into \texttt{movie-stats}, activate the environment, install pytest, update \texttt{requirements.txt}, make the \texttt{tests} folder, then type the test file and run it. Do the typing yourself. Once your own run shows two passing tests, go help a neighbor.
+Open w04-tue and find section 1, First tests. You have 12 minutes. Move into \texttt{movie-stats}, activate the environment, install pytest, update \texttt{requirements.txt}, make the \texttt{tests} folder, then type the test file and run \texttt{python -m pytest}. Do the typing yourself.
 
-While you circulate, watch for a prompt missing \texttt{(.venv)}, a file saved outside the \texttt{tests} folder, an unsaved file, and a function name without \texttt{test\_}. Anyone whose \texttt{stats.py} lacks \texttt{row\_count} or \texttt{mean\_rating} needs those functions from the earlier project part before minute 20. Ask students who finish why the expected mean is \texttt{4.0}.}
+The one thing to look for is the last line of the run, which should say \texttt{2 passed}. Raise your hand when it does. We continue when every hand has been up. Once your own run passes, go help a neighbor.
+
+The common error is a prompt missing \texttt{(.venv)}, so pytest isn't found or pandas can't be imported. Run \texttt{source .venv/bin/activate} and try again. A test file saved outside the \texttt{tests} folder, or a function name without \texttt{test\_}, also leaves the count at zero. Save the file inside \texttt{tests} and fix the name.
+
+TAs, watch for an unsaved file. Anyone whose \texttt{stats.py} lacks \texttt{row\_count} or \texttt{mean\_rating} needs those functions from the earlier project part before minute 20. Ask students who finish why the expected mean is \texttt{4.0}.
+
+Hands down and eyes up. Next we read what a failure looks like.}
 \end{frame}
 
 \begin{frame}{Failure Reports}
@@ -295,18 +297,26 @@ Why no \texttt{assert} in this test? A call that raises doesn't give back a valu
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w04-tue, section 2
   \item Add a one-row test
-  \item Watch the empty test fail
-  \item Add the \texttt{ValueError}
+  \item Watch the empty test fail, then fix it
 \end{itemize}
 \note{Minutes 36 to 47.
-This is Part 2 on the web page, and do it in order. Add \texttt{import pytest}, write the one-row test and the empty test, run them, and copy down the failing line. Only then add the two lines to \texttt{mean\_rating}, save, and run again.
+Open w04-tue and find section 2, Edge cases. You have 11 minutes, and you go in order. Add \texttt{import pytest}, write the one-row test and the empty test, run them, and copy down the failing line. Only then add the two lines to \texttt{mean\_rating}, save, and run again.
 
-While circulating, look for \texttt{ValueError} lines added before the failing run, lines placed after \texttt{return} where they never execute, wrong indentation, and an unsaved \texttt{stats.py}. Ask each student whether the failure came from the test or from the function, and why that failure was expected.}
+The one thing to look for is the line that begins with \texttt{E} in the first run. It names the error that appeared instead of the \texttt{ValueError}. Raise your hand when the second run passes every test. We continue when every hand has been up.
+
+The common error is lines placed after \texttt{return}, where they never run, so the test keeps saying \texttt{DID NOT RAISE}. Move the two lines above \texttt{return}, check the indentation, and save.
+
+TAs, look for \texttt{ValueError} lines added before the failing run. Ask each student whether the failure came from the test or from the function, and why that failure was expected.
+
+Hands down. Now a silent check of the whole file.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w04-tue, section 3
+
+\bigskip
 \begin{lstlisting}
 $ python -m pytest
  ...
@@ -317,9 +327,13 @@ tests/test_stats.py ....                     [100%]
 ============== 4 passed in ... ==============
 \end{lstlisting}
 \note{Minutes 47 to 51.
+Open w04-tue and find section 3. You have 4 minutes. Raise your hand when your output matches the slide.
+
 Let's pause so you can run the command. Work quietly for this stretch. You should see four items collected, four dots and \texttt{4 passed}.
 
-The failure that shows up most is \texttt{test\_mean\_rating\_empty} still reporting \texttt{DID NOT RAISE}. Either \texttt{stats.py} wasn't saved, or your two new lines sit below \texttt{return}. Move them above \texttt{return}, save, and run again. If the count says three, one function name is missing \texttt{test\_}, or two tests share a name.}
+The failure that shows up most is \texttt{test\_mean\_rating\_empty} still reporting \texttt{DID NOT RAISE}. Either \texttt{stats.py} wasn't saved, or your two new lines sit below \texttt{return}. Move them above \texttt{return}, save, and run again. If the count says three, one function name is missing \texttt{test\_}, or two tests share a name.
+
+Hands down. Next we make the code easier to read.}
 \end{frame}
 
 \begin{frame}[fragile]{Docstrings}
@@ -370,18 +384,26 @@ What would you call a function that returns the highest rating in a table? Tell 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
+  \item Open w04-tue, section 4
   \item Write one docstring
   \item Read it with \texttt{help}
-  \item Rename unclear names
 \end{itemize}
 \note{Minutes 57 to 69.
-Scroll to Part 4 on the web page. Write the docstring for \texttt{mean\_rating}, or finish it if you already have one. Run the \texttt{help} command from the web page and read what comes back. If a viewer stays open, press \texttt{q}. After that, do the renaming questions on paper and run your tests once more.
+Open w04-tue and find section 4, Readable code. You have 12 minutes. Write the docstring for \texttt{mean\_rating}, or finish it if you already have one. Run the \texttt{help} command from the page and read what comes back. If a viewer stays open, press \texttt{q}. After that, do the renaming questions and run your tests once more.
 
-While circulating, look for a docstring above the \texttt{def} line, missing closing quotes, and a docstring that leaves out the \texttt{ValueError}. Ask a neighbor to read the docstring and predict the result for one row and for zero rows. Early finishers can write docstrings for \texttt{row\_count} and \texttt{column\_names}, which are due on Thursday.}
+The one thing to look for is your own docstring printed under the function name. Raise your hand when it appears and the tests still pass. We continue when every hand has been up.
+
+The common error is a docstring that sits above the \texttt{def} line, or one with a missing closing quote, which gives a \texttt{SyntaxError}. Move the triple-quoted text directly under \texttt{def}, close it, save, and run again.
+
+TAs, look for a docstring that leaves out the \texttt{ValueError}. Ask a neighbor to read the docstring and predict the result for one row and for zero rows. Early finishers can write docstrings for \texttt{row\_count} and \texttt{column\_names}, which are due on Thursday.
+
+Hands down. One more silent check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w04-tue, section 5
+
+\bigskip
 \begin{lstlisting}
 $ python -c "from stats import mean_rating; help(mean_rating)"
 Help on function mean_rating in module stats:
@@ -394,9 +416,13 @@ $ python -m pytest
 ============== 4 passed in ... ==============
 \end{lstlisting}
 \note{Minutes 69 to 72.
+Open w04-tue and find section 5. You have 3 minutes. Raise your hand when both outputs match the slide.
+
 Pause again and run both commands. In the first one, the \texttt{-c} option runs the Python code written in the quotation marks. Keep it quiet while you work. You should see your docstring printed under the function name, then \texttt{4 passed}.
 
-Press \texttt{q} if a viewer opens. The most common problem is \texttt{help} output with no description. Either the text isn't on the first line under \texttt{def}, or the file wasn't saved. Move the triple-quoted text directly under \texttt{def}, save, and run again. A \texttt{SyntaxError} usually means the closing quotes are missing.}
+Press \texttt{q} if a viewer opens. The most common problem is \texttt{help} output with no description. Either the text isn't on the first line under \texttt{def}, or the file wasn't saved. Move the triple-quoted text directly under \texttt{def}, save, and run again. A \texttt{SyntaxError} usually means the closing quotes are missing.
+
+Hands down. Next we see how an autograder reports the same results.}
 \end{frame}
 
 \begin{frame}[fragile]{Autograder Reports}
@@ -426,15 +452,20 @@ Say a report shows a failed test named \texttt{test\_one\_value}. What input wou
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 6
+  \item Open w04-tue, section 6
   \item Read the example report
-  \item Add the \texttt{README.md} command
   \item Commit and push
 \end{itemize}
 \note{Minutes 75 to 87.
-Last web page block is Part 6. Answer the questions about the example report, add the line \texttt{python -m pytest} to \texttt{README.md} under a sentence about tests, and run the tests. Read \texttt{git status} and \texttt{git diff}, then run \texttt{git add .}, \texttt{git commit -m "Add tests and docstring"} and \texttt{git push}.
+Open w04-tue and find section 6, Report, push. You have 12 minutes. Answer the two questions about the example report, add the line \texttt{python -m pytest} to \texttt{README.md} under a sentence about tests, and run the tests. Read \texttt{git status} and \texttt{git diff}, then run \texttt{git add .}, \texttt{git commit -m "Add tests and docstring"} and \texttt{git push}.
 
-While circulating, confirm that \texttt{tests/test\_stats.py} and \texttt{requirements.txt} are listed before the commit, and that \texttt{data/} and \texttt{.venv/} are absent. A rejected push or a sign-in problem needs the GitHub steps from the earlier meeting. Warn the room at minute 83.}
+The one thing to look for is the \texttt{git status} list before the commit. It should name \texttt{tests/test\_stats.py} and \texttt{requirements.txt}, and nothing from \texttt{data/} or \texttt{.venv/}. Raise your hand when the push finishes. We continue when every hand has been up.
+
+The common error is a rejected push or a sign-in problem. Use the GitHub steps from the earlier meeting, or ask a TA to look. A commit message typed without quotation marks fails, so retype it with the quotes.
+
+TAs, confirm the file list before each commit. Warn the room at minute 83.
+
+Hands down and eyes up. Let's finish with the whole workflow.}
 \end{frame}
 
 \begin{frame}{Empty Files}

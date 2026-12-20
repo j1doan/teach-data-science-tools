@@ -33,20 +33,11 @@
 \lstset{basicstyle=\ttfamily\normalsize,columns=fullflexible,keepspaces=true,showstringspaces=false}
 \tikzset{box/.style={draw,rounded corners,align=center,minimum height=9mm,inner sep=5pt},
   hot/.style={box,fill=black!10},arr/.style={-{Stealth},thick}}
-% ===== ATTENDANCE QR (shared by every deck) =====
-% scripts/make_qr_attendance.py writes slides/qr.png once per term. A dashed box shows until then.
-% Usage: \attendanceblock{QR width}
-\newcommand{\attendanceblock}[1]{\begin{tabular}{@{}c@{}}
-  \IfFileExists{qr.png}{\colorbox{white}{\includegraphics[width=#1]{qr.png}}}{%
-    \tikz\node[draw=white,dashed,thick,text=white,minimum width=#1,minimum height=#1,inner sep=0pt]{QR CODE};}
-\end{tabular}}
-\institute{UC San Diego}
 \author{}
 \date{}
 % ===== TITLE SLIDE =====
 % Drawn as the frame background: it needs no saved positions and works with notes on a second screen.
 \definecolor{titleviolet}{HTML}{00629B}
-\definecolor{titleteal}{HTML}{FFCD00}
 \newcommand{\titleart}{%
 \begin{tikzpicture}[x=1mm,y=1mm]
   \useasboundingbox (0,0) rectangle (160,90);
@@ -66,13 +57,9 @@
     }
     \draw[ucgold,line width=0.8pt,opacity=0.9] (-3,43) .. controls (24,44) and (50,24) .. (62,-3);
   \end{scope}
-  % Centred stack, slightly right of the middle to balance the strands.
-  \node[text=titleteal] at (89,65) {\large\bfseries\insertinstitute};
+  % Title centred, slightly right of the middle to balance the strands.
   \node[text=white,text width=112mm,align=flush center,font=\fontsize{26}{31}\selectfont\bfseries] at (89,49) {\inserttitle};
-  \draw[titleteal,line width=0.8pt] (79,36) -- (99,36);
-  \node[anchor=north east,inner sep=0pt] at (153,83)
-    {\textcolor{white}{\scriptsize Presented by:}\hspace{2mm}\raisebox{-0.4\height}{\includegraphics[height=8mm]{assets/ucsd-logo-mono.png}}};
-  \node[anchor=south east,inner sep=0pt] at (153,7) {\hbox{\inserttitlegraphic}};
+  \node[anchor=south east,inner sep=0pt] at (153,7) {\includegraphics[height=8mm]{assets/ucsd-logo-mono.png}};
 \end{tikzpicture}}
 \newenvironment{titleframe}{%
   \setbeamercolor{background canvas}{bg=ucnavy}%

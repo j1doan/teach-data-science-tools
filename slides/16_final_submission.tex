@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Final Submission}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hey everyone, good to see you. Today's all about final submission. Think about what you've built over seven weeks. \texttt{movie-stats} has a program, tests, an image, a job on a cluster and a set of queries. Then last meeting, a partner showed you where a new reader gets stuck. Today you fix those spots, commit each fix and push it to GitHub. Keep your laptop, your notes and your partner's breakage list open, because you'll use all three.
 
-There's an optional sign-in code on the screen if you'd like to scan it while people settle. A few announcements come first, and after that we'll dive right in. Open the web folder, double-click \texttt{w08-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements come first, and after that we'll dive right in. Open the web folder, double-click \texttt{w08-thu.html} and keep it open beside your terminal. We'll point you to it by section number for every practice block.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -93,13 +90,14 @@ You've got a few minutes now to sort your own list and mark your first fix. Numb
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w08-thu, section 1
   \item Open \texttt{NOTES.md}
-  \item Order your entries
-  \item Mark where fixes belong
+  \item Number the entries
 \end{itemize}
 \note{Minutes 6 to 12.
-Time for Part 1 on the web page. In your own \texttt{movie-stats} folder, open \texttt{NOTES.md}, number your entries in the order a new reader would hit them, and write the file where each fix belongs beside it. Run \texttt{pwd} first, so you know you're in your own folder and not in your partner's clone.
+Time for section 1 of w08-thu. In your own \texttt{movie-stats} folder, open \texttt{NOTES.md}, number your entries in the order a new reader would hit them, and write the file where each fix belongs beside it. Run \texttt{pwd} first, so you know you're in your own folder and not in your partner's clone.
+
+You have six minutes. Raise a hand when every entry has a number and a file name beside it. Run \texttt{pwd} first, and the path should end in \texttt{movie-stats}, not in your partner's folder. Once every hand is up, we'll look at how one fix travels to GitHub.
 
 While circulating, look for students editing inside the \texttt{partner} folder. If someone's list is empty, ask them to compare their README line by line with the commands for setup, program, tests, image and queries. A missing command becomes their first entry.}
 \end{frame}
@@ -229,13 +227,14 @@ Do any of your entries match one of these rows? Go ahead and start your first fi
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w08-thu, section 2
   \item Fix the first entry
-  \item Rerun the failed command
-  \item Commit and push
+  \item Add, commit, push
 \end{itemize}
 \note{Minutes 22 to 36.
-Scroll to Part 2 on the web page. Take your first entry and fix it in your own folder. Rerun the command that failed, read \texttt{git status} and \texttt{git diff}, then add, commit with a clear message and push. Got time left? Start on the second entry.
+Scroll to section 2 of w08-thu. Take your first entry and fix it in your own folder. Rerun the command that failed, read \texttt{git status} and \texttt{git diff}, then add, commit with a clear message and push. Got time left? Start on the second entry.
+
+You have fourteen minutes. Raise a hand when \texttt{git push} prints a line ending in \texttt{main -> main}. If the push says \texttt{rejected}, run \texttt{git pull} and push again. Once every hand is up, we'll check the result on GitHub.
 
 While circulating, ask each student which entry they've got open and where its fix belongs. Look for edits made in the partner clone, a \texttt{pip freeze} run without the environment active, and data files in \texttt{git status}. Help anyone with a rejected push early, since the checkpoint depends on one successful push.}
 \end{frame}
@@ -247,21 +246,27 @@ On branch main
 Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 \end{lstlisting}
+
+\bigskip
+Open w08-thu, section 3
 \note{Minutes 36 to 39.
 Let's pause. Run \texttt{git status} in your own folder. This is silent work time. You're hoping to see that your branch is up to date with \texttt{origin/main} and the working tree is clean. Refresh your repository page on GitHub, and your new commit message should be there.
 
-The most common snag is the line \texttt{Your branch is ahead of 'origin/main' by 1 commit}. That means the commit is only on your laptop, and \texttt{git push} fixes it. If files are still listed as changed, do the add and commit steps first.}
+The most common snag is the line \texttt{Your branch is ahead of 'origin/main' by 1 commit}. That means the commit is only on your laptop, and \texttt{git push} fixes it. If files are still listed as changed, do the add and commit steps first.
+
+You have three minutes. Raise a hand when both boxes are filled. Once every hand is up, we'll go on to the remaining entries.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 4
+  \item Open w08-thu, section 4
   \item Fix the remaining entries
   \item One commit per fix
-  \item Update \texttt{NOTES.md}
 \end{itemize}
 \note{Minutes 39 to 53.
-Back to work with Part 4 on the web page. Go through your remaining entries in order, with one commit per fix, and push each one. In \texttt{NOTES.md}, mark each entry as fixed, still open, or caused by the other laptop, and commit that note too. Wrap up by reading your whole README from the top, as if you'd never seen it.
+Back to work with section 4 of w08-thu. Go through your remaining entries in order, with one commit per fix, and push each one. In \texttt{NOTES.md}, mark each entry as fixed, still open, or caused by the other laptop, and commit that note too. Wrap up by reading your whole README from the top, as if you'd never seen it.
+
+You have fourteen minutes. Raise a hand when every entry in \texttt{NOTES.md} is marked fixed, open or caused by the other laptop, and the note is pushed. If a fix doesn't hold, copy the full error into the entry and move to the next one. Once most hands are up, we'll look at how to recheck a clone.
 
 While circulating, suggest better wording for messages like \texttt{fix} or \texttt{update}. If a student has a stubborn problem, steer them to a smaller step, which means getting the full traceback and one command that reproduces it. Warn the room at minute 50.}
 \end{frame}
@@ -313,13 +318,14 @@ And leave the older clone alone.}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 5
-  \item Make a second clone
+  \item Open w08-thu, section 5
+  \item Clone into \texttt{check2}
   \item Follow the new README
-  \item Report remaining breakages
 \end{itemize}
 \note{Minutes 57 to 70.
-Now it's your turn with Part 5 on the web page. Clone your partner's repository into \texttt{check2}, follow the new README from the top, and record each result. If something still breaks, report it to the owner with the same four fields. When you're the owner, fix it, commit, push, and tell your partner to run \texttt{git pull} in \texttt{check2}.
+Now it's your turn with section 5 of w08-thu. Clone your partner's repository into \texttt{check2}, follow the new README from the top, and record each result. If something still breaks, report it to the owner with the same four fields. When you're the owner, fix it, commit, push, and tell your partner to run \texttt{git pull} in \texttt{check2}.
+
+You have thirteen minutes. Raise a hand when the program runs in \texttt{check2} and the four rows of the result table are filled. If a command fails because the environment is off, run \texttt{source .venv/bin/activate} inside \texttt{check2}. Once every hand is up, we'll run the program once more.
 
 While circulating, check that commands are running in \texttt{check2} and not in the older clone. Prioritize pairs whose program still doesn't run. Image builds can be slow, so students may do the database steps in a second terminal with the environment activated.}
 \end{frame}
@@ -334,10 +340,15 @@ mean rating: ...
 
 \bigskip
 Run inside \texttt{check2}
+
+\bigskip
+Open w08-thu, section 6
 \note{Minutes 70 to 73.
 Pause here for a second. Inside \texttt{check2}, with its own environment active, run the program once more. This is silent work time. You should see three lines, starting with \texttt{rows: 100836}, and the third one ends in a number.
 
-The usual failure is \texttt{ModuleNotFoundError} in a new terminal. That means the \texttt{check2} environment isn't active, so run \texttt{source .venv/bin/activate} inside \texttt{check2}. If a package really is missing from the requirements file, the owner updates it, commits and pushes, and then the partner pulls and installs again.}
+The usual failure is \texttt{ModuleNotFoundError} in a new terminal. That means the \texttt{check2} environment isn't active, so run \texttt{source .venv/bin/activate} inside \texttt{check2}. If a package really is missing from the requirements file, the owner updates it, commits and pushes, and then the partner pulls and installs again.
+
+You have three minutes. Raise a hand when the first line of the output is on your sheet. Once every hand is up, we'll look at the final layout of the repository.}
 \end{frame}
 
 \begin{frame}{Final Layout}
@@ -391,13 +402,14 @@ Go ahead and do the final check and make your last push. When it's finished, rea
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 7
-  \item Check the \texttt{GitHub} page
-  \item Make the last push
-  \item Record the final commit
+  \item Open w08-thu, section 7
+  \item Run tests, clear notebook
+  \item Push and check GitHub
 \end{itemize}
 \note{Minutes 77 to 87.
-Last lab, and it's Part 7 on the web page. Run the tests one final time, clear the notebook outputs, read \texttt{git status} and \texttt{git diff}, then add, commit and push. Open your repository page in a browser, check the file list, and copy the newest line of \texttt{git log --oneline} onto your sheet.
+Last lab, and it's section 7 of w08-thu. Run the tests one final time, clear the notebook outputs, read \texttt{git status} and \texttt{git diff}, then add, commit and push. Open your repository page in a browser, check the file list, and copy the newest line of \texttt{git log --oneline} onto your sheet.
+
+You have ten minutes. Raise a hand when the checklist is ticked and the newest commit appears on your GitHub page. If \texttt{data/} shows up on the page, remove it from Git and add it to \texttt{.gitignore}. Once every hand is up, we'll close the meeting.
 
 While circulating, confirm on screen that the newest commit message shows up on GitHub. Look for the word \texttt{ahead} in \texttt{git status}, for uncommitted notes, and for data files on the page. A student with open entries records them in \texttt{NOTES.md} and pushes what works.}
 \end{frame}

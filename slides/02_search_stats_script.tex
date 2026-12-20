@@ -3,9 +3,6 @@
 \input{preamble}
 \title{Search and Statistics}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
@@ -13,7 +10,7 @@ Hey, good to see you again. Welcome back! Today's all about search and statistic
 
 We're building on the \texttt{movie-stats} folder from Tuesday. If the folder or its data files have gone missing, grab a TA during the warm-up and we'll sort it out before the new material starts.
 
-There's a code on the screen if you'd like to sign in while everyone settles. It's totally optional. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w01-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w01-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -22,15 +19,20 @@ There's a code on the screen if you'd like to sign in while everyone settles. It
 
 \begin{frame}{Warm Up}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w01-thu, section 1
   \item Three questions, ungraded
-  \item Paths and file commands
-  \item Answer alone first
+  \item Answer alone first, then compare
 \end{itemize}
 \note{Minutes 1 to 10.
-Let's shake off the dust with Part 1 on the web page. It's three questions on Tuesday's paths and file commands, and none of it is graded. Try them on your own first, with the laptop closed. After that, compare with a neighbor and test your answers in the terminal.
+You have about nine minutes. Open w01-thu, section 1, Warm Up. It's three questions on Tuesday's paths and file commands, and none of it is graded. Answer alone first, with the laptop closed. Then compare with a neighbor and test your answers in the terminal.
 
-While circulating, look for confusion between absolute and relative paths, and for \texttt{cp} written with the destination first. Check that each laptop has \texttt{movie-stats} with both CSV files in \texttt{data}. Fix missing installs and folders now. At minute 7, go over the three answers aloud.}
+You're done when you've written all three answers and tried them. Hold up a hand at that point. The thing to look for is that the relative path and the absolute path of \texttt{ratings.csv} differ only in where they start. The absolute one starts at the root with a slash.
+
+A common error is writing \texttt{cp} with the destination first. The source always comes first, as in \texttt{cp note.txt backup/}. Another is the idea that a relative path works from any folder.
+
+TAs, check that each laptop has \texttt{movie-stats} with both CSV files in \texttt{data}, and fix missing folders now. At minute 7, we go over the three answers aloud.
+
+Once the answers are read out, we move to the first lecture picture.}
 \end{frame}
 
 \begin{frame}{Terminal Messages}
@@ -159,26 +161,34 @@ Open the Demonstration on the web page. In the box called Searching with grep, c
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
-  \item Write and print notes
-  \item Read both headers
+  \item Open w01-thu, section 2
+  \item Write and print notes, read both headers
   \item Search the movie titles
 \end{itemize}
 \note{Minutes 21 to 26.
-Your turn now, with Part 2 on the web page. Create \texttt{notes.txt}, print it with \texttt{cat}, read the first line of both data files with \texttt{head}, and search \texttt{movies.csv} with \texttt{grep}. Once your own screen is done, help a neighbor.
+You have 5 minutes. Open w01-thu, section 2, File search. Create \texttt{notes.txt} and print it with \texttt{cat}. Read the first line of both data files with \texttt{head}, then count the Comedy lines with \texttt{grep}. The Run It box on the page lists the same commands.
 
-While circulating, look for a terminal in the wrong folder, \texttt{cat} run on the large ratings file (Ctrl-C stops it), and a \texttt{grep} command that's waiting because the file path is missing. Ask each student to name the four columns of the ratings file.}
+You're done when you can name the four columns of the ratings file. Hold up a hand when you can say them. The thing to look for is that \texttt{grep -c} prints one number, and that \texttt{grep userId data/ratings.csv} prints only the header.
+
+A common error is \texttt{No such file or directory}. Your terminal is outside \texttt{movie-stats}, so run \texttt{cd \textasciitilde/movie-stats}. A \texttt{grep} with no file path just waits for input, so press Ctrl-C and add the path. If the screen floods with ratings, Ctrl-C stops it.
+
+When hands are up, we run a quick check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w01-thu, section 3
 \begin{lstlisting}
 $ head -n 1 data/ratings.csv
 userId,movieId,rating,timestamp
 \end{lstlisting}
 \note{Minutes 26 to 28.
-Quick stop here. Run the command on the screen. Work quietly for a moment. You should see just the header line with the four column names, then a fresh prompt.
+Two minutes, silent work. Open section 3 and run the command on the slide.
 
-If you get \texttt{No such file or directory}, which is the most common snag, either your terminal is outside \texttt{movie-stats} or the data files never got copied. Run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls data}. If that folder is empty, redo the copy step from Tuesday. A partner's screen makes a handy working model.}
+The thing to look for is a single line, the header with the four column names, then a fresh prompt. Raise a hand when yours matches.
+
+If you get \texttt{No such file or directory}, either your terminal is outside \texttt{movie-stats} or the data files never got copied. Run \texttt{cd \textasciitilde/movie-stats}, then \texttt{ls data}. If that folder is empty, redo the copy step from Tuesday. A partner's screen makes a handy working model.
+
+When every hand is up, we look at how to look things up.}
 \end{frame}
 
 \begin{frame}{Program Documentation}
@@ -233,15 +243,18 @@ Use whichever source answers your question fastest. Most questions in this cours
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
+  \item Open w01-thu, section 4
   \item Find a \texttt{grep} option
-  \item Open a manual page
-  \item Ask Python for help
+  \item Open a manual page, ask Python
 \end{itemize}
 \note{Minutes 33 to 40.
-Time to try those out in Part 4 on the web page. Look up an option with \texttt{grep --help}, open \texttt{man head} and leave with \texttt{q}, then start Python, run \texttt{help(round)} and leave with \texttt{quit()}.
+You have 7 minutes. Open w01-thu, section 4, Documentation. Look up an option with \texttt{grep --help}, open \texttt{man head} and leave with \texttt{q}, then start Python, run \texttt{help(round)} and leave with \texttt{quit()}.
 
-While circulating, look for students stuck in a manual page, shell commands typed at the Python prompt, and Python lines typed in the shell. On a macOS laptop where \texttt{--help} complains, direct the student to \texttt{man grep}. Early finishers can find the \texttt{csv} page on the website.}
+You're done when you've answered the three questions, which are the option that ignores letter case, the option that sets the number of lines, and what the second argument of \texttt{round} controls. Hold up a hand at that point. Early finishers can find the \texttt{csv} page on \texttt{docs.python.org}.
+
+The thing to look for is the prompt. Three greater-than signs mean Python, and a dollar sign means the shell. The common error is being stuck in a manual page, so press \texttt{q}. On a macOS laptop where \texttt{--help} complains, use \texttt{man grep}.
+
+When hands are up, we start on the project program.}
 \end{frame}
 
 \begin{frame}{Script Arguments}
@@ -367,7 +380,7 @@ The mean is just the total of the ratings divided by how many there are. Walk do
 
 In Python that's only two lines. The first is \texttt{total = sum(float(row["rating"]) for row in rows)}. \texttt{float} turns text like \texttt{"3.5"} into the number 3.5, and \texttt{sum} adds the numbers up.
 
-The second is \texttt{print(f"mean rating: \{total / len(rows):.2f\}")}, where \texttt{.2f} means two decimal places. Both lines are written out in full on the web page.
+The second is \texttt{print(f"mean rating: \{total / len(rows):.2f\}")}, where \texttt{.2f} means two decimal places. Both lines are written out in full in section 5 of the web page.
 
 Why bother with \texttt{float}? Everything the reader gives you is a string, and adding strings to a number raises \texttt{TypeError}.
 
@@ -377,23 +390,29 @@ Here's a tricky one. What happens with a file that has a header and no rows? Lin
 
 And that's every piece of the program. Time to put it together yourself.
 
-Switch to the second box of the Demonstration, called stats.py by hand. Change a rating and watch the three output lines. Then delete every row below the header and read the error.}
+Open the second box of the Demonstration, called stats.py by hand. Change a rating and watch the three output lines. Then delete every row below the header and read the error.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w01-thu, section 5
   \item Write \texttt{stats.py} with nano
-  \item Run it on ratings
-  \item Compare all three lines
+  \item Run it on the ratings file
 \end{itemize}
 \note{Minutes 51 to 68.
-This is the big one, Part 5 on the web page. Open \texttt{nano} in \texttt{movie-stats}, type up \texttt{stats.py}, save it, and run \texttt{python3 stats.py data/ratings.csv}. Please type the code instead of pasting it, and run it after each addition.
+You have 17 minutes. Open w01-thu, section 5, Program stats.py. Open \texttt{nano} in \texttt{movie-stats}, type the program, save it, and run \texttt{python3 stats.py data/ratings.csv}. Please type the code instead of pasting it, and run it after each addition. The Demonstration box called stats.py by hand shows the expected lines.
 
-While circulating, look for indentation errors, a file saved outside \texttt{movie-stats}, a file name written into the code instead of \texttt{sys.argv[1]}, and a missing path on the command line. Ask students to read the last line of any error aloud. Pair students who finish early with students who are stuck.}
+You're done when the program prints three lines. Hold up a hand at that point. The thing to look for is that the first two lines match the slide exactly, and the third gives the mean rating with two decimal places.
+
+A common error is \texttt{IndentationError}, so indent with four spaces. A file saved outside \texttt{movie-stats} gives \texttt{can't open file}, so run \texttt{pwd} and \texttt{ls}. \texttt{IndexError} means the path is missing after the script name.
+
+TAs, ask students to read the last line of any error aloud, and pair early finishers with students who are stuck.
+
+When hands are up, we run a quiet check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w01-thu, section 6
 \begin{lstlisting}
 $ python3 stats.py data/ratings.csv
 rows: 100836
@@ -401,22 +420,29 @@ columns: userId, movieId, rating, timestamp
 mean rating: ...
 \end{lstlisting}
 \note{Minutes 68 to 71.
-Time for everyone to run the command. Work quietly. You should see three lines. The first two should match the screen exactly. The third says \texttt{mean rating:} followed by a number with at most two decimal places. The slide just shows three dots there.
+Three minutes, silent work. Open section 6 and run the program once more. Copy the line that starts with \texttt{columns}.
 
-The usual culprit here is \texttt{IndexError: list index out of range}, which happens when you run \texttt{python3 stats.py} with no path. Add \texttt{data/ratings.csv} after the script name and run it again. Seeing a different message? Raise your hand.}
+The thing to look for is three lines. The first two should match the slide exactly. The third says \texttt{mean rating:} followed by a number with at most two decimal places. The slide shows three dots there.
+
+The usual culprit is \texttt{IndexError: list index out of range}, which happens when you run \texttt{python3 stats.py} with no path. Add \texttt{data/ratings.csv} after the script name. Seeing a different message? Raise your hand.
+
+When every hand is up, we break the program on purpose.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 7
-  \item Run on the movie file
-  \item Cause errors on purpose
+  \item Open w01-thu, section 7
+  \item Run on the movie file, break it on purpose
   \item Explain each message
 \end{itemize}
 \note{Minutes 71 to 87.
-Now try to break your program, with Part 7 on the web page. Run \texttt{stats.py} on \texttt{movies.csv}, then run it with no argument and with a misspelled path. Write down the last line of each error. After that, explain your program to a partner, line by line. If you finish early, there are stretch items.
+You have 16 minutes. Open w01-thu, section 7, Errors. Predict each result before you run the command. Run \texttt{stats.py} on \texttt{movies.csv}, then with no argument, then with a misspelled path, and write down the last line of each error. After that, explain the program to a partner, line by line. Stretch items are at the end of the section.
 
-While circulating, help anyone without the three correct lines finish Part 5 first, since that program is this week's project work. Ask students to predict each error before running. Check that \texttt{stats.py} is saved. Warn the room at minute 83.}
+You're done when each error has a cause beside it and you've explained the program aloud. Hold up a hand at that point. The thing to look for is that the last line of a traceback names the problem. For \texttt{movies.csv} you should see \texttt{KeyError: 'rating'} after two printed lines.
+
+A common error is skipping the prediction, so make it first. Anyone without three correct lines from section 5 finishes that first. We'll warn the room at minute 83.
+
+When hands are up, we wrap up the day.}
 \end{frame}
 
 \begin{frame}{Terminal Messages}

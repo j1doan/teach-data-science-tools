@@ -3,9 +3,6 @@
 \input{preamble}
 \title{Mock Interviews on Tools}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
@@ -13,7 +10,7 @@ Welcome to Mock Interviews on Tools. This is our second mock meeting. Remember T
 
 Take some pressure off right away. Nothing's scored, and there's nothing new to install.
 
-If you'd like to sign in, scan the code on the screen while everyone grabs a seat. It's totally optional. We've got a few announcements first, and then we'll jump into a story about an answer that went sideways. Open the web folder, double-click \texttt{w10-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+We've got a few announcements first, and then we'll jump into a story about an answer that went sideways. Open the web folder, double-click \texttt{w10-thu.html} and keep it open beside your terminal. We'll point you to it by section number for every practice block.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -270,28 +267,32 @@ Which card is your weakest? Draft that one first.}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w10-thu, section 1
   \item Draft three tool answers
   \item Run two project commands
 \end{itemize}
 \note{Minutes 21 to 31.
-Time to put pen to paper. Find a partner and open Part 1 on the web page. In \texttt{movie-stats}, activate the environment with \texttt{source .venv/bin/activate}, then run \texttt{git log --oneline} and \texttt{python -m pytest}. Whatever shows up is true material for your answers. Draft three tool cards in note form, then say each one out loud to your partner.
+Time to put pen to paper. Find a partner and open section 1 of w10-thu. In \texttt{movie-stats}, activate the environment with \texttt{source .venv/bin/activate}, then run \texttt{git log --oneline} and \texttt{python -m pytest}. Whatever shows up is true material for your answers. Draft three tool cards in note form, then say each one out loud to your partner.
+
+You have ten minutes. Raise a hand when three tool cards are drafted and you've said each one aloud to your partner. Each card should be a few words a line. If you've written a paragraph, cut it down. Once every hand is up, we'll check the commands.
 
 As you circulate, look for full paragraphs being written and steer students to a few words per line. Ask each student which claim could survive a follow-up. A student without a working project drafts from the guided steps they actually completed, and says so. Remind pairs to speak at least once before the block ends.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w10-thu, section 2
   \item Run \texttt{git log --oneline}
   \item Run \texttt{python -m pytest}
 \end{itemize}
 \note{Minutes 31 to 34.
-Let's pause, and keep it quiet for this one. Run both commands in \texttt{movie-stats}, then fill in Part 2.
+Let's pause, and keep it quiet for this one. Run both commands in \texttt{movie-stats}, then fill in section 2.
 
 You should see a list of commits, one per line, newest first. After that, a pytest summary line should report passed tests and no failures. A project with the eight required tests says 8 passed, though your count can differ.
 
-The most common failure is \texttt{No module named pytest}. If you see it, your environment is probably inactive. Run \texttt{source .venv/bin/activate} inside \texttt{movie-stats} and try again. If you get \texttt{not a git repository}, check which folder you're in with \texttt{pwd}.}
+The most common failure is \texttt{No module named pytest}. If you see it, your environment is probably inactive. Run \texttt{source .venv/bin/activate} inside \texttt{movie-stats} and try again. If you get \texttt{not a git repository}, check which folder you're in with \texttt{pwd}.
+
+You have three minutes. Raise a hand when the git log and the pytest line are both on your sheet. Once every hand is up, we'll look at follow-up questions.}
 \end{frame}
 
 \begin{frame}{Unknown Answers}
@@ -344,60 +345,70 @@ Which of those three follow-ups would you least like to get? Prepare an answer f
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 1, web page Part 3
-  \item Terminal, Git, pytest
+  \item Open w10-thu, section 3
+  \item Round 1, Terminal, Git, pytest
   \item Four minutes per candidate
 \end{itemize}
 \note{Minutes 39 to 51.
-Get into groups of three for Round 1, on Part 3 on the web page. Each turn is four minutes, about three for questions and follow-ups and one for the observer's notes. Rotate at minutes 43 and 47.
+Get into groups of three for Round 1, on section 3 of w10-thu. Each turn is four minutes, about three for questions and follow-ups and one for the observer's notes. Rotate at minutes 43 and 47.
+
+You have twelve minutes. The cue is the rotation call at minutes 43 and 47, followed by the end of the round. If an answer runs past a minute, the interviewer asks the follow-up. When the round ends, we'll rotate to the next topic.
 
 As you circulate, listen for Git and GitHub getting swapped and for answers running longer than a minute. Interviewers should ask the follow-up and then wait. Check that the outside question at the end of each set gets asked. A group of four uses three-minute turns.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 2, web page Part 4
-  \item Docker, SSH, tmux
+  \item Open w10-thu, section 4
+  \item Round 2, Docker, SSH, tmux
   \item Rotate every four minutes
 \end{itemize}
 \note{Minutes 51 to 63.
-On to Round 2, which is Docker and the remote machine, from Part 4. Switch roles at minutes 55 and 59.
+On to Round 2, which is Docker and the remote machine, from section 4. Switch roles at minutes 55 and 59.
+
+You have twelve minutes. The cue is the end-of-round call after the last rotation. If build and run get swapped, remind the candidate that build makes the image and run starts it. When the round ends, we'll rewrite one answer.
 
 As you circulate, listen for build and run getting swapped, and for the claim that tmux keeps the laptop connection open. The session keeps running on the remote machine after the connection drops. Nobody needs to run Docker or log in anywhere, since this round is all spoken. Remind observers to name one thing to keep.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w10-thu, section 5
   \item Rewrite your weakest answer
   \item Keep the three parts
 \end{itemize}
 \note{Minutes 63 to 66.
-Quiet time again. Read through your observer's notes, then rewrite one answer on Part 5. Include what the tool does, a command or file, and a true time it helped.
+Quiet time again. Read through your observer's notes, then rewrite one answer on section 5. Include what the tool does, a command or file, and a true time it helped.
 
-You don't need anything on screen. Your paper should end up with three short lines. The usual trap is a rewrite that swells into a long paragraph. If that's yours, cut the first part to one sentence and the other two to a few words each.}
+You don't need anything on screen. Your paper should end up with three short lines. The usual trap is a rewrite that swells into a long paragraph. If that's yours, cut the first part to one sentence and the other two to a few words each.
+
+You have three minutes. Raise a hand when your rewritten answer has three short parts. Once every hand is up, we'll start the last round.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 3, web page Part 6
-  \item Environments, SQL, AI assistant
+  \item Open w10-thu, section 6
+  \item Round 3, environments, SQL, AI
   \item Use your rewritten answer
 \end{itemize}
 \note{Minutes 66 to 78.
-Last round! Round 3 covers virtual environments, SQL and the AI assistant, from Part 6. Rotate at minutes 70 and 74. When you're the candidate and a related question comes up, work in the answer you just rewrote.
+Last round! Round 3 covers virtual environments, SQL and the AI assistant, from section 6. Rotate at minutes 70 and 74. When you're the candidate and a related question comes up, work in the answer you just rewrote.
+
+You have twelve minutes. The cue is the rotation call at minutes 70 and 74, followed by the end of the round. If the environment folder comes up as something to commit, correct it. When the round ends, we'll write the next-step card.
 
 As you circulate, listen for the claim that the environment folder gets committed, and for AI answers that name no check. Ask observers whether the follow-up got a concrete detail. Praise any short, plain admission that a tool or a detail is unfamiliar.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Next-step card, Part 7
-  \item One skill, one action
-  \item One date, one person
+  \item Open w10-thu, section 7
+  \item Fill the next-step card
+  \item Say it to a partner
 \end{itemize}
 \note{Minutes 78 to 87.
-Your next-step card is waiting in Part 7. Write down one skill, one small action, one date and one person you'll tell. Then say it to a partner. The exit questions come after that.
+Your next-step card is waiting in section 7. Write down one skill, one small action, one date and one person you'll tell. Then say it to a partner. The exit questions come after that.
+
+You have nine minutes. Raise a hand when the card names one skill, one action, one date and one person, and you've said it aloud. Once every hand is up, we'll close the course.
 
 As you circulate, nudge vague actions toward something that fits in an hour, such as saying the Docker answer aloud to a friend or writing two queries on invented tables. A student with spare time takes the stretch item. Nothing on the card gets collected unless the student offers it.}
 \end{frame}

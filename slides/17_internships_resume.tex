@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Internships and Resumes}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hi everyone, good to see you. Today's topic is internships and resumes, so we'll think about how a stranger sees your work. We'll start on GitHub and finish with a resume of your own.
 
-If you'd like to sign in, the QR code on the screen is there for that, and it's totally optional. A few announcements first, then we'll dive in. Open the web folder, double-click \texttt{w09-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements first, then we'll dive in. Open the web folder, double-click \texttt{w09-tue.html} and keep it open beside your terminal. We'll point you to it by section number for every practice block.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -182,13 +179,14 @@ Not sure whether something counts as a secret? Treat it like one and ask. Okay, 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w09-tue, section 1
   \item Open your repository page
   \item Check the file list
-  \item Note missing README facts
 \end{itemize}
 \note{Minutes 15 to 23.
-Open the web page and scroll to Part 1. Sign in to GitHub in your browser, open your \texttt{movie-stats} repository, and read the page as if you've never seen it. Check the file list against the leave-out list, then mark which facts your README gives.
+Open the web page and scroll to section 1. Sign in to GitHub in your browser, open your \texttt{movie-stats} repository, and read the page as if you've never seen it. Check the file list against the leave-out list, then mark which facts your README gives.
+
+You have eight minutes. Raise a hand when you've circled the facts your front page already gives. The file list should show no \texttt{data}, \texttt{.venv}, \texttt{.env} or \texttt{movies.db}. If your repository shows up empty, you haven't pushed yet, so run \texttt{git push} from \texttt{movie-stats}. Once every hand is up, we'll look at the README front page.
 
 While you circulate, look for sign-in trouble, anyone looking at their local folder instead of the website, and any \texttt{.env} or \texttt{data} entry in the file list. If someone committed a secret, handle it privately. A student with no pushed repository can read a partner's page and fix the push during the next block.}
 \end{frame}
@@ -216,19 +214,21 @@ Which of the three commands sends anything off your laptop? Only the push. Alrig
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w09-tue, section 2
   \item Rewrite \texttt{README.md}
-  \item Test each command
-  \item Commit and push
+  \item Run both commands, push
 \end{itemize}
 \note{Minutes 25 to 37.
-This one's Part 2 on the web page. Write your purpose sentence, the data line, the run command, the test command and a true statement of your own part. Run both commands in the terminal before you commit, then add, commit and push.
+This one's section 2 of w09-tue. Write your purpose sentence, the data line, the run command, the test command and a true statement of your own part. Run both commands in the terminal before you commit, then add, commit and push.
+
+You have twelve minutes. Raise a hand when both commands run and the push is done. The program should print its first line and pytest should end with a passed count. If pytest can't find pandas, the environment is off. Once every hand is up, we'll check the page on GitHub.
 
 While you circulate, ask each student to read their purpose sentence aloud. If \texttt{python -m pytest} can't find pandas, check for an inactive virtual environment and run \texttt{source .venv/bin/activate}. Watch for claims about unfinished parts. Warn the room at minute 34 so the push happens before the checkpoint.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
+  \item Open w09-tue, section 3
   \item New README on GitHub
   \item Run command visible
   \item No secret or data
@@ -236,7 +236,9 @@ While you circulate, ask each student to read their purpose sentence aloud. If \
 \note{Minutes 37 to 40.
 Let's pause. Reload your repository page, quietly, on your own. You should see your new README text on the front page, including the run command and the test command. The file list should have no \texttt{data}, \texttt{.venv} or \texttt{.env}.
 
-Still seeing the old README? That's the most common problem. Either you committed without pushing, or the file never got saved. Save it, run \texttt{git status}, then add, commit and push, and reload the page.}
+Still seeing the old README? That's the most common problem. Either you committed without pushing, or the file never got saved. Save it, run \texttt{git status}, then add, commit and push, and reload the page.
+
+You have three minutes. Raise a hand when the first sentence of your README shows on the page. Once every hand is up, we'll turn to resume bullets.}
 \end{frame}
 
 \begin{frame}{Resume Layout}
@@ -354,19 +356,21 @@ Which check would catch the phrase expert in Docker after two meetings? The last
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
-  \item Draft three project bullets
-  \item Run the bullet check
-  \item Pick the best one
+  \item Open w09-tue, section 4
+  \item Draft three bullets
+  \item Run the four checks
 \end{itemize}
 \note{Minutes 52 to 64.
-Scroll to Part 4 on the web page. Write three bullets about \texttt{movie-stats}, each with an action verb, an object and method, and a result or purpose. Run the four checks on each one, then mark your strongest and name the file that proves it.
+Scroll to section 4 of w09-tue. Write three bullets about \texttt{movie-stats}, each with an action verb, an object and method, and a result or purpose. Run the four checks on each one, then mark your strongest and name the file that proves it.
+
+You have twelve minutes. Raise a hand when you've named your strongest bullet and the file that proves it. Each bullet should start with a verb. If you're stuck on the first word, try wrote, built or tested. Once every hand is up, we'll copy the best bullet.
 
 While you circulate, ask which file shows the claim. Look for bullets that start with responsible for, numbers with no source, and tools the student can't explain. If someone missed project parts, they write bullets only about the parts that exist. When someone's stuck on the first word, offer a verb.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
+  \item Open w09-tue, section 5
   \item One finished bullet
   \item Proof file named
   \item All four checks passed
@@ -374,18 +378,21 @@ While you circulate, ask which file shows the claim. Look for bullets that start
 \note{Minutes 64 to 67.
 Pause there and reread the bullet you marked. This is quiet time. On your own sheet, you should see one bullet that starts with a verb, names a tool and ends with a result or purpose, with the proof file written next to it.
 
-The usual slip is a list of tools with no action, like Python, pandas, Git. To fix it, ask yourself what you did with one of those tools, and start the line with that verb.}
+The usual slip is a list of tools with no action, like Python, pandas, Git. To fix it, ask yourself what you did with one of those tools, and start the line with that verb.
+
+You have three minutes. Raise a hand when your final bullet is copied onto the sheet. Once every hand is up, we'll build the whole page.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 6
-  \item Assemble a resume draft
+  \item Open w09-tue, section 6
+  \item Build a one-page draft
   \item Swap with a partner
-  \item Revise one thing
 \end{itemize}
 \note{Minutes 67 to 87.
-Now put it together with Part 6 on the web page. In a document outside \texttt{movie-stats}, build a one-page draft with the five sections and your project bullets. Then swap with a partner, who reads it for one minute and says what the project is. After that, revise and export a PDF. Sharing your page is optional, and it's fine to share only the project section.
+Now put it together with section 6 of w09-tue. In a document outside \texttt{movie-stats}, build a one-page draft with the five sections and your project bullets. Then swap with a partner, who reads it for one minute and says what the project is. After that, revise and export a PDF. Sharing your page is optional, and it's fine to share only the project section.
+
+You have twenty minutes. Raise a hand when the PDF is exported and you've selected one sentence with the mouse, which should highlight as text. If it doesn't highlight, the PDF is an image and needs a fresh export. Once most hands are up, we'll close the meeting.
 
 While you circulate, suggest leaving phone numbers off shared screens, check that experience includes non-technical work, and ask partners which line they'd ask about. Warn the room at minute 82.}
 \end{frame}

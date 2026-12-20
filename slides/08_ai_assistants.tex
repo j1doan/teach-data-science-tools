@@ -3,15 +3,12 @@
 \input{preamble}
 \title{AI Coding Assistants}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hey everyone, welcome to Data Science Tools and Skills. Today we're talking about AI coding assistants. That's a program that writes or explains code when you type a request. It can sound quick and very sure of itself and still be wrong, so you'll learn to check its answers with tests you write yourself. We'll warm up, look at what an assistant gets wrong, and end with a lab in your \texttt{movie-stats} folder, so keep that folder handy.
 
-There's an optional sign-in code on the screen if you'd like to scan it while people settle. A few announcements, and then we'll start. Open the web folder, double-click \texttt{w04-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements, and then we'll start. Open the web folder, double-click \texttt{w04-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every numbered section.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -19,6 +16,7 @@ There's an optional sign-in code on the screen if you'd like to scan it while pe
 \end{frame}}
 
 \begin{frame}{Warm Up}
+Open w04-thu, section 1
 \begin{itemize}
   \item Which names does pytest search for?
   \item What do the \texttt{E} lines show?
@@ -27,12 +25,12 @@ There's an optional sign-in code on the screen if you'd like to scan it while pe
 
 \bigskip
 Three questions, nothing graded
-\note{Minutes 1 to 10.
-Let's warm up. Look at the projector, where Part 1 of the web page is showing, and answer the three questions on your own, laptop closed. None of it is graded. You've got about six minutes to write, and then we'll compare answers as a room.
+\note{Minutes 1 to 11.
+Let's warm up. Open w04-thu and find section 1, Warm-up. You have 10 minutes. Answer the three questions on your own, laptop closed. None of it is graded. You've got about six minutes to write, and then we'll compare answers as a room.
 
 While circulating, look for blank answers on the third question and note which one most people miss. In the review, collect one answer from the room for each question. The first answer is files and functions whose names start with \texttt{test\_}. The second is the values that were compared, or the reason for the failure. The third is that the code inside the block raises the named error.
 
-Okay, now open your laptop, activate \texttt{.venv} and run \texttt{python -m pytest}. If you don't see four passing tests, put your hand up before minute 10.}
+The cue that we're done is that every pen is down. Then open your laptop, activate \texttt{.venv} and run \texttt{python -m pytest}. The one thing to look for is \texttt{4 passed}. If you don't see four passing tests, put your hand up before minute 11. A common error is a prompt without \texttt{(.venv)}, so run \texttt{source .venv/bin/activate} first. Pens down and eyes up. Let's meet the assistant.}
 \end{frame}
 
 \begin{frame}{Confident Classmate}
@@ -45,7 +43,7 @@ Okay, now open your laptop, activate \texttt{.venv} and run \texttt{python -m py
 
 \bigskip
 The assistant is a fast, confident classmate, tests are the answer key.
-\note{Minutes 10 to 12.
+\note{Minutes 11 to 12.
 Here's the picture to keep in your head today. The assistant is a fast, confident classmate, tests are the answer key.
 
 Imagine a classmate who answers every homework question within seconds and never sounds unsure. Lots of those answers are good. Some are wrong, and the wrong ones sound exactly like the right ones. So the tone tells you nothing. The only way to find out is to hold the answer up against the answer key.
@@ -158,15 +156,20 @@ Time to try it. You'll make the first two kinds of request, and read a third ans
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w04-thu, section 2
   \item Explain a traceback
-  \item Explain \texttt{load\_ratings}
   \item Keep new code in chat
 \end{itemize}
 \note{Minutes 20 to 30.
-On the web page, scroll to Part 2. Check that \texttt{git status} is clean, make the \texttt{ValueError} traceback with the command on the web page, and ask the assistant to explain it. After that, ask it to explain \texttt{load\_ratings}. For the third request, ask for a function and leave the answer sitting in the chat. Don't change any file in this part.
+Open w04-thu and find section 2, Assistant requests. You have 10 minutes. Check that \texttt{git status} is clean, make the \texttt{ValueError} traceback with the command on the page, and ask the assistant to explain it. After that, ask it to explain \texttt{load\_ratings}. For the third request, ask for a function and leave the answer sitting in the chat. Don't change any file in this part.
 
-While circulating, look for \texttt{.env} or data pasted into a request, sign-in problems, and code the assistant wrote straight into \texttt{stats.py}. For that last case, have the student use the editor undo and save. Ask each student to name one claim from an explanation and how to check it.}
+The one thing to look for is a claim in the answer that you can check against a line of \texttt{stats.py}. Raise your hand when you've checked one claim. We continue when every hand has been up.
+
+The common error is code that the assistant wrote straight into \texttt{stats.py}. Use the editor undo and save, then run \texttt{git status} to confirm the file is clean. Sign-in problems go to a TA. Never paste \texttt{.env}, data rows or details about people into a request.
+
+TAs, ask each student to name one claim from an explanation and how to check it.
+
+Hands down. Next we write the tests before any function.}
 \end{frame}
 
 \begin{frame}[fragile]{Tests First}
@@ -305,18 +308,26 @@ Of today's commands, which ones only look, and which one destroys? Status and di
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 3
+  \item Open w04-thu, section 3
   \item Write two tests, commit
-  \item Type the wrong answer
-  \item Test, diff, restore
+  \item Type the wrong answer, then restore
 \end{itemize}
 \note{Minutes 40 to 47.
-Scroll to Part 3 on the web page and go in order. Add the import name and the two tests, run them and commit. Then type the wrong answer into \texttt{stats.py} by hand, save, run the tests, read the diff and restore the file. Don't ask the assistant for anything during this part.
+Open w04-thu and find section 3, Tests first. You have 7 minutes, and you go in order. Add the import name and the two tests, run them and commit. Then type the wrong answer into \texttt{stats.py} by hand, save, run the tests, read the diff and restore the file. Don't ask the assistant for anything during this part.
 
-While circulating, check that the commit happens before the wrong answer is typed. Look for an unsaved \texttt{stats.py}, a function typed below the \texttt{if} block at the bottom, and \texttt{git add .} run on the wrong answer. Ask each student to point at the \texttt{E} line that names the missing attribute.}
+The one thing to look for is the \texttt{E} line that names the missing attribute, after you type the wrong answer. Raise your hand when \texttt{git diff} prints nothing after the restore. We continue when every hand has been up.
+
+The common error is an unsaved \texttt{stats.py}, so the tests show the old result. Save and run again. Another is \texttt{git add .} run on the wrong answer. Run \texttt{git restore stats.py} before any commit.
+
+TAs, check that the commit happens before the wrong answer is typed. Look for a function typed below the \texttt{if} block at the bottom.
+
+Hands down. Now a silent check of the result.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w04-thu, section 4
+
+\bigskip
 \begin{lstlisting}
 $ git status
 On branch main
@@ -327,9 +338,13 @@ $ python -m pytest
 E   ImportError: cannot import name 'ratings_per_movie' ...
 \end{lstlisting}
 \note{Minutes 47 to 50.
+Open w04-thu and find section 4. You have 3 minutes. Raise your hand when both outputs match the slide.
+
 Let's pause so you can run both commands. This is quiet work time. You should see a clean working tree, maybe with a line saying your branch is ahead by one commit, and then the \texttt{ImportError} with \texttt{1 error}. That error is exactly right, since the wrong function is gone.
 
-The most common failure is a status that still lists \texttt{stats.py} as modified. Either the restore got skipped, or the editor saved the old text again. To fix it, close the editor tab without saving, then run \texttt{git restore stats.py} once more.}
+The most common failure is a status that still lists \texttt{stats.py} as modified. Either the restore got skipped, or the editor saved the old text again. To fix it, close the editor tab without saving, then run \texttt{git restore stats.py} once more.
+
+Hands down. Next we build a review routine for assistant code.}
 \end{frame}
 
 \begin{frame}[fragile]{Review Routine}
@@ -399,18 +414,26 @@ Which line of the routine protects your own work when the answer is bad? The res
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w04-thu, section 5
   \item Request \texttt{ratings\_per\_movie}
   \item Read, test, then commit
-  \item Restore and retry failures
 \end{itemize}
 \note{Minutes 54 to 70.
-This one's Part 5 on the web page. Send the written request, save, read \texttt{git diff} and run the tests. Then either restore and try again, or commit. Write down one line of the diff that you checked by hand, and explain it to a neighbor.
+Open w04-thu and find section 5, New function. You have 16 minutes. Send the written request, save, read \texttt{git diff} and run the tests. Then either restore and try again, or commit. Write down one line of the diff that you checked by hand, and explain it to a neighbor.
 
-While circulating, ask each student what every name after a dot does and how they confirmed it. Look for commits made without reading the diff, edits to the test file, and extra changes elsewhere in \texttt{stats.py}. A student without a working assistant pairs with a neighbor, types the neighbor's request on their own laptop, or writes the function from the pandas documentation.}
+The one thing to look for is whether anything besides your new function changed in \texttt{git diff}. Raise your hand when the tests pass and the commit is made. We continue when every hand has been up, or at minute 70.
+
+The common error is a diff that touches other code, or a failing test. Run \texttt{git restore stats.py}, add the missing detail to the request, and try again. A student without a working assistant pairs with a neighbor, types the neighbor's request, or writes the function from the pandas documentation.
+
+TAs, ask each student what every name after a dot does and how they confirmed it. Look for commits made without reading the diff, and edits to the test file.
+
+Hands down. One more silent check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w04-thu, section 6
+
+\bigskip
 \begin{lstlisting}
 $ python -m pytest
  ...
@@ -424,22 +447,31 @@ HASH (HEAD -> main) Add ratings_per_movie
  ...
 \end{lstlisting}
 \note{Minutes 70 to 73.
+Open w04-thu and find section 6. You have 3 minutes. Raise your hand when both outputs match the slide.
+
 Pause for a second and run these two commands, quietly and on your own. You're looking for \texttt{6 passed}, and a newest commit that names \texttt{ratings\_per\_movie}. Where the slide says \texttt{HASH}, every laptop shows something different.
 
-The most common failure is a \texttt{KeyError} or a wrong count in one of the two new tests, because the answer returned a table or a different index. To fix it, run \texttt{git restore stats.py}, repeat the sentence about a Series indexed by \texttt{movieId} in your request, and test again.}
+The most common failure is a \texttt{KeyError} or a wrong count in one of the two new tests, because the answer returned a table or a different index. To fix it, run \texttt{git restore stats.py}, repeat the sentence about a Series indexed by \texttt{movieId} in your request, and test again.
+
+Hands down. The last block finishes the project part.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 7
-  \item Reach eight tests
-  \item Finish four docstrings
+  \item Open w04-thu, section 7
+  \item Reach eight passing tests
   \item Note, commit and push
 \end{itemize}
 \note{Minutes 73 to 87.
-Last work block, Part 7 on the web page. Add \texttt{test\_row\_count\_empty} and \texttt{test\_column\_names}, put \texttt{column\_names} in the import line, and get to eight passing tests. Finish the docstrings for \texttt{load\_ratings}, \texttt{row\_count}, \texttt{column\_names} and \texttt{mean\_rating}. Add the note about AI-written code to \texttt{NOTES.md}. Then run the tests, read the diff, commit and push.
+Open w04-thu and find section 7, Project part. You have 14 minutes. Add \texttt{test\_row\_count\_empty} and \texttt{test\_column\_names}, put \texttt{column\_names} in the import line, and get to eight passing tests. Finish the docstrings for \texttt{load\_ratings}, \texttt{row\_count}, \texttt{column\_names} and \texttt{mean\_rating}. Add the note about AI-written code to \texttt{NOTES.md}. Then run the tests, read the diff, commit and push.
 
-While circulating, check that the note names \texttt{ratings\_per\_movie} and one checked line, and that \texttt{.env} and \texttt{data} are absent from \texttt{git status}. Students who finish early try the stretch item. Warn the room at minute 83.}
+The one thing to look for is \texttt{8 passed} in the last line of pytest. Raise your hand when the push has finished. We continue when every hand has been up.
+
+The common error is a \texttt{NameError} or \texttt{ImportError}, because \texttt{column\_names} is missing from the import line or from \texttt{stats.py}. Add it, save, and run again. A rejected push needs the GitHub steps from last week.
+
+TAs, check that the note names \texttt{ratings\_per\_movie} and one checked line, and that \texttt{.env} and \texttt{data} are absent from \texttt{git status}. Students who finish early try the stretch item. Warn the room at minute 83.
+
+Hands down and eyes up. Let's finish with the review routine.}
 \end{frame}
 
 \begin{frame}{Confident Classmate}

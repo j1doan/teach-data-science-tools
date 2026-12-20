@@ -3,15 +3,12 @@
 \input{preamble}
 \title{DSMLP Jobs}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Welcome back to Data Science Tools and Skills. Today's all about DSMLP jobs. You'll log in to a shared cluster at UC San Diego, start a container there and run your own program on it. You'll also start a long job that keeps going after you close your laptop. Then you'll bring its results home and push them to GitHub. All of it lands in your movie-stats project, the one that grows each week. Keep your laptop and web page handy, since you'll need both.
 
-If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going. Open the web folder, double-click \texttt{w06-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements come first, and then we'll get going. Open the web folder, double-click \texttt{w06-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -19,15 +16,19 @@ If you'd like to sign in, scan the code on the screen while everyone settles. It
 \end{frame}}
 
 \begin{frame}{Warm Up}
-\begin{enumerate}
-  \item Command that logs in to DSMLP
-  \item Command that copies \texttt{data} there, and its computer
-  \item Keys that detach, command that attaches
-\end{enumerate}
+\begin{itemize}
+  \item Open w06-thu, section 1
+  \item Laptop closed, answer alone
+  \item Compare with a neighbor
+\end{itemize}
 \note{Minutes 1 to 10.
-Let's warm up with three questions about Tuesday. They're on the screen, and they're ungraded. Keep the laptop closed and write your own answer first. After that, compare with a neighbor. You've got until minute ten.
+Let's warm up with three questions about Tuesday. Open w06-thu and scroll to section 1, Warm up. They're ungraded. Keep the laptop closed and write your own answer first. After that, compare with a neighbor. You have ten minutes, counting the minute the announcements took, so we stop at minute 10. Then click Check my answers, Section 1.
 
-While circulating, look for \texttt{scp} placed inside the SSH session, a missing \texttt{-r}, a missing colon, and detaching confused with \texttt{exit}. In the last three minutes, take answers from the room. The login is \texttt{ssh USERNAME@HOST}. The copy is \texttt{scp -r data USERNAME@HOST:movie-stats/}, typed on the laptop. The keys are Control with b, then d, and the return command is \texttt{tmux attach -t job}.}
+Look for the login \texttt{ssh USERNAME@HOST}, the copy \texttt{scp -r data USERNAME@HOST:movie-stats/} typed on the laptop, and the keys Control with b, then d, with \texttt{tmux attach -t job} to return.
+
+The common errors are \texttt{scp} placed inside the SSH session, a missing \texttt{-r}, a missing colon, and detaching confused with \texttt{exit}. In the last three minutes, we'll take answers from the room.
+
+Hands up when your check is green. When we've heard the answers, we'll talk about the dinner job.}
 \end{frame}
 
 \begin{frame}{Dinner Job}
@@ -126,15 +127,18 @@ Which of the two amounts matters for loading a large file with pandas? It's memo
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w06-thu, section 2
   \item Copy the launch command
-  \item Launch and list \texttt{movie-stats}
-  \item Type \texttt{exit} twice
+  \item Launch, list files, \texttt{exit} twice
 \end{itemize}
 \note{Minutes 19 to 28.
-On the web page, scroll to Part 2. Copy the launch command and its options from the board. Then log in, launch and change into \texttt{movie-stats}. List the files and the \texttt{data} folder. Once you've seen them, leave the container, then leave the login machine.
+On w06-thu, scroll to section 2, Container launch. You have nine minutes. Run \texttt{ssh USERNAME@HOST}, then copy the launch command and its options from the board. Change into \texttt{movie-stats}, list the files and the \texttt{data} folder, and answer the boxes. Then leave the container, then leave the login machine. Click Check my answers, Section 2.
 
-While circulating, look for the placeholder typed literally, a launch typed on the laptop, and several launches stacked on top of one another. Check that every container that was started has been left with \texttt{exit}. A student without the clone or the data copy from Tuesday should finish those steps now, beside a neighbor.}
+Look for the \texttt{data} folder in the listing, and a prompt that changes when the container starts.
+
+The common errors are the placeholder typed literally, a launch typed on the laptop, and several launches stacked on top of one another. Check that every container you started has been left with \texttt{exit}.
+
+TAs, a student without the clone or the data copy from Tuesday should finish those steps now, beside a neighbor. Hands up when your check is green. When everyone's done, we'll run a program in the container.}
 \end{frame}
 
 \begin{frame}[fragile]{Container Run}
@@ -162,27 +166,35 @@ Say the cluster printed a different row count from your laptop. What would you c
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 3
-  \item Launch a container
-  \item Run \texttt{stats.py} on \texttt{data}
+  \item Open w06-thu, section 3
+  \item Launch and run \texttt{stats.py}
   \item Compare with the laptop
 \end{itemize}
 \note{Minutes 31 to 37.
-Scroll to Part 3 on the web page. Log in, launch, and run the program from inside \texttt{movie-stats}. Copy the three lines onto the web page and compare them with a run on your laptop. After that, leave the container and the login machine.
+Scroll to section 3, Container run, on w06-thu. You have six minutes. Log in, launch, and run \texttt{python stats.py data/ratings.csv} from inside \texttt{movie-stats}. Copy the three lines into the boxes, compare them with a run on your laptop, then leave the container and the login machine. Click Check my answers, Section 3.
 
-While circulating, look for a missing \texttt{data} folder, a program run on the login machine instead of the container, and a pandas import error. If pandas is missing for the whole room, stop and demonstrate the confirmed fix once. Check the row count on each screen.}
+Look for \texttt{rows: 100836}, the four column names and the same mean as on your laptop.
+
+The common errors are a missing \texttt{data} folder, a program run on the login machine instead of the container, and a pandas import error. If pandas is missing for the whole room, we'll stop and demonstrate the confirmed fix once.
+
+TAs, check the row count on each screen. Hands up when your three lines match. When everyone's done, we'll check once more together.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w06-thu, section 4
+
+\bigskip
 \begin{lstlisting}
 rows: 100836
 columns: userId, movieId, rating, timestamp
 mean rating: ...
 \end{lstlisting}
 \note{Minutes 37 to 40.
-Let's pause and look at the three lines your container printed. This is quiet work time. You should see a row count of 100836, the four column names, and a mean with two decimal places that matches your laptop run. If you don't see them, run the program again.
+Let's pause for section 4, Checkpoint, on w06-thu. You have three minutes of quiet work. Look at the three lines your container printed, copy the row count into the box and click Check my answers, Section 4. You should see a row count of 100836, the four column names, and a mean with two decimal places that matches your laptop run. If you don't see them, run the program again.
 
-The most common failure is a message saying a file doesn't exist. Either your terminal is outside \texttt{movie-stats}, or the \texttt{data} folder never got copied. Run \texttt{pwd} and \texttt{ls data}. Fix the folder with \texttt{cd \textasciitilde/movie-stats}, or repeat the copy from the laptop.}
+The most common failure is a message saying a file doesn't exist. Either your terminal is outside \texttt{movie-stats}, or the \texttt{data} folder never got copied. Run \texttt{pwd} and \texttt{ls data}. Fix the folder with \texttt{cd \textasciitilde/movie-stats}, or repeat the copy from the laptop.
+
+Hands up when your count says 100836. When most hands are up, we'll set up a long job.}
 \end{frame}
 
 \begin{frame}[fragile]{Long Job}
@@ -230,15 +242,18 @@ Why does the \texttt{data} folder come through the pull untouched? It's ignored,
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w06-thu, section 5
   \item Write \texttt{week6/long\_job.py}
-  \item Add, commit and push
-  \item Pull on DSMLP
+  \item Add, commit, push, then pull
 \end{itemize}
 \note{Minutes 44 to 50.
-Part 5 on the web page is up. On the laptop, create the folder and the file, type the six lines and save. Then add, commit and push. Log in to DSMLP, change into \texttt{movie-stats}, run \texttt{git pull} and confirm with \texttt{ls week6}.
+Section 5, Long job, on w06-thu is up. You have six minutes. On the laptop, create the \texttt{week6} folder and the file \texttt{long\_job.py}, type the lines from the page and save. Then add, commit and push. Log in to DSMLP, change into \texttt{movie-stats}, run \texttt{git pull} and confirm with \texttt{ls week6}. Answer the box and click Check my answers, Section 5.
 
-While circulating, look for the file saved outside \texttt{week6}, an unsaved editor tab, a commit without a push, and a pull typed on the laptop. Check indentation under the loop and under the condition. Students shouldn't run the whole job yet, since it belongs inside tmux.}
+Look for \texttt{long\_job.py} in the \texttt{week6} listing on DSMLP.
+
+The common errors are the file saved outside \texttt{week6}, an unsaved editor tab, a commit without a push, and a pull typed on the laptop. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push never happened. Run \texttt{git status} on the laptop.
+
+Check indentation under the loop and under the condition. Please don't run the whole job yet, since it belongs inside tmux. Hands up when \texttt{ls week6} lists the file. When everyone's done, we'll start it in tmux.}
 \end{frame}
 
 \begin{frame}{Long Job}
@@ -296,15 +311,18 @@ Where will \texttt{job\_output.txt} be saved? In \texttt{week6}, because you cha
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 6
+  \item Open w06-thu, section 6
   \item Start \texttt{tmux}, then launch
-  \item Save the \texttt{stats.py} output
   \item Start the job and detach
 \end{itemize}
 \note{Minutes 55 to 60.
-Work through Part 6 on the web page in order. Session first, then the container, then the saved program output, then the long job, then detach and \texttt{exit}. Write down the time when your job starts.
+Work through section 6, tmux job, on w06-thu in order. You have five minutes. Session first, then the container, then the saved program output, then the long job, then detach and \texttt{exit}. Write down the time when your job starts, and click Check my answers, Section 6.
 
-While circulating, check for the status bar before the launch command, confirm that \texttt{stats\_output.txt} holds three lines, and watch for Control and c pressed on the waiting screen. Every job should be running by minute 60. A late starter keeps going and reconnects later in the lab.}
+Look for the status bar before the launch command, three lines in \texttt{stats\_output.txt}, and no prompt after you start the long job.
+
+The common error is Control and c pressed on the waiting screen, which ends the job. Start it again if that happens.
+
+TAs, every job should be running by minute 60. A late starter keeps going and reconnects later in the lab. Hands up when you've detached and left. When everyone's ready, we'll reconnect and copy the output.}
 \end{frame}
 
 \begin{frame}[fragile]{Output Copies}
@@ -337,18 +355,24 @@ Which of the two files is safe to copy right now? The statistics file. On to the
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 7
+  \item Open w06-thu, section 7
   \item Copy \texttt{stats\_output.txt} home
-  \item Add a \texttt{README.md} command
   \item Reconnect after ten minutes
 \end{itemize}
 \note{Minutes 62 to 75.
-For this stretch, use Part 7 on the web page. Copy the finished statistics file to your laptop, add the long job command to \texttt{README.md}, and answer the written questions. Once at least ten minutes have passed since your job started, log in, run \texttt{tmux attach -t job}, and check the output with \texttt{cat job\_output.txt}.
+For this stretch, use section 7, First lab, on w06-thu. You have thirteen minutes. Copy the finished statistics file to your laptop with \texttt{scp}, add the long job command to \texttt{README.md}, and answer the written questions. Once at least ten minutes have passed since your job started, log in, run \texttt{tmux attach -t job}, and check the output with \texttt{cat job\_output.txt}. Click Check my answers, Section 7.
 
-While circulating, ask each student to name the machine behind each open window. Look for early attaching followed by Control and c. A student whose session is gone should check whether the file has twenty lines, and restart the job at once if it doesn't.}
+Look for \texttt{stats\_output.txt} in \texttt{week6} on your laptop, and a prompt that has returned inside the session.
+
+The common error is attaching early and pressing Control and c. A student whose session is gone should check whether the file has twenty lines, and restart the job at once if it doesn't.
+
+TAs, ask each student to name the machine behind each open window. Hands up when your check is green. When everyone's done, we'll check the job.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w06-thu, section 8
+
+\bigskip
 \begin{lstlisting}
 $ tmux attach -t job
 $ cat job_output.txt
@@ -356,22 +380,27 @@ HH:MM:SS
  ...        (20 lines in all)
 \end{lstlisting}
 \note{Minutes 75 to 78.
-Time to check on your job, quietly and on your own. You should see that the prompt has returned inside the session, and \texttt{cat job\_output.txt} should show twenty times. The first and last are 9 minutes 30 seconds apart, possibly a second or so more.
+Time to check on your job, quietly and on your own. This is section 8, Checkpoint, on w06-thu, and you have three minutes. Run \texttt{cat job\_output.txt}, enter the number of lines with the first and last times, and click Check my answers, Section 8. You should see twenty times. The first and last are 9 minutes 30 seconds apart, possibly a second or so more.
 
-The most common failure is a file with fewer than twenty lines. If no prompt has come back, the job is still running, so wait. If the prompt is back and the file is short, the job was interrupted or the session ended. Start the session, container and job again, and finish the copy after the meeting.}
+The most common failure is a file with fewer than twenty lines. If no prompt has come back, the job is still running, so wait. If the prompt is back and the file is short, the job was interrupted or the session ended. Start the session, container and job again, and finish the copy after the meeting.
+
+Hands up when your count says 20. When most hands are up, we'll finish the lab.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 9
-  \item Copy \texttt{job\_output.txt} home
-  \item Add, commit and push
-  \item End the container and session
+  \item Open w06-thu, section 9
+  \item Exit container, session, machine
+  \item Copy output home, then push
 \end{itemize}
 \note{Minutes 78 to 87.
-Last stretch of lab, with Part 9 on the web page. On DSMLP, type \texttt{exit} to leave the container and \texttt{exit} again to end the tmux session, then leave the machine. On your laptop, copy the job output, check it, then add, commit and push. Open the repository on GitHub and confirm that \texttt{week6} holds three files.
+Last stretch, section 9, Second lab, on w06-thu. You have nine minutes. On DSMLP, type \texttt{exit} to leave the container, \texttt{exit} again to end the tmux session, and \texttt{exit} to leave the machine. On your laptop, copy the job output, check it, then add, commit and push. Open the repository on GitHub, confirm that \texttt{week6} holds three files, and click Check my answers, Section 9.
 
-While circulating, make sure no container or session is left running. A student whose job is unfinished writes the remaining commands on the web page and completes them later. Warn the room at minute 84.}
+Look for \texttt{long\_job.py}, \texttt{stats\_output.txt} and \texttt{job\_output.txt} on the GitHub page.
+
+The common error is a file copied into the wrong folder, or a push that never ran. Run \texttt{git status} and push again.
+
+TAs, make sure no container or session is left running. A student whose job is unfinished writes the remaining commands on the page and completes them later. We'll warn the room at minute 84. Hands up when GitHub shows three files. Then we'll wrap up.}
 \end{frame}
 
 \begin{frame}{Dinner Job}

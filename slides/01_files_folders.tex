@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Files and Folders}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Welcome to Data Science Tools and Skills. This course teaches the software tools that Data Science classes at UC San Diego expect you to use. Python is the only thing you need coming in. Every meeting runs the same way. We start with a short explanation, then you try it on your own laptop with the web page for that day. We meet Tuesday and Thursday from 3:30 to 5:00 for ten weeks. Today is all about files and folders.
 
-If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going. You'll also need the web folder. Your instructor will tell you where to download it. Save it somewhere you can find it, then double-click \texttt{w01-tue.html} and keep that page open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements come first, and then we'll get going. You'll also need the web folder. Your instructor will tell you where to download it. Save it somewhere you can find it, then double-click \texttt{w01-tue.html} and keep that page open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -153,26 +150,36 @@ Okay, so the next block is fourteen minutes of guided practice. Install what you
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
-  \item Open your terminal
-  \item Windows students install WSL2
-  \item Run the version check
+  \item Open w01-tue, section 1
+  \item Windows students install WSL2 first
+  \item Everyone runs the version check
 \end{itemize}
 \note{Minutes 13 to 27.
-Open the web page and scroll to Part 1. You'll open a terminal and run the version check. Windows students start the install first, since the download and restart take the longest. macOS and Linux students open a terminal and run \texttt{python3 --version}. Once your check works, help a neighbor, and let the neighbor do the typing.
+You have 14 minutes. Open w01-tue and scroll to section 1, Install. Windows students, start the install first, since the download and restart take the longest. macOS and Linux students open a terminal and go straight to the version check.
 
-As you circulate, handle Windows laptops first. Look for commands typed in PowerShell after the install, confusion over the invisible password, and a firmware virtualization message. A laptop that can't finish today should pair with a working one. Note the exact message on its screen for follow-up.}
+You're done when \texttt{python3 --version} prints the word \texttt{Python} followed by a number that starts with 3. Hold up a hand when your output matches, then help a neighbor and let the neighbor do the typing. The one thing to look for is that first word, \texttt{Python}, and the 3.
+
+The common error is \texttt{command not found}. On Ubuntu, run \texttt{sudo apt update} and then \texttt{sudo apt install python3}. If your prompt starts with \texttt{PS}, you're in PowerShell, so open the Ubuntu app and type the command there.
+
+TAs, handle Windows laptops first. A laptop that can't finish today pairs with a working one, and you note the exact message on its screen.
+
+Once most hands are up, we'll pick the lecture back up. Start now.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w01-tue, section 2
 \begin{lstlisting}
 $ python3 --version
 Python 3. ...
 \end{lstlisting}
 \note{Minutes 27 to 30.
-Pause here and run the check once more. This is silent work time, so take it slowly. You should see the word \texttt{Python} with a version number starting with 3, then a fresh prompt. On Windows, the command has to run in the Ubuntu window.
+Three minutes, silent work. Open section 2 on the page and run \texttt{python3 --version} once more. Raise a hand when you see it.
 
-The most common failure is a command typed in PowerShell, where the prompt starts with \texttt{PS}. Open the Ubuntu app and run the same command there. A student whose install is still running can keep going beside a partner.}
+The thing to look for is the word \texttt{Python} with a version number starting with 3, then a fresh prompt. On Windows, the command has to run in the Ubuntu window.
+
+The most common failure is a command typed in PowerShell, where the prompt starts with \texttt{PS}. Open the Ubuntu app and run the same command there. A student whose install is still running can keep going beside a partner.
+
+When every hand is up, we move on to file paths.}
 \end{frame}
 
 \begin{frame}{File Paths}
@@ -275,15 +282,20 @@ Open the Demonstration on the web page. The terminal holds a pretend laptop for 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 3
-  \item Print your location
-  \item List and change folders
+  \item Open w01-tue, section 3
+  \item Print your location, list, move
   \item Return home
 \end{itemize}
 \note{Minutes 40 to 47.
-Over to Part 3 on the web page. You'll print your location, move between folders and find your way home. Try \texttt{pwd} and \texttt{ls}, move up with \texttt{cd ..}, and come home again with \texttt{cd}. Write down what each command prints. Predict the output of \texttt{pwd} before you run it.
+You have 7 minutes. Open w01-tue, section 3, Moving around. Run \texttt{cd} and \texttt{pwd}, then \texttt{ls}, then predict the output of \texttt{pwd} after \texttt{cd ..} before you run it. The Demonstration box on the page holds a pretend laptop if you want to rehearse first.
 
-As you circulate, look for capital letters in commands, a missing space after \texttt{cd}, and Windows students standing in a folder under \texttt{/mnt/c}. Running \texttt{cd} alone brings them back to the Linux home folder. Ask a few students to explain the difference between an absolute path and a relative path.}
+You're done when you've answered all five items and your last \texttt{pwd} shows the home folder. Hold up a hand at that point.
+
+The thing to look for is that each \texttt{cd} prints nothing, and only \texttt{pwd} tells you where you are. A common error is \texttt{No such file or directory}. Run \texttt{pwd} and \texttt{ls}, then compare the spelling and the capital letters. A missing space, as in \texttt{cd..}, fails too. Windows students standing under \texttt{/mnt/c} come home with a bare \texttt{cd}.
+
+Ask a neighbor to explain the difference between an absolute and a relative path.
+
+When hands are up, we continue with making folders.}
 \end{frame}
 
 \begin{frame}[fragile]{File Commands}
@@ -339,15 +351,20 @@ After \texttt{cp note.txt copy.txt}, you edit \texttt{copy.txt}. Does \texttt{no
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
-  \item Make a practice folder
-  \item Create and copy a file
-  \item Use both path kinds
+  \item Open w01-tue, section 4
+  \item Make a practice folder and a file
+  \item Copy it and use both path kinds
 \end{itemize}
 \note{Minutes 52 to 70.
-Your turn again, with Part 4 on the web page. Create the \texttt{practice} folder, write \texttt{note.txt} in nano, copy it twice, then reach a copy with a relative path and again with an absolute path. Finish the written questions before the stretch item.
+You have 18 minutes. Open w01-tue, section 4, New folders. Make the \texttt{practice} folder, write \texttt{note.txt} in nano, copy it twice, and then name one copy by an absolute path and by a relative path. Finish the written items before the stretch item.
 
-As you circulate, look for students stuck inside nano, since Ctrl-X leaves it. Also check for a missing \texttt{backup} folder before the second copy, and for spaces in names. Ask each student to point to the source and the destination in one \texttt{cp} command. Give the room a heads-up at minute 67.}
+You're done when \texttt{ls} shows \texttt{backup}, \texttt{copy.txt} and \texttt{note.txt}, and \texttt{ls backup} shows \texttt{copy.txt}. Hold up a hand when both listings match. The one thing to look for is that \texttt{cp} prints nothing when it works.
+
+A common trap is nano. Ctrl-O then Enter saves, and Ctrl-X leaves. If \texttt{cp} says \texttt{No such file or directory}, the \texttt{backup} folder doesn't exist yet, so run \texttt{mkdir backup} first. A space in a folder name makes two folders.
+
+Point to the source and the destination in one \texttt{cp} command. We'll give the room a heads-up at minute 67.
+
+When hands are up, we move on to the project folder.}
 \end{frame}
 
 \begin{frame}{Dataset Copy}
@@ -369,23 +386,29 @@ Where is Downloads? On macOS and Linux it's usually \texttt{\textasciitilde/Down
 
 Unzipping can leave one folder inside another with the same name. Run \texttt{ls} on each level until you see \texttt{ratings.csv}, and press Tab to complete long names. If you get \texttt{No such file or directory}, some part of the source path differs from what's on disk. List one level at a time and compare.
 
-The web page has each command with a blank for your path. Type one line at a time, and read the response before the next line.}
+Section 5 of the web page has each command with a blank for your path. Type one line at a time, and read the response before the next line.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 5
-  \item Create \texttt{movie-stats} at home
-  \item Create the \texttt{data} folder
+  \item Open w01-tue, section 5
+  \item Create \texttt{movie-stats} and \texttt{data}
   \item Copy both CSV files
 \end{itemize}
 \note{Minutes 72 to 84.
-Part 5 on the web page covers the whole job in four bullets. Download and unzip the dataset, create \texttt{movie-stats} at home, create the \texttt{data} folder, and copy both CSV files. Leave the data files unchanged.
+You have 12 minutes. Open w01-tue, section 5, Project folder. Download and unzip the dataset, create \texttt{movie-stats} at home, create the \texttt{data} folder, and copy both CSV files into it. Leave the files unchanged. The Run It box on the page has a \texttt{curl} download if the browser is slow.
 
-As you circulate, check that \texttt{movie-stats} sits directly in the home folder, and that it isn't inside \texttt{practice} or under \texttt{/mnt/c}. Help Windows students find their Windows user folder. Look for a doubled \texttt{ml-latest-small} folder after unzipping. Ask each finished student to say the relative path of the ratings file. Hand the offline copy to anyone still downloading at minute 76.}
+You're done when you can write the relative path of the ratings file from inside \texttt{movie-stats}. Hold up a hand when you can say it. The thing to look for is that \texttt{movie-stats} sits directly in your home folder, and not inside \texttt{practice} or under \texttt{/mnt/c}.
+
+A common error is \texttt{No such file or directory} from \texttt{cp}. Some part of the source path differs from the disk, often a doubled \texttt{ml-latest-small} folder. List one level at a time and press Tab to complete names. Windows students find their user folder with \texttt{ls /mnt/c/Users}.
+
+TAs, hand the offline copy to anyone still downloading at minute 76.
+
+When hands are up, we run a last check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w01-tue, section 6
 \begin{lstlisting}
 $ cd ~/movie-stats
 $ ls
@@ -394,9 +417,13 @@ $ ls data
 movies.csv  ratings.csv
 \end{lstlisting}
 \note{Minutes 84 to 87.
-Pause and run the three commands. Same as before, work quietly and don't rush. We start with \texttt{cd \textasciitilde/movie-stats}. Then the first listing, from \texttt{ls}, should show \texttt{data}. Last, \texttt{ls data} should show \texttt{movies.csv} and \texttt{ratings.csv}.
+Three minutes, silent work. Open section 6 on the page and run the three commands on the slide, one at a time.
 
-A common failure leaves the \texttt{data} folder empty. That happens when the source path was wrong, and the copy printed an error. List the Downloads folder one level at a time, then run \texttt{cp} again with the path that \texttt{ls} confirms. When the \texttt{data} folder is missing altogether, run \texttt{mkdir data}.}
+The thing to look for is the first listing showing \texttt{data}, and \texttt{ls data} showing \texttt{movies.csv} and \texttt{ratings.csv}. Raise a hand when both match.
+
+A common failure leaves the \texttt{data} folder empty because the source path in \texttt{cp} was wrong. List the Downloads folder one level at a time, then run \texttt{cp} again with the path that \texttt{ls} confirms. If \texttt{data} is missing altogether, run \texttt{mkdir data} first.
+
+When every hand is up, we wrap up the day.}
 \end{frame}
 
 \begin{frame}{File Paths}

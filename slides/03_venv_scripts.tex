@@ -3,13 +3,10 @@
 \input{preamble}
 \title{Virtual Environments and Scripts}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
-Hi everyone, welcome back. Today's all about virtual environments and scripts. First we'll set up an editor called VS Code and find where it shows which Python it's using. Then \texttt{movie-stats} gets its own place for packages. After that you'll rewrite last week's \texttt{stats.py} as pandas functions, and reuse one of them from a second file. By the end, you'll be able to say which Python runs your program, and how someone else can install the same packages. Keep your \texttt{stats.py} handy. If you'd like to sign in, scan the code. It's optional. Announcements first. Open the web folder, double-click \texttt{w02-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Hi everyone, welcome back. Today's all about virtual environments and scripts. First we'll set up an editor called VS Code and find where it shows which Python it's using. Then \texttt{movie-stats} gets its own place for packages. After that you'll rewrite last week's \texttt{stats.py} as pandas functions, and reuse one of them from a second file. By the end, you'll be able to say which Python runs your program, and how someone else can install the same packages. Keep your \texttt{stats.py} handy. Announcements first. Open the web folder, double-click \texttt{w02-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -79,18 +76,24 @@ Why open the folder instead of just the one file? That way the terminal starts w
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
-  \item Open \texttt{movie-stats}
-  \item Install the Python extension
-  \item Run \texttt{stats.py} inside VS Code
+  \item Open w02-tue, section 1
+  \item Open \texttt{movie-stats} in VS Code
+  \item Install the Python extension, open a terminal
 \end{itemize}
 \note{Minutes 7 to 17.
-Open Part 1 on the web page. You'll open the \texttt{movie-stats} folder in VS Code, install the Python extension, select a Python 3 interpreter and open the built-in terminal. Then run \texttt{pwd}, \texttt{ls} and \texttt{python3 stats.py data/ratings.csv}.
+You have 10 minutes. Open w02-tue and scroll to section 1, VS Code. Open the \texttt{movie-stats} folder in VS Code, install the Python extension, select a Python 3 interpreter and open the built-in terminal. Then run \texttt{pwd} and \texttt{ls} there.
 
-As you circulate, look for a single file opened instead of the folder, a Windows window that isn't connected to WSL, and a missing extension. Anyone without a working \texttt{stats.py} from last week needs the Week 1 version from the instructor.}
+You're done when the built-in terminal shows \texttt{movie-stats} as the last folder name in \texttt{pwd}, and \texttt{ls} lists \texttt{stats.py} and \texttt{data}. Hold up a hand at that point. The thing to look for is the interpreter version in the bottom bar of the window.
+
+A common error is a single file opened instead of the folder. Use Open Folder from the File menu. If \texttt{code} is not found, use Open Folder as well. On Windows, check that the window is connected to WSL.
+
+TAs, anyone without a working \texttt{stats.py} from last week needs the Week 1 version from the instructor.
+
+When hands are up, we run the program inside VS Code.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w02-tue, section 2
 \begin{lstlisting}
 $ python3 stats.py data/ratings.csv
 rows: 100836
@@ -98,9 +101,13 @@ columns: userId, movieId, rating, timestamp
 mean rating: ...
 \end{lstlisting}
 \note{Minutes 17 to 20.
-Let's pause and run the program in the terminal inside VS Code. This is quiet work time. You should see three lines, like the ones on the slide. First \texttt{rows: 100836}, then the four columns, then a mean rating. The slide leaves that number out.
+Three minutes, silent work. Open section 2 and run the program in the terminal inside VS Code. Copy the first two output lines.
 
-The usual problem is \texttt{No such file or directory}, which means your terminal is in a different folder. Run \texttt{cd \textasciitilde/movie-stats}, check with \texttt{ls} that \texttt{stats.py} and \texttt{data} are listed, and run the command again.}
+The thing to look for is three lines. First \texttt{rows: 100836}, then the four columns, then a mean rating. The slide leaves that number out. Raise a hand when yours matches.
+
+The usual problem is \texttt{No such file or directory}, which means your terminal is in a different folder. Run \texttt{cd \textasciitilde/movie-stats}, check with \texttt{ls} that \texttt{stats.py} and \texttt{data} are listed, and run the command again.
+
+When every hand is up, we move on to virtual environments.}
 \end{frame}
 
 \begin{frame}{Virtual Environments}
@@ -201,18 +208,22 @@ Open the Demonstration on the web page. Press the buttons in order, then run \te
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 3
+  \item Open w02-tue, section 3
   \item Create and activate \texttt{.venv}
   \item Install pandas, freeze requirements
-  \item Select the \texttt{.venv} interpreter
 \end{itemize}
 \note{Minutes 29 to 41.
-Over to Part 3 on the web page. Create the environment, activate it, install pandas, write \texttt{requirements.txt} and read it with \texttt{cat}. Compare \texttt{which python3} before and after \texttt{deactivate}, then activate again and select the interpreter in VS Code.
+You have 12 minutes. Open w02-tue, section 3, Virtual environment. Run the four lines in order. Create the environment, activate it, install pandas and write \texttt{requirements.txt}. Then read the file with \texttt{cat} and compare \texttt{which python3} before and after \texttt{deactivate}. Activate again and select the \texttt{.venv} interpreter in VS Code.
 
-As you circulate, look for a prompt without \texttt{(.venv)}, an environment created in the home folder, a missing \texttt{python3-venv} package on Ubuntu, and a slow network during the install. If someone's download stalls, pair them with a neighbor and let it keep going.}
+You're done when you've answered all five items. Hold up a hand at that point. The thing to look for is \texttt{(.venv)} at the start of the prompt after activation, and a line starting \texttt{pandas==} in the file.
+
+A common error is a prompt without \texttt{(.venv)}, which means you forgot \texttt{source .venv/bin/activate}. On Ubuntu, a missing \texttt{python3-venv} package stops the first line, so run \texttt{sudo apt install python3-venv}. If a download stalls, pair with a neighbor and let it keep going.
+
+When hands are up, we run a check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w02-tue, section 4
 \begin{lstlisting}
 (.venv) $ which python3
 .../movie-stats/.venv/bin/python3
@@ -222,9 +233,13 @@ pandas==...
 ...
 \end{lstlisting}
 \note{Minutes 41 to 45.
-Time to check your setup. Run both commands, quietly, on your own. You should see a path ending in \texttt{movie-stats/.venv/bin/python3}, and then a list with a line starting \texttt{pandas==}. Your version numbers may differ.
+Four minutes, silent work. Open section 4 and run both commands from the slide. Then count the lines of \texttt{requirements.txt}.
 
-Most often, the trouble is a \texttt{requirements.txt} that's empty or missing, or has no pandas in it. That means the environment wasn't active during the install or the freeze. Run \texttt{source .venv/bin/activate}, then \texttt{pip install pandas}, then the freeze command again.}
+The thing to look for is a path ending in \texttt{movie-stats/.venv/bin/python3}, and a list with a line starting \texttt{pandas==}. Your version numbers may differ. Raise a hand when yours matches.
+
+Most often, the trouble is a \texttt{requirements.txt} that's empty or missing pandas. That means the environment wasn't active during the install or the freeze. Run \texttt{source .venv/bin/activate}, then \texttt{pip install pandas}, then the freeze command again.
+
+When every hand is up, we turn the program into functions.}
 \end{frame}
 
 \begin{frame}{Script Functions}
@@ -312,15 +327,20 @@ If you see \texttt{IndexError: list index out of range}, you left out the file n
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w02-tue, section 5
   \item Copy cells into functions
   \item Add \texttt{main} and the entry point
-  \item Run with the file name
 \end{itemize}
 \note{Minutes 52 to 65.
-On the web page, scroll to Part 5. Before changing anything, save a copy of the old program with \texttt{cp stats.py stats\_week1.py}. Then rewrite \texttt{stats.py} with the four functions, \texttt{main} and the entry point. Save it, and run it with the file name.
+You have 13 minutes. Open w02-tue, section 5, Script rewrite. Before changing anything, save a copy of the old program with \texttt{cp stats.py stats\_week1.py}. Then rewrite \texttt{stats.py} with the four functions, \texttt{main} and the entry point, filling each blank as you type. Save it and run it with the file name.
 
-As you circulate, look for unsaved files, single underscores around \texttt{name}, a \texttt{return} replaced by \texttt{print}, a file name typed into the code, and an inactive environment. Ask each student what \texttt{sys.argv[1]} holds for the command on the screen. Early finishers can run \texttt{head -n 3 data/ratings.csv} and compare the header with the second printed line.}
+You're done when the program prints three lines and you can say what \texttt{sys.argv[1]} holds. Hold up a hand at that point. The thing to look for is the same three lines as last week, now produced by functions.
+
+Common errors are a \texttt{return} replaced by \texttt{print}, single underscores around \texttt{name}, a file name typed into the code, and an inactive environment. The last gives \texttt{ModuleNotFoundError}, so run \texttt{source .venv/bin/activate}. An unsaved file runs the old code.
+
+Early finishers run \texttt{head -n 3 data/ratings.csv} and compare the header with the second printed line.
+
+When hands are up, we look at imports.}
 \end{frame}
 
 \begin{frame}{Script Imports}
@@ -374,18 +394,22 @@ Why test on three typed numbers when you have the real file? You already know th
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 6
+  \item Open w02-tue, section 6
   \item Write \texttt{try\_import.py}
   \item Try missing and wrong arguments
-  \item Rebuild from the packing list
 \end{itemize}
 \note{Minutes 69 to 84.
-Part 6 on the web page is the lab. Write and run \texttt{try\_import.py}. Run \texttt{stats.py} with no argument and then with a wrong file name, and read the last line of each error. Run the program in a new terminal before and after activation, and answer the written questions. The stretch item builds a second environment from \texttt{requirements.txt}.
+You have 15 minutes. Open w02-tue, section 6, Lab. Write and run \texttt{try\_import.py}, and predict its output first. Run \texttt{stats.py} with no argument and then with a wrong file name, and read the last line of each error. Compare \texttt{which python3} in a new terminal before and after activation, and answer the written items. The stretch item builds a second environment from \texttt{requirements.txt}.
 
-As you circulate, ask students to predict the last line of each error before they run it. Anyone behind should finish the Part 5 rewrite first, since that's the project work. Warn the room at minute 80.}
+You're done when every item has an answer and \texttt{try\_import.py} prints \texttt{3} and \texttt{4.0}. Hold up a hand at that point. The thing to look for is that the three lines of \texttt{stats.py} do not appear when you import from it.
+
+If they do appear, the entry point test is missing from \texttt{stats.py}. A no-argument run gives \texttt{IndexError}, and the misspelled name gives \texttt{FileNotFoundError}. Anyone behind finishes the section 5 rewrite first, since that's the project work.
+
+We'll warn the room at minute 80. When hands are up, we run a last check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w02-tue, section 7
 \begin{lstlisting}
 (.venv) $ python3 stats.py data/ratings.csv
 rows: 100836
@@ -396,9 +420,13 @@ mean rating: ...
 4.0
 \end{lstlisting}
 \note{Minutes 84 to 87.
-One last check. Run both commands and work quietly. You should see the program's three lines, with the mean to two decimal places, followed by \texttt{3} and \texttt{4.0}.
+Three minutes, silent work, with the environment active. Open section 7 and run both commands on the slide.
 
-If you hit \texttt{ModuleNotFoundError: No module named 'pandas'}, you're in a new terminal and the environment is inactive. Run \texttt{source .venv/bin/activate} and try the same command again. If \texttt{try\_import.py} prints the program's lines or raises \texttt{IndexError}, \texttt{stats.py} is missing the entry point test.}
+The thing to look for is the program's three lines, with the mean to two decimal places, followed by \texttt{3} and \texttt{4.0}. Raise a hand when yours matches.
+
+If you hit \texttt{ModuleNotFoundError: No module named 'pandas'}, you're in a new terminal and the environment is inactive. Run \texttt{source .venv/bin/activate} and try the same command again. If \texttt{try\_import.py} prints the program's lines or raises \texttt{IndexError}, \texttt{stats.py} is missing the entry point test.
+
+When every hand is up, we wrap up the day.}
 \end{frame}
 
 \begin{frame}{Wrong Interpreter}

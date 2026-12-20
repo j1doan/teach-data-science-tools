@@ -3,15 +3,12 @@
 \input{preamble}
 \title{SQLite Queries}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hi everyone, welcome back to Data Science Tools and Skills. Today's all about SQLite queries. By the time you leave, your \texttt{movie-stats} folder will hold a database and seven saved questions with their answers.
 
-Want to sign in? Scan the code on the screen while people settle. It's optional. Announcements first, then we'll dive in. Open the web folder, double-click \texttt{w07-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Announcements first, then we'll dive in. Open the web folder, double-click \texttt{w07-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -112,18 +109,24 @@ Before you start, find the two scripts and make sure the \texttt{sql} folder is 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
-  \item Save \texttt{schema.sql}
+  \item Open w07-tue, section 1
+  \item Save \texttt{schema.sql} and \texttt{check.sql}
   \item Run \texttt{load\_db.py}
-  \item Run \texttt{check.sql}
 \end{itemize}
 \note{Minutes 10 to 17.
-Open Part 1 on the web page. Copy the two supplied scripts into \texttt{movie-stats}, type \texttt{sql/schema.sql}, activate the virtual environment and run \texttt{python load\_db.py}. After that, make \texttt{sql/check.sql} with the two counting lines on the web page and run \texttt{python run\_sql.py sql/check.sql}. Once your own screen is done, help a neighbor, and let them do the typing.
+Open w07-tue and go to section 1, Database setup. You have seven minutes. Copy the two supplied scripts into \texttt{movie-stats}, type \texttt{sql/schema.sql}, activate the virtual environment and run \texttt{python load\_db.py}. Then make \texttt{sql/check.sql} with the two counting lines from the page. Click Check my answers, Section 1.
 
-While circulating, look for a terminal outside \texttt{movie-stats}, an inactive virtual environment, a schema file saved without the \texttt{sql} folder, a missing \texttt{data} folder and an extra comma in the schema. A student without the CSV files needs them from the instructor now.}
+Look for \texttt{load\_db.py} printing nothing. Silence means it worked.
+
+The common errors are a terminal outside \texttt{movie-stats}, an inactive virtual environment, a schema file saved without the \texttt{sql} folder, a missing \texttt{data} folder and an extra comma in the schema.
+
+TAs, a student without the CSV files needs them from the instructor now. Once your own screen is done, help a neighbor, and let them do the typing. Hands up when the load finishes. When everyone's done, we'll run the check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w07-tue, section 2
+
+\bigskip
 \begin{lstlisting}
 $ python run_sql.py sql/check.sql
 SELECT COUNT(*) FROM movies
@@ -133,9 +136,11 @@ SELECT COUNT(*) FROM ratings
 (100836,)
 \end{lstlisting}
 \note{Minutes 17 to 20.
-Let's pause so you can run the command. This is silent work time. You should see each query printed, followed by \texttt{(9742,)} for movies and \texttt{(100836,)} for ratings. Those parentheses and the comma just mean each answer is a row with one value.
+Let's pause so you can run the check. This is section 2, Checkpoint, on w07-tue, and you have three minutes of silent work. Run \texttt{python run\_sql.py sql/check.sql}, enter both counts and click Check my answers, Section 2. You should see each query printed, followed by \texttt{(9742,)} for movies and \texttt{(100836,)} for ratings. Those parentheses and the comma just mean each answer is a row with one value.
 
-The failure you'll most likely hit is \texttt{no such table: movies}. That means loading didn't finish, often because of a typo in \texttt{schema.sql}. Fix the file, run \texttt{python load\_db.py} until it prints nothing, then run the check again.}
+The failure you'll most likely hit is \texttt{no such table: movies}. That means loading didn't finish, often because of a typo in \texttt{schema.sql}. Fix the file, run \texttt{python load\_db.py} until it prints nothing, then run the check again.
+
+Hands up when both numbers match. When most hands are up, we'll start reading rows.}
 \end{frame}
 
 \begin{frame}[fragile]{Row Selection}
@@ -253,18 +258,24 @@ If you write \texttt{LIMIT} before \texttt{ORDER BY}, you'll get a syntax error.
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 3
-  \item Predict on paper rows
-  \item Save queries 2 and 7
-  \item Run after each query
+  \item Open w07-tue, section 3
+  \item Predict on paper first
+  \item Save queries 2 and 7, run each
 \end{itemize}
 \note{Minutes 31 to 52.
-Open Part 3 on the web page. Start with the three practice rows on paper, and write each answer before you touch the keyboard. Then create \texttt{sql/queries.sql}, add question 2 with its comment line and run the file. Do the same for question 7, and finish the changes listed on the web page.
+Open section 3, Row selection, on w07-tue. You have twenty-one minutes. Start with the three practice rows on paper, and write each answer before you touch the keyboard. Then create \texttt{sql/queries.sql}, add question 2 with its comment line and run the file with \texttt{python run\_sql.py sql/queries.sql}. Do the same for question 7, and finish the changes listed on the page. Click Check my answers, Section 3.
 
-While circulating, ask each student to read a query aloud as a sentence. Look for \texttt{movieId} typed in place of \texttt{movie\_id}, missing single quotes, a missing semicolon, clauses in the wrong order and an unsaved file. Early finishers can try the two tests joined with \texttt{AND}. Give a time reminder at minute 48.}
+Look for ten rows of four values under question 2, and at most 20 titles under question 7.
+
+The common errors are \texttt{movieId} typed in place of \texttt{movie\_id}, missing single quotes, a missing semicolon, clauses in the wrong order and an unsaved file.
+
+TAs, ask each student to read a query aloud as a sentence. Early finishers can try the two tests joined with \texttt{AND}. We'll give a time reminder at minute 48. Hands up when your check is green. When everyone's done, we'll run the whole file.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
+Open w07-tue, section 4
+
+\bigskip
 \centering
 \begin{tikzpicture}
   \node[box] (a) {query 2\\10 rows, 4 values};
@@ -275,9 +286,11 @@ While circulating, ask each student to read a query aloud as a sentence. Look fo
 \bigskip
 \texttt{python run\_sql.py sql/queries.sql}
 \note{Minutes 52 to 55.
-Time to stop and run the whole file. This is silent work time. Under query 2 you should see ten rows of four values, with the last value falling or staying equal as you go down. Under query 7 you should see no more than 20 titles in alphabetical order, each as a row with one value.
+Time to stop and run the whole file. This is section 4, Checkpoint, on w07-tue, and you have three minutes of silent work. Run \texttt{python run\_sql.py sql/queries.sql}, answer both boxes and click Check my answers, Section 4. Under query 2 you should see ten rows of four values, with the last value falling or staying equal as you go down. Under query 7 you should see no more than 20 titles in alphabetical order, each as a row with one value.
 
-The usual failure is a syntax error near the second \texttt{SELECT}, which means query 2 is missing its semicolon. Add it, save and run again. If query 7 returns no rows, check the capital C and the spelling of Comedy.}
+The usual failure is a syntax error near the second \texttt{SELECT}, which means query 2 is missing its semicolon. Add it, save and run again. If query 7 returns no rows, check the capital C and the spelling of Comedy.
+
+Hands up when your check is green. When most hands are up, we'll move on to counting.}
 \end{frame}
 
 \begin{frame}{Aggregate Functions}
@@ -375,18 +388,24 @@ If \texttt{ORDER BY} lands above \texttt{GROUP BY}, that's a syntax error. On to
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 5
-  \item Save queries 1 to 7
-  \item Keep number order
-  \item Answer the officer
+  \item Open w07-tue, section 5
+  \item Save queries 1 to 7 in number order
+  \item Answer the club officer
 \end{itemize}
 \note{Minutes 66 to 84.
-Scroll to Part 5 on the web page. Add questions 1, 3 and 4 with aggregates, then 5 and 6 with \texttt{GROUP BY}. Keep \texttt{sql/queries.sql} in number order, so question 1 goes above question 2. Run the file after each query. Then write the query for the club officer and finish the written items. There's a stretch item if you're done early.
+Scroll to section 5, Lab, on w07-tue. You have eighteen minutes. Add questions 1, 3 and 4 with aggregates, then 5 and 6 with \texttt{GROUP BY}. Keep \texttt{sql/queries.sql} in number order, so question 1 goes above question 2. Run the file after each query. Then write the query for the club officer and finish the written items. Click Check my answers, Section 5. There's a stretch item if you're done early.
 
-While circulating, ask students to predict the number of output rows before each run. Look for a missing \texttt{GROUP BY}, a count that is never sorted, \texttt{DESC} left out of question 6 and semicolons inside comment lines. Anyone behind should finish questions 1 to 6 first. Give a time reminder at minute 80.}
+Look for 100836 under question 1, and a mean under question 4 whose first digits agree with \texttt{stats.py}.
+
+The common errors are a missing \texttt{GROUP BY}, a count that is never sorted, \texttt{DESC} left out of question 6 and semicolons inside comment lines.
+
+TAs, ask students to predict the number of output rows before each run. Anyone behind should finish questions 1 to 6 first. We'll give a time reminder at minute 80. Hands up when your check is green. When everyone's done, we'll run the full file.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
+Open w07-tue, section 6
+
+\bigskip
 \centering
 \begin{tikzpicture}
   \node[box] (a) {\ttfamily queries.sql\\seven queries};
@@ -397,9 +416,11 @@ While circulating, ask students to predict the number of output rows before each
 \bigskip
 First answer \texttt{(100836,)}
 \note{Minutes 84 to 87.
-Hold up for a moment and run \texttt{python run\_sql.py sql/queries.sql}. This is silent work time. You should see seven queries, each followed by rows. The first answer is \texttt{(100836,)}. Question 5 shows one row for each rating value, small to large. Question 6 shows ten rows with a user number and a count, biggest count first.
+Hold up for a moment. This is section 6, Checkpoint, on w07-tue, and you have three minutes of silent work. Run \texttt{python run\_sql.py sql/queries.sql}, answer both boxes and click Check my answers, Section 6. You should see seven queries, each followed by rows. The first answer is \texttt{(100836,)}. Question 5 shows one row for each rating value, small to large. Question 6 shows ten rows with a user number and a count, biggest count first.
 
-The common problem is a single row under question 5 or 6. That means the \texttt{GROUP BY} line is missing, so the whole table became one pile. Add it above \texttt{ORDER BY}, save and run again.}
+The common problem is a single row under question 5 or 6. That means the \texttt{GROUP BY} line is missing, so the whole table became one pile. Add it above \texttt{ORDER BY}, save and run again.
+
+Hands up when your check is green. When most hands are up, we'll wrap up.}
 \end{frame}
 
 \begin{frame}{Ratings Questions}

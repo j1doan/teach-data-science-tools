@@ -3,9 +3,6 @@
 \input{preamble}
 \title{SSH and tmux}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
@@ -13,7 +10,7 @@ Hey everyone, welcome to Data Science Tools and Skills. Today it's SSH and tmux,
 
 Good news first. The terminal commands you already know, like \texttt{pwd}, \texttt{ls} and \texttt{cd}, still work on the other side. What's new is how to get there, how to move files there, and how to stay there.
 
-If you'd like to sign in, the code's on the screen. It's optional. Announcements come first. Open the web folder, double-click \texttt{w06-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Announcements come first. Open the web folder, double-click \texttt{w06-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -132,15 +129,18 @@ So after \texttt{exit}, which computer answers your next \texttt{pwd}? The lapto
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w06-tue, section 1
   \item Log in with \texttt{ssh}
-  \item Run \texttt{pwd} and \texttt{ls}
-  \item Leave with \texttt{exit}
+  \item Run \texttt{pwd} and \texttt{ls}, then \texttt{exit}
 \end{itemize}
 \note{Minutes 11 to 18.
-You'll find these steps in Part 1 on the web page. Run \texttt{pwd} on your laptop first. Then log in with \texttt{ssh}, run \texttt{pwd} and \texttt{ls} over on the remote machine, and leave with \texttt{exit}. Before the block ends, log in a second time and stay logged in.
+Time to log in. Open w06-tue and scroll to section 1, SSH login. You have seven minutes. Run \texttt{pwd} on your laptop first. Then log in with \texttt{ssh USERNAME@HOST}, using your own names from the board, run \texttt{pwd} and \texttt{ls} on the remote machine, and leave with \texttt{exit}. Before the block ends, log in a second time and stay logged in. Answer the boxes and click Check my answers, Section 1.
 
-While you circulate, look for the placeholder words typed literally, anyone who thinks the invisible password means a frozen keyboard, and \texttt{yes} shortened to \texttt{y}. Ask each student to point at the prompt and name the computer. If someone's account is refused, pair them with a neighbor and note the name for follow-up.}
+Look for two different folder paths from the two \texttt{pwd} commands, and a prompt that changes after login.
+
+The common errors are the placeholder words typed literally, an invisible password that looks like a frozen keyboard, and \texttt{y} typed instead of \texttt{yes} at the first question. Keep typing, and press Enter.
+
+TAs, ask each student to point at the prompt and name the computer. If an account is refused, pair that student with a neighbor and note the name. Hands up when you're logged in. When everyone's ready, we'll clone the project.}
 \end{frame}
 
 \begin{frame}{Project Clone}
@@ -195,18 +195,24 @@ Your turn to clone.}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w06-tue, section 2
   \item Push any laptop changes
-  \item Clone on the remote machine
-  \item List the cloned files
+  \item Clone and list the files
 \end{itemize}
 \note{Minutes 22 to 27.
-Time for Part 2 on the web page. On your laptop, check \texttt{git status} and push anything that's missing. Then log in, clone into the folder named \texttt{movie-stats}, change into it and list the files.
+Next is section 2, Project clone, on w06-tue. You have five minutes. On your laptop, check \texttt{git status} and push anything that's missing. Then, on the remote machine, clone into the folder named \texttt{movie-stats}, change into it and list the files. Answer the boxes and click Check my answers, Section 2.
 
-As you walk around, watch for a clone typed on the laptop instead of the remote machine, a missing folder name at the end of the command, and sign-in prompts. If several students are stuck at the sign-in, demonstrate it once for the whole room. Anyone without a GitHub repository can watch a neighbor and repeat the step later.}
+Look for \texttt{stats.py} and \texttt{requirements.txt} in the list, and no \texttt{data} folder, since data stays out of Git.
+
+The common errors are a clone typed on the laptop instead of the remote machine, a missing folder name at the end of the command, and a GitHub sign-in prompt. If it says the repository was not found, check for a typo or the wrong account.
+
+TAs, if several students are stuck at the sign-in, demonstrate it once for the room. Hands up when the list shows your files. When everyone's done, we'll check the clone.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w06-tue, section 3
+
+\bigskip
 \begin{lstlisting}
 $ cd ~/movie-stats
 $ ls
@@ -215,9 +221,11 @@ $ git log --oneline
 HASH (HEAD -> main, ...) ...
 \end{lstlisting}
 \note{Minutes 27 to 30.
-Let's pause and run these three lines on the remote machine. This is silent work time. You should see \texttt{stats.py} and \texttt{requirements.txt} in the list, no \texttt{data} folder, and a log whose top line matches the newest commit message from your laptop. The codes at the start will differ from person to person.
+Let's pause for section 3, Checkpoint, on w06-tue. You have three minutes of silent work, on the remote machine, inside \texttt{movie-stats}. Run \texttt{git log --oneline}, copy the newest message into the box and click Check my answers, Section 3. You should see a log whose top line matches the newest commit message from your laptop. The codes at the start will differ from person to person.
 
-The usual failure is \texttt{No such file or directory} after \texttt{cd}. Either the clone ran on the laptop, or the folder kept the long name. Check your prompt, run \texttt{ls} in the remote home folder, and clone again with \texttt{movie-stats} at the end.}
+The usual failure is \texttt{No such file or directory} after \texttt{cd}. Either the clone ran on the laptop, or the folder kept the long name. Check your prompt, run \texttt{ls} in the remote home folder, and clone again with \texttt{movie-stats} at the end.
+
+Hands up when your message matches. When most hands are up, we'll talk about copying files.}
 \end{frame}
 
 \begin{frame}{File Copies}
@@ -264,15 +272,18 @@ Git over there ignores the copied \texttt{data} folder, since the same \texttt{.
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
-  \item Send and fetch one file
-  \item Copy \texttt{data} with \texttt{scp -r}
+  \item Open w06-tue, section 4
+  \item Run every \texttt{scp} on the laptop
   \item Confirm with \texttt{ls}
 \end{itemize}
 \note{Minutes 35 to 45.
-Part 4 on the web page is where you move files yourself. Run every \texttt{scp} line on your laptop, from inside \texttt{movie-stats}. Then log in and use \texttt{ls movie-stats/data} to confirm the files arrived, and compare the names with your laptop folder.
+Section 4, File copies, on w06-tue is where you move files yourself. You have ten minutes. Run every \texttt{scp} line on your laptop, from inside \texttt{movie-stats}. Then log in and use \texttt{ls movie-stats/data} to confirm the files arrived. Answer the boxes and click Check my answers, Section 4.
 
-While circulating, look for \texttt{scp} typed inside the SSH session, a missing colon, a missing \texttt{-r}, and a copy that produced \texttt{data/data} from a different destination path. Ask each student which side of the command is the source. Nobody needs to open the data files. A listing of the names is enough.}
+Look for \texttt{ratings.csv} and \texttt{movies.csv} in the remote listing, matching your laptop folder.
+
+The common errors are \texttt{scp} typed inside the SSH session, a missing colon after the host, and a missing \texttt{-r} for a folder. A different destination path can also produce \texttt{data/data}.
+
+TAs, ask each student which side of the command is the source. Nobody needs to open the data files, since a listing of the names is enough. Hands up when the listing matches. When everyone's done, we'll start on tmux.}
 \end{frame}
 
 \begin{frame}{Tmux Sessions}
@@ -351,18 +362,24 @@ Which of those five steps protects the job from a closed lid? Let's practice on 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w06-tue, section 5
   \item Create session \texttt{job}
-  \item Detach and attach twice
-  \item Disconnect and reconnect once
+  \item Detach and attach
 \end{itemize}
 \note{Minutes 52 to 67.
-Scroll to Part 5 on the web page. Log in, start the session, run \texttt{date} inside it, detach, list your sessions with \texttt{tmux ls}, and attach again. Then detach, type \texttt{exit} to leave the machine, log back in and attach one more time. Finish by typing \texttt{exit} inside the session to end it.
+Scroll to section 5, tmux practice, on w06-tue. You have fifteen minutes. Log in, start \texttt{tmux new -s job}, run \texttt{date} inside it, detach with Control and b together, then d, list your sessions with \texttt{tmux ls}, and attach again. Then detach, type \texttt{exit} to leave the machine, log back in and attach one more time. Finish by typing \texttt{exit} inside the session. Answer the boxes and click Check my answers, Section 5.
 
-While you circulate, check for the status bar, tmux started on the laptop by mistake, Control, b and d pressed all at once, and nested sessions. Ask each student whether their next \texttt{exit} will end a session or a connection.}
+Look for the status bar at the bottom, a session named \texttt{job} in the list, and your earlier date still on the screen after you attach.
+
+The common errors are tmux started on the laptop by mistake, Control, b and d pressed all at once, and nested sessions. Ask yourself whether your next \texttt{exit} ends a session or a connection.
+
+Hands up when your check is green. When everyone's done, we'll run the checkpoint.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w06-tue, section 6
+
+\bigskip
 \begin{lstlisting}
 $ tmux new -s job
 $ date
@@ -373,22 +390,27 @@ job: 1 windows ...
 $ tmux attach -t job
 \end{lstlisting}
 \note{Minutes 67 to 70.
-Quick pause. Make the session again, run \texttt{date}, detach, run \texttt{tmux ls} and attach. Silent work time. You should see a session named \texttt{job} in the list, and once you attach, your earlier date still on the screen with a status bar below.
+Quick pause for section 6, Checkpoint, on w06-tue. You have three minutes of silent work. Make the session again, run \texttt{date}, detach, run \texttt{tmux ls} and attach. Copy the line from \texttt{tmux ls} and click Check my answers, Section 6. You should see a session named \texttt{job} in the list, and once you attach, your earlier date still on the screen with a status bar below.
 
-The failure you'll see most is \texttt{no sessions}. That happens when you type \texttt{exit} inside tmux, which ends the session. To fix it, run \texttt{tmux new -s job} again, and this time use the detach keys instead of \texttt{exit}. When your check works, stay attached.}
+The failure you'll see most is \texttt{no sessions}. That happens when you type \texttt{exit} inside tmux, which ends the session. Run \texttt{tmux new -s job} again, and this time use the detach keys instead of \texttt{exit}. When your check works, stay attached.
+
+Hands up when your list shows \texttt{job}. When most hands are up, we'll start the long job.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 7
+  \item Open w06-tue, section 7
   \item Run \texttt{date; sleep 600; date}
   \item Detach, exit, close the lid
-  \item Reconnect and read both times
 \end{itemize}
 \note{Minutes 70 to 87.
-Now for the real test, Part 7 on the web page. Inside your session \texttt{job}, run \texttt{date; sleep 600; date}, detach, type \texttt{exit}, and close your laptop lid for a minute. The written questions fill the wait. After ten minutes, open the lid, log in, attach and copy down both times.
+Now for the real test, section 7, Ten-minute job, on w06-tue. You have seventeen minutes, and every job has to start by minute 74. Inside your session \texttt{job}, run \texttt{date; sleep 600; date}, detach, type \texttt{exit}, and close your laptop lid for a minute. The written questions on the page fill the wait. After ten minutes, open the lid, log in with \texttt{ssh}, attach with \texttt{tmux attach -t job} and write down both times. Click Check my answers, Section 7.
 
-Watch the clock, because every job has to start by minute 74. As you walk around, check that each job is inside tmux before the lid closes. A student who starts late can attach early, see the job still waiting, and finish the reading after the meeting.}
+Look for two times about ten minutes apart, and a prompt back inside the session.
+
+The common error is starting the job outside tmux, which ends it when the lid closes. TAs, check that each job is inside tmux before the lid closes. A student who starts late can attach early, see the job still waiting, and finish the reading after the meeting.
+
+Hands up when both times are written. When everyone's done, we'll wrap up.}
 \end{frame}
 
 \begin{frame}{Closed Lid}

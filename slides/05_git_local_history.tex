@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Git Local History}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Good afternoon, everyone. Today is all about Git Local History. Git is a tool that keeps a history of your project, so you can look back and see what changed and why. Everything happens right on your own laptop. You don't need an account, and once Git's installed you don't need a network either. By the end of the meeting, your \texttt{movie-stats} folder will have its own history with several saved versions.
 
-If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going. Open the web folder, double-click \texttt{w03-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+A few announcements come first, and then we'll get going. Open the web folder, double-click \texttt{w03-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every numbered section.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -79,15 +76,20 @@ One common slip is leaving off the closing quotation mark. The terminal then sho
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
-  \item Check the Git version
-  \item Enter your four settings
+  \item Open w03-tue, section 1
+  \item Run the setup lines
   \item Move into \texttt{movie-stats}
 \end{itemize}
 \note{Minutes 8 to 15.
-On the web page, scroll to Part 1. Run the version check first, then the four settings with your own name and email. After that, run \texttt{cd \textasciitilde/movie-stats}, followed by \texttt{pwd} and \texttt{ls}. Once your own screen is done, help a neighbor, and let the neighbor do the typing.
+Open w03-tue and find section 1, Git setup. You have 7 minutes. Run the version check first, then the four settings with your own name and email. After that, run \texttt{cd \textasciitilde/movie-stats}, followed by \texttt{pwd} and \texttt{ls}.
 
-While circulating, look for a missing Git install, the example name left unchanged, and curly quotation marks pasted from a document. Check that the output of \texttt{pwd} ends in \texttt{movie-stats}. A student without the folder from earlier weeks needs the starter folder from the instructor before minute 27.}
+The one thing to look for is the output of \texttt{pwd}. It must end in \texttt{movie-stats}. Raise your hand when it does, and keep it up until a TA has seen your screen. We continue when every hand has been up. Once your own screen is done, help a neighbor, and let the neighbor do the typing.
+
+The common error is curly quotation marks pasted from a document, which make the name or email look wrong. Retype the quotation marks by hand. If the terminal says \texttt{command not found} for Git, use the install line from the slide.
+
+TAs, look for a missing Git install and the example name left unchanged. A student without the folder from earlier weeks needs the starter folder from the instructor before minute 27.
+
+Hands down and eyes up. Next we decide what Git should leave out.}
 \end{frame}
 
 \begin{frame}{Ignored Files}
@@ -226,18 +228,26 @@ Open the Demonstration on the web page. In the practice terminal, run \texttt{gi
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w03-tue, section 2
   \item Write \texttt{.gitignore} first
-  \item Clear notebook outputs
-  \item Make the first commit
+  \item Clear outputs, then commit
 \end{itemize}
 \note{Minutes 27 to 38.
-Scroll to Part 2 on the web page and go in order. Write and save \texttt{.gitignore}, check \texttt{pwd}, run \texttt{git init}, clear and save the notebook, run \texttt{git status}, then \texttt{git add .} and \texttt{git commit -m "Add project files"}.
+Open w03-tue and find section 2, First commit. You have 11 minutes, and you go in order. Write and save \texttt{.gitignore}, check \texttt{pwd}, run \texttt{git init}, clear and save the notebook, run \texttt{git status}, then \texttt{git add .} and \texttt{git commit -m "Add project files"}.
 
-While circulating, read each \texttt{git status} list before the student types \texttt{git add .}. Look for \texttt{data/} or \texttt{.env} in the list, a repository started in the home folder, an unsaved \texttt{.gitignore} and a file named \texttt{.gitignore.txt}. Ask each student to say in one sentence what \texttt{add} and \texttt{commit} did.}
+The one thing to look for is the \texttt{git status} list before you pack the box. It must show no \texttt{data/}, \texttt{.venv/} or \texttt{.env}. Raise your hand when your commit has printed lines that begin with \texttt{create mode}. We continue when every hand is up.
+
+The common error is a file named \texttt{.gitignore.txt}, or one saved outside \texttt{movie-stats}, so \texttt{data/} shows in the list. Rename or move the file, save, and run \texttt{git status} again.
+
+TAs, read each \texttt{git status} list before the student types \texttt{git add .}. Look for a repository started in the home folder and an unsaved \texttt{.gitignore}. Ask each student to say in one sentence what \texttt{add} and \texttt{commit} did.
+
+Hands down. Next we check the result with two commands, in silence.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w03-tue, section 3
+
+\bigskip
 \begin{lstlisting}
 $ git status
 On branch main
@@ -246,9 +256,13 @@ $ git log --oneline
 HASH (HEAD -> main) Add project files
 \end{lstlisting}
 \note{Minutes 38 to 41.
+Open w03-tue and find section 3. You have 3 minutes. Raise your hand when your output matches the slide.
+
 Let's pause here and run both commands. This is silent work time. You should see \texttt{nothing to commit, working tree clean}, and a log with one line that ends in \texttt{Add project files}. The code at the start of that line is different on every laptop.
 
-The failure that comes up most is \texttt{fatal: not a git repository}. That means your terminal is in a different folder. Run \texttt{cd \textasciitilde/movie-stats}, then try the same command again. If status still lists changes, you saved a file after the commit. Run \texttt{git add .} and commit once more, with a message that says what changed.}
+The failure that comes up most is \texttt{fatal: not a git repository}. That means your terminal is in a different folder. Run \texttt{cd \textasciitilde/movie-stats}, then try the same command again. If status still lists changes, you saved a file after the commit. Run \texttt{git add .} and commit once more, with a message that says what changed.
+
+Hands down. Now we look at what changed inside a file.}
 \end{frame}
 
 \begin{frame}{Reading Diffs}
@@ -352,40 +366,57 @@ If \texttt{git log} says your current branch does not have any commits yet, the 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
+  \item Open w03-tue, section 4
   \item Edit and read the diff
-  \item Change the edit back
   \item Commit one comment line
 \end{itemize}
 \note{Minutes 51 to 62.
-Over to Part 4 on the web page. In \texttt{stats.py}, change \texttt{.2f} to \texttt{.3f}, save, and run \texttt{git diff}. Then change it back by hand and save. After that, add the comment line from the web page above the function \texttt{main}, and run the full commit cycle with the message \texttt{Add comment to main}.
+Open w03-tue and find section 4, Diffs. You have 11 minutes. In \texttt{stats.py}, change \texttt{.2f} to \texttt{.3f}, save, and run \texttt{git diff}. Then change it back by hand and save. After that, add the comment line from the page above the function \texttt{main}, and run the full commit cycle with the message \texttt{Add comment to main}.
 
-While circulating, look for unsaved files, a terminal stuck in the diff viewer (press \texttt{q}), and \texttt{git add .} typed before \texttt{git diff}. If a student's \texttt{stats.py} has a different print line, any small edit inside a printed label works.}
+The one thing to look for is the pair of lines in the first diff, one beginning with a minus sign and one with a plus sign. Raise your hand when \texttt{git log --oneline} shows two lines. We continue when every hand has been up.
+
+The common error is a terminal stuck in the diff viewer. Press \texttt{q}. A second one is \texttt{git add .} typed before \texttt{git diff}, so the diff prints nothing. Change the file again, or read it with \texttt{git diff --staged}.
+
+TAs, look for unsaved files. If a student's \texttt{stats.py} has a different print line, any small edit inside a printed label works.
+
+Hands down. One more silent check, and then the lab.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w03-tue, section 5
+
+\bigskip
 \begin{lstlisting}
 $ git log --oneline
 HASH2 (HEAD -> main) Add comment to main
 HASH1 Add project files
 \end{lstlisting}
 \note{Minutes 62 to 65.
+Open w03-tue and find section 5. You have 3 minutes. Raise your hand when your log matches the slide.
+
 Go ahead and run the log. Silent work time again. You should see two commits, with \texttt{Add comment to main} on top. The slide says \texttt{HASH1} and \texttt{HASH2} where the codes go, and those are different on every laptop. If you run \texttt{git status}, it should report a clean working tree.
 
-The usual problem is a log with only the first commit. Either the edit never got saved, or \texttt{git commit} was skipped after \texttt{git add .}. To fix it, save the file, run \texttt{git status}, then run \texttt{git add .} and the commit command again.}
+The usual problem is a log with only the first commit. Either the edit never got saved, or \texttt{git commit} was skipped after \texttt{git add .}. To fix it, save the file, run \texttt{git status}, then run \texttt{git add .} and the commit command again.
+
+Hands down. The lab comes next, and it uses everything so far.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 6
+  \item Open w03-tue, section 6
   \item Test the ignore list
-  \item Commit a note
-  \item Explain your history aloud
+  \item Commit a note, explain it
 \end{itemize}
 \note{Minutes 65 to 87.
-It's lab time, with Part 6 on the web page. Make a practice \texttt{.env} file with a made-up value, and confirm that \texttt{git status} leaves it out. Never type a real key. Then add a line to \texttt{NOTES.md} and run the commit cycle on your own. After that, trade explanations with a partner and finish the written questions. If you're done early, there are stretch items.
+Open w03-tue and find section 6, Lab. You have 22 minutes. Make a practice \texttt{.env} file with a made-up value, and predict what \texttt{git status} will say. Never type a real key. Then add a line to \texttt{NOTES.md} and run the commit cycle on your own. After that, trade explanations with a partner and finish the written questions. If you're done early, try the stretch item.
 
-While circulating, ask students to predict the output before each \texttt{git status}. Check commit messages and suggest a rewrite for vague ones. Anyone behind should finish Parts 2 and 4 first, since the repository is the project work for today. Warn the room at minute 82.}
+The one thing to look for is that \texttt{.env} never appears in the \texttt{git status} list. Raise your hand when all questions have an answer and your log shows three commits. We continue at minute 87, or earlier if every hand is up.
+
+The common error is \texttt{.env} showing as untracked. Open \texttt{.gitignore}, check that the line \texttt{.env} is there, save, and run \texttt{git status} again.
+
+TAs, ask students to predict the output before each \texttt{git status}. Check commit messages and suggest a rewrite for vague ones. Anyone behind should finish sections 2 and 4 first, since the repository is the project work for today. Warn the room at minute 82.
+
+Hands down and eyes up. Let's finish with the whole workflow.}
 \end{frame}
 
 \begin{frame}{Saved Versions}

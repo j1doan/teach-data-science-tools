@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Mock Interviews on Functions}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hey everyone, welcome to Mock Interviews on Functions. Today's all about talking while you code, like you would in a real interview. You'll get into groups of three and trade off being the candidate, the interviewer and the observer. The functions are mostly ones you've already written in \texttt{movie-stats}, so the code itself should feel familiar. Nothing's scored. Each round ends with some feedback you can use the next time.
 
-If you'd like to sign in, scan the code on the screen while people find seats. It's totally optional. Keep the web page handy. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w10-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Keep the web page handy. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w10-tue.html} and keep it open beside your terminal. We'll point you to it by section number for every practice block.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -253,13 +250,14 @@ Which of the three would catch a function that returns the first rating and igno
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w10-tue, section 1
   \item Create \texttt{practice.py}
   \item Open aloud for two functions
-  \item Run with \texttt{python3}
 \end{itemize}
 \note{Minutes 20 to 28.
-Pair up and work through Part 1 on the web page. Make the folder with \texttt{mkdir \textasciitilde/mock}, hop into it with \texttt{cd \textasciitilde/mock}, and turn on the project environment with \texttt{source \textasciitilde/movie-stats/.venv/bin/activate}. Type the six invented rows into \texttt{practice.py}. Then one of you gives the spoken opening for \texttt{row\_count}, writes it and runs \texttt{python3 practice.py}. Swap for \texttt{column\_names}.
+Pair up and work through section 1 of w10-tue. Make the folder with \texttt{mkdir \textasciitilde/mock}, hop into it with \texttt{cd \textasciitilde/mock}, and turn on the project environment with \texttt{source \textasciitilde/movie-stats/.venv/bin/activate}. Type the six invented rows into \texttt{practice.py}. Then one of you gives the spoken opening for \texttt{row\_count}, writes it and runs \texttt{python3 practice.py}. Swap for \texttt{column\_names}.
+
+You have eight minutes. Raise a hand when \texttt{python3 practice.py} runs on your screen. If pandas is missing, the environment is off, so run \texttt{source \textasciitilde/movie-stats/.venv/bin/activate}. Once every hand is up, we'll look at how a round works.
 
 While circulating, listen for silent typing and for pairs that skip the example. Check that the file gets saved before it's run. If pandas is missing, the environment usually isn't active. A student without a working \texttt{.venv} shares a partner's laptop, and they take turns typing.}
 \end{frame}
@@ -318,16 +316,18 @@ Which of these could you have done first on that silent try? Saying what was unc
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w10-tue, section 2
   \item Run \texttt{python3 practice.py}
   \item Compare with your predictions
 \end{itemize}
 \note{Minutes 32 to 35.
-Quick silent pause. Run \texttt{python3 practice.py} on a screen with the practice file, and answer Part 2 on the web page.
+Quick silent pause. Run \texttt{python3 practice.py} on a screen with the practice file, and answer section 2 of w10-tue.
 
 You should see \texttt{6} for the row count and the list \texttt{['userId', 'movieId', 'rating', 'timestamp']} for the column names.
 
-If nothing prints, which is the most common problem, you defined the function but never called it inside a \texttt{print}. Add the two print lines at the end of the file and save. The next most common is \texttt{ModuleNotFoundError} for pandas. Activate the project environment again to fix it.}
+If nothing prints, which is the most common problem, you defined the function but never called it inside a \texttt{print}. Add the two print lines at the end of the file and save. The next most common is \texttt{ModuleNotFoundError} for pandas. Activate the project environment again to fix it.
+
+You have three minutes. Raise a hand when both outputs are on your sheet. Once every hand is up, we'll hand out the roles.}
 \end{frame}
 
 \begin{frame}{Feedback Sheet}
@@ -356,62 +356,72 @@ That's everything you need for the first full round. Get into your groups and de
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 1, web page Part 3
-  \item Function \texttt{ratings\_per\_movie}
+  \item Open w10-tue, section 3
+  \item Round 1, \texttt{ratings\_per\_movie}
   \item Member 1 is candidate
 \end{itemize}
 \note{Minutes 37 to 49.
 Round 1 uses Packet 1. Member 1, you're the candidate, so close the web page so the packet stays hidden and type in \texttt{practice.py}. Member 2 interviews and member 3 observes. Call minute 2, minute 9 and minute 12 aloud for the room.
+
+You have twelve minutes. The cue is the minute 12 call, and then the feedback starts. If the candidate stalls, the interviewer gives one hint at a time. When the call comes, we'll rotate roles.
 
 While circulating, check that candidates can't read the packet and that interviewers give hints one at a time. Listen for an opening with an example in it. Stop all coding at minute 9. A group that finishes early discusses the follow-up question on the packet. Expect questions about what \texttt{groupby} returns, and let the interviewer handle them with the hints. Observer, open the Demonstration on your own laptop and use the round clock and the four buttons to log what you see.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 2, web page Part 4
-  \item Function \texttt{top\_movies}
+  \item Open w10-tue, section 4
+  \item Round 2, \texttt{top\_movies}
   \item Member 2 is candidate
 \end{itemize}
 \note{Minutes 49 to 61.
 Time to rotate. Member 2's the candidate now, member 3 interviews and member 1 observes. Packet 2 asks for the movies with the most ratings. Candidates, feel free to reuse the idea from Round 1.
+
+You have twelve minutes. The cue is the minute 12 call. If movie 20 prints first, the sort runs the wrong way, and \texttt{ascending=False} fixes it. When the call comes, we'll look at the feedback.
 
 While circulating, watch the sort direction. The project file for the debugger lab sorted from smallest to largest, and the same slip is likely here. Let the test catch it, and listen to how the candidate explains the wrong result. Remind observers to write down minutes during the round. Call minutes 2, 9 and 12.}
 \end{frame}
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
-  \item Web page Part 5
+  \item Open w10-tue, section 5
   \item Read your feedback silently
   \item Rerun your latest function
 \end{itemize}
 \note{Minutes 61 to 64.
-Let's take another silent pause. On your own, complete Part 5 and run \texttt{python3 practice.py}.
+Let's take another silent pause. On your own, complete section 5 and run \texttt{python3 practice.py}.
 
-If you've been the candidate, you should see your function's output. For Round 1, the printed counts show movie 10 with 2, movie 20 with 1 and movie 30 with 3. For Round 2 with two movies, movie 30 with 3 comes first and movie 10 with 2 second. Member 3, you'll see the Part 1 output.
+If you've been the candidate, you should see your function's output. For Round 1, the printed counts show movie 10 with 2, movie 20 with 1 and movie 30 with 3. For Round 2 with two movies, movie 30 with 3 comes first and movie 10 with 2 second. Member 3, you'll see the section 1 output.
 
-Seeing movie 20 listed first in Round 2? That's the most common failure, an ascending sort. Fix it with \texttt{ascending=False}.}
+Seeing movie 20 listed first in Round 2? That's the most common failure, an ascending sort. Fix it with \texttt{ascending=False}.
+
+You have three minutes. Raise a hand when your latest function runs and you've read your feedback. Once every hand is up, we'll start the last round.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 3, web page Part 6
-  \item Tests for \texttt{mean\_rating}
+  \item Open w10-tue, section 6
+  \item Round 3, \texttt{mean\_rating}
   \item Member 3 is candidate
 \end{itemize}
 \note{Minutes 64 to 76.
 Last full round. Member 3 is the candidate, member 1 interviews and member 2 observes. Packet 3 asks for \texttt{mean\_rating} in \texttt{practice.py} and three tests in \texttt{test\_practice.py}, which you run with \texttt{python -m pytest test\_practice.py}.
+
+You have twelve minutes. The cue is the minute 12 call. A passing run of the test file reports three passed tests, and a missing \texttt{test\_} prefix means pytest finds none. When the call comes, we'll go to the second attempt.
 
 While circulating, check that the test file name starts with \texttt{test\_} and that each test function does too. A passing run reports three passed tests. If an import fails, look for an unsaved file or a terminal outside the \texttt{mock} folder. Call minutes 2, 9 and 12.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Second attempt, web page Part 7
+  \item Open w10-tue, section 7
   \item Repeat your own round
   \item Apply your one change
 \end{itemize}
 \note{Minutes 76 to 87.
 Now everyone gets a do-over. In your group, each person takes about three minutes to repeat the opening and the plan for the function from their own round, using the change they got in feedback. Whoever's listening checks only that one change. After that, write your exit answers.
+
+You have eleven minutes. Raise a hand when you've repeated your opening with the one change and written the exit answers. If you can't name your change, reread the feedback from your observer. Once every hand is up, we'll close the meeting.
 
 While circulating, ask candidates which change they're practicing. If a group finishes early, offer the stretch item on the web page. A group of four shortens each turn to about two minutes.}
 \end{frame}

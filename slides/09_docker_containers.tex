@@ -3,15 +3,12 @@
 \input{preamble}
 \title{Docker Containers}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hey everyone, good to see you. Today is all about Docker Containers. Docker packs a program together with the setup it needs, so it can run the same way on another computer. By the time you leave, Docker will be on your laptop, you'll have run a test program in it, and you'll have started Python in it. Your project folder doesn't change today. Thursday is when your own program goes inside.
 
-If you'd like to sign in, scan the code on the screen. It's optional. Keep your laptop charged, since some downloads take a while, and keep it close, since the first work block starts right after the announcements. Open the web folder, double-click \texttt{w05-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Keep your laptop charged, since some downloads take a while, and keep it close, since the first work block starts right after the announcements. Open the web folder, double-click \texttt{w05-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -74,18 +71,24 @@ Two errors come up a lot. If Docker says it can't connect to the daemon, Docker 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w05-tue, section 1
   \item Install and open Docker Desktop
-  \item Run \texttt{docker -{}-version}
-  \item Run \texttt{docker run hello-world}
+  \item Run the two commands
 \end{itemize}
 \note{Minutes 6 to 16.
-Time to try it, starting at Part 1 on the web page. Install Docker Desktop if you don't have it, open it, run \texttt{docker --version}, then \texttt{docker run hello-world}, and copy the lines it asks for onto the sheet.
+Time for you to run it. Open w05-tue and scroll to section 1, Docker install. You have ten minutes. Install Docker Desktop if it's missing and open it. Then, in your own terminal, run \texttt{docker --version} and \texttt{docker run hello-world}, type what you see into the boxes, and click Check my answers, Section 1.
 
-As you circulate, look first for laptops where the app got installed but never opened. On Windows, check that people are typing in the Ubuntu terminal and that integration is on. Downloads will probably crawl with the whole room installing at once, so pair a waiting student with a finished one. If a laptop can't run Docker, move it to the Codespaces fallback by minute 14.}
+Look for a line that starts with \texttt{Docker version} from the first command, and \texttt{Hello from Docker!} somewhere in the second.
+
+The usual error says Docker can't connect to the daemon. That means the app isn't open yet. Open Docker Desktop, wait until it says it's running, and run the command again. On Windows, type in the Ubuntu terminal and check that integration is on.
+
+Raise your hand when the hello line appears. TAs, pair a waiting student with a finished one, and move any laptop that can't run Docker to the Codespaces fallback by minute 14. When every hand is up, eyes back to the front, and we'll run that command one more time.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w05-tue, section 2
+
+\bigskip
 \begin{lstlisting}
 $ docker run hello-world
 ...
@@ -93,9 +96,11 @@ Hello from Docker!
 ...
 \end{lstlisting}
 \note{Minutes 16 to 20.
-Let's pause and run that command one more time. This is silent work time. You should see \texttt{Hello from Docker!} with a block of explanation around it. Nothing downloads on this second run, because the image is already on your laptop.
+Let's pause for section 2, Checkpoint, on w05-tue. You have four minutes of silent work. Run \texttt{docker run hello-world} again and answer the one box, then click Check my answers, Section 2. You should see \texttt{Hello from Docker!} with a block of explanation around it. Nothing downloads this time, because the image is already on your laptop.
 
-The failure you're most likely to hit says Docker can't connect to the daemon. Open Docker Desktop, wait until it says it's running, and repeat the command in the same terminal. If your install is still going, watch a neighbor and finish during the next work block.}
+The failure you're most likely to hit says Docker can't connect to the daemon. Open Docker Desktop, wait until it says it's running, and repeat the command in the same terminal. If your install is still going, watch a neighbor and finish during the next work block.
+
+Hands up once the check turns green. When most hands are up, we'll move on to what an image and a container are.}
 \end{frame}
 
 \begin{frame}{Recipe and Meal}
@@ -180,15 +185,18 @@ None. Now, before you list your own images, guess what you'll see. If you finish
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 3
-  \item List your images
-  \item Run \texttt{hello-world} again
+  \item Open w05-tue, section 3
+  \item Run \texttt{docker images} twice
   \item Sort recipes from meals
 \end{itemize}
 \note{Minutes 28 to 37.
-Part 3 is a short one. Run \texttt{docker images}, run \texttt{docker run hello-world} again, list the images a second time, and answer the written questions about images and containers.
+Your turn on section 3, Images, on w05-tue. You have nine minutes. Run \texttt{docker images}, run \texttt{docker run hello-world} again, list the images a second time, and answer the five boxes. Then click Check my answers, Section 3.
 
-Make the rounds and ask each student to point at the screen and tell you which thing is the image and which command made a container. Watch for the idea that a second run downloads again or adds a second image. If a laptop is still installing, have them finish Part 1 here and then read a neighbor's list.}
+Look for one entry named \texttt{hello-world}, even though you ran the test more than once. A second run makes a second container and doesn't add a second image.
+
+The common mix-up is thinking a second run downloads again or adds an image. Ask yourself which line of the output is the recipe and which command made a meal. A typo such as \texttt{hello-wrld} makes Docker say it can't find the image, so fix the spelling and run it again.
+
+TAs, ask each student to point at the screen and name the image. Hands up when your check is green. If a laptop is still installing, finish section 1 now and then read a neighbor's list. When everyone's done, we'll start Python inside a container.}
 \end{frame}
 
 \begin{frame}[fragile]{Container Runs}
@@ -267,15 +275,18 @@ Three. Try it now.}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
-  \item Start Python in a container
-  \item Run \texttt{docker ps} elsewhere
-  \item Exit and list again
+  \item Open w05-tue, section 4
+  \item Two terminal windows
+  \item Start Python, then list containers
 \end{itemize}
 \note{Minutes 45 to 55.
-Your turn, with Part 4 on the web page. Open two terminal windows. Start \texttt{docker run -it python} in one, run \texttt{docker ps} in the other, exit Python, then run \texttt{docker ps} and \texttt{docker ps -a}.
+Over to section 4, Running containers, on w05-tue. You have ten minutes. Open two terminal windows. In window A, start \texttt{docker run -it python}, and type \texttt{2 + 2} at the Python prompt. In window B, run \texttt{docker ps}, then type \texttt{exit()} in window A and run \texttt{docker ps} and \texttt{docker ps -a}. Answer the boxes and click Check my answers, Section 4.
 
-As you circulate, look for \texttt{docker} commands typed at the Python prompt, a missing \texttt{-it}, and a second window that never got opened. The first download of the Python image can take several minutes on shared wireless. While it runs, ask the student to predict what each list will show. Have finished students explain the difference between the two lists to a neighbor.}
+Look for the Python image in the first list, an empty list after the exit, and a status word that starts with Exited in the \texttt{-a} list.
+
+The common error is a \texttt{docker} command typed at the Python prompt, which gives a \texttt{SyntaxError}. Type \texttt{exit()} first, or use the second window. A missing \texttt{-it} drops you straight back at the terminal.
+
+The first Python download can take minutes on shared wireless, so predict each list while you wait. Hands up when your check is green. When everyone's done, we'll look at cleanup and mounts.}
 \end{frame}
 
 \begin{frame}{Container Cleanup}
@@ -364,40 +375,51 @@ Back in the Demonstration, tick the box that shares the folder \texttt{work}, th
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 5
-  \item Write a file inside
-  \item Start a second container
-  \item Look for the file
+  \item Open w05-tue, section 5
+  \item Write a file in one container
+  \item Look for it in a second
 \end{itemize}
 \note{Minutes 63 to 71.
-Part 5 on the web page lets you find out. In one Python container, write a small file and check that it exists. Exit, start a new container from the same image, and check again. Write down your prediction before that second check, and stop before running it, so the checkpoint can follow.
+Section 5, Container files, on w05-tue. You have eight minutes. Start \texttt{docker run -it python}, type the three lines from the page, and write down the last output. Then type \texttt{exit()}, start \texttt{docker run -it python} a second time, and write your prediction in the box before you check anything. Stop there and click Check my answers, Section 5.
 
-As you circulate, make sure each student really exited and ran \texttt{docker run -it python} a second time. Look for typos in the \texttt{open} line, which Python reports on the last line of its message. Ask which thing in the recipe picture got the new file. Early finishers can try the mount stretch item at the end of the sheet.}
+Look for \texttt{True} in the first container. The second check waits for the checkpoint.
+
+The common error is a typo in the \texttt{open} line, which Python reports on the last line of its message. Retype the line. Another is skipping the exit, so both checks run in one container.
+
+TAs, make sure each student really exited and started a new container. Hands up when your prediction is written. Early finishers can try the mount stretch item at the end of the page. When everyone's ready, we'll run the second check together.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w05-tue, section 6
+
+\bigskip
 \begin{lstlisting}
 >>> import os
 >>> os.path.exists("note.txt")
 False
 \end{lstlisting}
 \note{Minutes 71 to 75.
-Okay, moment of truth. Run that second check in your new container. This is silent work time. You should see \texttt{False}, even though the same file gave \texttt{True} in the first container. That's because each run starts from the image, and the image never got the file.
+Moment of truth, section 6, Checkpoint, on w05-tue. You have four minutes of silent work, in the new container. Run the two lines from the page, answer the box, then \texttt{exit()} and click Check my answers, Section 6. You should see \texttt{False}, even though the same file gave \texttt{True} in the first container. Each run starts from the image, and the image never got the file.
 
-If you're seeing \texttt{True}, you most likely never left the first container. Type \texttt{exit()}, check that you've got your terminal prompt, and run \texttt{docker run -it python} again before repeating the two lines.}
+If you're seeing \texttt{True}, you most likely never left the first container. Type \texttt{exit()}, check that you've got your terminal prompt, and run \texttt{docker run -it python} again before repeating the two lines.
+
+Hands up when you see \texttt{False}. When most hands are up, we'll move to the last work block.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 7
-  \item Run the Python image
-  \item Try your own Python
-  \item Explain the commands aloud
+  \item Open w05-tue, section 7
+  \item Python image from memory
+  \item Explain the commands to a partner
 \end{itemize}
 \note{Minutes 75 to 87.
-Last work block, Part 7 on the web page. Start the official Python image again from memory, run the short function from the sheet inside it, compare its version with your laptop's, then explain the commands to a partner.
+Last work block, section 7, Guided practice, on w05-tue. You have twelve minutes. Write the command that starts Python in a container from memory, then run it and type the short \texttt{mean} function. Press Enter on an empty line to end the definition. Run \texttt{import pandas}, then compare the Python version inside the container with \texttt{python3 --version} on your laptop. Finish by explaining three commands to a partner, answer the boxes and click Check my answers, Section 7.
 
-While walking around, ask students to start the container without flipping back to earlier pages. Watch the indented function lines at the Python prompt, where an empty line ends the definition. Anyone who still doesn't have a working Docker should do this part beside a partner and record the error message for follow-up. Warn the room at minute 84.}
+Look for \texttt{3.0} from the function, a \texttt{ModuleNotFoundError} for pandas, and two different Python versions.
+
+The common error is the indented function lines. The prompt changes to three dots, and an empty line ends the definition. Anyone without a working Docker should work beside a partner and note the error message.
+
+Hands up when your check is green. We'll warn the room at minute 84, then close with a recap.}
 \end{frame}
 
 \begin{frame}{Recipe and Meal}

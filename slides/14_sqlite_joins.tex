@@ -3,15 +3,12 @@
 \input{preamble}
 \title{SQLite Joins}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Hi everyone, welcome back to Data Science Tools and Skills. Take a breath and get comfortable. Today it's all about SQLite joins, which is how you combine two tables in one query. On Tuesday you counted and filtered a single table. Today those same skills reach across two, and by the end of the meeting your project should answer all ten questions.
 
-If you'd like to sign in, scan the code on the screen while people settle. It's optional. Have your laptop ready with your \texttt{movie-stats} folder, since the second half of the meeting happens there. We've got a few announcements first, and then we'll get going. Open the web folder, double-click \texttt{w07-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Have your laptop ready with your \texttt{movie-stats} folder, since the second half of the meeting happens there. We've got a few announcements first, and then we'll get going. Open the web folder, double-click \texttt{w07-thu.html} and keep it open beside your terminal. We'll point you to it by section number for every practice block.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -20,13 +17,14 @@ If you'd like to sign in, scan the code on the screen while people settle. It's 
 
 \begin{frame}{Warm Up}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w07-thu, section 1
   \item Three queries on paper
-  \item Laptop closed
-  \item Ungraded
+  \item Laptop closed, ungraded
 \end{itemize}
-\note{Minutes 1 to 10.
-We'll start with a warm-up, so close your laptop for this one. Look at the projector, where Part 1 of the web page is showing, and work on your own through it. There are three queries to write on paper, using \texttt{WHERE} and \texttt{GROUP BY} from Tuesday. Nobody collects it and nobody grades it. It's just so you can see what stuck before we add anything new. You've got about six minutes to write, and then we'll go over the answers.
+\note{Minutes 1 to 11.
+We'll start with a warm-up, so close your laptop for this one. Look at the projector, where section 1 of w07-thu is showing, and work on your own through it. There are three queries to write on paper, using \texttt{WHERE} and \texttt{GROUP BY} from Tuesday. Nobody collects it and nobody grades it. It's just so you can see what stuck before we add anything new.
+
+You have ten minutes. Put your pencil down and look up when all three queries are written. Look for \texttt{GROUP BY} in questions 2 and 3, since both count by a column. If you're stuck, write the sentence in words first and the SQL second. Once most pencils are down, we'll go over the answers and then meet the join.
 
 While circulating, look for a double equals sign, a missing \texttt{GROUP BY} line, and \texttt{movieId} in place of \texttt{movie\_id}. At minute 7, take answers aloud and write them on the board. For question 1, the query counts rows with a rating of 5.0. For question 2, it groups by \texttt{rating}. For question 3, \texttt{WHERE} comes before \texttt{GROUP BY user\_id}.}
 \end{frame}
@@ -41,7 +39,7 @@ While circulating, look for a double equals sign, a missing \texttt{GROUP BY} li
 
 \bigskip
 An example story about a list of numbers
-\note{Minutes 10 to 12.
+\note{Minutes 11 to 13.
 Imagine you've made a list of top movies with a grouped query, and you're pretty proud of it. You send it to a friend. They open the message and see two columns of numbers, like the left box up there. The first line says movie 10 with a count of 2. Your friend writes back with one question. What is movie 10? You can find out, but the answer sits in a different file. The titles are in \texttt{movies.csv}, and your counts came from the ratings.
 
 So what can you do? You could look up each number by hand. For ten movies that's tedious, and one copying slip gives a wrong title. You could write a Python loop with a dictionary from numbers to titles. Or the database can do the lookup right inside the query.
@@ -62,7 +60,7 @@ Today you'll connect the tables through that column, call a query from Python, a
 
 \bigskip
 Practice rows, typed by hand
-\note{Minutes 12 to 14.
+\note{Minutes 13 to 15.
 These rows are made up for practice, small enough to check by eye. On the left is \texttt{movies}, with two films titled A and B, each with a year. On the right is \texttt{ratings}, with three rows, the same ones as Tuesday. The genre and time columns are left out of the picture.
 
 Let's find the title behind the third rating. That row says user 2 gave movie 10 a score of 4.0. Now move your eyes to the left table, find 10 and read across. The title is A. You just did a join by hand. You took a number from one table, found the same number in the other, and put the two rows next to each other.
@@ -77,7 +75,7 @@ Quick question before we move on. If you listed every rating with its title, how
   \item A primary key is a column whose value is different in every row, so the value identifies one row.
   \item A foreign key is a column in one table that holds primary key values from a second table.
 \end{itemize}
-\note{Minutes 14 to 17.
+\note{Minutes 15 to 17.
 So here are the names, with those two tables still in mind. A primary key is a column whose value is different in every row, so the value identifies one row. A foreign key is a column in one table that holds primary key values from a second table.
 
 In \texttt{movies}, the primary key is \texttt{movie\_id}. Hand it the number 10, and at most one row answers. A title would be a weaker choice, since two films can have the same title. A number the dataset assigns once per film avoids that mix-up.
@@ -227,13 +225,14 @@ Your turn is coming. Do question 8 in the practice block and save 9 and 10 for t
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w07-thu, section 2
   \item Match rows on paper
-  \item Save query 8
-  \item Run and read
+  \item Add query 8 and run it
 \end{itemize}
 \note{Minutes 32 to 42.
-Time to try it, with Part 2 on the web page. Start on paper by matching the practice rows. After that, add question 8 and its comment line to \texttt{sql/queries.sql}, under question 7. Make sure your virtual environment is active, and run \texttt{python run\_sql.py sql/queries.sql}.
+Time to try it, with section 2 of w07-thu. Start on paper by matching the practice rows. After that, add question 8 and its comment line to \texttt{sql/queries.sql}, under question 7. Make sure your virtual environment is active, and run \texttt{python run\_sql.py sql/queries.sql}.
+
+You have ten minutes. Raise a hand when your terminal prints query 8, and look for a film title in the first column of every row. Once every hand is up, we'll read the rows together and then move to Python.
 
 While circulating, look for a missing \texttt{ON} line, a column name without its table prefix, and a semicolon placed after the \texttt{ON} line while a \texttt{WHERE} line still follows. If the terminal prints without stopping, have the student press Ctrl-C and check \texttt{ON}. A student without \texttt{movies.db} should run \texttt{python load\_db.py}.}
 \end{frame}
@@ -245,10 +244,15 @@ While circulating, look for a missing \texttt{ON} line, a column name without it
   \node[hot,right=30mm of a] (b) {rows of\\title and rating};
   \draw[arr] (a)--node[above]{run} (b);
 \end{tikzpicture}
+
+\bigskip
+Open w07-thu, section 3
 \note{Minutes 42 to 45.
 Let's pause here. Run your query file, and take a few quiet minutes with it. You should see query 8 as the last block of output, followed by rows that each have a film title and a rating. The title comes first, so no row should be only numbers.
 
-The one that trips people up most is \texttt{ambiguous column name: movie\_id}. It means a column was written without its table. In the \texttt{ON} line, write \texttt{ratings.movie\_id} and \texttt{movies.movie\_id}, save, and run it again.}
+The one that trips people up most is \texttt{ambiguous column name: movie\_id}. It means a column was written without its table. In the \texttt{ON} line, write \texttt{ratings.movie\_id} and \texttt{movies.movie\_id}, save, and run it again.
+
+You have three minutes. Raise a hand when you've read the first row under query 8. Once every hand is up, we'll look at a Python script that does the same job.}
 \end{frame}
 
 \begin{frame}[fragile]{Python Queries}
@@ -305,13 +309,14 @@ You're about to run the script and change it yourself. Change one thing at a tim
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 4
+  \item Open w07-thu, section 4
   \item Run \texttt{read\_sql.py}
-  \item Change the query
-  \item Print the result
+  \item Swap in the join
 \end{itemize}
 \note{Minutes 50 to 57.
-Go ahead and Scroll to Part 4 on the web page. Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, and compare what you get with your answer to question 5. After that, swap the join from question 9 in as the query string, run it again, and note the column names. When you're done, put the original string back.
+Go ahead and Scroll to section 4 of w07-thu. Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, and compare what you get with your answer to question 5. After that, swap the join from question 9 in as the query string, run it again, and note the column names. When you're done, put the original string back.
+
+You have seven minutes. Raise a hand when you've written the column names of the join, which should be \texttt{title} and \texttt{n}. If a \texttt{SyntaxError} appears, check the quotation marks around the query. Once every hand is up, we'll compare the output.
 
 While circulating, look for a query pasted without quotation marks, a Comedy test that closes the Python string early, and an inactive virtual environment. A long query can be written between triple quotes. Ask each student to say what type of object \texttt{read\_sql} returns.}
 \end{frame}
@@ -326,21 +331,27 @@ While circulating, look for a query pasted without quotation marks, a Comedy tes
 
 \bigskip
 \texttt{python read\_sql.py}
+
+\bigskip
+Open w07-thu, section 5
 \note{Minutes 57 to 60.
 Quick stop. Put the original query back if you haven't, run the script, and check it quietly. You should see a table like the one on the left, with columns \texttt{rating} and \texttt{n}, numbered rows, and one row for each rating value. The counts should match your answer to question 5.
 
-Most often, what goes wrong is a \texttt{SyntaxError} after editing the query string, from a missing or mismatched quotation mark. Restore the original line from the slide or the supplied file, save, and run it again.}
+Most often, what goes wrong is a \texttt{SyntaxError} after editing the query string, from a missing or mismatched quotation mark. Restore the original line from the slide or the supplied file, save, and run it again.
+
+You have three minutes. Raise a hand when the second column name is on your sheet, and it should be \texttt{n}. Once every hand is up, we'll start the lab.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 6
+  \item Open w07-thu, section 6
   \item Finish ten queries
   \item Check number order
-  \item Stretch item \texttt{LEFT JOIN}
 \end{itemize}
 \note{Minutes 60 to 76.
-Lab time, and you'll want Part 6 on the web page. Add questions 9 and 10 to \texttt{sql/queries.sql}, finish any query from Tuesday that's still missing, and run the whole file. All ten should print without an error. Done early? The \texttt{LEFT JOIN} on the web page is a stretch item, and it also lists films with no ratings.
+Lab time, and you'll want section 6 of w07-thu. Add questions 9 and 10 to \texttt{sql/queries.sql}, finish any query from Tuesday that's still missing, and run the whole file. All ten should print without an error. Done early? The \texttt{LEFT JOIN} on the web page is a stretch item, and it also lists films with no ratings.
+
+You have sixteen minutes. Raise a hand when the whole file runs and all ten queries print without an error. If you see \texttt{no such column: n}, add \texttt{AS n} to the \texttt{SELECT} line. At minute 76 we'll move on to the push, so save your file before then.
 
 While circulating, ask for the number of expected rows before each run. Look for \texttt{GROUP BY} written above the \texttt{ON} line, a missing \texttt{AS n} or \texttt{AS mean}, and questions out of number order. Anyone behind should finish questions 8 and 9 before anything else. Give a time reminder at minute 72.}
 \end{frame}
@@ -356,9 +367,11 @@ git push
 \end{lstlisting}
 
 \bigskip
-Web page Part 7
+Open w07-thu, section 7
 \note{Minutes 76 to 85.
-Now let's get your work saved and pushed, using Part 7 on the web page. Finish your \texttt{README.md} with the command for each part of the project, including the first three lines on the screen. Run \texttt{python -m pytest}. After that, read \texttt{git status}, run the bottom three lines on the screen, and make sure the push finished.
+Now let's get your work saved and pushed, using section 7 of w07-thu. Finish your \texttt{README.md} with the command for each part of the project, including the first three lines on the screen. Run \texttt{python -m pytest}. After that, read \texttt{git status}, run the bottom three lines on the screen, and make sure the push finished.
+
+You have nine minutes. Raise a hand when \texttt{git push} finishes without the word \texttt{rejected}. Once every hand is up, we'll do one last check on the status.
 
 While circulating, check that \texttt{movies.db} and \texttt{data/} are absent from the status list. If \texttt{movies.db} appears, add the line \texttt{movies.db} to \texttt{.gitignore} and save before adding. Check that the three supplied scripts and both files in \texttt{sql} are listed. A rejected push usually means the GitHub copy has a change that the laptop lacks, so help that student with \texttt{git pull} first.}
 \end{frame}
@@ -371,10 +384,15 @@ Your branch is up to date with 'origin/main'.
 
 nothing to commit, working tree clean
 \end{lstlisting}
+
+\bigskip
+Open w07-thu, section 8
 \note{Minutes 85 to 88.
 One last check. Run \texttt{git status} and give it a quiet look. You want to see that your branch is up to date with \texttt{origin/main} and the working tree is clean, just like the screen. On your repository's GitHub page, you should see the \texttt{sql} folder and no database file.
 
-The usual hiccup is a message saying your branch is ahead by one commit. That commit only exists on your laptop. Run \texttt{git push}, then check the status again.}
+The usual hiccup is a message saying your branch is ahead by one commit. That commit only exists on your laptop. Run \texttt{git push}, then check the status again.
+
+You have three minutes. Raise a hand when the last line of \texttt{git status} matches the slide. Once every hand is up, we'll wrap up the meeting.}
 \end{frame}
 
 \begin{frame}{Missing Titles}

@@ -3,13 +3,10 @@
 \input{preamble}
 \title{Fresh Clone}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
-Hey everyone, good afternoon and welcome in. Today's all about the fresh clone. In plain words, you'll download a classmate's project into a new folder and see whether it actually runs, the way a stranger would try it. If you'd like to sign in, there's a QR code on the screen you can scan. It's totally optional. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w08-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Hey everyone, good afternoon and welcome in. Today's all about the fresh clone. In plain words, you'll download a classmate's project into a new folder and see whether it actually runs, the way a stranger would try it. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w08-tue.html} and keep it open beside your terminal. We'll point you to it by section number for every practice block.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -86,13 +83,14 @@ Your partner also needs to be signed in to GitHub from the terminal, the way you
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 1
+  \item Open w08-tue, section 1
   \item Exchange GitHub user names
-  \item Invite and accept
-  \item Send the repository address
+  \item Invite, accept, copy address
 \end{itemize}
 \note{Minutes 6 to 12.
-Open the web page and scroll to Part 1. Write down your partner's user name, invite that name to your repository, accept the invitation that comes to you, and copy your partner's repository address onto your sheet.
+Open the web page and scroll to section 1. Write down your partner's user name, invite that name to your repository, accept the invitation that comes to you, and copy your partner's repository address onto your sheet.
+
+You have six minutes. Raise a hand when you hold your partner's repository address, which should begin with \texttt{https://github.com/}. If an invitation never arrives, check the spelling of the user name and send it again. Once every hand is up, we'll learn what a clone is.
 
 While circulating, check that pairs are formed. If the room has an odd count, make one group of three that works in a ring. Look for misspelled user names, invitations nobody accepted, and students signed in to the wrong account. Anyone who never pushed their work should run \texttt{git push} now from \texttt{movie-stats}. Settle every access problem before minute 23.}
 \end{frame}
@@ -220,13 +218,14 @@ Say the missing package gets added, and the next run says it can't find \texttt{
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
-  \item Open a new terminal
-  \item Clone and read README
+  \item Open w08-tue, section 2
+  \item Clone and read the README
   \item Copy \texttt{data} separately
 \end{itemize}
 \note{Minutes 23 to 33.
-Over to Part 2 on the web page. Open a new terminal, run the five commands, and read the whole README once before you run anything in it. Then copy your own data folder into the clone with \texttt{cp -r \textasciitilde/movie-stats/data .} and don't drop the dot at the end. The \texttt{-r} option copies a folder along with its contents. If the README doesn't say where the data goes, record that as a breakage first.
+Over to section 2 of w08-tue. Open a new terminal, run the five commands, and read the whole README once before you run anything in it. Then copy your own data folder into the clone with \texttt{cp -r \textasciitilde/movie-stats/data .} and don't drop the dot at the end. The \texttt{-r} option copies a folder along with its contents. If the README doesn't say where the data goes, record that as a breakage first.
+
+You have ten minutes. Raise a hand when \texttt{cat README.md} has printed your partner's README. Write down the first line that \texttt{git clone} printed, which starts with \texttt{Cloning into}. If you see \texttt{Repository not found}, the invitation isn't accepted yet or the address has a typo. Once every hand is up, we'll check where you are.
 
 While circulating, check that each terminal is inside the partner's clone and that no prompt shows an old virtual environment. Look for failed sign-ins, a missing invitation and a \texttt{cp} command run from the wrong folder. Ask owners to stay quiet unless they're asked for one missing line.}
 \end{frame}
@@ -238,10 +237,15 @@ $ pwd
 $ ls
 README.md  data  requirements.txt  stats.py ...
 \end{lstlisting}
+
+\bigskip
+Open w08-tue, section 3
 \note{Minutes 33 to 36.
 Let's pause and run both commands. This is silent work time. You should see a path with \texttt{partner} in it, ending in your partner's repository name. The file list should include \texttt{README.md} and the \texttt{data} folder you copied. The order and the other names differ from project to project.
 
-The usual problem is a missing \texttt{data} folder, because \texttt{cp} ran from a different folder or without \texttt{-r}. To fix it, run \texttt{cd \textasciitilde/partner/movie-stats-USERNAME}, then \texttt{cp -r \textasciitilde/movie-stats/data .} again.}
+The usual problem is a missing \texttt{data} folder, because \texttt{cp} ran from a different folder or without \texttt{-r}. To fix it, run \texttt{cd \textasciitilde/partner/movie-stats-USERNAME}, then \texttt{cp -r \textasciitilde/movie-stats/data .} again.
+
+You have three minutes. Raise a hand when both boxes are filled. Once every hand is up, we'll look at what a working run prints.}
 \end{frame}
 
 \begin{frame}[fragile]{Expected Output}
@@ -268,13 +272,14 @@ Why should the new virtual environment live inside the clone? Because then it ho
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 4
-  \item Follow README setup steps
-  \item Run the main program
+  \item Open w08-tue, section 4
+  \item Follow the README setup
   \item Record every breakage
 \end{itemize}
 \note{Minutes 38 to 52.
-Your turn with Part 4 on the web page. Follow the README's setup lines, then the command that runs \texttt{stats.py}. Compare what prints with the slide you just saw. Put each breakage in the table with all four fields before you try anything else.
+Your turn with section 4 of w08-tue. Follow the README's setup lines, then the command that runs \texttt{stats.py}. Compare what prints with the slide you just saw. Put each breakage in the table with all four fields before you try anything else.
+
+You have fourteen minutes. Raise a hand when the program has printed its lines or when your table holds a breakage with all four fields. A working run starts with \texttt{rows: 100836}. If you see \texttt{No module named 'pandas'}, the README may never have said to install packages, and that goes in the table. Once most hands are up, we'll compare with the expected output.
 
 While circulating, read a few entries, and where a student wrote a summary, ask for the exact last line. Look for an owner who takes over the keyboard, a partner who quietly fixes a file, and a prompt without \texttt{(.venv)} after activation. Even if a project runs cleanly, its steps still need to be marked as working.}
 \end{frame}
@@ -304,13 +309,14 @@ Which of these steps depends on a file Git leaves out? Both the image run and th
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 5
-  \item Run the tests
-  \item Build and run image
-  \item Load and query database
+  \item Open w08-tue, section 5
+  \item Tests, image, database
+  \item Mark each step's result
 \end{itemize}
 \note{Minutes 54 to 70.
-Scroll to Part 5 on the web page. Run the tests, then the two Docker commands, then the two database commands, each one only the way the README writes it. Record how every step went, whether it works, breaks, is missing from the README or can't be checked on your laptop.
+Scroll to section 5 of w08-tue. Run the tests, then the two Docker commands, then the two database commands, each one only the way the README writes it. Record how every step went, whether it works, breaks, is missing from the README or can't be checked on your laptop.
+
+You have sixteen minutes. Raise a hand when all five rows of the step table have a result. If the image build says it can't reach the Docker daemon, Docker isn't started, so write not checked and move on. Once every hand is up, we'll finish with one more command.
 
 While circulating, check that commands run inside the clone with the new environment active. Look for \texttt{No module named pytest}, a Docker program that was never started, and \texttt{run\_sql.py} run before \texttt{load\_db.py}. A long image build is expected on a slow network, so students can keep going with the database steps in a second terminal. They need to activate the environment there too.}
 \end{frame}
@@ -325,10 +331,15 @@ nothing to commit, working tree clean
 
 \bigskip
 Breakage table complete
+
+\bigskip
+Open w08-tue, section 6
 \note{Minutes 70 to 73.
 Pause for a moment. Finish your table, then run \texttt{git status} inside the clone. This is silent work time. You're looking for \texttt{nothing to commit, working tree clean}, plus a table where every step has a result.
 
-The most common problem is a status listing untracked files such as \texttt{.venv/}, \texttt{data/} or \texttt{movies.db}. Following the README created them, and the owner's \texttt{.gitignore} doesn't cover them. The owner has to fix that, so add it to your table as a breakage. If a tracked file shows as modified, tell the owner what changed it. Don't commit anything.}
+The most common problem is a status listing untracked files such as \texttt{.venv/}, \texttt{data/} or \texttt{movies.db}. Following the README created them, and the owner's \texttt{.gitignore} doesn't cover them. The owner has to fix that, so add it to your table as a breakage. If a tracked file shows as modified, tell the owner what changed it. Don't commit anything.
+
+You have three minutes. Raise a hand when \texttt{git status} matches the slide and every entry has its four fields. Once every hand is up, we'll look at the common breakages.}
 \end{frame}
 
 \begin{frame}{Common Breakages}
@@ -353,13 +364,14 @@ Which kind did you run into today, and which command revealed it? Take a few sec
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 7
-  \item Walk through the list
-  \item Copy entries into \texttt{NOTES.md}
-  \item Plan the first fix
+  \item Open w08-tue, section 7
+  \item Walk the owner through each entry
+  \item Write the list into \texttt{NOTES.md}
 \end{itemize}
 \note{Minutes 75 to 85.
-Time for Part 7 on the web page. Give your table to the owner and go through each entry, showing the message on your screen if it's still there. Then switch hats. As the owner, copy your own list into \texttt{NOTES.md} in your \texttt{movie-stats} folder, under a heading named Breakages, and mark which entry you'll fix first. Save the file.
+Time for section 7 of w08-tue. Give your table to the owner and go through each entry, showing the message on your screen if it's still there. Then switch hats. As the owner, copy your own list into \texttt{NOTES.md} in your \texttt{movie-stats} folder, under a heading named Breakages, and mark which entry you'll fix first. Save the file.
+
+You have ten minutes. Raise a hand when \texttt{NOTES.md} is saved with a Breakages heading and you've named the entry to fix first. If the file lands in your partner's clone, run \texttt{pwd}, move to your own folder and save it there. Once every hand is up, we'll close with the story.
 
 While circulating, check that the list reaches the owner in writing. A photo of the sheet makes a good backup. Steer the talk toward commands and messages. If a pair has an empty list, have them compare the README with the project requirements.}
 \end{frame}

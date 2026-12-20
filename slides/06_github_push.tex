@@ -3,15 +3,12 @@
 \input{preamble}
 \title{GitHub Push}
 \begin{document}
-%>>> ATTENDANCE-QR-TITLE (title slide QR section; agents append here)
-\titlegraphic{\attendanceblock{22mm}}
-%<<< ATTENDANCE-QR-TITLE
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
 Welcome back, everyone. Today's all about your project, \texttt{movie-stats}, and where a second copy of it can live. By the time we're done, it'll be on GitHub, and you'll know the three commands that keep it there.
 
-If you'd like to sign in, scan the code on the screen while people settle. It's optional, and nothing's graded. Get your laptop open, plug it in if it's running low, and have a terminal ready, since most of these ninety minutes happen on your own machine. A few announcements come first, then the warm up, and after that we start pushing. Open the web folder, double-click \texttt{w03-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
+Get your laptop open, plug it in if it's running low, and have a terminal ready, since most of these ninety minutes happen on your own machine. A few announcements come first, then the warm up, and after that we start pushing. Open the web folder, double-click \texttt{w03-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every numbered section.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -19,20 +16,22 @@ If you'd like to sign in, scan the code on the screen while people settle. It's 
 \end{frame}}
 
 \begin{frame}{Warm Up}
+Open w03-thu, section 1
 \begin{enumerate}
   \item What do \texttt{git add .} and \texttt{git commit -m} do?
   \item Which command shows changed lines?
   \item Why does \texttt{.gitignore} list \texttt{data/}?
 \end{enumerate}
+\note{Minutes 1 to 11.
+Open w03-thu and find section 1, Warm Up. You have 10 minutes. Try the three questions on your own, with your laptop closed. Nobody's collecting this or scoring it. We just want Tuesday back in your head before we build on it. Put something down for every question, even if it's a guess. After about six minutes, compare with a neighbor, and then we'll read the answers aloud.
 
-\bigskip
-Questions on Tuesday's meeting
-\note{Minutes 1 to 10.
-Look at the projector, where Part 1 of the web page is showing. Try the three questions on your own, with your laptop closed. Nobody's collecting this or scoring it. We just want Tuesday back in your head before we build on it. Put something down for every question, even if it's a guess. After about six minutes, compare with a neighbor, and then we'll read the answers aloud.
+The cue that we're done is simple. When the ten minutes are up, pens go down and we read the answers together. Here are the answers to read. First, \texttt{git add .} packs the current changes, and \texttt{git commit -m} records them as a commit with a message. Second, \texttt{git diff} shows the changed lines before they're packed. Third, the dataset is large compared with the code, and you can download it again.
 
-Here are the answers to read. First, \texttt{git add .} packs the current changes, and \texttt{git commit -m} records them as a commit with a message. Second, \texttt{git diff} shows the changed lines before they're packed. Third, the dataset is large compared with the code, and you can download it again.
+The common error is naming \texttt{git status} for changed lines. That command only names the changed files, so \texttt{git diff} is the answer.
 
-As you circulate, look for students who mix up packing and committing, and for answers that name \texttt{git status} for changed lines. That command only names the changed files. Also find anyone who doesn't have a commit from Tuesday, and note the seat so they get help during Part 2.}
+TAs, find anyone who doesn't have a commit from Tuesday, and note the seat so they get help in section 2.
+
+Pens down and eyes up. Let's see why one copy is not enough.}
 \end{frame}
 
 \begin{frame}{Backup Copy}
@@ -45,7 +44,7 @@ As you circulate, look for students who mix up packing and committing, and for a
 
 \bigskip
 An example story about one copy
-\note{Minutes 10 to 12.
+\note{Minutes 11 to 12.
 Imagine you've been working on a program for weeks. You've saved lots of commits, each with a clear message, and the project's due in the morning. Then, late in the evening, your laptop dies and won't start again. Your program, your notes and your whole list of commits are all on that one machine. You could describe every change from memory, but none of those descriptions is a file you can hand in.
 
 Notice that Git did its job. Every save point was recorded. The weak spot is the location. A commit lives inside the project folder, and that folder lives on one disk. When the disk goes, the history goes with it.
@@ -166,18 +165,26 @@ Which of these will you type again next week? Neither setup command, since the a
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 2
+  \item Open w03-thu, section 2
   \item Sign in once
-  \item Create \texttt{movie-stats-USERNAME}
-  \item Add the remote and push
+  \item Create the repository and push
 \end{itemize}
 \note{Minutes 22 to 38.
-On the web page, scroll to Part 2 and go in order. Check \texttt{gh --version}, sign in with \texttt{gh auth login}, create the empty repository in the course organization, then run \texttt{git remote add origin} with your address and \texttt{git push -u origin main}. When the push finishes, reload your repository page in the browser.
+Open w03-thu and find section 2, First push. You have 16 minutes, and you go in order. Check \texttt{gh --version}, sign in with \texttt{gh auth login}, create the empty repository \texttt{movie-stats-USERNAME} in the course organization, then run \texttt{git remote add origin} with your address and \texttt{git push -u origin main}. When the push finishes, reload your repository page in the browser.
 
-As you circulate, look for a missing GitHub account, a repository created with a README file, a repository under a personal account, an address that starts with \texttt{git@}, and the word \texttt{URL} typed literally. If someone's push says that \texttt{main} doesn't match anything, ask to see \texttt{git log --oneline}. That student has no commit yet and needs \texttt{git add .} and \texttt{git commit -m} first. Never ask a student to read a password or sign-in code aloud.}
+The one thing to look for is the output line that contains \texttt{main -> main}. Raise your hand when you can see it and your repository page lists your files. We continue when every hand has been up.
+
+The common error is a rejected push, usually because the repository was created with a README file, or the word \texttt{URL} was typed literally. Recreate the repository empty, or paste your real address. If the push says \texttt{main} doesn't match anything, there's no commit yet, so run \texttt{git add .} and \texttt{git commit -m} first.
+
+TAs, look for a missing GitHub account, a repository under a personal account, and an address that starts with \texttt{git@}. Never ask a student to read a password or sign-in code aloud.
+
+Hands down. Now a silent check of your status.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w03-thu, section 3
+
+\bigskip
 \begin{lstlisting}
 $ git status
 On branch main
@@ -186,9 +193,13 @@ Your branch is up to date with 'origin/main'.
 nothing to commit, working tree clean
 \end{lstlisting}
 \note{Minutes 38 to 41.
+Open w03-thu and find section 3. You have 3 minutes. Raise your hand when your status matches the slide.
+
 Let's pause here. This is silent work time. Run \texttt{git status} and reload your repository page in the browser. You're looking for the sentence that your branch is up to date with \texttt{origin/main}. On the page you should see \texttt{.gitignore}, \texttt{stats.py} and your other work files, with no \texttt{data} folder and no \texttt{.venv} folder.
 
-The most common failure is a rejected push, because the new repository was created with a README file. The terminal shows the word \texttt{rejected}. To fix it, run \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, save and close the editor if it opens, and then run \texttt{git push -u origin main}. Ask the instructor to watch this fix. If the status shows no line about \texttt{origin/main}, the push with \texttt{-u} hasn't succeeded, so run it again and read the message.}
+The most common failure is a rejected push, because the new repository was created with a README file. The terminal shows the word \texttt{rejected}. To fix it, run \texttt{git pull --no-rebase origin main --allow-unrelated-histories}, save and close the editor if it opens, and then run \texttt{git push -u origin main}. Ask the instructor to watch this fix. If the status shows no line about \texttt{origin/main}, the push with \texttt{-u} hasn't succeeded, so run it again and read the message.
+
+Hands down. Next we make the push a daily habit.}
 \end{frame}
 
 \begin{frame}{Daily Push}
@@ -264,27 +275,39 @@ Which sentence would help a stranger more, a list of your file names or a statem
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Web page Part 4
+  \item Open w03-thu, section 4
   \item Write \texttt{README.md}
-  \item Test the run command
-  \item Push the new file
+  \item Test the run command, then push
 \end{itemize}
 \note{Minutes 47 to 57.
-This is Part 4 on the web page. Write \texttt{README.md} directly inside \texttt{movie-stats}, with a title, one paragraph of purpose and a Run heading with the commands. Then run those commands yourself to check them. The program prints a line for rows, a line for columns and a line for the mean rating. After that, run the five lines of the push cycle with the message \texttt{Add README}.
+Open w03-thu and find section 4, README file. You have 10 minutes. Write \texttt{README.md} directly inside \texttt{movie-stats}, with a title, one paragraph of purpose and a Run heading with the commands. Then run those commands yourself to check them. The program prints a line for rows, a line for columns and a line for the mean rating. After that, run the five lines of the push cycle with the message \texttt{Add README}.
 
-As you circulate, ask each student to read their purpose paragraph aloud. Look for a paragraph copied from the web page, a run command that was never tried, an unsaved file and a commit that was never pushed. If a student's program fails, they can still push the README file and fix the program afterward. Warn the room two minutes before the end.}
+The one thing to look for is the last \texttt{git status}, which should report a clean tree and a branch that's up to date. Raise your hand when the push is done. We continue when every hand has been up.
+
+The common error is a run command that was never tried, or an unsaved file, so the README never reaches GitHub. Save, then run \texttt{git add .}, the commit and \texttt{git push} again. If your program fails, you can still push the README and fix the program afterward.
+
+TAs, ask each student to read the purpose paragraph aloud. Look for a paragraph copied from the web page. Warn the room two minutes before the end.
+
+Hands down. One more silent check.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
+Open w03-thu, section 5
+
+\bigskip
 \begin{lstlisting}
 $ git log --oneline
 HASH (HEAD -> main, origin/main) Add README
  ...
 \end{lstlisting}
 \note{Minutes 57 to 60.
+Open w03-thu and find section 5. You have 3 minutes. Raise your hand when your log matches the slide.
+
 Time to pause and run the log. This one's silent work time too. You should see \texttt{Add README} on the top line, with both \texttt{HEAD -> main} and \texttt{origin/main} beside it. The code at the start is different on every laptop. If a long list fills the screen, press \texttt{q}. Then reload your repository page and look for your README text below the file list.
 
-The most common failure is \texttt{origin/main} sitting on a lower line than \texttt{HEAD -> main}. That means the commit is on your laptop but was never pushed. Run \texttt{git push}, then the log again. If the top line is an older message, the README file wasn't committed. Save it, then run \texttt{git add .}, the commit command and \texttt{git push}.}
+The most common failure is \texttt{origin/main} sitting on a lower line than \texttt{HEAD -> main}. That means the commit is on your laptop but was never pushed. Run \texttt{git push}, then the log again. If the top line is an older message, the README file wasn't committed. Save it, then run \texttt{git add .}, the commit command and \texttt{git push}.
+
+Hands down. Next we make a second copy of the project.}
 \end{frame}
 
 \begin{frame}{Clone and Pull}
@@ -317,15 +340,20 @@ On a new laptop, which command would you type first? It's \texttt{git clone}. Go
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Web page Part 6
+  \item Open w03-thu, section 6
   \item Clone a second copy
-  \item Push from the copy
-  \item Pull into \texttt{movie-stats}
+  \item Push from the copy, pull back
 \end{itemize}
 \note{Minutes 62 to 77.
-Scroll to Part 6 on the web page. Move to your home folder, clone your repository into \texttt{movie-stats-copy}, compare the file lists, add one line to \texttt{NOTES.md} inside the copy, and run the push cycle there. Then go back to \texttt{movie-stats}, run \texttt{git pull} and read the log. Finish the written questions. If you're done early, there's a stretch item.
+Open w03-thu and find section 6, Second copy. You have 15 minutes. Move to your home folder, clone your repository into \texttt{movie-stats-copy}, compare the file lists, add one line to \texttt{NOTES.md} inside the copy, and run the push cycle there. Then go back to \texttt{movie-stats}, run \texttt{git pull} and read the log. Finish the written questions. If you're done early, there's a stretch item.
 
-As you circulate, ask which folder the terminal is in, using \texttt{pwd}. Look for an edit made in the original folder instead of the copy, which can lead to a rejected push or a refused pull. Check that the file open in VS Code belongs to the copy. After this block, all further project work happens in \texttt{movie-stats}. Save the demonstration window for the instructor at minute 77.}
+The one thing to look for is the word that ends in \texttt{forward} in the output of \texttt{git pull}. Raise your hand when you've seen it and your log shows the new note on top. We continue when every hand has been up.
+
+The common error is editing in the wrong folder, which gives a rejected push or a refused pull. Run \texttt{pwd}, and check that the file open in VS Code belongs to the copy. Undo the edit, then repeat the step in the right folder.
+
+TAs, ask which folder the terminal is in. After this block, all further project work happens in \texttt{movie-stats}.
+
+Hands down and eyes up. Next we watch what happens when two copies disagree.}
 \end{frame}
 
 \begin{frame}{Merge Conflict}

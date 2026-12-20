@@ -101,9 +101,8 @@ label{cursor:pointer}
 .term .chips button:hover{background:var(--blue);border-color:var(--blue)}
 .term .chips button.alt{background:transparent}
 
-table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin-block:.8rem;font-size:.93rem}
-tbody,thead{display:table;width:100%}
-th,td{border:1px solid var(--rule);padding:.35rem .6rem;text-align:left;vertical-align:top}
+table{width:100%;max-width:100%;border-collapse:collapse;margin-block:.8rem;font-size:.93rem}
+th,td{border:1px solid var(--rule);padding:.35rem .6rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{background:var(--blue);color:var(--white);font-weight:600}
 .ok{color:var(--blue);font-weight:600}.bad{color:var(--navy);font-weight:700;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px}
 .box{overflow-x:auto;min-width:0;border:1px solid var(--rule);background:var(--white);padding:.5rem .8rem;min-height:3em}

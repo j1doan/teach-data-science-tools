@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Welcome back, everyone. Today's all about your project, \texttt{movie-stats}, and where a second copy of it can live. By the time we're done, it'll be on GitHub, and you'll know the three commands that keep it there.
 
-If you'd like to sign in, scan the code on the screen while people settle. It's optional, and nothing's graded. Get your laptop open, plug it in if it's running low, and have a terminal ready, since most of these ninety minutes happen on your own machine. A few announcements come first, then the warm up, and after that we start pushing.}
+If you'd like to sign in, scan the code on the screen while people settle. It's optional, and nothing's graded. Get your laptop open, plug it in if it's running low, and have a terminal ready, since most of these ninety minutes happen on your own machine. A few announcements come first, then the warm up, and after that we start pushing. Open the web folder, double-click \texttt{w03-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -28,7 +28,7 @@ If you'd like to sign in, scan the code on the screen while people settle. It's 
 \bigskip
 Questions on Tuesday's meeting
 \note{Minutes 1 to 10.
-Grab your worksheet and try the three questions in Part 1 on your own, with your laptop closed. Nobody's collecting this or scoring it. We just want Tuesday back in your head before we build on it. Put something down for every question, even if it's a guess. After about six minutes, compare with a neighbor, and then we'll read the answers aloud.
+Look at the projector, where Part 1 of the web page is showing. Try the three questions on your own, with your laptop closed. Nobody's collecting this or scoring it. We just want Tuesday back in your head before we build on it. Put something down for every question, even if it's a guess. After about six minutes, compare with a neighbor, and then we'll read the answers aloud.
 
 Here are the answers to read. First, \texttt{git add .} packs the current changes, and \texttt{git commit -m} records them as a commit with a message. Second, \texttt{git diff} shows the changed lines before they're packed. Third, the dataset is large compared with the code, and you can download it again.
 
@@ -81,7 +81,9 @@ So committing alone protects you against a bad edit, and pushing also protects y
 
 Your \texttt{.gitignore} from Tuesday still applies. Files you never committed never get pushed, so the \texttt{data} folder, the \texttt{.venv} folder and secret files stay on your laptop.
 
-Say you commit at noon, push at one, and commit again at two. Which commits are on GitHub? Only the ones made before the push at one. Now let's set things up so you can push at all.}
+Say you commit at noon, push at one, and commit again at two. Which commits are on GitHub? Only the ones made before the push at one. Now let's set things up so you can push at all.
+
+Open the Demonstration on the web page. Press \texttt{git commit} a few times, then \texttt{git push}, then Laptop dies. Count the commits that survive, then press New laptop and see what comes back.}
 \end{frame}
 
 \begin{frame}[fragile]{GitHub Setup}
@@ -164,13 +166,13 @@ Which of these will you type again next week? Neither setup command, since the a
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Sign in once
   \item Create \texttt{movie-stats-USERNAME}
   \item Add the remote and push
 \end{itemize}
 \note{Minutes 22 to 38.
-Open your worksheet to Part 2 and go in order. Check \texttt{gh --version}, sign in with \texttt{gh auth login}, create the empty repository in the course organization, then run \texttt{git remote add origin} with your address and \texttt{git push -u origin main}. When the push finishes, reload your repository page in the browser.
+On the web page, scroll to Part 2 and go in order. Check \texttt{gh --version}, sign in with \texttt{gh auth login}, create the empty repository in the course organization, then run \texttt{git remote add origin} with your address and \texttt{git push -u origin main}. When the push finishes, reload your repository page in the browser.
 
 As you circulate, look for a missing GitHub account, a repository created with a README file, a repository under a personal account, an address that starts with \texttt{git@}, and the word \texttt{URL} typed literally. If someone's push says that \texttt{main} doesn't match anything, ask to see \texttt{git log --oneline}. That student has no commit yet and needs \texttt{git add .} and \texttt{git commit -m} first. Never ask a student to read a password or sign-in code aloud.}
 \end{frame}
@@ -262,15 +264,15 @@ Which sentence would help a stranger more, a list of your file names or a statem
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Write \texttt{README.md}
   \item Test the run command
   \item Push the new file
 \end{itemize}
 \note{Minutes 47 to 57.
-This is Part 4 of the worksheet. Write \texttt{README.md} directly inside \texttt{movie-stats}, with a title, one paragraph of purpose and a Run heading with the commands. Then run those commands yourself to check them. The program prints a line for rows, a line for columns and a line for the mean rating. After that, run the five lines of the push cycle with the message \texttt{Add README}.
+This is Part 4 on the web page. Write \texttt{README.md} directly inside \texttt{movie-stats}, with a title, one paragraph of purpose and a Run heading with the commands. Then run those commands yourself to check them. The program prints a line for rows, a line for columns and a line for the mean rating. After that, run the five lines of the push cycle with the message \texttt{Add README}.
 
-As you circulate, ask each student to read their purpose paragraph aloud. Look for a paragraph copied from the worksheet, a run command that was never tried, an unsaved file and a commit that was never pushed. If a student's program fails, they can still push the README file and fix the program afterward. Warn the room two minutes before the end.}
+As you circulate, ask each student to read their purpose paragraph aloud. Look for a paragraph copied from the web page, a run command that was never tried, an unsaved file and a commit that was never pushed. If a student's program fails, they can still push the README file and fix the program afterward. Warn the room two minutes before the end.}
 \end{frame}
 
 \begin{frame}[fragile]{Checkpoint}
@@ -315,13 +317,13 @@ On a new laptop, which command would you type first? It's \texttt{git clone}. Go
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 6
+  \item Web page Part 6
   \item Clone a second copy
   \item Push from the copy
   \item Pull into \texttt{movie-stats}
 \end{itemize}
 \note{Minutes 62 to 77.
-Head to Part 6 of the worksheet. Move to your home folder, clone your repository into \texttt{movie-stats-copy}, compare the file lists, add one line to \texttt{NOTES.md} inside the copy, and run the push cycle there. Then go back to \texttt{movie-stats}, run \texttt{git pull} and read the log. Finish the written questions. If you're done early, there's a stretch item.
+Scroll to Part 6 on the web page. Move to your home folder, clone your repository into \texttt{movie-stats-copy}, compare the file lists, add one line to \texttt{NOTES.md} inside the copy, and run the push cycle there. Then go back to \texttt{movie-stats}, run \texttt{git pull} and read the log. Finish the written questions. If you're done early, there's a stretch item.
 
 As you circulate, ask which folder the terminal is in, using \texttt{pwd}. Look for an edit made in the original folder instead of the copy, which can lead to a rejected push or a refused pull. Check that the file open in VS Code belongs to the copy. After this block, all further project work happens in \texttt{movie-stats}. Save the demonstration window for the instructor at minute 77.}
 \end{frame}

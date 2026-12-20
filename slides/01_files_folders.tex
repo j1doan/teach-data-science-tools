@@ -9,9 +9,9 @@
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
-Welcome to Data Science Tools and Skills. This course teaches the software tools that Data Science classes at UC San Diego expect you to use. Python is the only thing you need coming in. Every meeting runs the same way. We start with a short explanation, then you try it on your own laptop with a worksheet. We meet Tuesday and Thursday from 3:30 to 5:00 for ten weeks. Today is all about files and folders.
+Welcome to Data Science Tools and Skills. This course teaches the software tools that Data Science classes at UC San Diego expect you to use. Python is the only thing you need coming in. Every meeting runs the same way. We start with a short explanation, then you try it on your own laptop with the web page for that day. We meet Tuesday and Thursday from 3:30 to 5:00 for ten weeks. Today is all about files and folders.
 
-If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going.}
+If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going. You'll also need the web folder. Your instructor will tell you where to download it. Save it somewhere you can find it, then double-click \texttt{w01-tue.html} and keep that page open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -153,13 +153,13 @@ Okay, so the next block is fourteen minutes of guided practice. Install what you
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Open your terminal
   \item Windows students install WSL2
   \item Run the version check
 \end{itemize}
 \note{Minutes 13 to 27.
-Grab your worksheet and turn to Part 1. You'll open a terminal and run the version check. Windows students start the install first, since the download and restart take the longest. macOS and Linux students open a terminal and run \texttt{python3 --version}. Once your check works, help a neighbor, and let the neighbor do the typing.
+Open the web page and scroll to Part 1. You'll open a terminal and run the version check. Windows students start the install first, since the download and restart take the longest. macOS and Linux students open a terminal and run \texttt{python3 --version}. Once your check works, help a neighbor, and let the neighbor do the typing.
 
 As you circulate, handle Windows laptops first. Look for commands typed in PowerShell after the install, confusion over the invisible password, and a firmware virtualization message. A laptop that can't finish today should pair with a working one. Note the exact message on its screen for follow-up.}
 \end{frame}
@@ -258,7 +258,7 @@ Quick question. You run \texttt{ls} and don't see the file you expected. What do
 \bigskip
 \texttt{cd} changes the current folder.
 \note{Minutes 37 to 40.
-\texttt{cd}, short for change directory, is the command that moves you. You type \texttt{cd}, a space, and a path. Read the boxes from left to right. Starting in the home folder on the left, the arrow on top labeled \texttt{cd movie-stats} moves you into the project folder. From there, the next arrow on top, \texttt{cd data}, moves one level deeper, to the box on the right. The picture is only an example, since your own \texttt{movie-stats} folder gets made later today.
+\texttt{cd}, short for change directory, is the command that moves you. You type \texttt{cd}, a space, and a path. Read the boxes from left to right. Starting in the home folder on the left, the arrow on top labeled \texttt{cd movie-stats} moves you into the project folder. From there, the next arrow on top, \texttt{cd data}, moves one level deeper, to the box on the right. The picture is only an example.
 
 The bottom arrow points back to the left. That's \texttt{cd ..}, with two dots. It moves you back up to the folder that holds the current one, called the parent folder. Two more forms are worth knowing. A bare \texttt{cd} takes you home from anywhere, and so does \texttt{cd \textasciitilde}.
 
@@ -266,20 +266,22 @@ A successful \texttt{cd} prints nothing. The prompt may change to show the new f
 
 Two likely errors. The message \texttt{No such file or directory} means the name is misspelled, the capital letters differ, or you're standing somewhere else. Compare with \texttt{ls}. A missing space is the other error, as in \texttt{cd..} typed as one word. Put a space after \texttt{cd}.
 
-Tab finishes a name for you. Type the first few letters of a folder name and press Tab. The shell fills in the rest if only one name fits. It saves typing and avoids spelling mistakes.
+Tab finishes a name for you. Type the first few letters of a folder name and press Tab. The shell fills in the rest if only one name fits. It saves typing.
 
-One more check. You're in \texttt{data} and run \texttt{cd ..} twice. Where do you end up? You end up in the home folder, one level above \texttt{movie-stats}. Try moving around on your own laptop.}
+One more check. You're in \texttt{data} and run \texttt{cd ..} twice. Where do you end up? You end up in the home folder, one level above \texttt{movie-stats}.
+
+Open the Demonstration on the web page. The terminal holds a pretend laptop for Maria. Try \texttt{pwd}, \texttt{ls} and a few \texttt{cd} moves, and watch the folder tree below it. Before each Enter, ask your neighbor where you'll end up.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Print your location
   \item List and change folders
   \item Return home
 \end{itemize}
 \note{Minutes 40 to 47.
-Over to Part 3 of the worksheet. You'll print your location, move between folders and find your way home. Try \texttt{pwd} and \texttt{ls}, move up with \texttt{cd ..}, and come home again with \texttt{cd}. Write down what each command prints. Predict the output of \texttt{pwd} before you run it.
+Over to Part 3 on the web page. You'll print your location, move between folders and find your way home. Try \texttt{pwd} and \texttt{ls}, move up with \texttt{cd ..}, and come home again with \texttt{cd}. Write down what each command prints. Predict the output of \texttt{pwd} before you run it.
 
 As you circulate, look for capital letters in commands, a missing space after \texttt{cd}, and Windows students standing in a folder under \texttt{/mnt/c}. Running \texttt{cd} alone brings them back to the Linux home folder. Ask a few students to explain the difference between an absolute path and a relative path.}
 \end{frame}
@@ -337,13 +339,13 @@ After \texttt{cp note.txt copy.txt}, you edit \texttt{copy.txt}. Does \texttt{no
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Make a practice folder
   \item Create and copy a file
   \item Use both path kinds
 \end{itemize}
 \note{Minutes 52 to 70.
-Your turn again, with Part 4 of the worksheet. Create the \texttt{practice} folder, write \texttt{note.txt} in nano, copy it twice, then reach a copy with a relative path and again with an absolute path. Finish the written questions before the stretch item.
+Your turn again, with Part 4 on the web page. Create the \texttt{practice} folder, write \texttt{note.txt} in nano, copy it twice, then reach a copy with a relative path and again with an absolute path. Finish the written questions before the stretch item.
 
 As you circulate, look for students stuck inside nano, since Ctrl-X leaves it. Also check for a missing \texttt{backup} folder before the second copy, and for spaces in names. Ask each student to point to the source and the destination in one \texttt{cp} command. Give the room a heads-up at minute 67.}
 \end{frame}
@@ -367,18 +369,18 @@ Where is Downloads? On macOS and Linux it's usually \texttt{\textasciitilde/Down
 
 Unzipping can leave one folder inside another with the same name. Run \texttt{ls} on each level until you see \texttt{ratings.csv}, and press Tab to complete long names. If you get \texttt{No such file or directory}, some part of the source path differs from what's on disk. List one level at a time and compare.
 
-The worksheet has each command with a blank for your path. Type one line at a time, and read the response before the next line.}
+The web page has each command with a blank for your path. Type one line at a time, and read the response before the next line.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Create \texttt{movie-stats} at home
   \item Create the \texttt{data} folder
   \item Copy both CSV files
 \end{itemize}
 \note{Minutes 72 to 84.
-Part 5 of the worksheet covers the whole job in four bullets. Download and unzip the dataset, create \texttt{movie-stats} at home, create the \texttt{data} folder, and copy both CSV files. Leave the data files unchanged.
+Part 5 on the web page covers the whole job in four bullets. Download and unzip the dataset, create \texttt{movie-stats} at home, create the \texttt{data} folder, and copy both CSV files. Leave the data files unchanged.
 
 As you circulate, check that \texttt{movie-stats} sits directly in the home folder, and that it isn't inside \texttt{practice} or under \texttt{/mnt/c}. Help Windows students find their Windows user folder. Look for a doubled \texttt{ml-latest-small} folder after unzipping. Ask each finished student to say the relative path of the ratings file. Hand the offline copy to anyone still downloading at minute 76.}
 \end{frame}

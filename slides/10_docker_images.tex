@@ -13,7 +13,7 @@ Hi, welcome back. It's the second meeting of Week 5, and today is all about Dock
 
 If the QR code is up, go ahead and scan it to sign in. That's totally optional.
 
-New today? Grab your laptop charger and open the worksheet now, so you're ready for the warm-up. Announcements come first, then we dive in.}
+New today? Grab your laptop charger and open the web page now, so you're ready for the warm-up. Announcements come first, then we dive in. Open the web folder, double-click \texttt{w05-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -27,7 +27,7 @@ New today? Grab your laptop charger and open the worksheet now, so you're ready 
   \item File written inside, new container
 \end{enumerate}
 \note{Minutes 1 to 10.
-Let's warm up. This is ungraded, so relax. You've got three questions from Tuesday on Part 1 of the worksheet. What's one difference between an image and a container? Which command runs Python in a container? And if you write a file inside a container, then start a new one, what happens? Try them on your own first. At minute 6, compare with a neighbor, and listen for the read-out at minute 8.
+Let's warm up. This is ungraded, so relax. You've got three questions from Tuesday on Part 1 on the web page. What's one difference between an image and a container? Which command runs Python in a container? And if you write a file inside a container, then start a new one, what happens? Try them on your own first. At minute 6, compare with a neighbor, and listen for the read-out at minute 8.
 
 While you circulate, look for answers that call a container a file, a missing \texttt{-it}, and the belief that a new container keeps old files. Read the answers aloud. An image is the stored file, and a container is one running copy of it. The command is \texttt{docker run -it python}. The new container doesn't have the file. Ask everyone to open Docker Desktop now.}
 \end{frame}
@@ -157,13 +157,13 @@ So which line makes pandas available inside the image? \texttt{RUN}, using the l
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Create \texttt{Dockerfile} in \texttt{movie-stats}
   \item Type the five lines
   \item Save and check spelling
 \end{itemize}
 \note{Minutes 21 to 29.
-Your turn, on Part 2 of the worksheet. Open the \texttt{movie-stats} folder in VS Code, create a file named \texttt{Dockerfile}, type the five lines, save, and answer the questions beside them.
+Your turn, on Part 2 on the web page. Open the \texttt{movie-stats} folder in VS Code, create a file named \texttt{Dockerfile}, type the five lines, save, and answer the questions beside them.
 
 While you circulate, look for the name \texttt{Dockerfile.txt}, a file saved outside \texttt{movie-stats}, a missing \texttt{./} in the copy line, curly quotation marks in the last line and an unsaved file. Check with each student that \texttt{ls} shows \texttt{Dockerfile}, \texttt{requirements.txt} and \texttt{stats.py} together. A student without a usable \texttt{requirements.txt} needs the starter folder.}
 \end{frame}
@@ -222,13 +222,13 @@ Say your build stops at the \texttt{RUN} line. Which two files would you open fi
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Check the folder with \texttt{pwd}
   \item Build the image
   \item Record any error
 \end{itemize}
 \note{Minutes 34 to 44.
-Head to Part 3 of the worksheet. Run \texttt{pwd}, then the build command, and fix errors one at a time using the routine we just saw. Copy the lines the worksheet asks for.
+Scroll to Part 3 on the web page. Run \texttt{pwd}, then the build command, and fix errors one at a time using the routine we just saw. Copy the lines the web page asks for.
 
 While you circulate, read the first error with the student instead of the last screenful. Look for a missing dot, a wrong folder, a closed Docker Desktop and pinned package versions that the Python in the \texttt{FROM} line can't install. Shared wireless can slow the download, so a pair may watch one build while the second one continues. Move laptops without Docker to the fallback.}
 \end{frame}
@@ -294,13 +294,13 @@ Go ahead and run it. Compare with a run on your laptop, since the two should agr
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Run without the mount
   \item Run with the mount
   \item Compare with the laptop
 \end{itemize}
 \note{Minutes 53 to 65.
-Open up Part 5 of the worksheet. First, run the image with no mount and read the last line of the traceback. Then run it with the mount, and compare its three lines with what \texttt{python3 stats.py data/ratings.csv} prints on your laptop.
+Open up Part 5 on the web page. First, run the image with no mount and read the last line of the traceback. Then run it with the mount, and compare its three lines with what \texttt{python3 stats.py data/ratings.csv} prints on your laptop.
 
 While you circulate, look for a terminal outside \texttt{movie-stats}, a data folder with a different file name, \texttt{-v} typed after the image name and missing quotation marks. Ask students to say where the ratings file is stored during the run. The laptop run needs the virtual environment activated. Early finishers can start the stretch item.}
 \end{frame}
@@ -343,18 +343,20 @@ The rebuild may repeat the package install, because the \texttt{COPY} line that 
 
 The classic mistake is to edit, run, see no change and edit some more. First check whether you built after your last save.
 
-If you add a package to \texttt{requirements.txt}, do you need to build? Yes, because packages are installed during the build. Let's try the cycle with a small edit.}
+If you add a package to \texttt{requirements.txt}, do you need to build? Yes, because packages are installed during the build. Let's try the cycle with a small edit.
+
+Open the Demonstration on the web page. Choose what changed, then read which layers rebuild. Tick the instructor variant and compare.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Change one printed label
   \item Build and run again
   \item Restore the label
 \end{itemize}
 \note{Minutes 71 to 79.
-Flip to Part 7 of the worksheet. In \texttt{stats.py}, change the label \texttt{rows:} to \texttt{row count:}, save, and run the old image. Then build and run again. After that, change the label back, save and build once more.
+Scroll to Part 7 on the web page. In \texttt{stats.py}, change the label \texttt{rows:} to \texttt{row count:}, save, and run the old image. Then build and run again. After that, change the label back, save and build once more.
 
 While you circulate, ask for a prediction before the first run after the edit. Look for unsaved files, a build typed from another folder and a label that was never restored. The project requires the original three lines, so check the final output before a student moves on to the commit.}
 \end{frame}
@@ -390,13 +392,13 @@ Why isn't the image itself in that list? Git records the files in your folder, w
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 8
+  \item Web page Part 8
   \item Add two commands to \texttt{README.md}
   \item Commit and push
   \item Answer the written questions
 \end{itemize}
 \note{Minutes 81 to 87.
-Last lab, Part 8 of the worksheet. Add the build command and the run command to \texttt{README.md}, check \texttt{git status}, then commit, push and answer the last questions.
+Last lab, Part 8 on the web page. Add the build command and the run command to \texttt{README.md}, check \texttt{git status}, then commit, push and answer the last questions.
 
 While you circulate, read each status list before the student adds files, and stop any list that contains data. Look for an unsaved \texttt{README.md}, a failed GitHub sign-in and a label left changed in \texttt{stats.py}. Anyone behind should finish the build and the mounted run first, since the commit can be completed at home. Warn the room at minute 85.}
 \end{frame}
@@ -421,7 +423,7 @@ Two questions to check yourself. Which Dockerfile line runs when a container sta
 
 Say the two commands to yourself once, build, then run with a mount.
 
-Next week we move to another computer. You'll log in to DSMLP, the campus cluster, clone your repository there, copy your data and run a long job. Before then, check that today's push shows up on GitHub, because that's the copy you'll clone. Keep your laptop's project folder as it is. If your build or push isn't done, finish it before next week with the worksheet steps. Thanks, and see you next week.}
+Next week we move to another computer. You'll log in to DSMLP, the campus cluster, clone your repository there, copy your data and run a long job. Before then, check that today's push shows up on GitHub, because that's the copy you'll clone. Keep your laptop's project folder as it is. If your build or push isn't done, finish it before next week with the web page steps. Thanks, and see you next week.}
 \end{frame}
 
 \end{document}

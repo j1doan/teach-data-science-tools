@@ -13,6 +13,16 @@
 % More room above the frame title than the Metropolis default of 2.2ex.
 \makeatletter\setlength{\metropolis@frametitle@padding}{4ex}\makeatother
 \setbeamercolor{normal text}{bg=white}
+% Palette shared with the web handouts: white, navy, blue, gold (about 50/30/15/5).
+\definecolor{ucnavy}{HTML}{182B49}
+\definecolor{ucblue}{HTML}{00629B}
+\definecolor{ucgold}{HTML}{FFCD00}
+\definecolor{mDarkTeal}{HTML}{182B49}
+\definecolor{mLightBrown}{HTML}{00629B}
+\definecolor{mLightGreen}{HTML}{00629B}
+\setbeamercolor{normal text}{fg=ucnavy,bg=white}
+\setbeamercolor{alerted text}{fg=ucblue}
+\setbeamercolor{example text}{fg=ucblue}
 % Google Sans for text and Google Sans Code for code, loaded from assets/fonts (OFL).
 \setsansfont[Path=assets/fonts/,Extension=.ttf,UprightFont=GoogleSans-Regular,BoldFont=GoogleSans-Bold]{GoogleSans}
 \setmonofont[Path=assets/fonts/,Extension=.ttf,UprightFont=GoogleSansCode-Regular,BoldFont=GoogleSansCode-Bold]{GoogleSansCode}
@@ -30,14 +40,13 @@
   \IfFileExists{qr.png}{\colorbox{white}{\includegraphics[width=#1]{qr.png}}}{%
     \tikz\node[draw=white,dashed,thick,text=white,minimum width=#1,minimum height=#1,inner sep=0pt]{QR CODE};}
 \end{tabular}}
-\subtitle{[Course number]}
 \institute{UC San Diego}
 \author{}
 \date{}
 % ===== TITLE SLIDE =====
 % Drawn as the frame background: it needs no saved positions and works with notes on a second screen.
-\definecolor{titleviolet}{HTML}{8B5CF6}
-\definecolor{titleteal}{HTML}{14B8A6}
+\definecolor{titleviolet}{HTML}{00629B}
+\definecolor{titleteal}{HTML}{FFCD00}
 \newcommand{\titleart}{%
 \begin{tikzpicture}[x=1mm,y=1mm]
   \useasboundingbox (0,0) rectangle (160,90);
@@ -52,23 +61,21 @@
       \pgfmathsetmacro{\op}{0.10+0.55*abs(sin(\i*23))}
       \draw[titleviolet,line width=0.5pt,opacity=\op]
         ({\i*0.75},92) .. controls ({20+\i*0.5},{66-\i*0.3}) and ({12+\i*0.2},{46-\i*0.2}) .. (-3,{28+\i*0.45});
-      \draw[titleviolet!75!blue,line width=0.5pt,opacity=\op]
+      \draw[ucgold!70!titleviolet,line width=0.5pt,opacity=\op]
         (-3,{43-\i*0.8}) .. controls ({24-\i*0.2},{44-\i}) and ({50-\i*0.7},{24-\i*0.6}) .. ({62-\i*1.2},-3);
     }
-    \draw[titleviolet!35!white,line width=0.8pt,opacity=0.9] (-3,43) .. controls (24,44) and (50,24) .. (62,-3);
+    \draw[ucgold,line width=0.8pt,opacity=0.9] (-3,43) .. controls (24,44) and (50,24) .. (62,-3);
   \end{scope}
   % Centred stack, slightly right of the middle to balance the strands.
   \node[text=titleteal] at (89,65) {\large\bfseries\insertinstitute};
   \node[text=white,text width=112mm,align=flush center,font=\fontsize{26}{31}\selectfont\bfseries] at (89,49) {\inserttitle};
-  \node[draw=titleviolet,line width=0.8pt,rounded corners=3.6mm,text=white,minimum height=7.2mm,minimum width=48mm]
-    at (89,32) {\normalsize\insertsubtitle};
-  \draw[titleteal,line width=0.8pt] (79,22) -- (99,22);
+  \draw[titleteal,line width=0.8pt] (79,36) -- (99,36);
   \node[anchor=north east,inner sep=0pt] at (153,83)
     {\textcolor{white}{\scriptsize Presented by:}\hspace{2mm}\raisebox{-0.4\height}{\includegraphics[height=8mm]{assets/ucsd-logo-mono.png}}};
   \node[anchor=south east,inner sep=0pt] at (153,7) {\hbox{\inserttitlegraphic}};
 \end{tikzpicture}}
 \newenvironment{titleframe}{%
-  \setbeamercolor{background canvas}{bg=black}%
+  \setbeamercolor{background canvas}{bg=ucnavy}%
   \setbeamertemplate{background}{\titleart}%
   \setbeamertemplate{title page}{}%
   \begin{frame}[plain,noframenumbering]}{\end{frame}}

@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Hey everyone, welcome to Data Science Tools and Skills. Today we're talking about AI coding assistants. That's a program that writes or explains code when you type a request. It can sound quick and very sure of itself and still be wrong, so you'll learn to check its answers with tests you write yourself. We'll warm up, look at what an assistant gets wrong, and end with a lab in your \texttt{movie-stats} folder, so keep that folder handy.
 
-There's an optional sign-in code on the screen if you'd like to scan it while people settle. A few announcements, and then we'll start.}
+There's an optional sign-in code on the screen if you'd like to scan it while people settle. A few announcements, and then we'll start. Open the web folder, double-click \texttt{w04-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -28,7 +28,7 @@ There's an optional sign-in code on the screen if you'd like to scan it while pe
 \bigskip
 Three questions, nothing graded
 \note{Minutes 1 to 10.
-Let's warm up. Flip to Part 1 of the worksheet and answer the three questions on your own, laptop closed. None of it is graded. You've got about six minutes to write, and then we'll compare answers as a room.
+Let's warm up. Look at the projector, where Part 1 of the web page is showing, and answer the three questions on your own, laptop closed. None of it is graded. You've got about six minutes to write, and then we'll compare answers as a room.
 
 While circulating, look for blank answers on the third question and note which one most people miss. In the review, collect one answer from the room for each question. The first answer is files and functions whose names start with \texttt{test\_}. The second is the values that were compared, or the reason for the failure. The third is that the code inside the block raises the named error.
 
@@ -76,7 +76,7 @@ Each course sets a separate rule.
 \note{Minutes 12 to 14.
 Take the sentence at the top. An AI coding assistant is a program inside VS Code that writes code or explains code when the student types a request. The boxes underneath show the whole exchange, left to right. You type, the assistant produces text, and that text may hold code.
 
-Which product we use, how you sign in, where its chat panel is and what students pay are all on the worksheet, or your instructor will announce them.
+Which product we use, how you sign in, where its chat panel is and what students pay are all on the web page, or your instructor will announce them.
 
 Now a policy point that matters for your other classes. Each UC San Diego course sets its own rule on AI-written submissions, so read the syllabus of each course before you use an assistant on graded work. In this seminar, you're allowed to use it in your project starting today. That permission doesn't carry over to any other class. One course might allow explanations and forbid generated code, and another might forbid both. If a syllabus is unclear, ask that instructor before you use the tool.
 
@@ -158,13 +158,13 @@ Time to try it. You'll make the first two kinds of request, and read a third ans
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Explain a traceback
   \item Explain \texttt{load\_ratings}
   \item Keep new code in chat
 \end{itemize}
 \note{Minutes 20 to 30.
-Open the worksheet to Part 2. Check that \texttt{git status} is clean, make the \texttt{ValueError} traceback with the command on the worksheet, and ask the assistant to explain it. After that, ask it to explain \texttt{load\_ratings}. For the third request, ask for a function and leave the answer sitting in the chat. Don't change any file in this part.
+On the web page, scroll to Part 2. Check that \texttt{git status} is clean, make the \texttt{ValueError} traceback with the command on the web page, and ask the assistant to explain it. After that, ask it to explain \texttt{load\_ratings}. For the third request, ask for a function and leave the answer sitting in the chat. Don't change any file in this part.
 
 While circulating, look for \texttt{.env} or data pasted into a request, sign-in problems, and code the assistant wrote straight into \texttt{stats.py}. For that last case, have the student use the editor undo and save. Ask each student to name one claim from an explanation and how to check it.}
 \end{frame}
@@ -240,7 +240,9 @@ At the bottom you've got two failed and four passed. The two new tests call the 
 
 Notice when the problem showed up. The file saved without complaint, and nothing looked wrong in the editor. The wrong name only surfaced when a test actually called the function.
 
-With no test at all, when would you have found out? Maybe much later, while running the program for something that mattered. So how do you see exactly what changed?}
+With no test at all, when would you have found out? Maybe much later, while running the program for something that mattered. So how do you see exactly what changed?
+
+Open the Demonstration on the web page. Use the second box, Checking the answer. Run the tests on the assistant's code, then pick a fix and run them again.}
 \end{frame}
 
 \begin{frame}[fragile]{Reading Changes}
@@ -303,13 +305,13 @@ Of today's commands, which ones only look, and which one destroys? Status and di
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Write two tests, commit
   \item Type the wrong answer
   \item Test, diff, restore
 \end{itemize}
 \note{Minutes 40 to 47.
-Head to Part 3 of the worksheet and go in order. Add the import name and the two tests, run them and commit. Then type the wrong answer into \texttt{stats.py} by hand, save, run the tests, read the diff and restore the file. Don't ask the assistant for anything during this part.
+Scroll to Part 3 on the web page and go in order. Add the import name and the two tests, run them and commit. Then type the wrong answer into \texttt{stats.py} by hand, save, run the tests, read the diff and restore the file. Don't ask the assistant for anything during this part.
 
 While circulating, check that the commit happens before the wrong answer is typed. Look for an unsaved \texttt{stats.py}, a function typed below the \texttt{if} block at the bottom, and \texttt{git add .} run on the wrong answer. Ask each student to point at the \texttt{E} line that names the missing attribute.}
 \end{frame}
@@ -360,7 +362,9 @@ There's also nothing private in it. It has names of functions and columns, and n
 
 Don't be surprised if you and your neighbor get different code from the same words. That's normal for these tools, and both versions face the same tests.
 
-Say the answer returns a dictionary where you wanted a Series. Which test fails? The second one, because a plain dictionary has no \texttt{sum} method. So what goes around the request?}
+Say the answer returns a dictionary where you wanted a Series. Which test fails? The second one, because a plain dictionary has no \texttt{sum} method. So what goes around the request?
+
+Now the first box of the Demonstration, the request builder. Change the fields and watch the request take shape.}
 \end{frame}
 
 \begin{frame}{Review Routine}
@@ -395,13 +399,13 @@ Which line of the routine protects your own work when the answer is bad? The res
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Request \texttt{ratings\_per\_movie}
   \item Read, test, then commit
   \item Restore and retry failures
 \end{itemize}
 \note{Minutes 54 to 70.
-This one's Part 5 of the worksheet. Send the written request, save, read \texttt{git diff} and run the tests. Then either restore and try again, or commit. Write down one line of the diff that you checked by hand, and explain it to a neighbor.
+This one's Part 5 on the web page. Send the written request, save, read \texttt{git diff} and run the tests. Then either restore and try again, or commit. Write down one line of the diff that you checked by hand, and explain it to a neighbor.
 
 While circulating, ask each student what every name after a dot does and how they confirmed it. Look for commits made without reading the diff, edits to the test file, and extra changes elsewhere in \texttt{stats.py}. A student without a working assistant pairs with a neighbor, types the neighbor's request on their own laptop, or writes the function from the pandas documentation.}
 \end{frame}
@@ -427,13 +431,13 @@ The most common failure is a \texttt{KeyError} or a wrong count in one of the tw
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Reach eight tests
   \item Finish four docstrings
   \item Note, commit and push
 \end{itemize}
 \note{Minutes 73 to 87.
-Last work block, Part 7 of the worksheet. Add \texttt{test\_row\_count\_empty} and \texttt{test\_column\_names}, put \texttt{column\_names} in the import line, and get to eight passing tests. Finish the docstrings for \texttt{load\_ratings}, \texttt{row\_count}, \texttt{column\_names} and \texttt{mean\_rating}. Add the note about AI-written code to \texttt{NOTES.md}. Then run the tests, read the diff, commit and push.
+Last work block, Part 7 on the web page. Add \texttt{test\_row\_count\_empty} and \texttt{test\_column\_names}, put \texttt{column\_names} in the import line, and get to eight passing tests. Finish the docstrings for \texttt{load\_ratings}, \texttt{row\_count}, \texttt{column\_names} and \texttt{mean\_rating}. Add the note about AI-written code to \texttt{NOTES.md}. Then run the tests, read the diff, commit and push.
 
 While circulating, check that the note names \texttt{ratings\_per\_movie} and one checked line, and that \texttt{.env} and \texttt{data} are absent from \texttt{git status}. Students who finish early try the stretch item. Warn the room at minute 83.}
 \end{frame}

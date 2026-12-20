@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Hi everyone, welcome back to Data Science Tools and Skills. Today's all about SQLite queries. By the time you leave, your \texttt{movie-stats} folder will hold a database and seven saved questions with their answers.
 
-Want to sign in? Scan the code on the screen while people settle. It's optional. Announcements first, then we'll dive in.}
+Want to sign in? Scan the code on the screen while people settle. It's optional. Announcements first, then we'll dive in. Open the web folder, double-click \texttt{w07-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -112,13 +112,13 @@ Before you start, find the two scripts and make sure the \texttt{sql} folder is 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Save \texttt{schema.sql}
   \item Run \texttt{load\_db.py}
   \item Run \texttt{check.sql}
 \end{itemize}
 \note{Minutes 10 to 17.
-Grab Part 1 of the worksheet. Copy the two supplied scripts into \texttt{movie-stats}, type \texttt{sql/schema.sql}, activate the virtual environment and run \texttt{python load\_db.py}. After that, make \texttt{sql/check.sql} with the two counting lines on the worksheet and run \texttt{python run\_sql.py sql/check.sql}. Once your own screen is done, help a neighbor, and let them do the typing.
+Open Part 1 on the web page. Copy the two supplied scripts into \texttt{movie-stats}, type \texttt{sql/schema.sql}, activate the virtual environment and run \texttt{python load\_db.py}. After that, make \texttt{sql/check.sql} with the two counting lines on the web page and run \texttt{python run\_sql.py sql/check.sql}. Once your own screen is done, help a neighbor, and let them do the typing.
 
 While circulating, look for a terminal outside \texttt{movie-stats}, an inactive virtual environment, a schema file saved without the \texttt{sql} folder, a missing \texttt{data} folder and an extra comma in the schema. A student without the CSV files needs them from the instructor now.}
 \end{frame}
@@ -253,13 +253,13 @@ If you write \texttt{LIMIT} before \texttt{ORDER BY}, you'll get a syntax error.
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Predict on paper rows
   \item Save queries 2 and 7
   \item Run after each query
 \end{itemize}
 \note{Minutes 31 to 52.
-Open Part 3 of the worksheet. Start with the three practice rows on paper, and write each answer before you touch the keyboard. Then create \texttt{sql/queries.sql}, add question 2 with its comment line and run the file. Do the same for question 7, and finish the changes listed on the worksheet.
+Open Part 3 on the web page. Start with the three practice rows on paper, and write each answer before you touch the keyboard. Then create \texttt{sql/queries.sql}, add question 2 with its comment line and run the file. Do the same for question 7, and finish the changes listed on the web page.
 
 While circulating, ask each student to read a query aloud as a sentence. Look for \texttt{movieId} typed in place of \texttt{movie\_id}, missing single quotes, a missing semicolon, clauses in the wrong order and an unsaved file. Early finishers can try the two tests joined with \texttt{AND}. Give a time reminder at minute 48.}
 \end{frame}
@@ -345,7 +345,9 @@ Counting isn't the only option. With the cards in piles, you can average the sco
 
 Say you piled by \texttt{user\_id} instead. How many piles would those three cards make? There are two users, so two piles, with two cards for user 1 and one for user 2.
 
-Think back to the film club. The officer is asking for the tallest pile when you pile by movie. Let's see the query that builds the piles.}
+Think back to the film club. The officer is asking for the tallest pile when you pile by movie. Let's see the query that builds the piles.
+
+Open the Demonstration on the web page. Choose \texttt{COUNT(*)}, tick \texttt{GROUP BY} and \texttt{WHERE}, and watch the SQL and the result change together.}
 \end{frame}
 
 \begin{frame}[fragile]{Grouped Counts}
@@ -373,13 +375,13 @@ If \texttt{ORDER BY} lands above \texttt{GROUP BY}, that's a syntax error. On to
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Save queries 1 to 7
   \item Keep number order
   \item Answer the officer
 \end{itemize}
 \note{Minutes 66 to 84.
-Head to Part 5 of the worksheet. Add questions 1, 3 and 4 with aggregates, then 5 and 6 with \texttt{GROUP BY}. Keep \texttt{sql/queries.sql} in number order, so question 1 goes above question 2. Run the file after each query. Then write the query for the club officer and finish the written items. There's a stretch item if you're done early.
+Scroll to Part 5 on the web page. Add questions 1, 3 and 4 with aggregates, then 5 and 6 with \texttt{GROUP BY}. Keep \texttt{sql/queries.sql} in number order, so question 1 goes above question 2. Run the file after each query. Then write the query for the club officer and finish the written items. There's a stretch item if you're done early.
 
 While circulating, ask students to predict the number of output rows before each run. Look for a missing \texttt{GROUP BY}, a count that is never sorted, \texttt{DESC} left out of question 6 and semicolons inside comment lines. Anyone behind should finish questions 1 to 6 first. Give a time reminder at minute 80.}
 \end{frame}

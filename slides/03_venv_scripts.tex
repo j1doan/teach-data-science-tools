@@ -9,7 +9,7 @@
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
-Hi everyone, welcome back. Today's all about virtual environments and scripts. First we'll set up an editor called VS Code and find where it shows which Python it's using. Then \texttt{movie-stats} gets its own place for packages. After that you'll rewrite last week's \texttt{stats.py} as pandas functions, and reuse one of them from a second file. By the end, you'll be able to say which Python runs your program, and how someone else can install the same packages. Keep your \texttt{stats.py} handy. If you'd like to sign in, scan the code. It's optional. Announcements first.}
+Hi everyone, welcome back. Today's all about virtual environments and scripts. First we'll set up an editor called VS Code and find where it shows which Python it's using. Then \texttt{movie-stats} gets its own place for packages. After that you'll rewrite last week's \texttt{stats.py} as pandas functions, and reuse one of them from a second file. By the end, you'll be able to say which Python runs your program, and how someone else can install the same packages. Keep your \texttt{stats.py} handy. If you'd like to sign in, scan the code. It's optional. Announcements first. Open the web folder, double-click \texttt{w02-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -79,13 +79,13 @@ Why open the folder instead of just the one file? That way the terminal starts w
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Open \texttt{movie-stats}
   \item Install the Python extension
   \item Run \texttt{stats.py} inside VS Code
 \end{itemize}
 \note{Minutes 7 to 17.
-Grab Part 1 of the worksheet. You'll open the \texttt{movie-stats} folder in VS Code, install the Python extension, select a Python 3 interpreter and open the built-in terminal. Then run \texttt{pwd}, \texttt{ls} and \texttt{python3 stats.py data/ratings.csv}.
+Open Part 1 on the web page. You'll open the \texttt{movie-stats} folder in VS Code, install the Python extension, select a Python 3 interpreter and open the built-in terminal. Then run \texttt{pwd}, \texttt{ls} and \texttt{python3 stats.py data/ratings.csv}.
 
 As you circulate, look for a single file opened instead of the folder, a Windows window that isn't connected to WSL, and a missing extension. Anyone without a working \texttt{stats.py} from last week needs the Week 1 version from the instructor.}
 \end{frame}
@@ -194,18 +194,20 @@ VS Code keeps its own choice of interpreter. Open \texttt{Python: Select Interpr
 
 If activating gives \texttt{No such file or directory}, either you're in a different folder or the first command never ran. \texttt{pwd} and \texttt{ls -a} will tell you which.
 
-Say your prompt doesn't start with \texttt{(.venv)}. What do you type before anything else? Time to build your own.}
+Say your prompt doesn't start with \texttt{(.venv)}. What do you type before anything else? Time to build your own.
+
+Open the Demonstration on the web page. Press the buttons in order, then run \texttt{python3 -c "import pandas"} before and after you activate the environment. The terminal shows which Python answers.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Create and activate \texttt{.venv}
   \item Install pandas, freeze requirements
   \item Select the \texttt{.venv} interpreter
 \end{itemize}
 \note{Minutes 29 to 41.
-Over to Part 3 of the worksheet. Create the environment, activate it, install pandas, write \texttt{requirements.txt} and read it with \texttt{cat}. Compare \texttt{which python3} before and after \texttt{deactivate}, then activate again and select the interpreter in VS Code.
+Over to Part 3 on the web page. Create the environment, activate it, install pandas, write \texttt{requirements.txt} and read it with \texttt{cat}. Compare \texttt{which python3} before and after \texttt{deactivate}, then activate again and select the interpreter in VS Code.
 
 As you circulate, look for a prompt without \texttt{(.venv)}, an environment created in the home folder, a missing \texttt{python3-venv} package on Ubuntu, and a slow network during the install. If someone's download stalls, pair them with a neighbor and let it keep going.}
 \end{frame}
@@ -310,13 +312,13 @@ If you see \texttt{IndexError: list index out of range}, you left out the file n
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Copy cells into functions
   \item Add \texttt{main} and the entry point
   \item Run with the file name
 \end{itemize}
 \note{Minutes 52 to 65.
-Open the worksheet to Part 5. Before changing anything, save a copy of the old program with \texttt{cp stats.py stats\_week1.py}. Then rewrite \texttt{stats.py} with the four functions, \texttt{main} and the entry point. Save it, and run it with the file name.
+On the web page, scroll to Part 5. Before changing anything, save a copy of the old program with \texttt{cp stats.py stats\_week1.py}. Then rewrite \texttt{stats.py} with the four functions, \texttt{main} and the entry point. Save it, and run it with the file name.
 
 As you circulate, look for unsaved files, single underscores around \texttt{name}, a \texttt{return} replaced by \texttt{print}, a file name typed into the code, and an inactive environment. Ask each student what \texttt{sys.argv[1]} holds for the command on the screen. Early finishers can run \texttt{head -n 3 data/ratings.csv} and compare the header with the second printed line.}
 \end{frame}
@@ -372,13 +374,13 @@ Why test on three typed numbers when you have the real file? You already know th
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 6
+  \item Web page Part 6
   \item Write \texttt{try\_import.py}
   \item Try missing and wrong arguments
   \item Rebuild from the packing list
 \end{itemize}
 \note{Minutes 69 to 84.
-Part 6 of the worksheet is the lab. Write and run \texttt{try\_import.py}. Run \texttt{stats.py} with no argument and then with a wrong file name, and read the last line of each error. Run the program in a new terminal before and after activation, and answer the written questions. The stretch item builds a second environment from \texttt{requirements.txt}.
+Part 6 on the web page is the lab. Write and run \texttt{try\_import.py}. Run \texttt{stats.py} with no argument and then with a wrong file name, and read the last line of each error. Run the program in a new terminal before and after activation, and answer the written questions. The stretch item builds a second environment from \texttt{requirements.txt}.
 
 As you circulate, ask students to predict the last line of each error before they run it. Anyone behind should finish the Part 5 rewrite first, since that's the project work. Warn the room at minute 80.}
 \end{frame}

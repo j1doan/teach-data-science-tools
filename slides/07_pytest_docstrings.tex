@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Welcome back to Data Science Tools and Skills. Today we're on tests and docstrings. A test tries one of your functions on an input where you already know the answer. A docstring tells a reader what that function does. With both in place, you can change code later and still trust what comes out.
 
-By the time we're done today, your \texttt{movie-stats} folder will have a test file that runs with one command. The sign-in code is up on the screen if you'd like to scan it while people settle in, and it's totally optional. A few announcements first, then we'll jump into an example.}
+By the time we're done today, your \texttt{movie-stats} folder will have a test file that runs with one command. The sign-in code is up on the screen if you'd like to scan it while people settle in, and it's totally optional. A few announcements first, then we'll jump into an example. Open the web folder, double-click \texttt{w04-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -150,13 +150,13 @@ Once both pass, run it again. You can repeat tests as often as you like, and the
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Install pytest once
   \item Type two tests
   \item Run \texttt{python -m pytest}
 \end{itemize}
 \note{Minutes 12 to 24.
-Open your worksheet to Part 1. Move into \texttt{movie-stats}, activate the environment, install pytest, update \texttt{requirements.txt}, make the \texttt{tests} folder, then type the test file and run it. Do the typing yourself. Once your own run shows two passing tests, go help a neighbor.
+On the web page, scroll to Part 1. Move into \texttt{movie-stats}, activate the environment, install pytest, update \texttt{requirements.txt}, make the \texttt{tests} folder, then type the test file and run it. Do the typing yourself. Once your own run shows two passing tests, go help a neighbor.
 
 While you circulate, watch for a prompt missing \texttt{(.venv)}, a file saved outside the \texttt{tests} folder, an unsaved file, and a function name without \texttt{test\_}. Anyone whose \texttt{stats.py} lacks \texttt{row\_count} or \texttt{mean\_rating} needs those functions from the earlier project part before minute 20. Ask students who finish why the expected mean is \texttt{4.0}.}
 \end{frame}
@@ -209,7 +209,9 @@ It's tempting to keep editing the expected value until the run passes, without c
 
 Also, fix one thing at a time and rerun after each change, so you know which edit made the difference.
 
-A passing test shows one input gave the right answer. It says nothing about inputs you never tried. So how do we choose those?}
+A passing test shows one input gave the right answer. It says nothing about inputs you never tried. So how do we choose those?
+
+Open the Demonstration on the web page. Pick each version of \texttt{mean\_rating} in turn and press the pytest button. Read which tests fail and why.}
 \end{frame}
 
 \begin{frame}{Edge Cases}
@@ -234,7 +236,7 @@ Zero rows is weirder. How many rows does an empty table have? \texttt{0} is a pe
 
 You can build both inputs from the table you've already got. The \texttt{head} method keeps rows from the top. So \texttt{RATINGS.head(1)} is a table with one row, and \texttt{RATINGS.head(0)} is a table with the column names and no rows.
 
-What should your program tell someone who hands it a file with no ratings? Pick one: print a number, print nothing, or stop with a message. Hold on to your choice. You're about to see what your current function does, and it might surprise you.}
+What should your program tell someone who hands it a file with no ratings? Pick one. Print a number, print nothing, or stop with a message. Hold on to your choice. You're about to see what your current function does, and it might surprise you.}
 \end{frame}
 
 \begin{frame}{Edge Cases}
@@ -293,13 +295,13 @@ Why no \texttt{assert} in this test? A call that raises doesn't give back a valu
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Add a one-row test
   \item Watch the empty test fail
   \item Add the \texttt{ValueError}
 \end{itemize}
 \note{Minutes 36 to 47.
-This is Part 2 of the worksheet, and do it in order. Add \texttt{import pytest}, write the one-row test and the empty test, run them, and copy down the failing line. Only then add the two lines to \texttt{mean\_rating}, save, and run again.
+This is Part 2 on the web page, and do it in order. Add \texttt{import pytest}, write the one-row test and the empty test, run them, and copy down the failing line. Only then add the two lines to \texttt{mean\_rating}, save, and run again.
 
 While circulating, look for \texttt{ValueError} lines added before the failing run, lines placed after \texttt{return} where they never execute, wrong indentation, and an unsaved \texttt{stats.py}. Ask each student whether the failure came from the test or from the function, and why that failure was expected.}
 \end{frame}
@@ -368,13 +370,13 @@ What would you call a function that returns the highest rating in a table? Tell 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Write one docstring
   \item Read it with \texttt{help}
   \item Rename unclear names
 \end{itemize}
 \note{Minutes 57 to 69.
-Flip to Part 4 of the worksheet. Write the docstring for \texttt{mean\_rating}, or finish it if you already have one. Run the \texttt{help} command from the worksheet and read what comes back. If a viewer stays open, press \texttt{q}. After that, do the renaming questions on paper and run your tests once more.
+Scroll to Part 4 on the web page. Write the docstring for \texttt{mean\_rating}, or finish it if you already have one. Run the \texttt{help} command from the web page and read what comes back. If a viewer stays open, press \texttt{q}. After that, do the renaming questions on paper and run your tests once more.
 
 While circulating, look for a docstring above the \texttt{def} line, missing closing quotes, and a docstring that leaves out the \texttt{ValueError}. Ask a neighbor to read the docstring and predict the result for one row and for zero rows. Early finishers can write docstrings for \texttt{row\_count} and \texttt{column\_names}, which are due on Thursday.}
 \end{frame}
@@ -424,13 +426,13 @@ Say a report shows a failed test named \texttt{test\_one\_value}. What input wou
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 6
+  \item Web page Part 6
   \item Read the example report
   \item Add the \texttt{README.md} command
   \item Commit and push
 \end{itemize}
 \note{Minutes 75 to 87.
-Last worksheet block is Part 6. Answer the questions about the example report, add the line \texttt{python -m pytest} to \texttt{README.md} under a sentence about tests, and run the tests. Read \texttt{git status} and \texttt{git diff}, then run \texttt{git add .}, \texttt{git commit -m "Add tests and docstring"} and \texttt{git push}.
+Last web page block is Part 6. Answer the questions about the example report, add the line \texttt{python -m pytest} to \texttt{README.md} under a sentence about tests, and run the tests. Read \texttt{git status} and \texttt{git diff}, then run \texttt{git add .}, \texttt{git commit -m "Add tests and docstring"} and \texttt{git push}.
 
 While circulating, confirm that \texttt{tests/test\_stats.py} and \texttt{requirements.txt} are listed before the commit, and that \texttt{data/} and \texttt{.venv/} are absent. A rejected push or a sign-in problem needs the GitHub steps from the earlier meeting. Warn the room at minute 83.}
 \end{frame}

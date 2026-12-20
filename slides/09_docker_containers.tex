@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Hey everyone, good to see you. Today is all about Docker Containers. Docker packs a program together with the setup it needs, so it can run the same way on another computer. By the time you leave, Docker will be on your laptop, you'll have run a test program in it, and you'll have started Python in it. Your project folder doesn't change today. Thursday is when your own program goes inside.
 
-If you'd like to sign in, scan the code on the screen. It's optional. Keep your laptop charged, since some downloads take a while, and keep it close, since the first work block starts right after the announcements.}
+If you'd like to sign in, scan the code on the screen. It's optional. Keep your laptop charged, since some downloads take a while, and keep it close, since the first work block starts right after the announcements. Open the web folder, double-click \texttt{w05-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -74,13 +74,13 @@ Two errors come up a lot. If Docker says it can't connect to the daemon, Docker 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Install and open Docker Desktop
   \item Run \texttt{docker -{}-version}
   \item Run \texttt{docker run hello-world}
 \end{itemize}
 \note{Minutes 6 to 16.
-Time to try it, starting at Part 1 on your sheet. Install Docker Desktop if you don't have it, open it, run \texttt{docker --version}, then \texttt{docker run hello-world}, and copy the lines it asks for onto the sheet.
+Time to try it, starting at Part 1 on the web page. Install Docker Desktop if you don't have it, open it, run \texttt{docker --version}, then \texttt{docker run hello-world}, and copy the lines it asks for onto the sheet.
 
 As you circulate, look first for laptops where the app got installed but never opened. On Windows, check that people are typing in the Ubuntu terminal and that integration is on. Downloads will probably crawl with the whole room installing at once, so pair a waiting student with a finished one. If a laptop can't run Docker, move it to the Codespaces fallback by minute 14.}
 \end{frame}
@@ -147,7 +147,9 @@ Try this one. A program in a container creates \texttt{notes.txt}. Then a second
 
 Nope. It starts from the image, and the image never changed.
 
-Hang on to this definition along with the one for an image, since the worksheet asks you to tell them apart in your own examples. So which images does your laptop have?}
+Hang on to this definition along with the one for an image, since the web page asks you to tell them apart in your own examples. So which images does your laptop have?
+
+Open the Demonstration on the web page. In the box called Recipe and meals, press \texttt{docker run python} twice, write \texttt{note.txt} in one container and check for it in the other.}
 \end{frame}
 
 \begin{frame}[fragile]{Image List}
@@ -178,7 +180,7 @@ None. Now, before you list your own images, guess what you'll see. If you finish
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item List your images
   \item Run \texttt{hello-world} again
   \item Sort recipes from meals
@@ -265,13 +267,13 @@ Three. Try it now.}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Start Python in a container
   \item Run \texttt{docker ps} elsewhere
   \item Exit and list again
 \end{itemize}
 \note{Minutes 45 to 55.
-Your turn, with Part 4 of the worksheet. Open two terminal windows. Start \texttt{docker run -it python} in one, run \texttt{docker ps} in the other, exit Python, then run \texttt{docker ps} and \texttt{docker ps -a}.
+Your turn, with Part 4 on the web page. Open two terminal windows. Start \texttt{docker run -it python} in one, run \texttt{docker ps} in the other, exit Python, then run \texttt{docker ps} and \texttt{docker ps -a}.
 
 As you circulate, look for \texttt{docker} commands typed at the Python prompt, a missing \texttt{-it}, and a second window that never got opened. The first download of the Python image can take several minutes on shared wireless. While it runs, ask the student to predict what each list will show. Have finished students explain the difference between the two lists to a neighbor.}
 \end{frame}
@@ -301,7 +303,7 @@ If the name's already taken, Docker reports a conflict. Remove the old one with 
 
 Which of these steps deletes the image?
 
-None of them. You don't need to type these three commands today. If you finish early and want to try them, they're in the worksheet's stretch section. Now, what about your files?}
+None of them. You don't need to type these three commands today. If you finish early and want to try them, they're in the web page's stretch section. Now, what about your files?}
 \end{frame}
 
 \begin{frame}{Folder Mounts}
@@ -351,22 +353,24 @@ Those quotation marks protect paths with spaces in them. A common mistake is run
 
 Pick that folder with care. A project folder or small practice folder makes sense. Your whole home folder is far more than any program in this course needs.
 
-You'll type a mount yourself on Thursday with your \texttt{data} folder. Today it stays a demo, though early finishers can try the worksheet's stretch item.
+You'll type a mount yourself on Thursday with your \texttt{data} folder. Today it stays a demo, though early finishers can try the web page's stretch item.
 
 While the container runs, where is \texttt{hello.txt} stored?
 
-On the laptop. So what does a container keep without a mount?}
+On the laptop. So what does a container keep without a mount?
+
+Back in the Demonstration, tick the box that shares the folder \texttt{work}, then repeat the write and the check.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Write a file inside
   \item Start a second container
   \item Look for the file
 \end{itemize}
 \note{Minutes 63 to 71.
-Part 5 of the worksheet lets you find out. In one Python container, write a small file and check that it exists. Exit, start a new container from the same image, and check again. Write down your prediction before that second check, and stop before running it, so the checkpoint can follow.
+Part 5 on the web page lets you find out. In one Python container, write a small file and check that it exists. Exit, start a new container from the same image, and check again. Write down your prediction before that second check, and stop before running it, so the checkpoint can follow.
 
 As you circulate, make sure each student really exited and ran \texttt{docker run -it python} a second time. Look for typos in the \texttt{open} line, which Python reports on the last line of its message. Ask which thing in the recipe picture got the new file. Early finishers can try the mount stretch item at the end of the sheet.}
 \end{frame}
@@ -385,13 +389,13 @@ If you're seeing \texttt{True}, you most likely never left the first container. 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Run the Python image
   \item Try your own Python
   \item Explain the commands aloud
 \end{itemize}
 \note{Minutes 75 to 87.
-Last work block, Part 7 of the worksheet. Start the official Python image again from memory, run the short function from the sheet inside it, compare its version with your laptop's, then explain the commands to a partner.
+Last work block, Part 7 on the web page. Start the official Python image again from memory, run the short function from the sheet inside it, compare its version with your laptop's, then explain the commands to a partner.
 
 While walking around, ask students to start the container without flipping back to earlier pages. Watch the indented function lines at the Python prompt, where an empty line ends the definition. Anyone who still doesn't have a working Docker should do this part beside a partner and record the error message for follow-up. Warn the room at minute 84.}
 \end{frame}

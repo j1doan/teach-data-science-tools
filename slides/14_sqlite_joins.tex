@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Hi everyone, welcome back to Data Science Tools and Skills. Take a breath and get comfortable. Today it's all about SQLite joins, which is how you combine two tables in one query. On Tuesday you counted and filtered a single table. Today those same skills reach across two, and by the end of the meeting your project should answer all ten questions.
 
-If you'd like to sign in, scan the code on the screen while people settle. It's optional. Have your laptop ready with your \texttt{movie-stats} folder, since the second half of the meeting happens there. We've got a few announcements first, and then we'll get going.}
+If you'd like to sign in, scan the code on the screen while people settle. It's optional. Have your laptop ready with your \texttt{movie-stats} folder, since the second half of the meeting happens there. We've got a few announcements first, and then we'll get going. Open the web folder, double-click \texttt{w07-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -20,13 +20,13 @@ If you'd like to sign in, scan the code on the screen while people settle. It's 
 
 \begin{frame}{Warm Up}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Three queries on paper
   \item Laptop closed
   \item Ungraded
 \end{itemize}
 \note{Minutes 1 to 10.
-We'll start with a warm-up, so close your laptop for this one. Grab the worksheet and work on your own through Part 1. There are three queries to write on paper, using \texttt{WHERE} and \texttt{GROUP BY} from Tuesday. Nobody collects it and nobody grades it. It's just so you can see what stuck before we add anything new. You've got about six minutes to write, and then we'll go over the answers.
+We'll start with a warm-up, so close your laptop for this one. Look at the projector, where Part 1 of the web page is showing, and work on your own through it. There are three queries to write on paper, using \texttt{WHERE} and \texttt{GROUP BY} from Tuesday. Nobody collects it and nobody grades it. It's just so you can see what stuck before we add anything new. You've got about six minutes to write, and then we'll go over the answers.
 
 While circulating, look for a double equals sign, a missing \texttt{GROUP BY} line, and \texttt{movieId} in place of \texttt{movie\_id}. At minute 7, take answers aloud and write them on the board. For question 1, the query counts rows with a rating of 5.0. For question 2, it groups by \texttt{rating}. For question 3, \texttt{WHERE} comes before \texttt{GROUP BY user\_id}.}
 \end{frame}
@@ -152,7 +152,9 @@ On the practice rows you get three rows, A with 5.0, B with 3.0 and A with 4.0. 
 
 The other likely slip is when you leave out the \texttt{ON} line. Then SQLite pairs every rating with every movie. On the practice rows that's six rows instead of three. On the full tables it's a huge number of pairs, and the terminal just keeps printing. Press Ctrl-C and add the line.
 
-Which word in the query names the second table? The one right after \texttt{INNER JOIN}. Before you see the result as a picture, guess how many rows it'll show. Count the rating rows on the practice table, write your guess in the worksheet margin, and give the person beside you a reason for your number.}
+Which word in the query names the second table? The one right after \texttt{INNER JOIN}. Before you see the result as a picture, guess how many rows it'll show. Count the rating rows on the practice table, write your guess on scrap paper, and give the person beside you a reason for your number.
+
+Open the Demonstration on the web page. Switch between no join, \texttt{INNER JOIN} and \texttt{LEFT JOIN} and see which rows appear and which disappear.}
 \end{frame}
 
 \begin{frame}{Inner Join}
@@ -225,13 +227,13 @@ Your turn is coming. Do question 8 in the practice block and save 9 and 10 for t
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Match rows on paper
   \item Save query 8
   \item Run and read
 \end{itemize}
 \note{Minutes 32 to 42.
-Time to try it, with Part 2 of the worksheet. Start on paper by matching the practice rows. After that, add question 8 and its comment line to \texttt{sql/queries.sql}, under question 7. Make sure your virtual environment is active, and run \texttt{python run\_sql.py sql/queries.sql}.
+Time to try it, with Part 2 on the web page. Start on paper by matching the practice rows. After that, add question 8 and its comment line to \texttt{sql/queries.sql}, under question 7. Make sure your virtual environment is active, and run \texttt{python run\_sql.py sql/queries.sql}.
 
 While circulating, look for a missing \texttt{ON} line, a column name without its table prefix, and a semicolon placed after the \texttt{ON} line while a \texttt{WHERE} line still follows. If the terminal prints without stopping, have the student press Ctrl-C and check \texttt{ON}. A student without \texttt{movies.db} should run \texttt{python load\_db.py}.}
 \end{frame}
@@ -303,13 +305,13 @@ You're about to run the script and change it yourself. Change one thing at a tim
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Run \texttt{read\_sql.py}
   \item Change the query
   \item Print the result
 \end{itemize}
 \note{Minutes 50 to 57.
-Go ahead and flip to Part 4 of the worksheet. Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, and compare what you get with your answer to question 5. After that, swap the join from question 9 in as the query string, run it again, and note the column names. When you're done, put the original string back.
+Go ahead and Scroll to Part 4 on the web page. Copy \texttt{read\_sql.py} into \texttt{movie-stats}, run it, and compare what you get with your answer to question 5. After that, swap the join from question 9 in as the query string, run it again, and note the column names. When you're done, put the original string back.
 
 While circulating, look for a query pasted without quotation marks, a Comedy test that closes the Python string early, and an inactive virtual environment. A long query can be written between triple quotes. Ask each student to say what type of object \texttt{read\_sql} returns.}
 \end{frame}
@@ -332,13 +334,13 @@ Most often, what goes wrong is a \texttt{SyntaxError} after editing the query st
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 6
+  \item Web page Part 6
   \item Finish ten queries
   \item Check number order
   \item Stretch item \texttt{LEFT JOIN}
 \end{itemize}
 \note{Minutes 60 to 76.
-Lab time, and you'll want Part 6 of the worksheet. Add questions 9 and 10 to \texttt{sql/queries.sql}, finish any query from Tuesday that's still missing, and run the whole file. All ten should print without an error. Done early? The \texttt{LEFT JOIN} on the worksheet is a stretch item, and it also lists films with no ratings.
+Lab time, and you'll want Part 6 on the web page. Add questions 9 and 10 to \texttt{sql/queries.sql}, finish any query from Tuesday that's still missing, and run the whole file. All ten should print without an error. Done early? The \texttt{LEFT JOIN} on the web page is a stretch item, and it also lists films with no ratings.
 
 While circulating, ask for the number of expected rows before each run. Look for \texttt{GROUP BY} written above the \texttt{ON} line, a missing \texttt{AS n} or \texttt{AS mean}, and questions out of number order. Anyone behind should finish questions 8 and 9 before anything else. Give a time reminder at minute 72.}
 \end{frame}
@@ -354,9 +356,9 @@ git push
 \end{lstlisting}
 
 \bigskip
-Worksheet Part 7
+Web page Part 7
 \note{Minutes 76 to 85.
-Now let's get your work saved and pushed, using Part 7 of the worksheet. Finish your \texttt{README.md} with the command for each part of the project, including the first three lines on the screen. Run \texttt{python -m pytest}. After that, read \texttt{git status}, run the bottom three lines on the screen, and make sure the push finished.
+Now let's get your work saved and pushed, using Part 7 on the web page. Finish your \texttt{README.md} with the command for each part of the project, including the first three lines on the screen. Run \texttt{python -m pytest}. After that, read \texttt{git status}, run the bottom three lines on the screen, and make sure the push finished.
 
 While circulating, check that \texttt{movies.db} and \texttt{data/} are absent from the status list. If \texttt{movies.db} appears, add the line \texttt{movies.db} to \texttt{.gitignore} and save before adding. Check that the three supplied scripts and both files in \texttt{sql} are listed. A rejected push usually means the GitHub copy has a change that the laptop lacks, so help that student with \texttt{git pull} first.}
 \end{frame}

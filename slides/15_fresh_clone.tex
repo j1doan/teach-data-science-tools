@@ -9,7 +9,7 @@
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
-Hey everyone, good afternoon and welcome in. Today's all about the fresh clone. In plain words, you'll download a classmate's project into a new folder and see whether it actually runs, the way a stranger would try it. If you'd like to sign in, there's a QR code on the screen you can scan. It's totally optional. A few announcements first, and then we'll dive in.}
+Hey everyone, good afternoon and welcome in. Today's all about the fresh clone. In plain words, you'll download a classmate's project into a new folder and see whether it actually runs, the way a stranger would try it. If you'd like to sign in, there's a QR code on the screen you can scan. It's totally optional. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w08-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -86,13 +86,13 @@ Your partner also needs to be signed in to GitHub from the terminal, the way you
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Exchange GitHub user names
   \item Invite and accept
   \item Send the repository address
 \end{itemize}
 \note{Minutes 6 to 12.
-Grab your worksheet and turn to Part 1. Write down your partner's user name, invite that name to your repository, accept the invitation that comes to you, and copy your partner's repository address onto your sheet.
+Open the web page and scroll to Part 1. Write down your partner's user name, invite that name to your repository, accept the invitation that comes to you, and copy your partner's repository address onto your sheet.
 
 While circulating, check that pairs are formed. If the room has an odd count, make one group of three that works in a ring. Look for misspelled user names, invitations nobody accepted, and students signed in to the wrong account. Anyone who never pushed their work should run \texttt{git push} now from \texttt{movie-stats}. Settle every access problem before minute 23.}
 \end{frame}
@@ -166,7 +166,9 @@ The owner stays close and stays quiet. When you're completely stuck, write the e
 
 Don't edit your partner's files, and don't run \texttt{git add}, \texttt{git commit} or \texttt{git push} in the clone. The owner makes every fix on Thursday.
 
-Which helps the owner more, a silent workaround or a written note?}
+Which helps the owner more, a silent workaround or a written note?
+
+Open the Demonstration on the web page. Untick items of the pretend README and see where the simulated teammate stops.}
 \end{frame}
 
 \begin{frame}{Breakage List}
@@ -218,13 +220,13 @@ Say the missing package gets added, and the next run says it can't find \texttt{
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Open a new terminal
   \item Clone and read README
   \item Copy \texttt{data} separately
 \end{itemize}
 \note{Minutes 23 to 33.
-Over to Part 2 of the worksheet. Open a new terminal, run the five commands, and read the whole README once before you run anything in it. Then copy your own data folder into the clone with \texttt{cp -r \textasciitilde/movie-stats/data .} and don't drop the dot at the end. The \texttt{-r} option copies a folder along with its contents. If the README doesn't say where the data goes, record that as a breakage first.
+Over to Part 2 on the web page. Open a new terminal, run the five commands, and read the whole README once before you run anything in it. Then copy your own data folder into the clone with \texttt{cp -r \textasciitilde/movie-stats/data .} and don't drop the dot at the end. The \texttt{-r} option copies a folder along with its contents. If the README doesn't say where the data goes, record that as a breakage first.
 
 While circulating, check that each terminal is inside the partner's clone and that no prompt shows an old virtual environment. Look for failed sign-ins, a missing invitation and a \texttt{cp} command run from the wrong folder. Ask owners to stay quiet unless they're asked for one missing line.}
 \end{frame}
@@ -266,13 +268,13 @@ Why should the new virtual environment live inside the clone? Because then it ho
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Follow README setup steps
   \item Run the main program
   \item Record every breakage
 \end{itemize}
 \note{Minutes 38 to 52.
-Your turn with Part 4 of the worksheet. Follow the README's setup lines, then the command that runs \texttt{stats.py}. Compare what prints with the slide you just saw. Put each breakage in the table with all four fields before you try anything else.
+Your turn with Part 4 on the web page. Follow the README's setup lines, then the command that runs \texttt{stats.py}. Compare what prints with the slide you just saw. Put each breakage in the table with all four fields before you try anything else.
 
 While circulating, read a few entries, and where a student wrote a summary, ask for the exact last line. Look for an owner who takes over the keyboard, a partner who quietly fixes a file, and a prompt without \texttt{(.venv)} after activation. Even if a project runs cleanly, its steps still need to be marked as working.}
 \end{frame}
@@ -302,13 +304,13 @@ Which of these steps depends on a file Git leaves out? Both the image run and th
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Run the tests
   \item Build and run image
   \item Load and query database
 \end{itemize}
 \note{Minutes 54 to 70.
-Flip to Part 5 of the worksheet. Run the tests, then the two Docker commands, then the two database commands, each one only the way the README writes it. Record how every step went, whether it works, breaks, is missing from the README or can't be checked on your laptop.
+Scroll to Part 5 on the web page. Run the tests, then the two Docker commands, then the two database commands, each one only the way the README writes it. Record how every step went, whether it works, breaks, is missing from the README or can't be checked on your laptop.
 
 While circulating, check that commands run inside the clone with the new environment active. Look for \texttt{No module named pytest}, a Docker program that was never started, and \texttt{run\_sql.py} run before \texttt{load\_db.py}. A long image build is expected on a slow network, so students can keep going with the database steps in a second terminal. They need to activate the environment there too.}
 \end{frame}
@@ -351,13 +353,13 @@ Which kind did you run into today, and which command revealed it? Take a few sec
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Walk through the list
   \item Copy entries into \texttt{NOTES.md}
   \item Plan the first fix
 \end{itemize}
 \note{Minutes 75 to 85.
-Time for Part 7 of the worksheet. Give your table to the owner and go through each entry, showing the message on your screen if it's still there. Then switch hats. As the owner, copy your own list into \texttt{NOTES.md} in your \texttt{movie-stats} folder, under a heading named Breakages, and mark which entry you'll fix first. Save the file.
+Time for Part 7 on the web page. Give your table to the owner and go through each entry, showing the message on your screen if it's still there. Then switch hats. As the owner, copy your own list into \texttt{NOTES.md} in your \texttt{movie-stats} folder, under a heading named Breakages, and mark which entry you'll fix first. Save the file.
 
 While circulating, check that the list reaches the owner in writing. A photo of the sheet makes a good backup. Steer the talk toward commands and messages. If a pair has an empty list, have them compare the README with the project requirements.}
 \end{frame}
@@ -402,7 +404,7 @@ Think back to that team project you couldn't get running, where the author never
 
 Answer this one in your head before you pack up. Your program runs on your laptop but fails in a fresh clone with a missing module. Which file do you check first? It's \texttt{requirements.txt}, and then the setup lines in the README.
 
-On Thursday you'll fix the entries in your own folder, run \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}, and your partner checks the result with another fresh clone. Bring the same laptop, your list and your worksheet. Tonight, leave your \texttt{movie-stats} folder as it is, or start fixing if you have time, and push nothing you haven't read in \texttt{git diff}.
+On Thursday you'll fix the entries in your own folder, run \texttt{git add .}, \texttt{git commit -m} and \texttt{git push}, and your partner checks the result with another fresh clone. Bring the same laptop, your list and the web folder. Tonight, leave your \texttt{movie-stats} folder as it is, or start fixing if you have time, and push nothing you haven't read in \texttt{git diff}.
 
 Before you close the laptop, make sure the list you copied into your notes file is saved. If an entry's unclear, ask your partner now, while both screens are still open. Thanks, and see you Thursday.}
 \end{frame}

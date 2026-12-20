@@ -11,9 +11,9 @@
 \note{Minutes 0 to 1.
 Hey everyone, good afternoon, and welcome back. Today's all about debugging and notebooks. You'll learn to read that error report Python throws at you, to pause a program and peek at its values, and to build a notebook that runs from top to bottom. All of that saves you time when something breaks, and something always does.
 
-A few of today's steps take longer than what you've done so far, so don't rush. None of it is graded. Every part on the worksheet has a number, so you can always tell where we are. Keep your questions short, and if a step stops working, just put your hand up.
+A few of today's steps take longer than what you've done so far, so don't rush. None of it is graded. Every part on the web page has a number, so you can always tell where we are. Keep your questions short, and if a step stops working, just put your hand up.
 
-Want to sign in? Scan the code on the screen while everybody gets settled. It's totally optional. Then we've got a few announcements.}
+Want to sign in? Scan the code on the screen while everybody gets settled. It's totally optional. Then we've got a few announcements. Open the web folder, double-click \texttt{w02-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -22,13 +22,13 @@ Want to sign in? Scan the code on the screen while everybody gets settled. It's 
 
 \begin{frame}{Warm Up}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Three questions, ungraded
   \item Answer alone, laptop closed
   \item Compare with a neighbor
 \end{itemize}
 \note{Minutes 1 to 10.
-Hand out the worksheet and have everyone shut their laptops. We're warming up with the three questions in Part 1, and you answer them on your own first. They're about the commands that create and activate the virtual environment, the requirements file, and what happens when you import \texttt{stats.py}. We don't collect or score any of it.
+Show Part 1 of the web page on the projector and have everyone shut their laptops. Students answer in their heads or on scrap paper. We're warming up with the three questions in Part 1, and you answer them on your own first. They're about the commands that create and activate the virtual environment, the requirements file, and what happens when you import \texttt{stats.py}. We don't collect or score any of it.
 
 Give it about six minutes, then let neighbors compare. After that, read each answer out loud and take one question from the room on each one.
 
@@ -81,7 +81,9 @@ See where it says \texttt{most recent call last}? That's telling you the order. 
 
 Hang on to this report, because we'll keep coming back to it.
 
-So, which function was running when the program stopped? Check the lowest pair. It's \texttt{mean}. Now, what order should you read one of these in?}
+So, which function was running when the program stopped? Check the lowest pair. It's \texttt{mean}. Now, what order should you read one of these in?
+
+Open the Demonstration on the web page. The first box is a traceback. Click the headline, then the line that divides, then the line that started everything, and read the feedback each time.}
 \end{frame}
 
 \begin{frame}{Tracebacks}
@@ -141,13 +143,13 @@ Quick one for the room. With an empty list, what should \texttt{mean} do? There 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Run \texttt{mean.py}
   \item Add one labeled print
   \item Break \texttt{top\_movies.py} on purpose
 \end{itemize}
 \note{Minutes 18 to 25.
-Time for Part 2 of the worksheet. Type up \texttt{mean.py}, run it, mark the last line, add your labeled print, and then fix the call. Once that's done, save the supplied \texttt{top\_movies.py} into \texttt{movie-stats} and run it without a file name. That gets you a second traceback.
+Time for Part 2 on the web page. Type up \texttt{mean.py}, run it, mark the last line, add your labeled print, and then fix the call. Once that's done, save the supplied \texttt{top\_movies.py} into \texttt{movie-stats} and run it without a file name. That gets you a second traceback.
 
 While you circulate, ask each student to point at the headline first, and then at the line in their own file. Keep an eye out for an inactive environment. That gives \texttt{ModuleNotFoundError} for pandas, when what we're after is \texttt{IndexError}.}
 \end{frame}
@@ -202,7 +204,9 @@ Now you step. F10 is Step Over, which runs the whole current line and pauses on 
 
 While you're paused, read the Variables panel on the left. You can also hover your mouse over a name in the code. After each step, compare what you see with what you expected. The first mismatch marks the place. Writing the expected value on paper can help keep you honest.
 
-Watch out for two common errors. If it never pauses, your breakpoint is on a line that doesn't run, like a blank line or a comment. If pandas won't import, the selected interpreter isn't the one in \texttt{.venv}.}
+Watch out for two common errors. If it never pauses, your breakpoint is on a line that doesn't run, like a blank line or a comment. If pandas won't import, the selected interpreter isn't the one in \texttt{.venv}.
+
+Back in the Demonstration, find the stepper box. Press Step and watch the variables panel until the error appears.}
 \end{frame}
 
 \begin{frame}{Debugger}
@@ -234,13 +238,13 @@ Before you step over a line, what should you do? Say what value you expect. With
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Debug \texttt{top\_movies.py}
   \item Step into, then over
   \item Record values at each pause
 \end{itemize}
 \note{Minutes 32 to 47.
-Over to Part 3 of the worksheet. Set your breakpoint on the last line and start debugging with \texttt{data/ratings.csv} as the argument. Step into \texttt{top\_movies}, step over the lines, and write down what \texttt{counts} and \texttt{ordered} hold. Stop once you can name the wrong value. Leave the line as it is for now.
+Over to Part 3 on the web page. Set your breakpoint on the last line and start debugging with \texttt{data/ratings.csv} as the argument. Step into \texttt{top\_movies}, step over the lines, and write down what \texttt{counts} and \texttt{ordered} hold. Stop once you can name the wrong value. Leave the line as it is for now.
 
 While you circulate, look for a debug run started without the file name, an interpreter outside \texttt{.venv}, and Step Over used where Step Into was meant. If someone asks you about the bug, answer with a question about the value on their screen, so the pair does the finding.}
 \end{frame}
@@ -260,13 +264,13 @@ The most common problem is a run that ends right away with \texttt{IndexError}. 
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Fix the faulty line
   \item Run again and compare
   \item Write \texttt{NOTES.md}
 \end{itemize}
 \note{Minutes 51 to 55.
-Now you get to fix it, in Part 5 of the worksheet. Change the faulty line, save, and run \texttt{python3 top\_movies.py data/ratings.csv}. Check that the counts now go from large to small. Then write three things in \texttt{NOTES.md}, which are the line number of the bug, the wrong value the debugger showed you, and the corrected line.
+Now you get to fix it, in Part 5 on the web page. Change the faulty line, save, and run \texttt{python3 top\_movies.py data/ratings.csv}. Check that the counts now go from large to small. Then write three things in \texttt{NOTES.md}, which are the line number of the bug, the wrong value the debugger showed you, and the corrected line.
 
 While you circulate, look for unsaved files, and for notes that just say ``fixed it''. Ask each pair for the line number and the wrong value.}
 \end{frame}
@@ -327,13 +331,13 @@ In a longer program, which lines would you delete first? The ones that run after
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 6
+  \item Web page Part 6
   \item Shrink \texttt{report.py}
   \item Keep the same error
   \item Draft the three items
 \end{itemize}
 \note{Minutes 59 to 65.
-Grab Part 6 of the worksheet. Type up \texttt{report.py}, run it, and shrink it to the shortest program that gives the same last line. Then draft a post with the three items, swap drafts with your neighbor, and after that fix the original.
+Open Part 6 on the web page. Type up \texttt{report.py}, run it, and shrink it to the shortest program that gives the same last line. Then draft a post with the three items, swap drafts with your neighbor, and after that fix the original.
 
 While you circulate, check that the shortened program still runs on its own, imports and all, and that its last line still reads \texttt{KeyError: 'Rating'}. Before a pair moves on to fixing the program, ask whoever's reading each draft to name one missing fact.}
 \end{frame}
@@ -396,13 +400,13 @@ Two likely errors. \texttt{ModuleNotFoundError} for pandas means wrong kernel. \
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Build \texttt{explore.ipynb}
   \item Debug one cell
   \item Restart, Run All, export
 \end{itemize}
 \note{Minutes 70 to 83.
-Part 7 of the worksheet is where you put it together. Create the notebook with the three cells, select the \texttt{.venv} kernel, and freeze the requirements again. Set a breakpoint in the third cell and debug it. Then choose Restart and Run All, and export a PDF.
+Part 7 on the web page is where you put it together. Create the notebook with the three cells, select the \texttt{.venv} kernel, and freeze the requirements again. Set a breakpoint in the third cell and debug it. Then choose Restart and Run All, and export a PDF.
 
 While you circulate, look for the wrong kernel, a notebook saved outside \texttt{movie-stats}, and an export that fails. If someone's PDF export fails, send them down the HTML route, and help them finish the notebook run before anyone worries about file format.}
 \end{frame}

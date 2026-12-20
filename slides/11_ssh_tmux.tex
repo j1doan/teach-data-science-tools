@@ -13,7 +13,7 @@ Hey everyone, welcome to Data Science Tools and Skills. Today it's SSH and tmux,
 
 Good news first. The terminal commands you already know, like \texttt{pwd}, \texttt{ls} and \texttt{cd}, still work on the other side. What's new is how to get there, how to move files there, and how to stay there.
 
-If you'd like to sign in, the code's on the screen. It's optional. Announcements come first.}
+If you'd like to sign in, the code's on the screen. It's optional. Announcements come first. Open the web folder, double-click \texttt{w06-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -75,7 +75,7 @@ Two more terms and we've got today's vocabulary. A cluster is a group of compute
 
 Trace the picture left to right. There's your laptop, then a DSMLP machine that accepts your login, then other computers in the cluster that do the heavier work. Today we stay in the middle box. On Thursday you'll ask DSMLP for a container, which runs on the cluster side. You met containers last week, as running copies of an image.
 
-To reach that middle box you need your account name and the name of the login machine. The machine name goes up on the board. Slides and worksheet just call it \texttt{HOST}, and the real name is marked unconfirmed until it's been checked. Your account name shows up as \texttt{USERNAME}. Swap in the real values every time, and copy them onto your worksheet now.
+To reach that middle box you need your account name and the name of the login machine. The machine name goes up on the board. Slides and web page just call it \texttt{HOST}, and the real name is marked unconfirmed until it's been checked. Your account name shows up as \texttt{USERNAME}. Swap in the real values every time, and copy them on the web page now.
 
 If you're enrolled, you get DSMLP access through the course setup. If your login gets refused today, you can still follow every step beside a neighbor.
 
@@ -132,13 +132,13 @@ So after \texttt{exit}, which computer answers your next \texttt{pwd}? The lapto
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Log in with \texttt{ssh}
   \item Run \texttt{pwd} and \texttt{ls}
   \item Leave with \texttt{exit}
 \end{itemize}
 \note{Minutes 11 to 18.
-You'll find these steps in Part 1 of the worksheet. Run \texttt{pwd} on your laptop first. Then log in with \texttt{ssh}, run \texttt{pwd} and \texttt{ls} over on the remote machine, and leave with \texttt{exit}. Before the block ends, log in a second time and stay logged in.
+You'll find these steps in Part 1 on the web page. Run \texttt{pwd} on your laptop first. Then log in with \texttt{ssh}, run \texttt{pwd} and \texttt{ls} over on the remote machine, and leave with \texttt{exit}. Before the block ends, log in a second time and stay logged in.
 
 While you circulate, look for the placeholder words typed literally, anyone who thinks the invisible password means a frozen keyboard, and \texttt{yes} shortened to \texttt{y}. Ask each student to point at the prompt and name the computer. If someone's account is refused, pair them with a neighbor and note the name for follow-up.}
 \end{frame}
@@ -195,13 +195,13 @@ Your turn to clone.}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Push any laptop changes
   \item Clone on the remote machine
   \item List the cloned files
 \end{itemize}
 \note{Minutes 22 to 27.
-Time for Part 2 of the worksheet. On your laptop, check \texttt{git status} and push anything that's missing. Then log in, clone into the folder named \texttt{movie-stats}, change into it and list the files.
+Time for Part 2 on the web page. On your laptop, check \texttt{git status} and push anything that's missing. Then log in, clone into the folder named \texttt{movie-stats}, change into it and list the files.
 
 As you walk around, watch for a clone typed on the laptop instead of the remote machine, a missing folder name at the end of the command, and sign-in prompts. If several students are stuck at the sign-in, demonstrate it once for the whole room. Anyone without a GitHub repository can watch a neighbor and repeat the step later.}
 \end{frame}
@@ -264,13 +264,13 @@ Git over there ignores the copied \texttt{data} folder, since the same \texttt{.
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Send and fetch one file
   \item Copy \texttt{data} with \texttt{scp -r}
   \item Confirm with \texttt{ls}
 \end{itemize}
 \note{Minutes 35 to 45.
-Part 4 of the worksheet is where you move files yourself. Run every \texttt{scp} line on your laptop, from inside \texttt{movie-stats}. Then log in and use \texttt{ls movie-stats/data} to confirm the files arrived, and compare the names with your laptop folder.
+Part 4 on the web page is where you move files yourself. Run every \texttt{scp} line on your laptop, from inside \texttt{movie-stats}. Then log in and use \texttt{ls movie-stats/data} to confirm the files arrived, and compare the names with your laptop folder.
 
 While circulating, look for \texttt{scp} typed inside the SSH session, a missing colon, a missing \texttt{-r}, and a copy that produced \texttt{data/data} from a different destination path. Ask each student which side of the command is the source. Nobody needs to open the data files. A listing of the names is enough.}
 \end{frame}
@@ -319,7 +319,9 @@ When you're completely done with a session, type \texttt{exit} inside it. That e
 
 A few things can trip you up. A message about a duplicate session means \texttt{job} already exists, so attach to it. If it says there are no sessions, or it can't find yours, the session ended or you're on a different machine. If pressing d just types the letter d, your Control and b didn't register, so try again slowly.
 
-And if you forget what's running, \texttt{tmux ls} lists your sessions. Let's string it all together for a long job.}
+And if you forget what's running, \texttt{tmux ls} lists your sessions. Let's string it all together for a long job.
+
+Open the Demonstration on the web page. Run \texttt{sleep 600} before you use tmux, then press Close the laptop lid. Log in again, start a tmux session, run the job there and try the lid again.}
 \end{frame}
 
 \begin{frame}[fragile]{Tmux Sessions}
@@ -349,13 +351,13 @@ Which of those five steps protects the job from a closed lid? Let's practice on 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Create session \texttt{job}
   \item Detach and attach twice
   \item Disconnect and reconnect once
 \end{itemize}
 \note{Minutes 52 to 67.
-Flip to Part 5 of the worksheet. Log in, start the session, run \texttt{date} inside it, detach, list your sessions with \texttt{tmux ls}, and attach again. Then detach, type \texttt{exit} to leave the machine, log back in and attach one more time. Finish by typing \texttt{exit} inside the session to end it.
+Scroll to Part 5 on the web page. Log in, start the session, run \texttt{date} inside it, detach, list your sessions with \texttt{tmux ls}, and attach again. Then detach, type \texttt{exit} to leave the machine, log back in and attach one more time. Finish by typing \texttt{exit} inside the session to end it.
 
 While you circulate, check for the status bar, tmux started on the laptop by mistake, Control, b and d pressed all at once, and nested sessions. Ask each student whether their next \texttt{exit} will end a session or a connection.}
 \end{frame}
@@ -378,13 +380,13 @@ The failure you'll see most is \texttt{no sessions}. That happens when you type 
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Run \texttt{date; sleep 600; date}
   \item Detach, exit, close the lid
   \item Reconnect and read both times
 \end{itemize}
 \note{Minutes 70 to 87.
-Now for the real test, Part 7 of the worksheet. Inside your session \texttt{job}, run \texttt{date; sleep 600; date}, detach, type \texttt{exit}, and close your laptop lid for a minute. The written questions fill the wait. After ten minutes, open the lid, log in, attach and copy down both times.
+Now for the real test, Part 7 on the web page. Inside your session \texttt{job}, run \texttt{date; sleep 600; date}, detach, type \texttt{exit}, and close your laptop lid for a minute. The written questions fill the wait. After ten minutes, open the lid, log in, attach and copy down both times.
 
 Watch the clock, because every job has to start by minute 74. As you walk around, check that each job is inside tmux before the lid closes. A student who starts late can attach early, see the job still waiting, and finish the reading after the meeting.}
 \end{frame}

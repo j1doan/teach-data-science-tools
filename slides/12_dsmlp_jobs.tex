@@ -9,9 +9,9 @@
 \begin{titleframe}
 \titlepage
 \note{Minutes 0 to 1.
-Welcome back to Data Science Tools and Skills. Today's all about DSMLP jobs. You'll log in to a shared cluster at UC San Diego, start a container there and run your own program on it. You'll also start a long job that keeps going after you close your laptop. Then you'll bring its results home and push them to GitHub. All of it lands in your movie-stats project, the one that grows each week. Keep your laptop and worksheet handy, since you'll need both.
+Welcome back to Data Science Tools and Skills. Today's all about DSMLP jobs. You'll log in to a shared cluster at UC San Diego, start a container there and run your own program on it. You'll also start a long job that keeps going after you close your laptop. Then you'll bring its results home and push them to GitHub. All of it lands in your movie-stats project, the one that grows each week. Keep your laptop and web page handy, since you'll need both.
 
-If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going.}
+If you'd like to sign in, scan the code on the screen while everyone settles. It's optional. A few announcements come first, and then we'll get going. Open the web folder, double-click \texttt{w06-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -91,7 +91,7 @@ $ exit
 \bigskip
 Launch command from the board
 \note{Minutes 14 to 17.
-So how do you actually get a container? In this course, you use a launch script. The slide says \texttt{LAUNCH\_COMMAND}, but that's only a placeholder. The instructor writes the real command on the board, and you copy it onto your worksheet. Type that one, not the placeholder.
+So how do you actually get a container? In this course, you use a launch script. The slide says \texttt{LAUNCH\_COMMAND}, but that's only a placeholder. The instructor writes the real command on the board, and you copy it on the web page. Type that one, not the placeholder.
 
 Read the code box from the top. First you log in with \texttt{ssh}. Then you run the launch command on the login machine. You'll see some lines of progress text while the cluster finds a computer and starts the container. Wait until a new prompt appears. Typing while you wait doesn't speed anything up.
 
@@ -115,7 +115,7 @@ Option names from the board\footnote{Source: \citeurl{docker2026_resource_constr
 \note{Minutes 17 to 19.
 You can also tell the cluster how big a container you want. Two amounts matter today. A CPU core is a part of a processor that runs instructions. Memory is the working space that holds data while a program runs. Your pandas program reads the whole ratings file into memory before it computes anything.
 
-The launch command has options for the number of CPU cores and the amount of memory. The instructor puts those on the board with the command, and you copy them onto your worksheet.
+The launch command has options for the number of CPU cores and the amount of memory. The instructor puts those on the board with the command, and you copy them on the web page.
 
 The habit to build is asking for what the job needs. Everyone shares this cluster. If you reserve a core and leave it idle, another student can't use it. A small request is plenty for this course project. Your long job today spends almost all its time waiting, and the ratings file has 100836 rows, which is modest for a modern computer.
 
@@ -126,13 +126,13 @@ Which of the two amounts matters for loading a large file with pandas? It's memo
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Copy the launch command
   \item Launch and list \texttt{movie-stats}
   \item Type \texttt{exit} twice
 \end{itemize}
 \note{Minutes 19 to 28.
-Open your worksheet to Part 2. Copy the launch command and its options from the board. Then log in, launch and change into \texttt{movie-stats}. List the files and the \texttt{data} folder. Once you've seen them, leave the container, then leave the login machine.
+On the web page, scroll to Part 2. Copy the launch command and its options from the board. Then log in, launch and change into \texttt{movie-stats}. List the files and the \texttt{data} folder. Once you've seen them, leave the container, then leave the login machine.
 
 While circulating, look for the placeholder typed literally, a launch typed on the laptop, and several launches stacked on top of one another. Check that every container that was started has been left with \texttt{exit}. A student without the clone or the data copy from Tuesday should finish those steps now, beside a neighbor.}
 \end{frame}
@@ -162,13 +162,13 @@ Say the cluster printed a different row count from your laptop. What would you c
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 3
+  \item Web page Part 3
   \item Launch a container
   \item Run \texttt{stats.py} on \texttt{data}
   \item Compare with the laptop
 \end{itemize}
 \note{Minutes 31 to 37.
-Flip to Part 3 of the worksheet. Log in, launch, and run the program from inside \texttt{movie-stats}. Copy the three lines onto the worksheet and compare them with a run on your laptop. After that, leave the container and the login machine.
+Scroll to Part 3 on the web page. Log in, launch, and run the program from inside \texttt{movie-stats}. Copy the three lines onto the web page and compare them with a run on your laptop. After that, leave the container and the login machine.
 
 While circulating, look for a missing \texttt{data} folder, a program run on the login machine instead of the container, and a pandas import error. If pandas is missing for the whole room, stop and demonstrate the confirmed fix once. Check the row count on each screen.}
 \end{frame}
@@ -217,26 +217,26 @@ The output file has seven lines. What does that tell you? Either the job is stil
   \draw[arr] (b)--node[above]{\ttfamily pull} (c);
 \end{tikzpicture}
 \note{Minutes 42 to 44.
-It's part of your project, so it travels through Git. Follow the arrows from left to right, from laptop to GitHub to DSMLP. On the laptop, in VS Code, make a folder named \texttt{week6} inside \texttt{movie-stats}, and in it a file named \texttt{long\_job.py}. Type the program from your worksheet and save.
+It's part of your project, so it travels through Git. Follow the arrows from left to right, from laptop to GitHub to DSMLP. On the laptop, in VS Code, make a folder named \texttt{week6} inside \texttt{movie-stats}, and in it a file named \texttt{long\_job.py}. Type the program from the web page and save.
 
 Then, still on the laptop, run the routine you know. That's \texttt{git add .}, then \texttt{git commit -m} with the message \texttt{Add long job}, and finally \texttt{git push}.
 
 You already have a clone on DSMLP from Tuesday, so don't clone again. Log in, change into \texttt{movie-stats} and run \texttt{git pull}. That downloads the new commits from GitHub into the clone you've got. Do it on the login machine, before you launch a container.
 
-Here's what can trip you up. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push from the laptop never happened. Run \texttt{git status} on the laptop and finish the routine. If the pull asks you to sign in, repeat the sign-in step from the clone. If Python later reports an indentation error, compare the spaces at the start of each line with the worksheet, fix the file on the laptop, then push and pull again.
+Here's what can trip you up. If \texttt{git pull} says already up to date and \texttt{week6} is missing, the push from the laptop never happened. Run \texttt{git status} on the laptop and finish the routine. If the pull asks you to sign in, repeat the sign-in step from the clone. If Python later reports an indentation error, compare the spaces at the start of each line with the web page, fix the file on the laptop, then push and pull again.
 
 Why does the \texttt{data} folder come through the pull untouched? It's ignored, so Git leaves it alone. Now you get to do all of this.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Write \texttt{week6/long\_job.py}
   \item Add, commit and push
   \item Pull on DSMLP
 \end{itemize}
 \note{Minutes 44 to 50.
-Part 5 of the worksheet is up. On the laptop, create the folder and the file, type the six lines and save. Then add, commit and push. Log in to DSMLP, change into \texttt{movie-stats}, run \texttt{git pull} and confirm with \texttt{ls week6}.
+Part 5 on the web page is up. On the laptop, create the folder and the file, type the six lines and save. Then add, commit and push. Log in to DSMLP, change into \texttt{movie-stats}, run \texttt{git pull} and confirm with \texttt{ls week6}.
 
 While circulating, look for the file saved outside \texttt{week6}, an unsaved editor tab, a commit without a push, and a pull typed on the laptop. Check indentation under the loop and under the condition. Students shouldn't run the whole job yet, since it belongs inside tmux.}
 \end{frame}
@@ -260,7 +260,9 @@ The order of the layers matters. First you log in. Then you start tmux on the lo
 
 Picture it without that outer layer. You launch a container in a plain SSH shell and close the lid. The connection drops, and the shell that held the container may end, taking the job with it.
 
-Which comes first, the launch command or \texttt{tmux new}? It's \texttt{tmux new}. Turn to your neighbor and say the order, login, tmux, container, program. Coming up is the same thing written as a procedure you can follow line by line during practice.}
+Which comes first, the launch command or \texttt{tmux new}? It's \texttt{tmux new}. Turn to your neighbor and say the order, login, tmux, container, program. Coming up is the same thing written as a procedure you can follow line by line during practice.
+
+Open the Demonstration on the web page. Start the job with and without the tmux box ticked, then press Close the terminal. Compare the two output files.}
 \end{frame}
 
 \begin{frame}[fragile]{Long Job}
@@ -294,13 +296,13 @@ Where will \texttt{job\_output.txt} be saved? In \texttt{week6}, because you cha
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 6
+  \item Web page Part 6
   \item Start \texttt{tmux}, then launch
   \item Save the \texttt{stats.py} output
   \item Start the job and detach
 \end{itemize}
 \note{Minutes 55 to 60.
-Work through Part 6 of the worksheet in order. Session first, then the container, then the saved program output, then the long job, then detach and \texttt{exit}. Write down the time when your job starts.
+Work through Part 6 on the web page in order. Session first, then the container, then the saved program output, then the long job, then detach and \texttt{exit}. Write down the time when your job starts.
 
 While circulating, check for the status bar before the launch command, confirm that \texttt{stats\_output.txt} holds three lines, and watch for Control and c pressed on the waiting screen. Every job should be running by minute 60. A late starter keeps going and reconnects later in the lab.}
 \end{frame}
@@ -335,13 +337,13 @@ Which of the two files is safe to copy right now? The statistics file. On to the
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Copy \texttt{stats\_output.txt} home
   \item Add a \texttt{README.md} command
   \item Reconnect after ten minutes
 \end{itemize}
 \note{Minutes 62 to 75.
-For this stretch, use Part 7 of the worksheet. Copy the finished statistics file to your laptop, add the long job command to \texttt{README.md}, and answer the written questions. Once at least ten minutes have passed since your job started, log in, run \texttt{tmux attach -t job}, and check the output with \texttt{cat job\_output.txt}.
+For this stretch, use Part 7 on the web page. Copy the finished statistics file to your laptop, add the long job command to \texttt{README.md}, and answer the written questions. Once at least ten minutes have passed since your job started, log in, run \texttt{tmux attach -t job}, and check the output with \texttt{cat job\_output.txt}.
 
 While circulating, ask each student to name the machine behind each open window. Look for early attaching followed by Control and c. A student whose session is gone should check whether the file has twenty lines, and restart the job at once if it doesn't.}
 \end{frame}
@@ -361,15 +363,15 @@ The most common failure is a file with fewer than twenty lines. If no prompt has
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 9
+  \item Web page Part 9
   \item Copy \texttt{job\_output.txt} home
   \item Add, commit and push
   \item End the container and session
 \end{itemize}
 \note{Minutes 78 to 87.
-Last stretch of lab, with Part 9 of the worksheet. On DSMLP, type \texttt{exit} to leave the container and \texttt{exit} again to end the tmux session, then leave the machine. On your laptop, copy the job output, check it, then add, commit and push. Open the repository on GitHub and confirm that \texttt{week6} holds three files.
+Last stretch of lab, with Part 9 on the web page. On DSMLP, type \texttt{exit} to leave the container and \texttt{exit} again to end the tmux session, then leave the machine. On your laptop, copy the job output, check it, then add, commit and push. Open the repository on GitHub and confirm that \texttt{week6} holds three files.
 
-While circulating, make sure no container or session is left running. A student whose job is unfinished writes the remaining commands on the worksheet and completes them later. Warn the room at minute 84.}
+While circulating, make sure no container or session is left running. A student whose job is unfinished writes the remaining commands on the web page and completes them later. Warn the room at minute 84.}
 \end{frame}
 
 \begin{frame}{Dinner Job}

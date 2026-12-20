@@ -13,7 +13,7 @@ Hey, good to see you again. Welcome back! Today's all about search and statistic
 
 We're building on the \texttt{movie-stats} folder from Tuesday. If the folder or its data files have gone missing, grab a TA during the warm-up and we'll sort it out before the new material starts.
 
-There's a code on the screen if you'd like to sign in while everyone settles. It's totally optional. A few announcements first, and then we'll dive in.}
+There's a code on the screen if you'd like to sign in while everyone settles. It's totally optional. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w01-thu.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -22,13 +22,13 @@ There's a code on the screen if you'd like to sign in while everyone settles. It
 
 \begin{frame}{Warm Up}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Three questions, ungraded
   \item Paths and file commands
   \item Answer alone first
 \end{itemize}
 \note{Minutes 1 to 10.
-Let's shake off the dust with Part 1 of the worksheet. It's three questions on Tuesday's paths and file commands, and none of it is graded. Try them on your own first, with the laptop closed. After that, compare with a neighbor and test your answers in the terminal.
+Let's shake off the dust with Part 1 on the web page. It's three questions on Tuesday's paths and file commands, and none of it is graded. Try them on your own first, with the laptop closed. After that, compare with a neighbor and test your answers in the terminal.
 
 While circulating, look for confusion between absolute and relative paths, and for \texttt{cp} written with the destination first. Check that each laptop has \texttt{movie-stats} with both CSV files in \texttt{data}. Fix missing installs and folders now. At minute 7, go over the three answers aloud.}
 \end{frame}
@@ -152,18 +152,20 @@ If your search text has a space, put quotation marks around it so the shell keep
 
 Did your terminal seem to freeze? You probably typed \texttt{grep Comedy} without a file, so it's waiting for you to type lines. Press Ctrl-C and add the file path. And if nothing prints at all, no line matched.
 
-What would \texttt{grep userId data/ratings.csv} print? Just the header, since all the other lines are numbers. You're about to try all three reading commands, so guess each result before you press Enter.}
+What would \texttt{grep userId data/ratings.csv} print? Just the header, since all the other lines are numbers. You're about to try all three reading commands, so guess each result before you press Enter.
+
+Open the Demonstration on the web page. In the box called Searching with grep, change the pattern, then tick the count, ignore case and invert boxes one at a time. The command line above the result changes with each box.}
 \end{frame}
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Write and print notes
   \item Read both headers
   \item Search the movie titles
 \end{itemize}
 \note{Minutes 21 to 26.
-Your turn now, with Part 2 of the worksheet. Create \texttt{notes.txt}, print it with \texttt{cat}, read the first line of both data files with \texttt{head}, and search \texttt{movies.csv} with \texttt{grep}. Once your own screen is done, help a neighbor.
+Your turn now, with Part 2 on the web page. Create \texttt{notes.txt}, print it with \texttt{cat}, read the first line of both data files with \texttt{head}, and search \texttt{movies.csv} with \texttt{grep}. Once your own screen is done, help a neighbor.
 
 While circulating, look for a terminal in the wrong folder, \texttt{cat} run on the large ratings file (Ctrl-C stops it), and a \texttt{grep} command that's waiting because the file path is missing. Ask each student to name the four columns of the ratings file.}
 \end{frame}
@@ -231,13 +233,13 @@ Use whichever source answers your question fastest. Most questions in this cours
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 4
+  \item Web page Part 4
   \item Find a \texttt{grep} option
   \item Open a manual page
   \item Ask Python for help
 \end{itemize}
 \note{Minutes 33 to 40.
-Time to try those out in Part 4 of the worksheet. Look up an option with \texttt{grep --help}, open \texttt{man head} and leave with \texttt{q}, then start Python, run \texttt{help(round)} and leave with \texttt{quit()}.
+Time to try those out in Part 4 on the web page. Look up an option with \texttt{grep --help}, open \texttt{man head} and leave with \texttt{q}, then start Python, run \texttt{help(round)} and leave with \texttt{quit()}.
 
 While circulating, look for students stuck in a manual page, shell commands typed at the Python prompt, and Python lines typed in the shell. On a macOS laptop where \texttt{--help} complains, direct the student to \texttt{man grep}. Early finishers can find the \texttt{csv} page on the website.}
 \end{frame}
@@ -365,7 +367,7 @@ The mean is just the total of the ratings divided by how many there are. Walk do
 
 In Python that's only two lines. The first is \texttt{total = sum(float(row["rating"]) for row in rows)}. \texttt{float} turns text like \texttt{"3.5"} into the number 3.5, and \texttt{sum} adds the numbers up.
 
-The second is \texttt{print(f"mean rating: \{total / len(rows):.2f\}")}, where \texttt{.2f} means two decimal places. Both lines are written out in full on your worksheet.
+The second is \texttt{print(f"mean rating: \{total / len(rows):.2f\}")}, where \texttt{.2f} means two decimal places. Both lines are written out in full on the web page.
 
 Why bother with \texttt{float}? Everything the reader gives you is a string, and adding strings to a number raises \texttt{TypeError}.
 
@@ -373,18 +375,20 @@ You might also hit \texttt{KeyError: 'rating'}. That means your rows have no col
 
 Here's a tricky one. What happens with a file that has a header and no rows? Line two fails, because there's no first row to look at.
 
-And that's every piece of the program. Time to put it together yourself.}
+And that's every piece of the program. Time to put it together yourself.
+
+Switch to the second box of the Demonstration, called stats.py by hand. Change a rating and watch the three output lines. Then delete every row below the header and read the error.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Write \texttt{stats.py} with nano
   \item Run it on ratings
   \item Compare all three lines
 \end{itemize}
 \note{Minutes 51 to 68.
-This is the big one, Part 5 of the worksheet. Open \texttt{nano} in \texttt{movie-stats}, type up \texttt{stats.py}, save it, and run \texttt{python3 stats.py data/ratings.csv}. Please type the code instead of pasting it, and run it after each addition.
+This is the big one, Part 5 on the web page. Open \texttt{nano} in \texttt{movie-stats}, type up \texttt{stats.py}, save it, and run \texttt{python3 stats.py data/ratings.csv}. Please type the code instead of pasting it, and run it after each addition.
 
 While circulating, look for indentation errors, a file saved outside \texttt{movie-stats}, a file name written into the code instead of \texttt{sys.argv[1]}, and a missing path on the command line. Ask students to read the last line of any error aloud. Pair students who finish early with students who are stuck.}
 \end{frame}
@@ -404,13 +408,13 @@ The usual culprit here is \texttt{IndexError: list index out of range}, which ha
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Worksheet Part 7
+  \item Web page Part 7
   \item Run on the movie file
   \item Cause errors on purpose
   \item Explain each message
 \end{itemize}
 \note{Minutes 71 to 87.
-Now try to break your program, with Part 7 of the worksheet. Run \texttt{stats.py} on \texttt{movies.csv}, then run it with no argument and with a misspelled path. Write down the last line of each error. After that, explain your program to a partner, line by line. If you finish early, there are stretch items.
+Now try to break your program, with Part 7 on the web page. Run \texttt{stats.py} on \texttt{movies.csv}, then run it with no argument and with a misspelled path. Write down the last line of each error. After that, explain your program to a partner, line by line. If you finish early, there are stretch items.
 
 While circulating, help anyone without the three correct lines finish Part 5 first, since that program is this week's project work. Ask students to predict each error before running. Check that \texttt{stats.py} is saved. Warn the room at minute 83.}
 \end{frame}

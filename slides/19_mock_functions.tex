@@ -11,7 +11,7 @@
 \note{Minutes 0 to 1.
 Hey everyone, welcome to Mock Interviews on Functions. Today's all about talking while you code, like you would in a real interview. You'll get into groups of three and trade off being the candidate, the interviewer and the observer. The functions are mostly ones you've already written in \texttt{movie-stats}, so the code itself should feel familiar. Nothing's scored. Each round ends with some feedback you can use the next time.
 
-If you'd like to sign in, scan the code on the screen while people find seats. It's totally optional. Keep your worksheet handy. A few announcements first, and then we'll dive in.}
+If you'd like to sign in, scan the code on the screen while people find seats. It's totally optional. Keep the web page handy. A few announcements first, and then we'll dive in. Open the web folder, double-click \texttt{w10-tue.html} and keep it open beside your terminal. We'll switch to it for the demonstrations and for every practice part.}
 \end{titleframe}
 
 {\metroset{numbering=none}
@@ -77,7 +77,7 @@ You'll be in groups of three, and everybody plays each role once. As candidate, 
 
 Got four people? Two of you share the observer role in the first two rounds, then share the candidate role in the third.
 
-A packet is just one printed page of the worksheet. It has the question, answers to likely clarifying questions, a few hints in order and the tests with their expected results. If you're up as candidate, don't read that round's packet beforehand. If you're interviewing, you don't need to prepare anything special, since it's all on the page.
+A packet is just one closed box at the end of the web page. It has the question, answers to likely clarifying questions, a few hints in order and the tests with their expected results. If you're up as candidate, don't read that round's packet beforehand. If you're interviewing, you don't need to prepare anything special, since it's all on the page.
 
 Every function today comes from your course project, or from the file with the planted bug. The data is six invented rows that you'll type into a file, so you can check any answer by counting on your fingers.
 
@@ -112,7 +112,9 @@ Observers, you've got the clock. Call out minute two and minute nine. A phone ti
 
 Watch for two things. If the opening drags because everyone's chatting about the question, the observer can end it by saying the minute. And if coding runs past minute nine, feedback gets cut off.
 
-Why say the expected result before running the code? Hang on to your answer for a second. It shows you know what correct looks like. Let's zoom in on that first piece.}
+Why say the expected result before running the code? Hang on to your answer for a second. It shows you know what correct looks like. Let's zoom in on that first piece.
+
+Open the Demonstration on the web page. The round clock and the four buttons are the observer sheet. Observers, keep it open on your own laptop during each round.}
 \end{frame}
 
 \begin{frame}{Candidate Opening}
@@ -159,7 +161,7 @@ type the code while describing each step\;
 }
 \end{algorithm}
 \note{Minutes 11 to 13.
-Here's your whole job as candidate on one slide. It's on your worksheet too, as a checklist.
+Here's your whole job as candidate on one slide. It's on the web page too, as a checklist.
 
 Start at the top. The input is a question about one function. The output is a tested function, plus the account you gave while writing it. The first four lines are the opening we just went through. Restate, ask, give an example, plan.
 
@@ -169,7 +171,7 @@ Down at the bottom is testing. For every test, say what you expect, then run it.
 
 The commands don't change between rounds. You run your file with \texttt{python3 practice.py}. In the last round you'll also run \texttt{python -m pytest test\_practice.py}.
 
-Which line do you think you'll skip when you feel rushed? Write it at the top of your worksheet.
+Which line do you think you'll skip when you feel rushed? Copy it into your notes.
 
 Let's see all this in action on a function you know well, \texttt{mean\_rating}.}
 \end{frame}
@@ -251,13 +253,13 @@ Which of the three would catch a function that returns the first rating and igno
 
 \begin{frame}{Guided Practice}
 \begin{itemize}
-  \item Worksheet Part 1
+  \item Web page Part 1
   \item Create \texttt{practice.py}
   \item Open aloud for two functions
   \item Run with \texttt{python3}
 \end{itemize}
 \note{Minutes 20 to 28.
-Pair up and work through Part 1 of the worksheet. Make the folder with \texttt{mkdir \textasciitilde/mock}, hop into it with \texttt{cd \textasciitilde/mock}, and turn on the project environment with \texttt{source \textasciitilde/movie-stats/.venv/bin/activate}. Type the six invented rows into \texttt{practice.py}. Then one of you gives the spoken opening for \texttt{row\_count}, writes it and runs \texttt{python3 practice.py}. Swap for \texttt{column\_names}.
+Pair up and work through Part 1 on the web page. Make the folder with \texttt{mkdir \textasciitilde/mock}, hop into it with \texttt{cd \textasciitilde/mock}, and turn on the project environment with \texttt{source \textasciitilde/movie-stats/.venv/bin/activate}. Type the six invented rows into \texttt{practice.py}. Then one of you gives the spoken opening for \texttt{row\_count}, writes it and runs \texttt{python3 practice.py}. Swap for \texttt{column\_names}.
 
 While circulating, listen for silent typing and for pairs that skip the example. Check that the file gets saved before it's run. If pandas is missing, the environment usually isn't active. A student without a working \texttt{.venv} shares a partner's laptop, and they take turns typing.}
 \end{frame}
@@ -316,12 +318,12 @@ Which of these could you have done first on that silent try? Saying what was unc
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
-  \item Worksheet Part 2
+  \item Web page Part 2
   \item Run \texttt{python3 practice.py}
   \item Compare with your predictions
 \end{itemize}
 \note{Minutes 32 to 35.
-Quick silent pause. Run \texttt{python3 practice.py} on a screen with the practice file, and answer Part 2 of the worksheet.
+Quick silent pause. Run \texttt{python3 practice.py} on a screen with the practice file, and answer Part 2 on the web page.
 
 You should see \texttt{6} for the row count and the list \texttt{['userId', 'movieId', 'rating', 'timestamp']} for the column names.
 
@@ -345,7 +347,7 @@ It might sound like this. ``At minute one you asked about the empty table, which
 
 ``Good job'' or ``be more confident'' don't tell anyone what to do next round.
 
-Candidates, just listen, no defending your choices. If a comment's fuzzy, ask for the minute or the line. Then write the change on your own worksheet.
+Candidates, just listen, no defending your choices. If a comment's fuzzy, ask for the minute or the line. Then type the change into your answers on the web page.
 
 How would you rewrite ``your code was messy'' so it points to something? You could name a variable that was hard to follow and suggest a clearer name.
 
@@ -354,19 +356,19 @@ That's everything you need for the first full round. Get into your groups and de
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 1, worksheet Part 3
+  \item Round 1, web page Part 3
   \item Function \texttt{ratings\_per\_movie}
   \item Member 1 is candidate
 \end{itemize}
 \note{Minutes 37 to 49.
-Round 1 uses Packet 1. Member 1, you're the candidate, so turn your worksheet face down and type in \texttt{practice.py}. Member 2 interviews and member 3 observes. Call minute 2, minute 9 and minute 12 aloud for the room.
+Round 1 uses Packet 1. Member 1, you're the candidate, so close the web page so the packet stays hidden and type in \texttt{practice.py}. Member 2 interviews and member 3 observes. Call minute 2, minute 9 and minute 12 aloud for the room.
 
-While circulating, check that candidates can't read the packet and that interviewers give hints one at a time. Listen for an opening with an example in it. Stop all coding at minute 9. A group that finishes early discusses the follow-up question on the packet. Expect questions about what \texttt{groupby} returns, and let the interviewer handle them with the hints.}
+While circulating, check that candidates can't read the packet and that interviewers give hints one at a time. Listen for an opening with an example in it. Stop all coding at minute 9. A group that finishes early discusses the follow-up question on the packet. Expect questions about what \texttt{groupby} returns, and let the interviewer handle them with the hints. Observer, open the Demonstration on your own laptop and use the round clock and the four buttons to log what you see.}
 \end{frame}
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 2, worksheet Part 4
+  \item Round 2, web page Part 4
   \item Function \texttt{top\_movies}
   \item Member 2 is candidate
 \end{itemize}
@@ -378,7 +380,7 @@ While circulating, watch the sort direction. The project file for the debugger l
 
 \begin{frame}{Checkpoint}
 \begin{itemize}
-  \item Worksheet Part 5
+  \item Web page Part 5
   \item Read your feedback silently
   \item Rerun your latest function
 \end{itemize}
@@ -392,7 +394,7 @@ Seeing movie 20 listed first in Round 2? That's the most common failure, an asce
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Round 3, worksheet Part 6
+  \item Round 3, web page Part 6
   \item Tests for \texttt{mean\_rating}
   \item Member 3 is candidate
 \end{itemize}
@@ -404,14 +406,14 @@ While circulating, check that the test file name starts with \texttt{test\_} and
 
 \begin{frame}{Lab}
 \begin{itemize}
-  \item Second attempt, worksheet Part 7
+  \item Second attempt, web page Part 7
   \item Repeat your own round
   \item Apply your one change
 \end{itemize}
 \note{Minutes 76 to 87.
 Now everyone gets a do-over. In your group, each person takes about three minutes to repeat the opening and the plan for the function from their own round, using the change they got in feedback. Whoever's listening checks only that one change. After that, write your exit answers.
 
-While circulating, ask candidates which change they're practicing. If a group finishes early, offer the stretch item on the worksheet. A group of four shortens each turn to about two minutes.}
+While circulating, ask candidates which change they're practicing. If a group finishes early, offer the stretch item on the web page. A group of four shortens each turn to about two minutes.}
 \end{frame}
 
 \begin{frame}{Dress Rehearsal}
@@ -431,7 +433,7 @@ Short version of the procedure. Restate, ask, give an example, plan, type while 
 
 Want more practice? It's optional, but you can pick any function in \texttt{stats.py}, set a timer for twelve minutes and record yourself explaining it. Listen back once and you'll hear where the pauses are.
 
-What's the one change written on your worksheet? That's the middle box up there. Can two or three of you share?
+What's the one change written on the web page? That's the middle box up there. Can two or three of you share?
 
 The box on the right is Thursday, when the questions move from functions to tools. You'll explain Git, Docker, SSH and the rest in your own words. Bring your laptop with \texttt{movie-stats} on it, because you'll run two commands in it. Thanks for rehearsing out loud today, even the parts that felt awkward the first time through.}
 \end{frame}
